@@ -81,9 +81,9 @@ Implemented as the experimental `CVE66118_HYPEROS4` profile in
 
 ## Tester build
 
-`Shark-en_2.5.4-exp1`:
+Actions artifact (not a release):
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.4-exp1>
+<https://github.com/kpgc10kai/Shark-en/actions/runs/46192360824>
 
 The stable 2.5.4 build disables this experimental profile.
 

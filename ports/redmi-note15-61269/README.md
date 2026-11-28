@@ -54,7 +54,11 @@ Implemented as `CVE61269_NOTE15`; runner `libk61269.so`.
 
 ## Test build
 
-`Shark-en_2.5.6-exp1` (experimental; not in stable).
+Test build (Actions artifact, not a release):
+
+<https://github.com/kpgc10kai/Shark-en/actions/runs/46192360824>
+
+Experimental; not in stable.
 
 Test once on a clean boot, export the full log, and report KSU status,
 reboot or hang. Cold-boot repetition is needed before any stable promotion.

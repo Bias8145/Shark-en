@@ -44,7 +44,9 @@ cred_uid 0x8 / selinux_blob 0x8
 ```
 
 The existing `CVE66118_HYPEROS4` fallback selects this profile for `yupei`.
-It is disabled in stable builds; use `Shark-en_2.5.6-exp1` for the test.
+It is disabled in stable builds. Test build (Actions artifact):
+
+<https://github.com/kpgc10kai/Shark-en/actions/runs/46192360824>
 
 ## Next
 
