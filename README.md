@@ -87,11 +87,12 @@ F7      same GKI kernel string only; separate firmware
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.5>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.7>
 
-F7 test build:
+Test builds are no longer published as GitHub releases. They are available as
+workflow artifacts:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.4-exp1>
+<https://github.com/kpgc10kai/Shark-en/actions/runs/46192360824>
 
 The X7 Pro success does not validate the F7. Do not use a single result for
 both devices.

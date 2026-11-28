@@ -50,7 +50,7 @@ one of the versions below **exactly**; anything else is rejected.
   late-load, `uid=0 ... u:r:ksu:s0`, SELinux Enforcing.
 - **POCO F7 is kept separate.** It reports the same kernel string but is a
   different device and remains unverified; the stable build therefore disables
-  the F7 profile. Use `Shark-en_2.5.4-exp1` for F7 testing.
+  the F7 profile. Test builds are available as workflow artifacts, not releases.
 - The OnePlus 13R, OnePlus 12 6.1, and previous profiles are unchanged.
 
 ## What's new in 2.5.4-exp1
@@ -92,7 +92,7 @@ one of the versions below **exactly**; anything else is rejected.
 - Fixed the exp1 packaging bug where the Ace5/13R build accidentally shipped
   the PD2571 runner. Stable 2.5.3 ships the corrected `libkace5.so`.
 - **Ace5 remains experimental.** It is not enabled in the stable build; use
-  `Shark-en_2.5.3-exp2` for Ace5 testing until a hardware report exists.
+  test builds are available as workflow artifacts until a hardware report exists.
 - The OnePlus 12 6.1 profile and the previous 6.6/6.12/6.18 profiles remain
   included.
 
