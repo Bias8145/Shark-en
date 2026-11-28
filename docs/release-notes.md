@@ -96,7 +96,7 @@ one of the versions below **exactly**; anything else is rejected.
 - The OnePlus 12 6.1 profile and the previous 6.6/6.12/6.18 profiles remain
   included.
 
-## What's new in 2.5.3-exp2 (previous pre-release)
+## What's new in 2.5.3-exp2
 
 **Tester build — OnePlus Ace5 / 13R, 6.1.157.** This is a pre-release, not a
 stable device recommendation.
@@ -127,7 +127,7 @@ stable device recommendation.
   require a reboot.
 - Tester reports and logs: <https://github.com/kpgc10kai/Shark-en/issues/19>
 
-## What's new in 2.5.2 (previous stable)
+## What's new in 2.5.2
 
 
 - **Renamed the project and app to Shark-en.** The repository, app label and
