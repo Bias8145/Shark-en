@@ -4,17 +4,17 @@
 
 <p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml">
-    <img src="https://img.shields.io/badge/NEED_DEVICE_SUPPORT%3F-OPEN_THE_FORM-2ea44f?style=for-the-badge&amp;labelColor=0969da" alt="Need device support? Open the form" width="520">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/badges/request-support-dark.png">
+      <img src="docs/badges/request-support-light.png" alt="Need Shark-en on your device? Open the device support form. Exact kernel, firmware, and logs required. No flashing." width="1100">
+    </picture>
   </a>
 </p>
 
-> [!IMPORTANT]
-> **Need support for your device? Do not open a blank issue.**  
-> **[Open the device support form →](https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml)**
-> · [Read what you need first](docs/request-support.md)
->
-> The form asks for the exact kernel, firmware, fingerprint, and logs. No
-> flashing is required.
+<p align="center">
+  <a href="https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml"><b>Open the device support form →</b></a>
+  · <a href="docs/request-support.md">What you need first</a>
+</p>
 
 <p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release.svg" alt="Release"></a>
