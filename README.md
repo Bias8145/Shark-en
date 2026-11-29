@@ -51,6 +51,10 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   <a href="docs/request-support.md">request guide</a> first. No flashing is required.
 </p>
 
+<p align="center">
+  <a href="https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml"><b>Open the device support form</b></a>
+</p>
+
 ## Interface
 
 <table align="center">

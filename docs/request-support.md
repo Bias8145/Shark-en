@@ -62,5 +62,7 @@ Redact serial numbers, account names, and anything else private.
 
 [Open the device support form](https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml)
 
+Before submitting, search the existing device requests. If your exact model,
+firmware, and kernel are already reported, add your information there instead.
 The same link can be shared on Twitter/X, Telegram, Discord, or any other
 platform.
