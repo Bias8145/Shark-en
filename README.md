@@ -3,6 +3,20 @@
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
 <p align="center">
+  <a href="https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml">
+    <img src="https://img.shields.io/badge/NEED_DEVICE_SUPPORT%3F-OPEN_THE_FORM-2ea44f?style=for-the-badge&amp;labelColor=0969da" alt="Need device support? Open the form" width="520">
+  </a>
+</p>
+
+> [!IMPORTANT]
+> **Need support for your device? Do not open a blank issue.**  
+> **[Open the device support form →](https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml)**
+> · [Read what you need first](docs/request-support.md)
+>
+> The form asks for the exact kernel, firmware, fingerprint, and logs. No
+> flashing is required.
+
+<p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
@@ -34,26 +48,6 @@ required; all you need to begin is adb shell. Through Stellar or Shizuku, the ap
 drives the on-device exploit, gains temporary kernel privileges, then loads the LKM
 for the selected manager, ultimately providing a KernelSU, KernelSU Next, BakaSU,
 SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
-
-## Need support for your device?
-
-<h3 align="center">Request support before opening an issue</h3>
-
-<p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml">
-    <img src="https://img.shields.io/badge/Request_device_support-Open_the_form-2ea44f?style=for-the-badge" alt="Request device support">
-  </a>
-</p>
-
-<p align="center">
-  The form asks for the exact kernel, firmware, fingerprint, and logs needed to
-  evaluate your device. Read the
-  <a href="docs/request-support.md">request guide</a> first. No flashing is required.
-</p>
-
-<p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml"><b>Open the device support form</b></a>
-</p>
 
 ## Interface
 
