@@ -12,8 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml"><b>Open the device support form →</b></a>
-  · <a href="docs/request-support.md">What you need first</a>
+  <a href="docs/request-support.md"><sub>What you need before submitting</sub></a>
 </p>
 
 <p align="center">
