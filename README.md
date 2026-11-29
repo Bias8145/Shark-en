@@ -5,15 +5,13 @@
 <p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/badges/request-support-dark.png">
-      <img src="docs/badges/request-support-light.png" alt="Need Shark-en on your device? Open the device support form. Exact kernel, firmware, and logs required. No flashing." width="1100">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/badges/request-support-card-dark.png">
+      <img src="docs/badges/request-support-card-light.png" alt="Need Shark-en on your device? Open the device support form. Exact kernel, firmware, and logs required. No flashing." width="1100">
     </picture>
   </a>
 </p>
 
-<p align="center">
-  <a href="docs/request-support.md"><sub>What you need before submitting</sub></a>
-</p>
+<h3 align="center"><a href="docs/request-support.md">What you need before submitting →</a></h3>
 
 <p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release.svg" alt="Release"></a>
