@@ -11,7 +11,7 @@
   </a>
 </p>
 
-<h3 align="center"><a href="docs/request-support.md"><b>→</b>&nbsp;&nbsp;What you need before submitting&nbsp;&nbsp;<b>←</b></a></h3>
+<h3 align="center"><a href="docs/request-support.md"><img src="docs/badges/arrow-right-red.svg" alt="→" height="24">&nbsp;&nbsp;What you need before submitting&nbsp;&nbsp;<img src="docs/badges/arrow-left-red.svg" alt="←" height="24"></a></h3>
 
 <p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release.svg" alt="Release"></a>
