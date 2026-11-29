@@ -1,0 +1,183 @@
+name: Device support request
+description: Request Shark-en support for a new Android device. Fill in the exact kernel and firmware; incomplete requests cannot be evaluated.
+title: "[Device] "
+labels: ["device-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is a request, not a support guarantee.** Shark-en can only add a
+        device after the exact kernel and firmware are analyzed and tested.
+
+        Before submitting, read the
+        [request guide](https://github.com/kpgc10kai/Shark-en/blob/main/docs/request-support.md).
+        Do **not** flash anything. A full OTA/firmware link is enough; you do
+        not need to extract `boot.img`.
+
+        Run these commands **on the PC**, not on the phone:
+
+        ```bash
+        adb devices
+        adb shell uname -r
+        adb shell uname -a
+        adb shell getprop ro.build.fingerprint
+        adb shell getprop ro.build.version.security_patch
+        adb shell getprop ro.build.version.release
+        adb shell getprop ro.build.display.id
+        ```
+
+        `adb devices` must show `device`, not `unauthorized`.
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I own this device and can reboot it for testing.
+          required: true
+        - label: I understand that no support is promised until the build is analyzed.
+          required: true
+        - label: I will attach the complete Shark-en log after creating this issue.
+          required: true
+        - label: No flashing is required and I will not flash anything for this request.
+          required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Device model
+      description: Marketing name and model number, for example "OnePlus 15 / CPH2745".
+      placeholder: OnePlus 15 / CPH2745
+    validations:
+      required: true
+
+  - type: input
+    id: codename
+    attributes:
+      label: Codename and region
+      description: Optional, for example "OP611FL1, India".
+      placeholder: OP611FL1, India
+    validations:
+      required: false
+
+  - type: input
+    id: build
+    attributes:
+      label: Firmware / build display ID
+      description: Output of `adb shell getprop ro.build.display.id`.
+      placeholder: CPH2745_17.0.1.201(EX01)
+    validations:
+      required: true
+
+  - type: input
+    id: android
+    attributes:
+      label: Android version and security patch
+      description: Output of `ro.build.version.release` and `ro.build.version.security_patch`.
+      placeholder: Android 17, 2026-11-01
+    validations:
+      required: true
+
+  - type: textarea
+    id: kernel
+    attributes:
+      label: Exact kernel (uname -r)
+      description: Output of `adb shell uname -r`. Copy it exactly, including every dash and suffix.
+      render: shell
+      placeholder: 6.12.58-android16-6-gdf8d34cadbf7-ab-ogki584560711-4k
+    validations:
+      required: true
+
+  - type: textarea
+    id: uname
+    attributes:
+      label: Full uname output
+      description: Output of `adb shell uname -a`.
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: fingerprint
+    attributes:
+      label: Build fingerprint
+      description: Output of `adb shell getprop ro.build.fingerprint`.
+      placeholder: OnePlus/CPH2745IN/OP611FL1:17/...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: root_state
+    attributes:
+      label: Current root state
+      options:
+        - Not rooted
+        - Temporary root only
+        - Rooted (KernelSU / KernelSU Next / Magisk / APatch / other)
+    validations:
+      required: true
+
+  - type: input
+    id: manager
+    attributes:
+      label: Manager and version
+      description: For example "KernelSU v3.3.1" or "none".
+      placeholder: KernelSU v3.3.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend
+      options:
+        - Shizuku
+        - Stellar
+        - Wireless ADB
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: input
+    id: ota
+    attributes:
+      label: Full OTA / firmware link
+      description: Download link for this exact build. A link is enough; do not extract boot.img.
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: input
+    id: boot
+    attributes:
+      label: boot.img link (optional)
+      description: Only if you already have it. Do not extract it just for this request.
+      placeholder: https://...
+    validations:
+      required: false
+
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: What happens in Shark-en?
+      description: Describe the error card, what you tried, and whether the device rebooted or hung.
+      placeholder: Shark-en shows "Unsupported" and...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Short log excerpt (optional)
+      description: Paste only a short excerpt here. Attach the complete Logs export to the issue after submitting.
+      render: shell
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        **After submitting:** open the new issue and attach the complete
+        Shark-en log from **Logs -> Share / Export log**. You can drag the file
+        into a comment. Redact serial numbers, account names, and anything
+        private. A screenshot alone is not enough.
