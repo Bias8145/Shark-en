@@ -195,6 +195,7 @@ firmware, and profile work:
 | [@huanhoahongso3-collab](https://github.com/huanhoahongso3-collab) | OPPO Reno15 5G — SukiSU Nova working reports ([#8](https://github.com/kpgc10kai/Shark-en/issues/8)) |
 | Community report | Xiaomi 18 Pro Max — on-device verification ([notes](ports/xiaomi18promax-61821/README.md)) |
 | [@aragonesmj551-byte](https://github.com/aragonesmj551-byte) | Xiaomi Pad 8 / Realme 15 Pro — reports and testing |
+| [@dgbg-h](https://github.com/dgbg-h) | Xiaomi 14T Pro — OTA and logs ([#39](https://github.com/kpgc10kai/Shark-en/issues/39)) |
 | [@cramqin](https://github.com/cramqin) | Xiaomi 17 — testing ([#34](https://github.com/kpgc10kai/Shark-en/issues/34)) |
 | [@chunz19](https://github.com/chunz19) | iQOO 15 — device report ([#26](https://github.com/kpgc10kai/Shark-en/issues/26)) |
 | [@Windroid234](https://github.com/Windroid234) | HONOR 600 — on-device verification |
@@ -546,4 +547,5 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
