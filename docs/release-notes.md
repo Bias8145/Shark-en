@@ -8,6 +8,18 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.9
+
+**Stable: Redmi Turbo 5 Max.**
+
+- Redmi Turbo 5 Max (`dash`), kernel
+  `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k`:
+  3/3 clean boots succeeded with KernelSU late-load (5.0 s, 5.3 s, 6.2 s).
+- Enabled the 6.6.118 reliability mode for this build after the first
+  attempts failed in the reclaim stage.
+- POCO X8 Pro Max reports the same firmware target but is a separate device
+  and remains experimental; only Redmi Turbo 5 Max is enabled by this release.
+
 ## What's new in 2.5.8
 
 **Stable: Redmi Note 15 4G and POCO F8 Pro.**

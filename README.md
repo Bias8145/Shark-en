@@ -63,7 +63,7 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
 
 ## OnePlus Ace5 / 13R verified
 
-The stable `Shark-en_2.5.8` release enables both devices.
+The stable `Shark-en_2.5.9` release enables both devices.
 
 - OnePlus Ace5 (PKG110), `6.1.157-android14-11-o-g7cdd565ce1ed` — verified 3/3 cold boots
 - OnePlus 13R (CPH2691), `6.1.157-android14-11-o-gaf313efe1149` — verified 3/3 cold boots
@@ -98,7 +98,7 @@ F7      same GKI kernel string only; separate firmware
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.8>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.9>
 
 Test builds are no longer published as GitHub releases. They are available as
 workflow artifacts:
@@ -151,6 +151,7 @@ both devices.
 | Xiaomi | POCO | POCO X8 Pro Max | HyperOS 4 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same as OP13 kernel string, **separate device; experimental** ([notes](ports/pocox8max-66118/README.md)) |
 | Xiaomi | POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)) |
 | Xiaomi | POCO | POCO F7 | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string, **separate device; experimental** |
+| Xiaomi | Redmi | Redmi Turbo 5 Max (dash) | HyperOS 4 | `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — **verified 3/3, stable** (OS4.0.4.0.XPLCNXM) |
 | Xiaomi | Redmi | Redmi Note 15 4G | HyperOS 4 | `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` — **verified 3/3, stable** (OS4.0.8.0.XPGMIXM) ([notes](ports/redmi-note15-61269/README.md)) |
 | Xiaomi | Xiaomi | Xiaomi 18 Pro Max (2611FPNFAG, madrid) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g73d8f0bd19e0-ab16191870-4k` — verified on-device ([notes](ports/xiaomi18promax-61821/README.md)) |
 | Xiaomi | Xiaomi | Xiaomi 18 Pro (M610BB) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g1d099fcb35e0-abogki540753930-4k` |
@@ -534,3 +535,4 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
