@@ -75,3 +75,4 @@ jobs:
           path: app/app/build/outputs/apk/release/*.apk
           retention-days: 7
 
+

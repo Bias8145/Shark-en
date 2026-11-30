@@ -8,6 +8,17 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.10
+
+**Stable: Realme 15 Pro 5G.**
+
+- Realme 15 Pro 5G (`RMX5101`), kernel
+  `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`:
+  3/3 clean boots succeeded with `uid=0(root)` / `u:r:ksu:s0` and
+  `exploit exit=0` (10.9 s, 11.8 s, 13.1 s).
+- This device shares the 6.6.118 family profile but was tested separately;
+  no other device inherits this result.
+
 ## What's new in 2.5.9
 
 **Stable: Redmi Turbo 5 Max.**

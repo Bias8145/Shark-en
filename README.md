@@ -61,9 +61,9 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.9)
+## Current stable (2.5.10)
 
-`Shark-en_2.5.9` includes the devices below; the full list is in
+`Shark-en_2.5.10` includes the devices below; the full list is in
 [Supported devices](#supported-devices).
 
 - OnePlus Ace5 (PKG110), `6.1.157-android14-11-o-g7cdd565ce1ed` — verified 3/3 cold boots
@@ -71,6 +71,7 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
 - Redmi Note 15 4G (`spinel`), `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` — verified 3/3 cold boots
 - Redmi Turbo 5 Max (`dash`), `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — verified 3/3 cold boots
 - POCO F8 Pro (`annibale`), `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — verified 3/3 cold boots
+- Realme 15 Pro 5G (RMX5101), 6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k — verified 3/3 cold boots
 
 Still experimental and hidden in the stable build:
 
@@ -95,7 +96,7 @@ Do not use the Ace5 runner on OP12 or any other kernel profile.
 
 ### POCO X7 Pro stable / F7 experimental
 
-The current stable `Shark-en_2.5.9` release includes the POCO X7 Pro.
+The current stable `Shark-en_2.5.10` release includes the POCO X7 Pro.
 The POCO F7 is a separate device and remains experimental.
 
 - POCO X7 Pro (`rodin`), `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — verified 3/3 cold boots
@@ -110,7 +111,7 @@ F7      same GKI kernel string only; separate firmware
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.9>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.10>
 
 Test builds are not GitHub releases. Use the current Actions artifacts linked
 from the relevant Issue:
@@ -155,6 +156,7 @@ both devices.
 | OPPO | OPPO Pad 5 Pro (OPD2511) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO Pad Mini (OPD2515) | ColorOS 16/17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.58-android16-6-g7704a1ae279b-ab15213644-4k` |
 | OPPO | OPPO Pad4 Pro (OPD2409) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` |
+| Realme | Realme 15 Pro 5G (RMX5101) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable** |
 | Realme | Realme GT8 Pro (RMX5200) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | Realme | Realme GT8 (RMX6699) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | Realme | Realme Neo8 (RMX8899) | ColorOS 16/17 | `6.12.38-android16-5-g844001fb8721-ab14552068-4k`<br>`6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
@@ -547,5 +549,8 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
+
+
 
 
