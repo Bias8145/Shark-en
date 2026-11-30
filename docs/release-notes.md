@@ -8,6 +8,21 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.8
+
+**Stable: Redmi Note 15 4G and POCO F8 Pro.**
+
+- Redmi Note 15 4G (`spinel`), kernel
+  `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k`:
+  3/3 clean boots succeeded with `uid=0(root)` / `u:r:ksu:s0`.
+- POCO F8 Pro (`annibale`), kernel
+  `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`:
+  3/3 clean boots succeeded with KernelSU late-load.
+- POCO F7, Xiaomi Pad 8, and POCO X8 Pro Max remain separate experimental
+  devices and are still hidden in this stable build.
+- Redmi K90 shares the `annibale` firmware target but has not been tested
+  separately; only POCO F8 Pro is enabled by this release.
+
 ## What's new in 2.5.7
 
 **Stable: OnePlus Ace5 support.**

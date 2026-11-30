@@ -62,3 +62,21 @@ Experimental; not in stable.
 
 Test once on a clean boot, export the full log, and report KSU status,
 reboot or hang. Cold-boot repetition is needed before any stable promotion.
+## OS4.0.8.0.XPGMIXM update (2.5.8 stable)
+
+```text
+build       OS4.0.8.0.XPGMIXM
+fingerprint Redmi/spinel_global/spinel:17/CP2A.260605.016/OS4.0.8.0.XPGMIXM:user/release-keys
+kernel      6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k
+boot SHA-256 24738D7709F68E6D9FC57C19339FCF25DBE30573C3E4D1925A65D88C791CFD4B
+```
+
+The existing Note 15 profile did not match this build. A separate profile was
+added with:
+
+```text
+timer site      0xffffffc08035477c
+copy_process    0xffffffc0800f42d8
+```
+
+Verified on hardware with 3/3 clean boots; included in `Shark-en_2.5.8` stable.
