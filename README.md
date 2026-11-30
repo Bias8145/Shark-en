@@ -110,9 +110,9 @@ both devices.
 
 ## Supported devices
 
-> Grouped by parent company, then sub-brand, then newest to oldest within each brand.
+> Grouped by parent company, then sub-brand, then newest to oldest within each brand. Oplus covers OnePlus, OPPO, and Realme.
 
-### BBK Electronics
+### Oplus
 
 #### OnePlus
 
