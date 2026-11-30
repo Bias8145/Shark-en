@@ -171,29 +171,6 @@ both devices.
 | Xiaomi | Xiaomi Pad 9 Pro Max (yingtian) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g805aa6adea19-abogki565292102-4k` |
 | Xiaomi | Xiaomi Pad 7S Pro (violin) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g284297031c53-abogki553682993-4k` |
 | Xiaomi | Xiaomi Pad 8 | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same profile as X7/F7, **separate tablet; experimental** ([notes](ports/xiaomi-pad8-66118/README.md)) |
-> OPPO K15 Pro+ working report: [@nakajimegame](https://x.com/nakajimegame/status/2124641337920348587).
->
-> HONOR 600 (VKJ-NX9) working report: on-device verification by [@Windroid234](https://github.com/Windroid234), recorded in [ports/honor600-66118/README.md](ports/honor600-66118/README.md).
->
-> Xiaomi 18 Pro Max (`madrid`) working report: end-to-end root verified on-device
-> on `6.18.21-android17-5-g73d8f0bd19e0-ab16191870-4k` (KernelSU v3.3.1 late-load),
-> recorded in [ports/xiaomi18promax-61821/README.md](ports/xiaomi18promax-61821/README.md).
->
-> Redmi Pad SE 8.7 (`flare`) community verification: end-to-end root was
-> confirmed on `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` by
-> [@nestchao](https://github.com/nestchao) in
-> [#6](https://github.com/kpgc10kai/Shark-en/issues/6). The low-21 KASLR
-> alignment fix used here shipped in `2.5.1-en.3`. This is a verified kernel
-> report, not a separate device profile.
->
-> OPPO Reno15 5G (CPH2825) working report: SukiSU Nova reported **Working** on
-> ColorOS 16 and again on ColorOS 17 beta (`CPH2825_17.0.0.102`, November 2026
-> patch) with the same `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` kernel
-> by [@huanhoahongso3-collab](https://github.com/huanhoahongso3-collab) in
-> [#8](https://github.com/kpgc10kai/Shark-en/issues/8).
->
-
-
 > **Model/kernel note:** Find X10 is `PMW110` (MT6993, 6.12 kernel family);
 > Find X10 Pro Max is `PMX110` (MT6995, verified `6.18.21-android17-5-gf957accaf563-ab15926176-4k`).
 > The upstream `Find X10（PMX110）` entry mixed the standard name with the
@@ -215,6 +192,8 @@ firmware, and profile work:
 | [@lichtlichtlicht](https://github.com/lichtlichtlicht) | Lenovo Legion Y70 — testing and logs ([#45](https://github.com/kpgc10kai/Shark-en/issues/45)) |
 | [@vogenia](https://github.com/vogenia) | OPPO Reno 14 5G — full OTA / boot image ([#43](https://github.com/kpgc10kai/Shark-en/issues/43)) |
 | [@RAZYAHAHAHAHA](https://github.com/RAZYAHAHAHAHA) | OPPO A5 Pro 5G — firmware identifiers and report ([#50](https://github.com/kpgc10kai/Shark-en/issues/50)) |
+| [@huanhoahongso3-collab](https://github.com/huanhoahongso3-collab) | OPPO Reno15 5G — SukiSU Nova working reports ([#8](https://github.com/kpgc10kai/Shark-en/issues/8)) |
+| Community report | Xiaomi 18 Pro Max — on-device verification ([notes](ports/xiaomi18promax-61821/README.md)) |
 | [@aragonesmj551-byte](https://github.com/aragonesmj551-byte) | Xiaomi Pad 8 / Realme 15 Pro — reports and testing |
 | [@cramqin](https://github.com/cramqin) | Xiaomi 17 — testing ([#34](https://github.com/kpgc10kai/Shark-en/issues/34)) |
 | [@chunz19](https://github.com/chunz19) | iQOO 15 — device report ([#26](https://github.com/kpgc10kai/Shark-en/issues/26)) |
