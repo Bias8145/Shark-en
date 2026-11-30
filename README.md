@@ -200,6 +200,28 @@ both devices.
 > Pro Max code. Both are now listed separately; the exact PMW110 build still
 > needs a device dump to confirm.
 
+### Contributors
+
+Thanks to the testers and reporters who provided clean-boot results, logs,
+firmware, and profile work:
+
+| Contributor | Contribution |
+| --- | --- |
+| [@tandoelijahmiguel10-hue](https://github.com/tandoelijahmiguel10-hue) | Redmi Note 15 4G — 3/3 clean-boot verification ([#33](https://github.com/kpgc10kai/Shark-en/issues/33)) |
+| [@pppoplata-cpu](https://github.com/pppoplata-cpu) | POCO F8 Pro — 3/3 clean-boot verification ([#49](https://github.com/kpgc10kai/Shark-en/issues/49)) |
+| [@kaungpyer2026-create](https://github.com/kaungpyer2026-create) | Redmi Turbo 5 Max — 3/3 clean-boot verification ([#47](https://github.com/kpgc10kai/Shark-en/issues/47)) |
+| [@spiteful-fox](https://github.com/spiteful-fox) | REDMAGIC 12 Pro — 6.18.21 profile and stock boot image ([#42](https://github.com/kpgc10kai/Shark-en/issues/42)) |
+| [@Script-jpg-commits-sucidie](https://github.com/Script-jpg-commits-sucidie) | Redmi Note 14 Pro 5G — testing and failure logs ([#41](https://github.com/kpgc10kai/Shark-en/issues/41)) |
+| [@lichtlichtlicht](https://github.com/lichtlichtlicht) | Lenovo Legion Y70 — testing and logs ([#45](https://github.com/kpgc10kai/Shark-en/issues/45)) |
+| [@vogenia](https://github.com/vogenia) | OPPO Reno 14 5G — full OTA / boot image ([#43](https://github.com/kpgc10kai/Shark-en/issues/43)) |
+| [@RAZYAHAHAHAHA](https://github.com/RAZYAHAHAHAHA) | OPPO A5 Pro 5G — firmware identifiers and report ([#50](https://github.com/kpgc10kai/Shark-en/issues/50)) |
+| [@aragonesmj551-byte](https://github.com/aragonesmj551-byte) | Xiaomi Pad 8 / Realme 15 Pro — reports and testing |
+| [@cramqin](https://github.com/cramqin) | Xiaomi 17 — testing ([#34](https://github.com/kpgc10kai/Shark-en/issues/34)) |
+| [@chunz19](https://github.com/chunz19) | iQOO 15 — device report ([#26](https://github.com/kpgc10kai/Shark-en/issues/26)) |
+| [@Windroid234](https://github.com/Windroid234) | HONOR 600 — on-device verification |
+| [@nestchao](https://github.com/nestchao) | Redmi Pad SE 8.7 — community verification ([#6](https://github.com/kpgc10kai/Shark-en/issues/6)) |
+| [@nakajimegame](https://x.com/nakajimegame/status/2124641337920348587) | OPPO K15 Pro+ — working report |
+
 ## Supported managers
 
 Seven options are supported: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra, SukiSU Nova, YukiSU, and FinaSU.
