@@ -61,14 +61,26 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## OnePlus Ace5 / 13R verified
+## Current stable (2.5.9)
 
-The stable `Shark-en_2.5.9` release enables both devices.
+`Shark-en_2.5.9` includes the devices below; the full list is in
+[Supported devices](#supported-devices).
 
 - OnePlus Ace5 (PKG110), `6.1.157-android14-11-o-g7cdd565ce1ed` — verified 3/3 cold boots
 - OnePlus 13R (CPH2691), `6.1.157-android14-11-o-gaf313efe1149` — verified 3/3 cold boots
+- Redmi Note 15 4G (`spinel`), `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` — verified 3/3 cold boots
+- Redmi Turbo 5 Max (`dash`), `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — verified 3/3 cold boots
+- POCO F8 Pro (`annibale`), `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — verified 3/3 cold boots
 
-Expected firmware (ColorOS 17):
+Still experimental and hidden in the stable build:
+
+```text
+POCO F7
+Xiaomi Pad 8
+POCO X8 Pro Max
+```
+
+Expected firmware for Ace5 / 13R (ColorOS 17):
 
 ```text
 Ace5   PKG110_17.0.0.105
@@ -81,9 +93,9 @@ task/cred layout. Ace5 was verified with KernelSU v3.3.1 and Wireless ADB
 
 Do not use the Ace5 runner on OP12 or any other kernel profile.
 
-### POCO X7 Pro stable / F7 test
+### POCO X7 Pro stable / F7 experimental
 
-The stable `Shark-en_2.5.5` release includes the POCO X7 Pro.
+The current stable `Shark-en_2.5.9` release includes the POCO X7 Pro.
 The POCO F7 is a separate device and remains experimental.
 
 - POCO X7 Pro (`rodin`), `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — verified 3/3 cold boots
@@ -100,10 +112,10 @@ Stable download:
 
 <https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.9>
 
-Test builds are no longer published as GitHub releases. They are available as
-workflow artifacts:
+Test builds are not GitHub releases. Use the current Actions artifacts linked
+from the relevant Issue:
 
-<https://github.com/kpgc10kai/Shark-en/actions/runs/46192360824>
+<https://github.com/kpgc10kai/Shark-en/actions/workflows/experimental-build.yml>
 
 The X7 Pro success does not validate the F7. Do not use a single result for
 both devices.
@@ -324,11 +336,10 @@ watchdog keeps it alive until the device reboots.
 
 ### Experimental builds
 
-Experimental APKs use a separate versionCode (`9001`, `9002`, ...) so they can
-update over each other, but a public release (`1036`, ...) cannot be installed
-over an experimental build. Uninstall the experimental APK before switching to
-a public release. The public update path from `2.5.1-en.2` (`1035`) to
-`2.5.1-en.3` (`1036`) is unaffected.
+Experimental APKs use a separate versionCode (`9001`, `9002`, ... through the
+current `9009`) so they can update over each other, but a signed public release
+uses a lower versionCode and cannot be installed over an experimental build.
+Uninstall the experimental APK before switching to a public release.
 
 ## Project structure
 
