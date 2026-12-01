@@ -8,8 +8,8 @@ only a status report while an item below is executable.
 1. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
    tester's `0xab948` does not match this boot. Need the full SHA-256 or
    boot.img before changing the profile.
-2. **#58 PR vivo X300 Pro** — CI green and 3/3 logs documented; holding the
-   large merge for explicit maintainer approval.
+2. **#58 PR vivo X300 Pro** — merged and released as **2.5.13**. APK
+   `7D4B1339D311DC542DA5E24444429D7E99F63C00700B49B59A2741DD5816ED9A`.
 3. **Closed:** #65 POCO M8 5G released as 2.5.12; #45 Lenovo (2/4), #51 X300
    (0/6), #56 myron profile request, #52, #54, #55, #60, #62, #63 are closed.
 
@@ -36,6 +36,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
