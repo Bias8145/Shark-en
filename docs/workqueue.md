@@ -19,10 +19,8 @@ only a status report while an item below is executable.
 4. **#56 POCO F8 Ultra** — boot image confirms the exact Note 15 kernel
    `g0a1dc0413ec7`; no separate profile is needed. The soft-restart/module
    problem is a manager/cleanup issue; reply posted and no profile change.
-5. **#65 POCO M8 5G** — three successes recorded; waiting for explicit
-   confirmation that they were three separate clean boots. `release/2.5.12`
-   with the zero-slide and spray fixes is prepared and its debug build passes;
-   do not tag until confirmed.
+5. **#65 POCO M8 5G** — released as **2.5.12** (versionCode 1060) and the issue
+   is closed. APK SHA-256 `FA5FBA5A3F97413CF954746EC417CC6760057E9A46C79D9307EE81C4610CDA59`.
 6. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
    tester's `0xab948` does not match this boot. Analyse fake_euid/late-load
    after the image SHA is confirmed.
