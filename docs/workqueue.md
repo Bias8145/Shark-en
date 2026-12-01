@@ -20,7 +20,7 @@ only a status report while an item below is executable.
 5. **#58 PR vivo X300 Pro** — blocked on author CI/provenance and a module
    built for the target KMI; the bundled LKM has `vermagic=6.12.76-4k`.
 6. **Closed:** #52 Redmi 15C 4G (spray miss, not planned), #54 OPPO A6 5G
-   (reboot, no log), #55 Find X10 Pro Max (panic, branch deleted), #60 POCO X8 Pro Max and #63 Xiaomi Pad 8 (experimental, closed).
+   (reboot, no log), #55 Find X10 Pro Max (panic, branch deleted), #60 POCO X8 Pro Max, #63 Xiaomi Pad 8 (experimental), and #62 (duplicate X300) are closed.
 
 ## Waiting on tester
 
@@ -39,6 +39,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
