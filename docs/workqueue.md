@@ -5,26 +5,30 @@ only a status report while an item below is executable.
 
 ## Active
 
-1. **#45 Lenovo Y70 2026** — child task->cred handoff. Failure log shows
+1. **#54 OPPO A6 5G** — CPH2785 profile addresses were re-checked against the
+   extracted boot image (`do_timer_create`, `dup_task_struct`, `selinux_state`,
+   `init_*` all match). The test still reboots and no log was saved, so the next
+   step needs a captured panic/log, not another blind build.
+2. **#45 Lenovo Y70 2026** — child task->cred handoff. Failure log shows
    `uid=2000 euid=2000`; the fake-cred stage reports success but the child
    still uses the old cred. A child-pid fallback build is posted
    (`46639244903`); wait for its log before changing reclaim timing.
-2. **#52 Redmi 15C 4G** — the log showed `free_seen=1 burst hit=0`. A
+3. **#52 Redmi 15C 4G** — the log showed `free_seen=1 burst hit=0`. A
    reliability build with six spray rounds is posted (`46640439970`); wait for
    one clean-boot result.
-3. **#56 POCO F8 Ultra** — boot image confirms the exact Note 15 kernel
+4. **#56 POCO F8 Ultra** — boot image confirms the exact Note 15 kernel
    `g0a1dc0413ec7`; no separate profile is needed. The soft-restart/module
    problem is a manager/cleanup issue; reply posted and no profile change.
-4. **#65 POCO M8 5G** — three successes recorded; waiting for explicit
+5. **#65 POCO M8 5G** — three successes recorded; waiting for explicit
    confirmation that they were three separate clean boots. A `release/2.5.12`
    branch with the zero-slide and spray fixes is prepared; do not tag until
    confirmed.
-5. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
+6. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
    tester's `0xab948` does not match this boot. Analyse fake_euid/late-load
    after the image SHA is confirmed.
-6. **#55 OPPO Find X10 Pro Max** — stopped. The `task_bytes` experiment caused
+7. **#55 OPPO Find X10 Pro Max** — stopped. The `task_bytes` experiment caused
    panics and the branch was deleted. Do not ship this profile.
-7. **#58 PR vivo X300 Pro** — blocked on author CI/provenance and a module
+8. **#58 PR vivo X300 Pro** — blocked on author CI/provenance and a module
    built for the target KMI; the bundled LKM has `vermagic=6.12.76-4k`.
 
 ## Waiting on tester
@@ -42,3 +46,4 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
