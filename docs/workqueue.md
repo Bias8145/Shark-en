@@ -12,9 +12,9 @@ only a status report while an item below is executable.
 2. **#52 Redmi 15C 4G** — the log showed `free_seen=1 burst hit=0`. A
    reliability build with six spray rounds is posted (`46640439970`); wait for
    one clean-boot result.
-3. **#56 POCO F8 Ultra** — myron shares the Note 15 6.12.69 kernel string but is
-   a separate device. Needs a dedicated profile decision and log review; do not
-   inherit the Note 15 result.
+3. **#56 POCO F8 Ultra** — boot image confirms the exact Note 15 kernel
+   `g0a1dc0413ec7`; no separate profile is needed. The soft-restart/module
+   problem is a manager/cleanup issue; reply posted and no profile change.
 4. **#65 POCO M8 5G** — three successes recorded; waiting for explicit
    confirmation that they were three separate clean boots. A `release/2.5.12`
    branch with the zero-slide and spray fixes is prepared; do not tag until
