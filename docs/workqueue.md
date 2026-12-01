@@ -1,0 +1,43 @@
+# Shark-en work queue
+
+Own-side tasks only. Pick the first executable item; do not end a patrol with
+only a status report while an item below is executable.
+
+## Active
+
+1. **#45 Lenovo Y70 2026** — child task->cred handoff. Failure log shows
+   `uid=2000 euid=2000`; the fake-cred stage reports success but the child
+   still uses the old cred. Next: validate task candidate selection against
+   the successful/failed logs before changing reclaim timing.
+2. **#52 Redmi 15C 4G** — zero-slide test build posted; wait for one clean-boot
+   result, then decide whether the fix is relevant.
+3. **#56 POCO F8 Ultra** — myron shares the Note 15 6.12.69 kernel string but is
+   a separate device. Needs a dedicated profile decision and log review; do not
+   inherit the Note 15 result.
+4. **#65 POCO M8 5G** — three successes recorded; waiting for explicit
+   confirmation that they were three separate clean boots. If confirmed,
+   prepare the 2.5.12 stable (zero-slide fix) separately from the shared
+   `gc4127` reliability flag.
+5. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
+   tester's `0xab948` does not match this boot. Analyse fake_euid/late-load
+   after the image SHA is confirmed.
+6. **#55 OPPO Find X10 Pro Max** — stopped. The `task_bytes` experiment caused
+   panics and the branch was deleted. Do not ship this profile.
+7. **#58 PR vivo X300 Pro** — blocked on author CI/provenance and a module
+   built for the target KMI; the bundled LKM has `vermagic=6.12.76-4k`.
+
+## Waiting on tester
+
+- #39 Xiaomi 14T Pro: 1/3, needs two more clean boots.
+- #42 REDMAGIC 12 Pro: retry structure unclear.
+- #51 / #62 vivo X300: test builds posted.
+- #54 OPPO A6 5G: test build caused a reboot; stopped.
+- #50 / #53: OTA or boot.img.
+- #26 iQOO 15: exact OTA through AppShare.
+
+## Rules
+
+- Exact `uname -r` only; no offset reuse across builds or sibling devices.
+- Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
+- Test builds are Actions artifacts, never GitHub Releases.
+- Reply to Issues with the required information only.
