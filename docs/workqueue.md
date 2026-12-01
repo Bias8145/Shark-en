@@ -7,17 +7,18 @@ only a status report while an item below is executable.
 
 1. **#45 Lenovo Y70 2026** — child task->cred handoff. Failure log shows
    `uid=2000 euid=2000`; the fake-cred stage reports success but the child
-   still uses the old cred. Next: validate task candidate selection against
-   the successful/failed logs before changing reclaim timing.
-2. **#52 Redmi 15C 4G** — zero-slide test build posted; wait for one clean-boot
-   result, then decide whether the fix is relevant.
+   still uses the old cred. A child-pid fallback build is posted
+   (`46639244903`); wait for its log before changing reclaim timing.
+2. **#52 Redmi 15C 4G** — the log showed `free_seen=1 burst hit=0`. A
+   reliability build with six spray rounds is posted (`46640439970`); wait for
+   one clean-boot result.
 3. **#56 POCO F8 Ultra** — myron shares the Note 15 6.12.69 kernel string but is
    a separate device. Needs a dedicated profile decision and log review; do not
    inherit the Note 15 result.
 4. **#65 POCO M8 5G** — three successes recorded; waiting for explicit
-   confirmation that they were three separate clean boots. If confirmed,
-   prepare the 2.5.12 stable (zero-slide fix) separately from the shared
-   `gc4127` reliability flag.
+   confirmation that they were three separate clean boots. A `release/2.5.12`
+   branch with the zero-slide and spray fixes is prepared; do not tag until
+   confirmed.
 5. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
    tester's `0xab948` does not match this boot. Analyse fake_euid/late-load
    after the image SHA is confirmed.
