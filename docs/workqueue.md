@@ -28,7 +28,7 @@ only a status report while an item below is executable.
 - #42 REDMAGIC 12 Pro: retry structure unclear.
 - #51 / #62 vivo X300: test builds posted.
 - #54 OPPO A6 5G: test build caused a reboot; stopped.
-- #50 / #53: OTA or boot.img.
+- #50 / #53 / #66: OTA or boot.img (new OnePlus 12 `g00d81d97d759` request).
 - #46 Redmi 15C 5G: provided patched boot is an old Android 8 image, not the
   current `g73d8` build; needs the current stock boot/OTA and full log.
 - #26 iQOO 15: exact OTA through AppShare.
@@ -39,6 +39,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
