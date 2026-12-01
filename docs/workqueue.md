@@ -18,7 +18,8 @@ only a status report while an item below is executable.
    confirms the profile (timer `0x80195d48`, selinux `0x8236a2e0`, copy
    `0xab93c`). The latest log shows fake_cred success, then the selinux re-plant
    missed after six rounds. Offset is correct; the remaining problem is the
-   selinux-stage reclaim reliability.
+   selinux-stage reclaim reliability. A six-attempt UAF stage build is posted
+   (`46647663588`).
 4. **#56 POCO F8 Ultra** — boot image confirms the exact Note 15 kernel
    `g0a1dc0413ec7`; no separate profile is needed. The soft-restart/module
    problem is a manager/cleanup issue; reply posted and no profile change.
