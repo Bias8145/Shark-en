@@ -8,6 +8,16 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.12
+
+**Stable: POCO M8 5G.**
+
+- POCO M8 5G (`gc4127`), kernel
+  `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`:
+  3/3 clean boots succeeded with `uid=0(root)` / `u:r:ksu:s0` and
+  `exploit exit=0` (13.8 s, 13.9 s, 29.6 s).
+- Accept a derived KASLR slide of 0 instead of treating it as a failure.
+- Extend the reliability spray from 3 to 6 rounds after a page-free hit.
 ## What's new in 2.5.11
 
 **Stable: POCO M8 Pro 5G.**
@@ -245,3 +255,4 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+

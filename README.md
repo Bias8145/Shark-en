@@ -61,9 +61,9 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.11)
+## Current stable (2.5.12)
 
-`Shark-en_2.5.11` includes the devices below; the full list is in
+`Shark-en_2.5.12` includes the devices below; the full list is in
 [Supported devices](#supported-devices).
 
 - OnePlus Ace5 (PKG110), `6.1.157-android14-11-o-g7cdd565ce1ed` — verified 3/3 cold boots
@@ -73,6 +73,7 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
 - POCO F8 Pro (`annibale`), `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — verified 3/3 cold boots
 - Realme 15 Pro 5G (RMX5101), 6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k — verified 3/3 cold boots
 - POCO M8 Pro 5G (`flourite`), 6.1.157-android14-11-g14047afecd8b-ab16012876 — verified 3/3 cold boots
+- POCO M8 5G (`gc4127`), 6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k — verified 3/3 cold boots
 
 Still experimental and hidden in the stable build:
 
@@ -97,7 +98,7 @@ Do not use the Ace5 runner on OP12 or any other kernel profile.
 
 ### POCO X7 Pro stable / F7 experimental
 
-The current stable `Shark-en_2.5.11` release includes the POCO X7 Pro.
+The current stable `Shark-en_2.5.12` release includes the POCO X7 Pro.
 The POCO F7 is a separate device and remains experimental.
 
 - POCO X7 Pro (`rodin`), `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — verified 3/3 cold boots
@@ -112,7 +113,7 @@ F7      same GKI kernel string only; separate firmware
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.11>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.12>
 
 Test builds are not GitHub releases. Use the current Actions artifacts linked
 from the relevant Issue:
@@ -164,6 +165,7 @@ both devices.
 | HONOR | HONOR 600 (VKJ-NX9) | MagicOS 11 / Android 17 | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
 | POCO | POCO M8 Pro 5G (flourite) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g14047afecd8b-ab16012876` — **verified 3/3, stable** ([notes](ports/flourite-61157/README.md)) |
+| POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable** |
 | POCO | POCO X8 Pro Max | HyperOS 4 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same as OP13 kernel string, **separate device; experimental** ([notes](ports/pocox8max-66118/README.md)) |
 | POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)) |
 | POCO | POCO F7 | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string, **separate device; experimental** |
@@ -552,6 +554,7 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
 
 
