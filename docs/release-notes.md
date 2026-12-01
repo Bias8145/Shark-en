@@ -8,6 +8,16 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.15
+
+**Stable: REDMAGIC 12 Pro (NX819J).**
+
+- REDMAGIC 12 Pro, kernel
+  `6.18.21-android17-5-gedb80646c73d-ab16663371-4k`:
+  6/6 separate clean boots with `uid=0(root)` / `u:r:ksu:s0`, KernelSU
+  late-load, SELinux Enforcing, no hang or reboot during the run.
+- Removes the shared OnePlus 12 / 13R `g00d` mapping from 2.5.14; 13R remains
+  unsupported on that build.
 ## What's new in 2.5.14
 
 **Hotfix: remove the OnePlus 12 `g00d81d97d759` mapping from stable.**
@@ -275,6 +285,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 
