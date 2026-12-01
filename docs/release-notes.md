@@ -8,6 +8,14 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.14
+
+**Hotfix: remove the OnePlus 12 `g00d81d97d759` mapping from stable.**
+
+- That kernel string is shared with the OnePlus 13R, so the 2.5.13 mapping
+  selected the OP12 profile on a 13R and failed with a profile mismatch.
+- 2.5.14 no longer maps this kernel in the stable build. The vivo X300 Pro
+  support from 2.5.13 is unchanged.
 ## What's new in 2.5.13
 
 **Stable: vivo X300 Pro (V2502A).**
@@ -267,5 +275,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 

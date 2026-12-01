@@ -61,9 +61,9 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.13)
+## Current stable (2.5.14)
 
-`Shark-en_2.5.13` includes the devices below; the full list is in
+`Shark-en_2.5.14` includes the devices below; the full list is in
 [Supported devices](#supported-devices).
 
 - OnePlus Ace5 (PKG110), `6.1.157-android14-11-o-g7cdd565ce1ed` — verified 3/3 cold boots
@@ -99,7 +99,7 @@ Do not use the Ace5 runner on OP12 or any other kernel profile.
 
 ### POCO X7 Pro stable / F7 experimental
 
-The current stable `Shark-en_2.5.13` release includes the POCO X7 Pro.
+The current stable `Shark-en_2.5.14` release includes the POCO X7 Pro.
 The POCO F7 is a separate device and remains experimental.
 
 - POCO X7 Pro (`rodin`), `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — verified 3/3 cold boots
@@ -114,7 +114,7 @@ F7      same GKI kernel string only; separate firmware
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.13>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.14>
 
 Test builds are not GitHub releases. Use the current Actions artifacts linked
 from the relevant Issue:
@@ -567,6 +567,7 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
 
 
