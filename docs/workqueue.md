@@ -7,8 +7,8 @@ only a status report while an item below is executable.
 
 1. **#45 Lenovo Y70 2026** — child task->cred handoff. Failure log shows
    `uid=2000 euid=2000`; the fake-cred stage reports success but the child
-   still uses the old cred. A child-pid fallback build is posted
-   (`46639244903`); wait for its log before changing reclaim timing.
+   still uses the old cred. A child-pid fallback build was tested: 2/4 (two successes, one selinux
+   miss, one reboot). Testing stopped; not stable.
 2. **#56 POCO F8 Ultra** — boot image confirms the exact Note 15 kernel
    `g0a1dc0413ec7`; no separate profile is needed. The soft-restart/module
    problem is a manager/cleanup issue; reply posted and no profile change.
@@ -39,6 +39,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
