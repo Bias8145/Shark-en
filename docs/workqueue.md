@@ -20,9 +20,9 @@ only a status report while an item below is executable.
    `g0a1dc0413ec7`; no separate profile is needed. The soft-restart/module
    problem is a manager/cleanup issue; reply posted and no profile change.
 5. **#65 POCO M8 5G** — three successes recorded; waiting for explicit
-   confirmation that they were three separate clean boots. A `release/2.5.12`
-   branch with the zero-slide and spray fixes is prepared; do not tag until
-   confirmed.
+   confirmation that they were three separate clean boots. `release/2.5.12`
+   with the zero-slide and spray fixes is prepared and its debug build passes;
+   do not tag until confirmed.
 6. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
    tester's `0xab948` does not match this boot. Analyse fake_euid/late-load
    after the image SHA is confirmed.
