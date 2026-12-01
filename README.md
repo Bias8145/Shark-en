@@ -61,9 +61,9 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.10)
+## Current stable (2.5.11)
 
-`Shark-en_2.5.10` includes the devices below; the full list is in
+`Shark-en_2.5.11` includes the devices below; the full list is in
 [Supported devices](#supported-devices).
 
 - OnePlus Ace5 (PKG110), `6.1.157-android14-11-o-g7cdd565ce1ed` — verified 3/3 cold boots
@@ -72,6 +72,7 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
 - Redmi Turbo 5 Max (`dash`), `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — verified 3/3 cold boots
 - POCO F8 Pro (`annibale`), `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — verified 3/3 cold boots
 - Realme 15 Pro 5G (RMX5101), 6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k — verified 3/3 cold boots
+- POCO M8 Pro 5G (`flourite`), 6.1.157-android14-11-g14047afecd8b-ab16012876 — verified 3/3 cold boots
 
 Still experimental and hidden in the stable build:
 
@@ -96,7 +97,7 @@ Do not use the Ace5 runner on OP12 or any other kernel profile.
 
 ### POCO X7 Pro stable / F7 experimental
 
-The current stable `Shark-en_2.5.10` release includes the POCO X7 Pro.
+The current stable `Shark-en_2.5.11` release includes the POCO X7 Pro.
 The POCO F7 is a separate device and remains experimental.
 
 - POCO X7 Pro (`rodin`), `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — verified 3/3 cold boots
@@ -111,7 +112,7 @@ F7      same GKI kernel string only; separate firmware
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.10>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.11>
 
 Test builds are not GitHub releases. Use the current Actions artifacts linked
 from the relevant Issue:
@@ -162,6 +163,7 @@ both devices.
 | Realme | Realme Neo8 (RMX8899) | ColorOS 16/17 | `6.12.38-android16-5-g844001fb8721-ab14552068-4k`<br>`6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | HONOR | HONOR 600 (VKJ-NX9) | MagicOS 11 / Android 17 | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
+| POCO | POCO M8 Pro 5G (flourite) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g14047afecd8b-ab16012876` — **verified 3/3, stable** ([notes](ports/flourite-61157/README.md)) |
 | POCO | POCO X8 Pro Max | HyperOS 4 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same as OP13 kernel string, **separate device; experimental** ([notes](ports/pocox8max-66118/README.md)) |
 | POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)) |
 | POCO | POCO F7 | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string, **separate device; experimental** |
@@ -189,6 +191,7 @@ firmware, and profile work:
 | [@tandoelijahmiguel10-hue](https://github.com/tandoelijahmiguel10-hue) | Redmi Note 15 4G — 3/3 clean-boot verification ([#33](https://github.com/kpgc10kai/Shark-en/issues/33)) |
 | [@pppoplata-cpu](https://github.com/pppoplata-cpu) | POCO F8 Pro — 3/3 clean-boot verification ([#49](https://github.com/kpgc10kai/Shark-en/issues/49)) |
 | [@kaungpyer2026-create](https://github.com/kaungpyer2026-create) | Redmi Turbo 5 Max — 3/3 clean-boot verification ([#47](https://github.com/kpgc10kai/Shark-en/issues/47)) |
+| [@forcitadel11-bot](https://github.com/forcitadel11-bot) | POCO M8 Pro 5G — 3/3 clean-boot verification ([#30](https://github.com/kpgc10kai/Shark-en/issues/30)) |
 | [@spiteful-fox](https://github.com/spiteful-fox) | REDMAGIC 12 Pro — 6.18.21 profile and stock boot image ([#42](https://github.com/kpgc10kai/Shark-en/issues/42)) |
 | [@Script-jpg-commits-sucidie](https://github.com/Script-jpg-commits-sucidie) | Redmi Note 14 Pro 5G — testing and failure logs ([#41](https://github.com/kpgc10kai/Shark-en/issues/41)) |
 | [@lichtlichtlicht](https://github.com/lichtlichtlicht) | Lenovo Legion Y70 — testing and logs ([#45](https://github.com/kpgc10kai/Shark-en/issues/45)) |
@@ -549,6 +552,7 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
 
 

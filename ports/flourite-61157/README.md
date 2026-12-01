@@ -1,7 +1,7 @@
 # POCO M8 Pro 5G / Redmi Note 15 Pro+ 5G (flourite) 6.1.157
 
-Status: **experimental, unverified on hardware**. This is a test build, not a
-stable profile.
+Status: **verified 3/3 on POCO M8 Pro 5G**. Stable in 2.5.11. The
+Redmi Note 15 Pro+ 5G uses the same kernel but is not claimed by this result.
 
 ## Target
 
@@ -55,3 +55,4 @@ The profile is `IC_PROFILE_FLOURITE_61157` in
 
 Do not flash anything and do not publish a stable release from this profile
 until 3/3 cold boots pass.
+

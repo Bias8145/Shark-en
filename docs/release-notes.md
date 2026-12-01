@@ -8,6 +8,16 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.11
+
+**Stable: POCO M8 Pro 5G.**
+
+- POCO M8 Pro 5G (`flourite`), kernel
+  `6.1.157-android14-11-g14047afecd8b-ab16012876`:
+  3/3 clean boots succeeded with One-click once per boot and no soft reboot
+  during the run. `uid=0(root)` / `u:r:ksu:s0`, SELinux Enforcing.
+- The `flourite` kernel is shared with the Redmi Note 15 Pro+ 5G, but only
+  the POCO M8 Pro result is claimed here. The Redmi sibling remains untested.
 ## What's new in 2.5.10
 
 **Stable: Realme 15 Pro 5G.**
