@@ -8,6 +8,18 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.13
+
+**Stable: vivo X300 Pro (V2502A).**
+
+- vivo X300 Pro, kernel
+  `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k`:
+  3/3 clean boots with `uid=0(root)` / `u:r:ksu:s0`, KernelSU Next LKM live,
+  SELinux Enforcing, no hang or reboot during the run.
+- Dedicated `v2502` chain, separate from the OPlus 6.12.58 profiles.
+  The bundled KernelSU-Next LKM is patched on-device for the target vermagic;
+  see `ports/v2502/LKM-PROVENANCE.md`.
+- After root, open KernelSU Next and soft reboot once to activate modules.
 ## What's new in 2.5.12
 
 **Stable: POCO M8 5G.**
@@ -255,4 +267,5 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
