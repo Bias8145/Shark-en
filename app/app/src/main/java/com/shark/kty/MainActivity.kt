@@ -89,6 +89,7 @@ import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Tag
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.rounded.CheckCircleOutline
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -509,6 +510,12 @@ class MainActivity : ComponentActivity() {
                 exploit == ExploitKind.CVE66118_HYPEROS4)
         ) {
             exploit = ExploitKind.UNSUPPORTED
+        }
+        // The Pro chain bundles KernelSU-Next and is verified only with its
+        // manager, so ignore a manager saved on another kernel instead of
+        // pairing a foreign manager with the loaded module.
+        if (exploit == ExploitKind.CVE61258_X300PRO) {
+            manager = ManagerKind.NEXT
         }
         if (manager == ManagerKind.DYNAMIC && !supportsUniversal()) {
             manager = ManagerKind.KERNELSU
@@ -1488,6 +1495,15 @@ class MainActivity : ComponentActivity() {
             Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.Security, stringResource(R.string.selinux_status), summary = selinux)
         }
+        if (exploit == ExploitKind.CVE61258_X300PRO) {
+            Group {
+                SettingItem(
+                    Icons.Filled.Warning,
+                    stringResource(R.string.v2502_chain_warning_title),
+                    summary = stringResource(R.string.v2502_chain_warning)
+                )
+            }
+        }
     }
 
     /* ===== Extras ===== */
@@ -2380,7 +2396,7 @@ class MainActivity : ComponentActivity() {
 
     private fun readDeviceState(): Pair<Boolean, String> {
         val p = PrivService.newProcess(
-            arrayOf("sh", "-c", "if grep -q '^kernelsu .* Live ' /proc/modules; then echo YES; elif timeout 3 su -c id 2>/dev/null | grep -q uid=0; then echo YES; else echo NO; fi; getenforce"),
+            arrayOf("sh", "-c", "if grep -qE '^kernels[uv] .* Live ' /proc/modules; then echo YES; elif timeout 3 su -c id 2>/dev/null | grep -q uid=0; then echo YES; else echo NO; fi; getenforce"),
             shizukuEnv(), "/"
         )
         val lines = p.getInputStream()
@@ -2766,6 +2782,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE61269_NOTE15 -> arrayOf("$nativeDir/libk61269.so", "run")
                     ExploitKind.CVE61238 -> arrayOf("$nativeDir/libk61238.so", "run")
                     ExploitKind.CVE61258 -> arrayOf("$nativeDir/libk61258.so", "run")
+                    ExploitKind.CVE61258_X300PRO -> arrayOf("$nativeDir/libv2502.so", "run")
                     ExploitKind.CVE66118 -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_X8PROMAX -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_X7PRO -> arrayOf("$nativeDir/libk66118.so", "run")
@@ -2945,6 +2962,7 @@ class MainActivity : ComponentActivity() {
         CVE61269_NOTE15("CVE-2026-98260-6.12.69-Note15"),
         CVE61238("CVE-2026-98260-6.12.38"),
         CVE61258("CVE-2026-98260-6.12.58"),
+        CVE61258_X300PRO("CVE-2026-98260-6.12.58-vivoX300Pro"),
         CVE66118("CVE-2026-98260-6.6.118"),
         CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
         CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
@@ -2993,7 +3011,8 @@ class MainActivity : ComponentActivity() {
         kernelVersion == "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k" ||
             kernelVersion == "6.18.21-android17-5-g284297031c53-abogki555938958-4k"
 
-    private fun hidesOplusOnlyOptions(): Boolean = isXiaomiPortKernel()
+    private fun hidesOplusOnlyOptions(): Boolean =
+        isXiaomiPortKernel() || exploit == ExploitKind.CVE61258_X300PRO
 
     /** No gate kernels remain. */
     private fun isGateKernel(): Boolean = false
@@ -3006,11 +3025,18 @@ class MainActivity : ComponentActivity() {
 
     private fun supportsSusfs(): Boolean =
         !isGateKernel() && exploit != ExploitKind.CVE66118 &&
+            exploit != ExploitKind.CVE61258_X300PRO &&
             exploit != ExploitKind.UNSUPPORTED
 
     private fun managerChoices(): List<ManagerKind> =
-        if (supportsUniversal()) ManagerKind.entries
-        else ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
+        when {
+            // Only KernelSU-Next is verified with the Pro's bundled LKM;
+            // offering the others would pair a manager with a kernel module
+            // nobody tested.
+            exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
+            supportsUniversal() -> ManagerKind.entries
+            else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
+        }
 
     private fun hotManagerChoices(): List<ManagerKind> =
         ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
@@ -3033,6 +3059,7 @@ class MainActivity : ComponentActivity() {
             "6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k" to ExploitKind.CVE61269_NOTE15,
             "6.12.38-android16-5-g844001fb8721-ab14552068-4k" to ExploitKind.CVE61238,
             "6.12.58-android16-6-g7704a1ae279b-ab15213644-4k" to ExploitKind.CVE61258,
+            "6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k" to ExploitKind.CVE61258_X300PRO,
             "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k" to ExploitKind.CVE66118,
             "6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k" to ExploitKind.CVE66118,
             "6.6.118-android15-8-g0908354dac1b-ab16143355-4k" to ExploitKind.CVE66118_HYPEROS4,

@@ -79,6 +79,8 @@
     <string name="device_model">Device model</string>
     <string name="system_fingerprint">System fingerprint</string>
     <string name="selinux_status">SELinux status</string>
+    <string name="v2502_chain_warning_title">Verified on X300 Pro</string>
+    <string name="v2502_chain_warning">Verified on-device through Shark, 3/3 cold boots. Loads the bundled KernelSU-Next LKM directly. One run per boot; if the plant fails, cold reboot before retrying. After root, open KernelSU Next, then soft reboot once to activate modules.</string>
     <string name="after_root_disable_popup">Disable security popups after rooting</string>
     <string name="after_root_soft_reboot">Soft reboot after rooting</string>
     <string name="after_root_unload_guard">Unload the kernel security guard after rooting</string>

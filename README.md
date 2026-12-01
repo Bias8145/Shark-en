@@ -163,6 +163,7 @@ both devices.
 | Realme | Realme GT8 (RMX6699) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | Realme | Realme Neo8 (RMX8899) | ColorOS 16/17 | `6.12.38-android16-5-g844001fb8721-ab14552068-4k`<br>`6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | HONOR | HONOR 600 (VKJ-NX9) | MagicOS 11 / Android 17 | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` |
+| vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 7 / Android 17 | `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` — **verified 3/3 on-device (PD2502_A_17.1.13.6.W10)** ([notes](ports/v2502/README.md)) |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
 | POCO | POCO M8 Pro 5G (flourite) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g14047afecd8b-ab16012876` — **verified 3/3, stable** ([notes](ports/flourite-61157/README.md)) |
 | POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable** |
@@ -219,10 +220,14 @@ installed manager APK, so **install the manager you intend to use first**.
 ## What it can do
 
 - **One-click root**: After opening the app, no manual exploit selection is
-  needed; it uses `uname -r` to automatically match one of five chains: 6.18.21 /
-  6.12.69 / 6.12.38 / 6.12.58 / 6.6.118. Tap **One-click root** to complete privilege escalation, `ksud late-load`, module installation,
-  and manager launch. Temporary root disappears after a reboot; just run it again on
-  the next boot.
+  needed; it uses `uname -r` to automatically match a supported chain: 6.18.21 /
+  6.12.69 / 6.12.38 / 6.12.58 / 6.6.118. The vivo X300 Pro (PD2502) is a
+  verified separate `v2502` chain gated on its own exact release; it loads
+  the bundled KernelSU-Next LKM directly after clearing the device's vendor
+  gates.
+  Tap **One-click root** to complete privilege escalation, module installation,
+  and manager launch. Temporary root disappears after a reboot; just run it again
+  on the next boot.
 - **Wireless ADB pairing, no PC**: Pair over Android's Wireless debugging and run
   the root flow on the loopback ADB connection. With the optional accessibility
   helper enabled, Shark-en reads the six-digit pairing code from Settings and
@@ -241,7 +246,7 @@ installed manager APK, so **install the manager you intend to use first**.
   FinaSU directly from the Root manager dropdown. The app is not tied to a single
   manager; the manager APK must be installed separately, and normal mode uses the
   `ksud` and LKM from that APK.
-- **Manager hot-switch**: Supported on 6.18 and 6.12. On the first clean boot,
+- **Manager hot-switch**: Supported on 6.18 and 6.12 (not on the vivo X300 Pro chain yet). On the first clean boot,
   select `Dynamic Switching` to load the universal KSU LKM (initially KernelSU);
   afterward, choose the target manager under “Manager hot-switch” in Extras.
   Switching synchronizes the version number, feature, private ioctl, and primary manager,
@@ -252,6 +257,10 @@ installed manager APK, so **install the manager you intend to use first**.
   rooting, perform a soft reboot after rooting, and unload the kernel security
   guard. Enable them as needed; a
   failure in one item does not affect root that is already active.
+- **vivo X300 Pro (v2502)**: after root, open KernelSU Next and soft reboot
+  once (or enable “Soft reboot after rooting”). The Pro chain does not replay
+  KernelSU boot stages automatically; the manual soft reboot is what activates
+  Vector, Zygisk and module mounts.
 - **Logs and history**: Runtime logs scroll in real time. The Logs tab has a
   top-right **Share / Export log** action for the complete live log; each root
   run also saves a complete log to the History page, where it can be viewed,
@@ -366,6 +375,7 @@ Shark-en/
 │   │   ├── libk61269.so         6.12.69 runner
 │   │   ├── libk61238.so         6.12.38 runner
 │   │   ├── libk61258.so         6.12.58 runner
+│   │   ├── libv2502.so          vivo X300 Pro 6.12.58 runner (embedded LKM payload)
 │   │   ├── libk66118.so         6.6.118 runner
 │   │   ├── libksud_universal.so Dual-KMI universal loader
 │   │   ├── libsusfs_guard_lkm.so
@@ -376,6 +386,7 @@ Shark-en/
 ├── exploit/
 │   ├── rust-k61821/             6.18.21 Rust runner
 │   ├── rust-kplant/             6.12 / 6.6 Rust runner (feature selects the K source file)
+│   ├── payload/                 vivo bundled LKM + symbol table
 │   └── src/                     plant_core.inc + K<version>_plant.c (one per kernel)
 ├── lkm/
 │   ├── susfs4ksu-lkm/           SUSFS guard source
@@ -385,6 +396,7 @@ Shark-en/
 ├── ports/coloros-61269/         6.12.69 dual-OTA build notes and recovery tools
 ├── ports/pkj110-66118/          PKJ110 6.6.118 notes and verification records
 ├── ports/honor600-66118/        HONOR 600 6.6.118 notes and verification records
+├── ports/v2502/                 vivo X300 Pro gate chain notes and LKM details
 ├── third_party/                 Third-party licenses and materials
 ├── NOTICE / LICENSE
 └── README.md
