@@ -16,7 +16,7 @@ only a status report while an item below is executable.
 ## Waiting on tester
 
 - #39 Xiaomi 14T Pro: 1/3, needs two more clean boots.
-- #42 REDMAGIC 12 Pro: retry structure unclear.
+- #42 REDMAGIC 12 Pro: 6/6 clean boots, released as 2.5.15 (`EF3A17D8...`).
 - #51 vivo X300: fake_cred succeeded but selinux stage missed after 6 rounds; testing stopped. #62 closed as duplicate.
 - #54 OPPO A6 5G: test build caused a reboot; stopped.
 - #50 / #53: OTA or boot.img. #66 boot.img received; corrected OP12 test `46764662296` posted after fixing the profile guard. 2.5.14 hotfix removes the shared g00d mapping from stable (#75).
@@ -36,6 +36,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
