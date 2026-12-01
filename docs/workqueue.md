@@ -5,22 +5,13 @@ only a status report while an item below is executable.
 
 ## Active
 
-1. **#45 Lenovo Y70 2026** — child task->cred handoff. Failure log shows
-   `uid=2000 euid=2000`; the fake-cred stage reports success but the child
-   still uses the old cred. A child-pid fallback build was tested: 2/4 (two successes, one selinux
-   miss, one reboot). Testing stopped; not stable.
-2. **#56 POCO F8 Ultra** — boot image confirms the exact Note 15 kernel
-   `g0a1dc0413ec7`; no separate profile is needed. The soft-restart/module
-   problem is a manager/cleanup issue; reply posted and no profile change.
-3. **#65 POCO M8 5G** — released as **2.5.12** (versionCode 1060) and the issue
-   is closed. APK SHA-256 `FA5FBA5A3F97413CF954746EC417CC6760057E9A46C79D9307EE81C4610CDA59`.
-4. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
-   tester's `0xab948` does not match this boot. Analyse fake_euid/late-load
-   after the image SHA is confirmed.
-5. **#58 PR vivo X300 Pro** — blocked on author CI/provenance and a module
-   built for the target KMI; the bundled LKM has `vermagic=6.12.76-4k`.
-6. **Closed:** #52 Redmi 15C 4G (spray miss, not planned), #54 OPPO A6 5G
-   (reboot, no log), #55 Find X10 Pro Max (panic, branch deleted), #60 POCO X8 Pro Max, #63 Xiaomi Pad 8 (experimental), and #62 (duplicate X300) are closed.
+1. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
+   tester's `0xab948` does not match this boot. Need the full SHA-256 or
+   boot.img before changing the profile.
+2. **#58 PR vivo X300 Pro** — CI green and 3/3 logs documented; holding the
+   large merge for explicit maintainer approval.
+3. **Closed:** #65 POCO M8 5G released as 2.5.12; #45 Lenovo (2/4), #51 X300
+   (0/6), #56 myron profile request, #52, #54, #55, #60, #62, #63 are closed.
 
 ## Waiting on tester
 
