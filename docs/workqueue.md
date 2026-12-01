@@ -13,9 +13,12 @@ only a status report while an item below is executable.
    `uid=2000 euid=2000`; the fake-cred stage reports success but the child
    still uses the old cred. A child-pid fallback build is posted
    (`46639244903`); wait for its log before changing reclaim timing.
-3. **#52 Redmi 15C 4G** — the log showed `free_seen=1 burst hit=0`. A
-   reliability build with six spray rounds is posted (`46640439970`); wait for
-   one clean-boot result.
+3. **#52 Redmi 15C 4G** — `boot.img` SHA-256
+   `4A734A264067FF344663D66B6CA582A899F77CCE008098994BC0C76DE2B85312`
+   confirms the profile (timer `0x80195d48`, selinux `0x8236a2e0`, copy
+   `0xab93c`). The latest log shows fake_cred success, then the selinux re-plant
+   missed after six rounds. Offset is correct; the remaining problem is the
+   selinux-stage reclaim reliability.
 4. **#56 POCO F8 Ultra** — boot image confirms the exact Note 15 kernel
    `g0a1dc0413ec7`; no separate profile is needed. The soft-restart/module
    problem is a manager/cleanup issue; reply posted and no profile change.
