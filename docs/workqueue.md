@@ -33,6 +33,12 @@ only a status report while an item below is executable.
 - #46 Redmi 15C 5G: provided patched boot is an old Android 8 image, not the
   current `g73d8` build; needs the current stock boot/OTA and full log.
 - #26 iQOO 15: exact OTA through AppShare.
+- #69 Xiaomi Pad Mini: reported kernel has `g909...`; need exact `adb shell uname -r` and log.
+- #73 Redmi Turbo 4: `.tgz` OTA is not directly extractable with the current
+  range tool; need the exact `boot.img`.
+- PR #68 Find X9: CI absent and only one cold boot; needs 3/3.
+- PR #58 X300 Pro: CI green and 3/3 logs documented; holding the large merge
+  for explicit maintainer approval.
 
 ## Rules
 
