@@ -22,10 +22,11 @@ row for a sibling device even when the kernel string matches.
 - `2.5.16-exp` is shared by several test builds; verify the run URL or SHA, not
   just the version string. Pad Go 2 was given a unique versionCode (9024) to
   avoid this ambiguity.
-- #75 (13R) has its own profile because BTF `k_itimer.it` is `0x78`; do not map
+- #75 and #66 were verified to contain `CVE61157_CPH2691` and `CVE61157_OP12G00D` respectively, so the shared kernel string does not select the same enum.\n- #75 (13R) has its own profile because BTF `k_itimer.it` is `0x78`; do not map
   it to #66's OP12 profile.
 - #74 BTF also uses `k_itimer.it=0x78`.
 - #35 is stopped until the tester restores a clean SELinux policy and cold boots. Its APK was verified to contain `oppo-reno16f-6.1.157`, `PYB110_MANAGER_PKG`, and the manager-launch fallback.
+
 
 
 
