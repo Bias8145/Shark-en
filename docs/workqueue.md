@@ -7,16 +7,17 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.5.17** — Xiaomi 14T Pro (rothko, `g0baf70f2581d`), 3/3. APK SHA-256
-`B8FA6CFB569CC528C8C12F2DE6318CEFB226FEA59333480681918DFFB87DA96`, versionCode 1065.
+**2.5.18** — Xiaomi 15 (dada, shared `ge56cf6b09cca` profile), 3/3. APK SHA-256
+`14E82D5875268F93DE4D1E1197F99119F6D0AA8C6FEFDB6827698CF575667E76`, versionCode 1066.
 
 ## Active test builds
 
 - **#35 OPPO Reno16F** — manager package fix and `oppo_reno16f` profile selector
   verified in the APK. Root/module reached `RESULT=SUCCESS`, but the device hit
   a post-run SELinux-context crash; testing stopped pending clean policy.
-- **#74 OnePlus Pad Go 2** — `padgo2-6.1.157`, BTF `k_itimer.it=0x78`. Current
-  build is 2.5.17-exp / 9025 (`6844BDF1...`); tester still had 9016 installed.
+- **#74 OnePlus Pad Go 2** — `padgo2-6.1.157`, BTF `k_itimer.it=0x78`. Build
+  2.5.17-exp / 9026 (`47E4F5AA...`) with `-o-` match; run 1 validated, two more
+  clean boots with full logs requested.
 - **#75 OnePlus 13R** — dedicated `cph2691-6.1.157`; BTF `k_itimer.it=0x78`,
   distinct from OP12. Test `46867978735` posted.
 - **#66 OnePlus 12** — `op12-g00d-6.1.157`; BTF confirmed `k_itimer.it=0x78`.
@@ -60,6 +61,8 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
+
 
 
 
