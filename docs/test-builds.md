@@ -8,7 +8,7 @@ row for a sibling device even when the kernel string matches.
 | Issue | Device | Kernel | Run | APK SHA-256 | Version | State |
 |---|---|---|---|---|---|---|
 | #35 | OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 46866432337 | `E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` | 2.5.16-exp / 9016 | stopped: post-run SELinux context crash |
-| #74 | OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 46883780846 | `6844BDF1BC09F0286049DB03B8521EACE8FF310CC3EBDA2399FB51CB5FD803B5` | 2.5.17-exp / 9025 | waiting for tester |
+| #74 | OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 46888782736 | `47E4F5AA668044C803D1C67FB7465FBD247A13E3715A61CFA2F5D95D7CB02464` | 2.5.17-exp / 9026 | waiting for tester |
 | #75 | OnePlus 13R (CPH2691) | `6.1.157-android14-11-o-g00d81d97d759` | 46867978735 | `2FB11E822E131E1E7A1C852D9B3A4478B5C70E4EBB3D777A97A633F5EF30766C` | 2.5.16-exp / 9016 | waiting for tester |
 | #66 | OnePlus 12 (CPH2581) | `6.1.157-android14-11-o-g00d81d97d759` | 46868820903 | `512242AC9237CA43E3A0FBA58501BF8DE6B8008A8AF7E07CCE5BC2160EE7B599` | 2.5.16-exp / 9016 | waiting for tester |
 | #77 | POCO C75 (lake) | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` | 46791274131 | `59FB902783C925EDFB2786F642AD02E6C02726B8018417FD52FDBF53378AB3D1` | 2.5.15-exp / 9015 | waiting for tester |
@@ -26,6 +26,7 @@ row for a sibling device even when the kernel string matches.
   it to #66's OP12 profile.
 - #74 BTF also uses `k_itimer.it=0x78`.
 - #35 is stopped until the tester restores a clean SELinux policy and cold boots. Its APK was verified to contain `oppo-reno16f-6.1.157`, `PYB110_MANAGER_PKG`, and the manager-launch fallback.
+
 
 
 
