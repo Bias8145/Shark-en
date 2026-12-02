@@ -19,7 +19,7 @@ only a status report while an item below is executable.
 - #42 REDMAGIC 12 Pro: 6/6 clean boots, released as 2.5.15 (`EF3A17D8...`).
 - #51 vivo X300: fake_cred succeeded but selinux stage missed after 6 rounds; testing stopped. #62 closed as duplicate.
 - #54 OPPO A6 5G: test build caused a reboot; stopped.
-- #50 / #53: OTA or boot.img. #66 boot.img received; timer site `0x2aa24`, base addresses corrected. Test `46825209677` on experiment/op12-g00d posted. Stable 2.5.14+ intentionally does not map g00d (#75).
+- #50 / #53: OTA or boot.img. #66 boot.img received; timer `0x2aa24`, data base corrected, and TP base fixed after the vr panic. Test `46835979763` posted. Stable 2.5.14+ intentionally does not map g00d (#75).
 - #46 Redmi 15C 5G: provided patched boot is an old Android 8 image, not the
   current `g73d8` build; needs the current stock boot/OTA and full log.
 - #26 iQOO 15: exact OTA through AppShare.
@@ -41,6 +41,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
