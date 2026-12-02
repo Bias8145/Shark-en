@@ -8,6 +8,16 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.18
+
+**Stable: Xiaomi 15 (dada).**
+
+- Xiaomi 15, kernel
+  `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k`: 3/3 separate clean
+  boots on the 2.5.17 stable APK with `RESULT=SUCCESS`, `exploit exit=0`,
+  `uid=0(root)`, `u:r:ksu:s0`, BakaSU manager, no reboot/hang.
+- The kernel string is shared with the POCO C75, but this validation is for
+  the Xiaomi 15 only; the C75 remains a separate device.
 ## What's new in 2.5.17
 
 **Stable: Xiaomi 14T Pro (rothko).**
@@ -309,6 +319,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 
