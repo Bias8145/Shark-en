@@ -34,6 +34,10 @@ only a status report while an item below is executable.
 - **#53 Realme P1 5G** — exact boot.img / OTA needed.
 - **#46 Redmi 15C 5G** — provided boot is Android 8-era; current stock boot/OTA needed.
 - **#26 iQOO 15** — waiting for the direct ROM link.
+- **#43 Reno 14 5G** — waiting for the requested device/firmware details.
+- **#44 Redmi Turbo 4** — `uname -a` field was empty/unreliable; waiting for a clean value.
+- **#40 Redmi 14C** — model/codename/fingerprint disagree; waiting for clarification.
+- **#21 POCO F7** — test artifact posted; waiting for the result.
 - **#69 Xiaomi Pad Mini** — waiting for the exact `adb shell uname -r` and log.
 - **#34 Xiaomi 17** — previous logs were failures; needs new successful logs.
 - **#24 Xiaomi Pad 8** — 1/3; two more clean boots requested.
@@ -55,6 +59,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
