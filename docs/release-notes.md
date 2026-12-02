@@ -8,6 +8,14 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.17
+
+**Stable: Xiaomi 14T Pro (rothko).**
+
+- Xiaomi 14T Pro, kernel
+  `6.1.157-android14-11-g0baf70f2581d-ab15659624`: 3/3 separate clean
+  boots with `uid=0(root)` / `u:r:ksu:s0`, KernelSU late-load, SELinux
+  Enforcing, no hang or reboot during the run.
 ## What's new in 2.5.16
 
 **Stable: Redmi Note 15 Pro 5G (lapis).**
@@ -293,6 +301,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 
