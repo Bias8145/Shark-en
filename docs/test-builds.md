@@ -1,5 +1,7 @@
 # Active test builds
 
+Stable baseline: **2.5.17** (`B8FA6CFB569CC528C8C12F2DE6318CEFB226FEA59333480681918DFFB87DFA96`, versionCode 1065). The stable source also contains the Pad Go 2 (`g0d62917f9b14`) profile; it is not 3/3-verified and must not be treated as stable support.
+
 Test builds are Actions artifacts only. One row per device/kernel; never reuse a
 row for a sibling device even when the kernel string matches.
 
@@ -24,3 +26,4 @@ row for a sibling device even when the kernel string matches.
   it to #66's OP12 profile.
 - #74 BTF also uses `k_itimer.it=0x78`.
 - #35 is stopped until the tester restores a clean SELinux policy and cold boots.
+
