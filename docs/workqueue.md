@@ -37,7 +37,7 @@ only a status report while an item below is executable.
 - **#69 Xiaomi Pad Mini** — waiting for the exact `adb shell uname -r` and log.
 - **#34 Xiaomi 17** — previous logs were failures; needs new successful logs.
 - **#24 Xiaomi Pad 8** — 1/3; two more clean boots requested.
-- **PR #68 Find X9** — CI absent and only one cold boot; needs 3/3.
+- **PR #68 Find X9** — CI absent, only one cold boot, and an unrelated `app/gradlew.bat` was added; removal, 3/3, and lib provenance requested.
 
 ## Recently closed
 
@@ -55,4 +55,5 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
