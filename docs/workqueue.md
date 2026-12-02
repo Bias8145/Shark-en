@@ -5,84 +5,53 @@ Active test-build index (run, SHA, version per device): `docs/test-builds.md`.
 Own-side tasks only. Pick the first executable item; do not end a patrol with
 only a status report while an item below is executable.
 
-## Active
+## Current stable
 
-1. **#41 Redmi Note 14 Pro 5G** — profile copy-site confirmed at `0xa9b00`;
-   tester's `0xab948` does not match this boot. Need the full SHA-256 or
-   boot.img before changing the profile.
-2. **#58 PR vivo X300 Pro** — merged and released as **2.5.13**. APK
-   `7D4B1339D311DC542DA5E24444429D7E99F63C00700B49B59A2741DD5816ED9A`.
-3. **Closed:** #65 POCO M8 5G released as 2.5.12; #45 Lenovo (2/4), #51 X300
-   (0/6), #56 myron profile request, #52, #54, #55, #60, #62, #63 are closed.
+**2.5.17** — Xiaomi 14T Pro (rothko, `g0baf70f2581d`), 3/3. APK SHA-256
+`B8FA6CFB569CC528C8C12F2DE6318CEFB226FEA59333480681918DFFB87DA96`, versionCode 1065.
 
-## Waiting on tester
+## Active test builds
 
-- #39 Xiaomi 14T Pro (closed: stable 2.5.17, 3/3).
-- #42 REDMAGIC 12 Pro: 6/6 clean boots, released as 2.5.15 (`EF3A17D8...`).
-- #51 vivo X300: fake_cred succeeded but selinux stage missed after 6 rounds; testing stopped. #62 closed as duplicate.
-- #54 OPPO A6 5G: test build caused a reboot; stopped.
-- #50 / #53: OTA or boot.img. #66 boot.img received; timer `0x2aa24`, data base corrected, and TP base fixed after the vr panic. Test `46835979763` posted. Stable 2.5.14+ intentionally does not map g00d (#75).
-- #46 Redmi 15C 5G: provided patched boot is an old Android 8 image, not the
-  current `g73d8` build; needs the current stock boot/OTA and full log.
-- #26 iQOO 15: exact OTA through AppShare.
-- #69 Xiaomi Pad Mini: reported kernel has `g909...`; need exact `adb shell uname -r` and log.
-- #73 Redmi Turbo 4: full CN OTA extracted; rodin profile built, test
-  `46751727813` posted.
-- #77 POCO C75: Indonesia OTA boot extracted (`AC41FE80...`); lake profile
-  built, test `46791274131` posted.
-- #78 Note 15 Pro 5G: OTA boot `A01D0F11...` matches `gb3d4`; lapis
-  profile built; first test exposed timer site `0x192b38`; corrected build passed 3/3 and
-  was released as 2.5.16.
-- PR #68 Find X9: CI absent and only one cold boot; needs 3/3.
-- PR #58 X300 Pro: CI green and 3/3 logs documented; holding the large merge
-  for explicit maintainer approval.
+- **#35 OPPO Reno16F** — manager package fix and `oppo_reno16f` profile selector
+  verified in the APK. Root/module reached `RESULT=SUCCESS`, but the device hit
+  a post-run SELinux-context crash; testing stopped pending clean policy.
+- **#74 OnePlus Pad Go 2** — `padgo2-6.1.157`, BTF `k_itimer.it=0x78`. Current
+  build is 2.5.17-exp / 9025 (`6844BDF1...`); tester still had 9016 installed.
+- **#75 OnePlus 13R** — dedicated `cph2691-6.1.157`; BTF `k_itimer.it=0x78`,
+  distinct from OP12. Test `46867978735` posted.
+- **#66 OnePlus 12** — `op12-g00d-6.1.157`; BTF confirmed `k_itimer.it=0x78`.
+  Test `46868820903` posted.
+- **#77 POCO C75** — `lake` profile, test `46791274131` posted.
+- **#76 / #41 Redmi Note 14 Pro 5G** — note14pro profile, test `46772464213`
+  posted; exact boot SHA still needed from #41's tester.
+- **#73 Redmi Turbo 4** — `rodin` profile, test `46751727813` posted.
+
+## Blocked / waiting on external input
+
+- **#80 POCO M7 4G** — model name only; waiting for device/kernel/OTA details.
+- **#50 OPPO A5 Pro 5G** — exact `CPH2695_17.0.0.100(EX01)` image unavailable;
+  older `16.0.5.1301` must not be used.
+- **#53 Realme P1 5G** — exact boot.img / OTA needed.
+- **#46 Redmi 15C 5G** — provided boot is Android 8-era; current stock boot/OTA needed.
+- **#26 iQOO 15** — waiting for the direct ROM link.
+- **#69 Xiaomi Pad Mini** — waiting for the exact `adb shell uname -r` and log.
+- **#34 Xiaomi 17** — previous logs were failures; needs new successful logs.
+- **#24 Xiaomi Pad 8** — 1/3; two more clean boots requested.
+- **PR #68 Find X9** — CI absent and only one cold boot; needs 3/3.
+
+## Recently closed
+
+- **#39 Xiaomi 14T Pro** — 3/3, released as 2.5.17.
+- **#78 Redmi Note 15 Pro 5G** — 3/3, released as 2.5.16.
+- **#42 REDMAGIC 12 Pro** — released as 2.5.15.
+- **#58 vivo X300 Pro PR** — merged, released as 2.5.13.
+- **#45 Lenovo / #51 vivo X300 / #54 OPPO A6 5G / #56 / #62 / #63** — closed
+  after failed or unsupported testing.
 
 ## Rules
 
 - Exact `uname -r` only; no offset reuse across builds or sibling devices.
-- Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
+- Stable requires 3/3 separate clean boots, one One-click per boot, no reboot,
+  no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
