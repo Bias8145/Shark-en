@@ -24,8 +24,10 @@ only a status report while an item below is executable.
   current `g73d8` build; needs the current stock boot/OTA and full log.
 - #26 iQOO 15: exact OTA through AppShare.
 - #69 Xiaomi Pad Mini: reported kernel has `g909...`; need exact `adb shell uname -r` and log.
-- #73 Redmi Turbo 4: full CN OTA extracted; boot `095BCCFB...`, rodin profile
-  built and test `46751727813` posted.
+- #73 Redmi Turbo 4: full CN OTA extracted; rodin profile built, test
+  `46751727813` posted.
+- #77 POCO C75: Indonesia OTA boot extracted (`AC41FE80...`); lake profile
+  built, test `46791274131` posted.
 - PR #68 Find X9: CI absent and only one cold boot; needs 3/3.
 - PR #58 X300 Pro: CI green and 3/3 logs documented; holding the large merge
   for explicit maintainer approval.
@@ -36,6 +38,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
