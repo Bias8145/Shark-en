@@ -30,7 +30,7 @@ only a status report while an item below is executable.
 ## Blocked / waiting on external input
 
 - **#81 Xiaomi 15 (dada)** — 3/3 on stable 2.5.17, released as 2.5.18; closed. POCO C75 remains separate.
-- **#82 iQOO Neo 10 (I2405)** — kernel `6.6.127...g94150e51ff28`; no matching profile. Direct OTA/boot, full uname, and log requested.
+- **#82 iQOO Neo 10 (I2405)** — kernel `6.6.127...g94150e51ff28`; no matching profile. filewale returns 403; direct OTA/boot, full uname, and log requested.
 - **#80 POCO M7 4G** — model name only; waiting for device/kernel/OTA details.
 - **#50 OPPO A5 Pro 5G** — exact `CPH2695_17.0.0.100(EX01)` image unavailable;
   older `16.0.5.1301` must not be used.
@@ -62,6 +62,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
