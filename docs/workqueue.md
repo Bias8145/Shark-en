@@ -28,6 +28,7 @@ only a status report while an item below is executable.
 
 ## Blocked / waiting on external input
 
+- **#81 Xiaomi 15 (dada)** — same `ge56cf6b09cca` kernel as POCO C75 but separate device; 1/1 success, needs APK SHA + two more clean boots.
 - **#80 POCO M7 4G** — model name only; waiting for device/kernel/OTA details.
 - **#50 OPPO A5 Pro 5G** — exact `CPH2695_17.0.0.100(EX01)` image unavailable;
   older `16.0.5.1301` must not be used.
@@ -59,6 +60,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
