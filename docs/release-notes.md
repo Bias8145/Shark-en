@@ -18,6 +18,14 @@ one of the versions below **exactly**; anything else is rejected.
   `uid=0(root)`, `u:r:ksu:s0`, BakaSU manager, no reboot/hang.
 - The kernel string is shared with the POCO C75, but this validation is for
   the Xiaomi 15 only; the C75 remains a separate device.
+
+```text
+versionCode 1066
+APK SHA-256
+14E82D5875268F93DE4D1E1197F99119F6D0AA8C6FEFDB6827698CF575667E76
+Signer certificate SHA-256
+46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
+```
 ## What's new in 2.5.17
 
 **Stable: Xiaomi 14T Pro (rothko).**
@@ -319,6 +327,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 
