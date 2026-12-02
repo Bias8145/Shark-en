@@ -35,3 +35,26 @@ the APK contains `oppo-reno16f-6.1.157`, `PYB110_MANAGER_PKG`, and the
 
 Do not reuse this fix as evidence that the Reno16F profile is stable; its
 post-run SELinux context crash is still under investigation.
+
+## Supported manager packages
+
+| Manager | Package |
+|---|---|
+| KernelSU | `me.weishu.kernelsu` |
+| KernelSU Next | `com.rifsxd.ksunext` |
+| FinaSU | `me.yuki.fina` |
+| BakaSU | `com.resukisu.resukisu` |
+| SukiSU Ultra | `com.sukisu.ultra` |
+| YukiSU | `org.rouyashiki.yukisu` |
+| SukiSU Nova | `com.sukisu.nova` |
+
+The app passes the selected package as `PYB110_MANAGER_PKG`. The core must not
+assume that every manager uses `me.weishu.kernelsu`.
+
+## Arbitrary / custom manager
+
+A custom manager is not auto-detected. Adding one requires its exact package,
+launcher activity, `libksud.so` (or ksud binary) path, version/UAPI, and
+confirmation that its late-load interface matches the loaded KernelSU driver.
+Without those, the manager opens with a dead driver handle and support cannot
+be claimed. Collect the APK/link and the details before changing the app.
