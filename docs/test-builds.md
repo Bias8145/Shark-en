@@ -25,5 +25,6 @@ row for a sibling device even when the kernel string matches.
 - #75 (13R) has its own profile because BTF `k_itimer.it` is `0x78`; do not map
   it to #66's OP12 profile.
 - #74 BTF also uses `k_itimer.it=0x78`.
-- #35 is stopped until the tester restores a clean SELinux policy and cold boots.
+- #35 is stopped until the tester restores a clean SELinux policy and cold boots. Its APK was verified to contain `oppo-reno16f-6.1.157`, `PYB110_MANAGER_PKG`, and the manager-launch fallback.
+
 
