@@ -2,7 +2,7 @@
 
 ## Status
 
-**1/1 only. Experimental; not stable.**
+**3/3. Stable as of 2.5.18.**
 
 ## Device
 
@@ -26,7 +26,7 @@ The kernel string is shared with the POCO C75 (#77), so the app currently
 selects the existing `CVE66118` / lake profile. This is a kernel-string match,
 not a Xiaomi 15-specific profile.
 
-The first BakaSU run succeeded:
+Three separate clean boots succeeded on the stable 2.5.17 APK (`b8fa6cfb...`) with BakaSU:
 
 ```text
 RESULT=SUCCESS
@@ -39,13 +39,14 @@ KernelSU module loaded
 
 ## What is still missing
 
-- APK SHA-256 used for the successful run.
-- Two more clean boots with full logs (3/3 total).
-- A Xiaomi 15 `boot.img` or full recovery OTA. The public
-  `OS3.0.303.0.WOCMIXM` package found so far is firmware-only (modem/dsp/abl),
-  with no `boot.img`.
-- Independent profile verification. Do not copy the POCO C75 result to this
-  device.
+- No Xiaomi 15-specific `boot.img` has been obtained yet; the public
+  `OS3.0.303.0.WOCMIXM` package found so far is firmware-only (modem/dsp/abl).
+  The profile remains the shared `CVE66118` one, validated on this device 3/3.
+- POCO C75 is a separate device; its result does not validate this one, and
+  vice versa.
+- Release: `Shark-en_2.5.18`, APK SHA-256
+  `14E82D5875268F93DE4D1E1197F99119F6D0AA8C6FEFDB6827698CF575667E76`.
 
 Custom manager requests need verifiable provenance; BakaSU is already
 supported and does not need a custom addition.
+
