@@ -1,0 +1,24 @@
+# Active test builds
+
+Test builds are Actions artifacts only. One row per device/kernel; never reuse a
+row for a sibling device even when the kernel string matches.
+
+| Issue | Device | Kernel | Run | APK SHA-256 | Version | State |
+|---|---|---|---|---|---|---|
+| #35 | OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 46866432337 | `E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` | 2.5.16-exp / 9016 | stopped: post-run SELinux context crash |
+| #74 | OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 46879948885 | `BADD16C70F3142509DC8672DED4BAF322C2230A4052AD3C1A2FB803161AEF355` | 2.5.16-exp / 9024 | waiting for tester |
+| #75 | OnePlus 13R (CPH2691) | `6.1.157-android14-11-o-g00d81d97d759` | 46867978735 | `2FB11E822E131E1E7A1C852D9B3A4478B5C70E4EBB3D777A97A633F5EF30766C` | 2.5.16-exp / 9016 | waiting for tester |
+| #66 | OnePlus 12 (CPH2581) | `6.1.157-android14-11-o-g00d81d97d759` | 46868820903 | `512242AC9237CA43E3A0FBA58501BF8DE6B8008A8AF7E07CCE5BC2160EE7B599` | 2.5.16-exp / 9016 | waiting for tester |
+| #77 | POCO C75 (lake) | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` | 46791274131 | `59FB902783C925EDFB2786F642AD02E6C02726B8018417FD52FDBF53378AB3D1` | 2.5.15-exp / 9015 | waiting for tester |
+| #76 / #41 | Redmi Note 14 Pro 5G (malachite) | `6.1.157-android14-11-g22bc711aead3-ab15897457` | 46772464213 | `7FE8E302082B871E4BFBC415F733D1270D2F7C06DBCF904178471BB80FED0E9A` | 2.5.15-exp / 9015 | waiting for tester |
+| #73 | Redmi Turbo 4 (rodin) | `6.6.118-android15-8-gf72a02f47f4b-abogki551678766-4k` | 46751727813 | `104D0B790654BC2E2DB14682062EC88159468016AA2D0D82DEC460ABD1E8762C` | 2.5.13-exp / 9013 | waiting for tester |
+
+## Notes
+
+- `2.5.16-exp` is shared by several test builds; verify the run URL or SHA, not
+  just the version string. Pad Go 2 was given a unique versionCode (9024) to
+  avoid this ambiguity.
+- #75 (13R) has its own profile because BTF `k_itimer.it` is `0x78`; do not map
+  it to #66's OP12 profile.
+- #74 BTF also uses `k_itimer.it=0x78`.
+- #35 is stopped until the tester restores a clean SELinux policy and cold boots.

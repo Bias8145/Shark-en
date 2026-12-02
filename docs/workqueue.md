@@ -1,5 +1,7 @@
 # Shark-en work queue
 
+Active test-build index (run, SHA, version per device): `docs/test-builds.md`.
+
 Own-side tasks only. Pick the first executable item; do not end a patrol with
 only a status report while an item below is executable.
 
@@ -41,6 +43,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
