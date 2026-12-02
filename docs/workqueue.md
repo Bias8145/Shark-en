@@ -20,8 +20,8 @@ only a status report while an item below is executable.
   clean boots with full logs requested.
 - **#75 OnePlus 13R** — dedicated `cph2691-6.1.157`; BTF `k_itimer.it=0x78`,
   distinct from OP12. Test `46867978735` posted.
-- **#66 OnePlus 12** — `op12-g00d-6.1.157`; BTF confirmed `k_itimer.it=0x78`.
-  Test `46868820903` posted.
+- **#66 OnePlus 12** — `op12-g00d-6.1.157`; BTF `k_itimer.it=0x78`. Test
+  `46868820903`; 1/3 success (KernelSU Working), two more clean boots + logs requested.
 - **#77 POCO C75** — `lake` profile, test `46791274131` posted.
 - **#76 / #41 Redmi Note 14 Pro 5G** — note14pro profile, test `46772464213`
   posted; exact boot SHA still needed from #41's tester.
@@ -61,6 +61,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
