@@ -15,6 +15,8 @@ row for a sibling device even when the kernel string matches.
 
 ## Notes
 
+- All cached APKs above were checked on 2026-12-02: `classes.dex` contains the
+  exact kernel string for the listed device, and versionCode matches the run.
 - `2.5.16-exp` is shared by several test builds; verify the run URL or SHA, not
   just the version string. Pad Go 2 was given a unique versionCode (9024) to
   avoid this ambiguity.
