@@ -20,6 +20,14 @@ one of the versions below **exactly**; anything else is rejected.
   (`Image` SHA-256 `6dda1af5...`), not from a sibling model.
 - OnePlus 15/15R/global Find X9 share the uname string but are **not covered**
   by this profile; each needs its own extraction.
+
+```text
+versionCode 1067
+APK SHA-256
+5640011804CE5883E4C6B8BB1C8C7BBFF9268D1A0E5454E706BF103324430124
+Signer certificate SHA-256
+46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
+```
 ## What's new in 2.5.18
 
 **Stable: Xiaomi 15 (dada).**
@@ -339,6 +347,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 

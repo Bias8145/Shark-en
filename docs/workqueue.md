@@ -7,8 +7,8 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.5.18** — Xiaomi 15 (dada, shared `ge56cf6b09cca` profile), 3/3. APK SHA-256
-`14E82D5875268F93DE4D1E1197F99119F6D0AA8C6FEFDB6827698CF575667E76`, versionCode 1066.
+**2.5.19** — OPPO Find X9 OPG07, 3/3. APK SHA-256
+`5640011804CE5883E4C6B8BB1C8C7BBFF9268D1A0E5454E706BF103324430124`, versionCode 1067.
 
 ## Active test builds
 
@@ -43,7 +43,7 @@ only a status report while an item below is executable.
 - **#69 Xiaomi Pad Mini** — waiting for the exact `adb shell uname -r` and log.
 - **#34 Xiaomi 17** — previous logs were failures; needs new successful logs.
 - **#24 Xiaomi Pad 8** — 1/3; two more clean boots requested.
-- **PR #68 Find X9** — `gradlew.bat` removed and lib provenance verified: SHA-256 `E420EFC0...`; both `g7704...` and `g925a...` strings present. Blocker: constants come from a CPH2747 boot but are claimed for OPG07/OnePlus 15/15R; scope to OPG07 and provide its own boot or keep experimental, plus 3/3.
+- **PR #68 Find X9** — merged (`2019d9c`); own OPG07 boot image, 3/3 logs, lib SHA verified. Released as 2.5.19.
 
 ## Recently closed
 
@@ -61,6 +61,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
