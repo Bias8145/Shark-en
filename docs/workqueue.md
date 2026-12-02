@@ -37,7 +37,7 @@ only a status report while an item below is executable.
 - **#69 Xiaomi Pad Mini** — waiting for the exact `adb shell uname -r` and log.
 - **#34 Xiaomi 17** — previous logs were failures; needs new successful logs.
 - **#24 Xiaomi Pad 8** — 1/3; two more clean boots requested.
-- **PR #68 Find X9** — `gradlew.bat` removed and lib provenance supplied (head `345bf7c`); still needs 3/3 clean boots.
+- **PR #68 Find X9** — `gradlew.bat` removed and lib provenance verified: SHA-256 `E420EFC0...` and kernel `g925a103d123c` (head `345bf7c`); still needs 3/3 clean boots.
 
 ## Recently closed
 
@@ -55,6 +55,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
