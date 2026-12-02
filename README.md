@@ -61,15 +61,15 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.18)
+## Current stable (2.5.19)
 
-`Shark-en_2.5.18` is the current stable release. Verified devices and exact
+`Shark-en_2.5.19` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); only
 3/3-verified profiles are stable.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.18>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.19>
 
 Test builds are Actions artifacts, not GitHub releases:
 
@@ -107,7 +107,7 @@ offsets for another kernel profile.
 | OPPO | OPPO Find X9 Pro (PLG110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO Find X9s Pro (PME110EX) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO Find X9 (PLJ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
-| OPPO | OPPO Find X9 (OPG07, JP au `OPG07_16.0.10.601(EX01)`) | ColorOS 16 | `6.12.58-android16-6-g925a103d123c-ab15898589-4k` — new profile, constants from the device's own 16.0.10.601 boot image ([notes](ports/opg07-61258/README.md)) |
+| OPPO | OPPO Find X9 (OPG07, JP au `OPG07_16.0.10.601(EX01)`) | ColorOS 16 | `6.12.58-android16-6-g925a103d123c-ab15898589-4k` — **verified 3/3, stable**; constants from the device's own 16.0.10.601 boot image ([notes](ports/opg07-61258/README.md)) |
 | OPPO | OPPO Find N5 (PKH110) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` |
 | OPPO | OPPO Reno15 5G (CPH2825) | ColorOS 16 / 17 beta | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` |
 | OPPO | OPPO K15 Pro+ (PMG110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
@@ -533,6 +533,7 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
 
 

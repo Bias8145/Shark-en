@@ -8,6 +8,18 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.19
+
+**Stable: OPPO Find X9 OPG07 (Japanese au model).**
+
+- Find X9 OPG07, `OPG07_16.0.10.601(EX01)`, kernel
+  `6.12.58-android16-6-g925a103d123c-ab15898589-4k`: 3/3 separate clean
+  boots with `uid=0(root)`, `u:r:ksu:s0`, KernelSU Next late-load,
+  SELinux Enforcing, no reboot/hang.
+- Profile constants were recovered from the device's own boot image
+  (`Image` SHA-256 `6dda1af5...`), not from a sibling model.
+- OnePlus 15/15R/global Find X9 share the uname string but are **not covered**
+  by this profile; each needs its own extraction.
 ## What's new in 2.5.18
 
 **Stable: Xiaomi 15 (dada).**
@@ -327,6 +339,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 
