@@ -2794,6 +2794,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE61157_FLOURITE -> arrayOf("$nativeDir/libflourite.so", "ksu")
             ExploitKind.CVE61157_NOTE14PRO -> arrayOf("$nativeDir/libnote14pro.so", "ksu")
             ExploitKind.CVE61157_LAPIS -> arrayOf("$nativeDir/liblapis.so", "ksu")
+            ExploitKind.CVE61157_PADGO2 -> arrayOf("$nativeDir/libpadgo2.so", "ksu")
             ExploitKind.CVE61157_OP12G00D -> arrayOf("$nativeDir/libop12g00d.so", "ksu")
                     ExploitKind.UNSUPPORTED -> null
                 } ?: run {
@@ -2906,7 +2907,7 @@ class MainActivity : ComponentActivity() {
             "PYB110_FILES_DIR=${filesDir.absolutePath}" +
             "PYB110_SUSFS_KO=$susfsKo" +
             "PYB110_VFS_KO=${applicationInfo.nativeLibraryDir}/libhybridmount.so" +
-            if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_OP12G00D) "PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh" else ""
+            if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_OP12G00D) "PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh" else ""
         val p = PrivService.newProcess(cmd, env, dir)
         val out = p.getInputStream()
         val err = p.getErrorStream()
@@ -2976,6 +2977,7 @@ class MainActivity : ComponentActivity() {
         CVE61157_FLOURITE("CVE-2026-98260-6.1.157-flourite"),
         CVE61157_NOTE14PRO("CVE-2026-98260-6.1.157-Note14Pro"),
         CVE61157_LAPIS("CVE-2026-98260-6.1.157-lapis"),
+        CVE61157_PADGO2("CVE-2026-98260-6.1.157-PadGo2"),
         CVE61157_OP12G00D("CVE-2026-98260-6.1.157-OP12-g00d"),
         UNSUPPORTED("Unsupported device")
     }
@@ -3079,6 +3081,7 @@ class MainActivity : ComponentActivity() {
             "6.1.157-android14-11-g14047afecd8b-ab16012876" to ExploitKind.CVE61157_FLOURITE,
             "6.1.157-android14-11-g22bc711aead3-ab15897457" to ExploitKind.CVE61157_NOTE14PRO,
             "6.1.157-android14-11-gb3d4cdadf339-ab16160610" to ExploitKind.CVE61157_LAPIS,
+            "6.1.157-android14-11-g0d62917f9b14" to ExploitKind.CVE61157_PADGO2,
         )
     }
 }
