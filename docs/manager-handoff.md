@@ -58,3 +58,11 @@ launcher activity, `libksud.so` (or ksud binary) path, version/UAPI, and
 confirmation that its late-load interface matches the loaded KernelSU driver.
 Without those, the manager opens with a dead driver handle and support cannot
 be claimed. Collect the APK/link and the details before changing the app.
+
+Provenance is mandatory. Do not adopt a manager from an unknown upload, a
+re-uploaded APK, or a link without a verifiable official source. Require the
+official repository/release page, the source commit/tag, and the signing
+certificate; if those cannot be established, decline the request. A manager
+APK runs with root and can silently replace the payload, so an unverifiable
+APK is not a test candidate.
+
