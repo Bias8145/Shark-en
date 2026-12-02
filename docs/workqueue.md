@@ -29,8 +29,8 @@ only a status report while an item below is executable.
 - #77 POCO C75: Indonesia OTA boot extracted (`AC41FE80...`); lake profile
   built, test `46791274131` posted.
 - #78 Note 15 Pro 5G: OTA boot `A01D0F11...` matches `gb3d4`; lapis
-  profile built; first test exposed timer site `0x192b38`, corrected test
-  `46798168034` posted.
+  profile built; first test exposed timer site `0x192b38`; corrected build passed 3/3 and
+  was released as 2.5.16.
 - PR #68 Find X9: CI absent and only one cold boot; needs 3/3.
 - PR #58 X300 Pro: CI green and 3/3 logs documented; holding the large merge
   for explicit maintainer approval.
@@ -41,6 +41,7 @@ only a status report while an item below is executable.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
