@@ -177,6 +177,11 @@ Seven options are supported: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra, Suki
 Manager APKs are not distributed with Shark-en. Normal mode uses the `ksud` inside the
 installed manager APK, so **install the manager you intend to use first**.
 
+Custom manager additions require verifiable provenance: an official repository or
+release page, the source commit/tag, and the APK signing certificate. Unknown
+uploads and re-uploaded APKs are not accepted. See
+[docs/manager-handoff.md](docs/manager-handoff.md).
+
 ## What it can do
 
 - **One-click root**: After opening the app, no manual exploit selection is
@@ -526,6 +531,7 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
 
 
