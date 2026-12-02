@@ -93,7 +93,7 @@ offsets for another kernel profile.
 | OnePlus | OnePlus Ace6T (PLR110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.38-android16-5-g844001fb8721-ab14552068-4k` |
 | OnePlus | OnePlus Ace6 Ultra (PMB110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OnePlus | OnePlus Ace6 (PLQ110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k`<br>`6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` |
-| OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — verified on-device, 3/3 cold boots |
+| OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — **verified 3/3, stable** |
 | OnePlus | OnePlus Ace5 Pro (PKR110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | OnePlus | OnePlus Ace5 (PKG110, `PKG110_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-g7cdd565ce1ed` — **verified 3/3, stable** |
 | OnePlus | OnePlus 13 (CPH2649) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — verified on-device ([notes](ports/op13-66118/README.md)) |
@@ -119,15 +119,18 @@ offsets for another kernel profile.
 | Realme | Realme GT8 (RMX6699) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | Realme | Realme Neo8 (RMX8899) | ColorOS 16/17 | `6.12.38-android16-5-g844001fb8721-ab14552068-4k`<br>`6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | HONOR | HONOR 600 (VKJ-NX9) | MagicOS 11 / Android 17 | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` |
-| vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 7 / Android 17 | `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` — **verified 3/3 on-device (PD2502_A_17.1.13.6.W10)** ([notes](ports/v2502/README.md)) |
+| vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 7 / Android 17 | `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` — **verified 3/3, stable** (PD2502_A_17.1.13.6.W10) ([notes](ports/v2502/README.md)) |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
 | POCO | POCO M8 Pro 5G (flourite) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g14047afecd8b-ab16012876` — **verified 3/3, stable** ([notes](ports/flourite-61157/README.md)) |
 | POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable** |
 | POCO | POCO X8 Pro Max | HyperOS 4 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same as OP13 kernel string, **separate device; experimental** ([notes](ports/pocox8max-66118/README.md)) |
 | POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)) |
 | POCO | POCO F7 | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string, **separate device; experimental** |
+| REDMAGIC | REDMAGIC 12 Pro (NX819J) | RedMagic OS / Android 17 | `6.18.21-android17-5-gedb80646c73d-ab16663371-4k` — **verified 6/6, stable** |
 | Redmi | Redmi Turbo 5 Max (dash) | HyperOS 4 | `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — **verified 3/3, stable** (OS4.0.4.0.XPLCNXM) |
 | Redmi | Redmi Note 15 4G | HyperOS 4 | `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` — **verified 3/3, stable** (OS4.0.8.0.XPGMIXM) ([notes](ports/redmi-note15-61269/README.md)) |
+| Redmi | Redmi Note 15 Pro 5G (lapis) | HyperOS 4 / Android 17 | `6.1.157-android14-11-gb3d4cdadf339-ab16160610` — **verified 3/3, stable** |
+| Xiaomi | Xiaomi 14T Pro (rothko) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g0baf70f2581d-ab15659624` — **verified 3/3, stable** |
 | Xiaomi | Xiaomi 18 Pro Max (2611FPNFAG, madrid) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g73d8f0bd19e0-ab16191870-4k` — verified on-device ([notes](ports/xiaomi18promax-61821/README.md)) |
 | Xiaomi | Xiaomi 18 Pro (M610BB) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g1d099fcb35e0-abogki540753930-4k` |
 | Xiaomi | Xiaomi 18 Fold (lhasa) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` |
@@ -522,6 +525,7 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
 
 
