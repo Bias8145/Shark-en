@@ -1,8 +1,9 @@
 # POCO M8 Pro 5G / Redmi Note 15 Pro+ 5G (flourite) 6.1.157 — OS3.0.308
 
-Status: **test build; waiting for 3/3 clean boots**. This is a different
-build from the OS4.0.9.0 profile already stable in 2.5.11+; that profile must
-not be used here.
+Status: **verified 3/3 on POCO M8 Pro 5G; stable in 2.5.21**. The Redmi Note
+15 Pro+ 5G uses the same kernel string but is not claimed by this result.
+This is a different build from the OS4.0.9.0 profile already stable in
+2.5.11+; that profile must not be used here.
 
 ## Target
 
@@ -65,8 +66,13 @@ sites and the tracepoint moved with this build.
 run       47085513395
 version   2.5.20-exp / 9021
 SHA-256   170F522945150985B5965F0788C2807F5F8B284397F50CC454C938ABBC94D002
-state     waiting for 3/3
+state     3/3 success; promoted to stable 2.5.21
 ```
+
+The successful boots waited about 2 minutes after boot, in Airplane mode with
+Wi-Fi enabled and no background apps. The first three attempts without that
+settle time produced two `plant1 burst missed` failures and one crash; those
+are recorded as failures, not as stable evidence.
 
 ## Test gate
 

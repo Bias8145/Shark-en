@@ -8,6 +8,28 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.21
+
+**Stable: POCO M8 Pro 5G (flourite), HyperOS 3.0.308.0.WPRMIXM.**
+
+- Kernel `6.1.157-android14-11-g78a0a76cd7b7-ab15497637`: 3/3 separate
+  clean boots with `RESULT=SUCCESS`, `exploit exit=0`, `uid=0`, KernelSU
+  late-load, and SELinux Enforcing after the handoff. No reboot, hang, or
+  post-run crash.
+- This is a **different build** from the OS4.0.9.0 flourite profile already
+  supported; the two kernels do not share call sites and are mapped
+  separately.
+- Wait about **2 minutes after boot** before One-click. The successful 3/3
+  runs were made in Airplane mode with Wi-Fi enabled and no background apps.
+- Boot image recovered from the official full OTA
+  `flourite_global-ota_full-OS3.0.308.0.WPRMIXM-user-16.0-41559f4835.zip`
+  (SHA-256 `B20FB818BC245C72B8D44F6B993756A8CCB62A943598A121BB35B7F999718879`).
+- No flashing required.
+
+```text
+versionCode 1069
+```
+
 ## What's new in 2.5.20
 
 **Stable: Redmi Note 14 Pro 5G / POCO X7 (malachite).**

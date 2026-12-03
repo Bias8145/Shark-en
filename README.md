@@ -61,15 +61,15 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.20)
+## Current stable (2.5.21)
 
-`Shark-en_2.5.20` is the current stable release. Verified devices and exact
+`Shark-en_2.5.21` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); only
 3/3-verified profiles are stable.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.20>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.21>
 
 Test builds are Actions artifacts, not GitHub releases:
 
@@ -124,6 +124,7 @@ offsets for another kernel profile.
 | vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 7 / Android 17 | `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` — **verified 3/3, stable** (PD2502_A_17.1.13.6.W10) ([notes](ports/v2502/README.md)) |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
 | POCO | POCO M8 Pro 5G (flourite) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g14047afecd8b-ab16012876` — **verified 3/3, stable** ([notes](ports/flourite-61157/README.md)) |
+| POCO | POCO M8 Pro 5G (flourite, OS3.0.308) | HyperOS 3 / Android 16 | `6.1.157-android14-11-g78a0a76cd7b7-ab15497637` — **verified 3/3, stable** ([notes](ports/flourite-308-61157/README.md)) |
 | POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable** |
 | POCO | POCO X8 Pro Max | HyperOS 4 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same as OP13 kernel string, **separate device; experimental** ([notes](ports/pocox8max-66118/README.md)) |
 | Xiaomi | Redmi Note 14 Pro 5G / POCO X7 (malachite) | HyperOS 4 / Android 16 | `6.1.157-android14-11-g22bc711aead3-ab15897457` — **verified 3/3, stable**; wait ~2 minutes after boot before One-click ([notes](ports/note14pro-61157/README.md)) |
