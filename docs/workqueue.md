@@ -31,6 +31,8 @@ only a status report while an item below is executable.
 
 ## Blocked / waiting on external input
 
+- **#87 Xiaomi 18 Pro (hongkong)** — kernel 6.18.21-android17-5-g805aa6adea19-abogki576585092-4k; PROFILE_61821X805 is unverified and cred leak fails. Full log + exact OS4.0.33.0.XFRCNXM boot.img requested.
+
 - **#81 Xiaomi 15 (dada)** — 3/3 on stable 2.5.17, released as 2.5.18; closed. POCO C75 remains separate.
 - **#83 Samsung Galaxy A56 (SM-A566B)** — kernel `6.6.127-android15-8-abA566BXXSFDZK1-4k`; no profile. Tester is downloading the exact boot.img (ETA ~40 min); Unsupported screenshot/log is sufficient for now.
 - **#82 iQOO Neo 10 (I2405)** — kernel `6.6.127...g94150e51ff28`; no matching profile. filewale 403; tester supplied the same 6.6.89 boot image twice (SHA 24B7032D..., kernel 0674085E...); rejected. Exact 22.0 / 6.6.127 boot still required.
@@ -66,6 +68,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
