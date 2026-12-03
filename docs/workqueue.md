@@ -42,7 +42,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 
 
 - **#81 Xiaomi 15 (dada)** — 3/3 on stable 2.5.17, released as 2.5.18; closed. POCO C75 remains separate.
-- **#83 Samsung A56** — 6.6.127 profile added; test 47117664171 (2.5.21-exp / 9023, `A692D246...`); 3/3 needed.
+- **#83 Samsung A56** — 6.6.127 profile test 47117664171 (2.5.21-exp / 9023, `A692D246...`): 0/3, all `FAIL_EXIT=cred`. Profile needs code-side correction; no further boots.
 - **#82 iQOO Neo 10 (I2405)** — kernel `6.6.127...g94150e51ff28`; no matching profile. filewale 403; tester supplied the same 6.6.89 boot image twice (SHA 24B7032D..., kernel 0674085E...); rejected. Exact 22.0 / 6.6.127 boot still required.
 - **#80 POCO M7 4G** — model name only; waiting for device/kernel/OTA details.
 - **#50 OPPO A5 Pro 5G** — exact `CPH2695_17.0.0.100(EX01)` image unavailable;
@@ -53,13 +53,13 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 - **#43 Reno 14 5G** — waiting for the requested device/firmware details.
 - **#44 Redmi Turbo 4** — `uname -a` field was empty/unreliable; waiting for a clean value.
 - **#40 Redmi 14C** — model/codename/fingerprint disagree; waiting for clarification.
-- **#21 POCO F7** — test artifact posted; waiting for the result.
-- **#69 Xiaomi Pad Mini** — waiting for the exact `adb shell uname -r` and log.
+
+- **#69 Xiaomi Pad Mini** — `g0908354dac1b` maps to `CVE66118_HYPEROS4`; stable 2.5.22 still gates it. Experimental build required; not stable.
 - **#34 Xiaomi 17** — previous logs were failures; needs new successful logs.
 - **#24 Xiaomi Pad 8** — 1/3; two more clean boots requested.
 - **PR #68 Find X9** — merged (`2019d9c`); own OPG07 boot image, 3/3 logs, lib SHA verified. Released as 2.5.19.
 
-## Recently closed
+## Recently closed`n`n- **#84 POCO F7** — 3/3, released as 2.5.22.
 
 - **#39 Xiaomi 14T Pro** — 3/3, released as 2.5.17.
 - **#85 POCO M8 Pro 5G (flourite OS3.0.308)** — 3/3, released as 2.5.21.
@@ -78,6 +78,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
