@@ -75,7 +75,7 @@ Test builds are Actions artifacts, not GitHub releases:
 
 <https://github.com/kpgc10kai/Shark-en/actions/workflows/experimental-build.yml>
 
-Experimental and not stable: POCO F7, Xiaomi Pad 8, POCO X8 Pro Max, and
+Experimental and not stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2 (test build only). Do not reuse one device's runner or
 offsets for another kernel profile.
 
@@ -129,7 +129,7 @@ offsets for another kernel profile.
 | POCO | POCO X8 Pro Max | HyperOS 4 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same as OP13 kernel string, **separate device; experimental** ([notes](ports/pocox8max-66118/README.md)) |
 | Xiaomi | Redmi Note 14 Pro 5G / POCO X7 (malachite) | HyperOS 4 / Android 16 | `6.1.157-android14-11-g22bc711aead3-ab15897457` — **verified 3/3, stable**; wait ~2 minutes after boot before One-click ([notes](ports/note14pro-61157/README.md)) |
 | POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)) |
-| POCO | POCO F7 | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string, **separate device; experimental** |
+| POCO | POCO F7 (onyx) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string as X7 Pro, **separate device; verified 3/3, stable** |
 | REDMAGIC | REDMAGIC 12 Pro (NX819J) | RedMagic OS / Android 17 | `6.18.21-android17-5-gedb80646c73d-ab16663371-4k` — **verified 6/6, stable** |
 | Redmi | Redmi Turbo 5 Max (dash) | HyperOS 4 | `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — **verified 3/3, stable** (OS4.0.4.0.XPLCNXM) |
 | Redmi | Redmi Note 15 4G | HyperOS 4 | `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` — **verified 3/3, stable** (OS4.0.8.0.XPGMIXM) ([notes](ports/redmi-note15-61269/README.md)) |

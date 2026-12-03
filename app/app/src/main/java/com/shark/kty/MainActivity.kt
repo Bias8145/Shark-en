@@ -505,8 +505,7 @@ class MainActivity : ComponentActivity() {
             else -> mapped
         }
         if (!BuildConfig.ALLOW_EXPERIMENTAL_PROFILES &&
-            (exploit == ExploitKind.CVE66118_F7 ||
-                exploit == ExploitKind.CVE66118_X8PROMAX ||
+            (exploit == ExploitKind.CVE66118_X8PROMAX ||
                 exploit == ExploitKind.CVE66118_HYPEROS4)
         ) {
             exploit = ExploitKind.UNSUPPORTED

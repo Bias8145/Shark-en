@@ -8,6 +8,18 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.22
+
+**Stable: POCO F7 (onyx), HyperOS 4 OS4.0.2.0.XOLMIXM.**
+
+- Kernel `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`: 3/3 separate
+  clean boots with `RESULT=SUCCESS`, `exploit exit=0`, `uid=0`,
+  `u:r:ksu:s0`, KernelSU late-load, and SELinux Enforcing. No reboot, hang,
+  or post-run crash.
+- F7 uses the `CVE66118_F7` variant. It shares the kernel string with the
+  POCO X7 Pro but remains a separate device and was verified separately.
+- No flashing required.
+
 ## What's new in 2.5.21
 
 **Stable: POCO M8 Pro 5G (flourite), HyperOS 3.0.308.0.WPRMIXM.**

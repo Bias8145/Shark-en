@@ -1,6 +1,6 @@
 # POCO X7 Pro / F7 HyperOS 4 (6.6.118) experimental port
 
-Status: **verified on POCO X7 Pro (3/3 cold boots); F7 pending**
+Status: **verified 3/3 on POCO X7 Pro and POCO F7; stable in 2.5.22**
 
 ## Verified result
 
@@ -15,8 +15,20 @@ exploit exit=0 / DONE
 3/3 runs: 5.6 s, 4.9 s, 9.5 s
 ```
 
-POCO X7 Pro is verified. POCO F7 is a separate device with the same kernel
-string; its success is not assumed, and it remains unverified.
+POCO X7 Pro and POCO F7 are separate devices with the same kernel string;
+both were verified independently.
+
+## Verified result: POCO F7
+
+```text
+POCO F7 (onyx), HyperOS 4 OS4.0.2.0.XOLMIXM
+Kernel 6.6.118-android15-8-g0908354dac1b-ab16143355-4k
+Exploit CVE-2026-98260-6.6.118-F7
+KernelSU late-load; uid=0 context=u:r:ksu:s0
+SELinux Enforcing
+RESULT=SUCCESS / exploit exit=0
+Three separate clean boots; no reboot, hang, or post-run crash
+```
 
 ## Target
 
@@ -30,6 +42,14 @@ Fingerprint POCO/rodin_eea/rodin:17/CP2A.260605.016/OS4.0.1.0.XOJEUXM:user/relea
 
 POCO F7 reports the same full kernel string, so one exact profile may cover
 both devices.
+
+```text
+POCO F7 (onyx), global
+HyperOS 4 OS4.0.2.0.XOLMIXM
+Android 17, security patch 2026-11-01
+Kernel 6.6.118-android15-8-g0908354dac1b-ab16143355-4k
+Fingerprint POCO/onyx_global/onyx:17/CP2A.260605.016/OS4.0.2.0.XOLMIXM:user/release-keys
+```
 
 ## OTA / boot image
 
@@ -77,7 +97,9 @@ selinux_blob_off    0x8
 ```
 
 Implemented as the experimental `CVE66118_HYPEROS4` profile in
-`exploit/src/K66118_plant.c`; the runner is `libk66118.so`.
+`exploit/src/K66118_plant.c`; the F7 variant is `CVE66118_F7`. Both use
+`libk66118.so`. `CVE66118_F7` is enabled in stable 2.5.22; the X8 Pro Max and
+generic HyperOS 4 variants remain experimental.
 
 ## Tester build
 
@@ -85,9 +107,13 @@ Actions artifact (not a release):
 
 <https://github.com/kpgc10kai/Shark-en/actions/runs/46192360824>
 
-The stable 2.5.4 build disables this experimental profile.
+The F7 test build was
+<https://github.com/kpgc10kai/Shark-en/actions/runs/47105735970>
+(`2.5.21-exp` / 9022,
+`7C2588504B0F715CCE9410FF82D11555CA9F6ED495DDAB3D4F1C7D79FCD55F59`).
+Stable 2.5.22 enables `CVE66118_F7`; the X8 Pro Max and generic HyperOS 4
+variants remain experimental.
 
 ## Next
 
-Clean boot + Shizuku/Wireless ADB + Logs export. Report KSU status, reboot or
-hang. Cold-boot repetition is needed before promoting to stable.
+None for F7. Keep sibling devices separate and require 3/3 before promotion.
