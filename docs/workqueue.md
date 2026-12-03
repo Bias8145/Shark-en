@@ -63,6 +63,8 @@ only a status report while an item below is executable.
 
 ## Rules
 
+- Before replying to a device/kernel issue, complete the trace in
+  `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
 - Exact `uname -r` only; no offset reuse across builds or sibling devices.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot,
   no post-run crash.
