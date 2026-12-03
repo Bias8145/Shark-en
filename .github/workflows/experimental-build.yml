@@ -52,7 +52,7 @@ jobs:
           set -euo pipefail
           chmod +x gradlew
           export SHARK_VERSION_NAME="2.5.20-exp"
-          export SHARK_VERSION_CODE="9020"
+          export SHARK_VERSION_CODE="9021"
           export SHARK_ALLOW_EXPERIMENTAL="true"
           URLS=(
             "https://mirrors.cloud.tencent.com/gradle/gradle-9.7.0-bin.zip"
