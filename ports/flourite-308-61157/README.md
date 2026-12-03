@@ -66,7 +66,8 @@ run       47085513395
 version   2.5.20-exp / 9021
 SHA-256   170F522945150985B5965F0788C2807F5F8B284397F50CC454C938ABBC94D002
 state     waiting for 3/3
-```n
+```
+
 ## Test gate
 
 1. Clean boot, Shizuku authorized.
