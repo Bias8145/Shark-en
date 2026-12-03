@@ -74,6 +74,15 @@ Wi-Fi enabled and no background apps. The first three attempts without that
 settle time produced two `plant1 burst missed` failures and one crash; those
 are recorded as failures, not as stable evidence.
 
+## Stable release
+
+```text
+version    2.5.21
+versionCode 1069
+APK SHA-256
+8098FEE5B22F07C04A3C753E37BE92DC096ACFF9DC6FA0DEC25476C93B0B0AC2
+```
+
 ## Test gate
 
 1. Clean boot, Shizuku authorized.

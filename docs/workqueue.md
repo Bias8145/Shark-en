@@ -7,8 +7,8 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.5.20** — Redmi Note 14 Pro 5G / POCO X7, 3/3. APK SHA-256
-`584725AD5D64F2296B2743BFD0748D99B47ACF473BFF1C03F8D20E992DDF835C`, versionCode 1068.
+**2.5.21** — POCO M8 Pro 5G (flourite OS3.0.308), 3/3. APK SHA-256
+`8098FEE5B22F07C04A3C753E37BE92DC096ACFF9DC6FA0DEC25476C93B0B0AC2`, versionCode 1069.
 
 ## Active test builds
 
@@ -22,10 +22,8 @@ only a status report while an item below is executable.
   distinct from OP12. Test `46867978735` posted.
 - **#66 OnePlus 12** — `op12-g00d-6.1.157`; BTF `k_itimer.it=0x78`. Test
   `46868820903`; 1/3 success (KernelSU Working), two more clean boots + logs requested.
-- **#85 POCO M8 Pro 5G (OS3.0.308)** — kernel
-  `6.1.157-android14-11-g78a0a76cd7b7-ab15497637`; new profile
-  `flourite-308-6.1.157`, runner `libflourite308.so`. Boot extracted from the
-  official OTA; test build pending, 3/3 needed.
+- **#85 POCO M8 Pro 5G (OS3.0.308)** — released as **2.5.21** after 3/3
+  clean boots; no longer a test build. See `ports/flourite-308-61157/README.md`.
 - **#77 POCO C75** — `lake` profile, test `46791274131` posted.
 - **#76 / #41 Redmi Note 14 Pro 5G** — note14pro profile, test `46772464213`
   posted; exact boot SHA still needed from #41's tester.
@@ -54,6 +52,7 @@ only a status report while an item below is executable.
 ## Recently closed
 
 - **#39 Xiaomi 14T Pro** — 3/3, released as 2.5.17.
+- **#85 POCO M8 Pro 5G (flourite OS3.0.308)** — 3/3, released as 2.5.21.
 - **#78 Redmi Note 15 Pro 5G** — 3/3, released as 2.5.16.
 - **#42 REDMAGIC 12 Pro** — released as 2.5.15.
 - **#58 vivo X300 Pro PR** — merged, released as 2.5.13.

@@ -28,6 +28,10 @@ one of the versions below **exactly**; anything else is rejected.
 
 ```text
 versionCode 1069
+APK SHA-256
+8098FEE5B22F07C04A3C753E37BE92DC096ACFF9DC6FA0DEC25476C93B0B0AC2
+Signer certificate SHA-256
+46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
 ```
 
 ## What's new in 2.5.20
