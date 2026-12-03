@@ -18,6 +18,14 @@ one of the versions below **exactly**; anything else is rejected.
 - Wait about **2 minutes after boot** before One-click. Running immediately
   after boot previously froze one attempt; all delayed attempts succeeded.
 - No flashing required.
+
+```text
+versionCode 1068
+APK SHA-256
+584725AD5D64F2296B2743BFD0748D99B47ACF473BFF1C03F8D20E992DDF835C
+Signer certificate SHA-256
+46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
+```
 ## What's new in 2.5.19
 
 **Stable: OPPO Find X9 OPG07 (Japanese au model).**
@@ -357,6 +365,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 

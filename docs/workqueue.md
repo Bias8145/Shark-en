@@ -7,8 +7,8 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.5.19** — OPPO Find X9 OPG07, 3/3. APK SHA-256
-`5640011804CE5883E4C6B8BB1C8C7BBFF9268D1A0E5454E706BF103324430124`, versionCode 1067.
+**2.5.20** — Redmi Note 14 Pro 5G / POCO X7, 3/3. APK SHA-256
+`584725AD5D64F2296B2743BFD0748D99B47ACF473BFF1C03F8D20E992DDF835C`, versionCode 1068.
 
 ## Active test builds
 
@@ -63,6 +63,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
