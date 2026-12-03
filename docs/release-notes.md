@@ -8,6 +8,16 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.20
+
+**Stable: Redmi Note 14 Pro 5G / POCO X7 (malachite).**
+
+- Kernel `6.1.157-android14-11-g22bc711aead3-ab15897457`: 3/3 separate
+  clean boots with `RESULT=SUCCESS`, `exploit exit=0`, KernelSU late-load,
+  `uid=0`, and SELinux Permissive during handoff.
+- Wait about **2 minutes after boot** before One-click. Running immediately
+  after boot previously froze one attempt; all delayed attempts succeeded.
+- No flashing required.
 ## What's new in 2.5.19
 
 **Stable: OPPO Find X9 OPG07 (Japanese au model).**
@@ -347,6 +357,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 
