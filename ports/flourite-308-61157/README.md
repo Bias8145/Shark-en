@@ -59,6 +59,14 @@ sites and the tracepoint moved with this build.
 - runner `libflourite308.so`
 - app enum `CVE61157_FLOURITE_308`, exact kernel match only
 
+## Test build
+
+```text
+run       47085513395
+version   2.5.20-exp / 9021
+SHA-256   170F522945150985B5965F0788C2807F5F8B284397F50CC454C938ABBC94D002
+state     waiting for 3/3
+```n
 ## Test gate
 
 1. Clean boot, Shizuku authorized.
@@ -69,3 +77,4 @@ sites and the tracepoint moved with this build.
 5. Three separate clean boots must pass before this can become stable.
 
 Do not flash anything.
+
