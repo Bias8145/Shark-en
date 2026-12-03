@@ -31,6 +31,8 @@ only a status report while an item below is executable.
 
 ## Blocked / waiting on external input
 
+- **Honor Magic 7 Pro (Telegram lead)** — KernelSU-Next history shows CVE-2026-98260-6.6.118 successes, but exact uname -r, firmware, full logs and 3 separate cold boots are missing. Not stable.
+
 - **#87 Xiaomi 18 Pro (hongkong)** — kernel 6.18.21-android17-5-g805aa6adea19-abogki576585092-4k; PROFILE_61821X805 is unverified and cred leak fails. Full log + exact OS4.0.33.0.XFRCNXM boot.img requested.
 
 - **#81 Xiaomi 15 (dada)** — 3/3 on stable 2.5.17, released as 2.5.18; closed. POCO C75 remains separate.
@@ -70,6 +72,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
