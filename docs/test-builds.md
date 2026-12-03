@@ -7,6 +7,7 @@ row for a sibling device even when the kernel string matches.
 
 | Issue | Device | Kernel | Run | APK SHA-256 | Version | State |
 |---|---|---|---|---|---|---|
+| #69 | Xiaomi Pad Mini (turner) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 47230764758 | `7236E5389A87D5C1BF9703DF1007C06CA45079AB5CF4F5E0D0CA636C67A4F0AE` | 2.5.22-exp / 9025 | experimental; 3/3 needed |
 | #84 | POCO F7 (onyx, OS4.0.2.0) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 47105735970 | `7C2588504B0F715CCE9410FF82D11555CA9F6ED495DDAB3D4F1C7D79FCD55F59` | 2.5.21-exp / 9022 | promoted to stable 2.5.22 (3/3) |
 | #83 | Samsung A56 5G (a56x) | `6.6.127-android15-8-abA566BXXSFDZK1-4k` | 47202037731 | `DC5CCA3B26445C6CDD212840C1C71170632E4512D6A1EDF0FC0A686752481951` | 2.5.22-exp / 9024 | 0/3; child still uid=2000; task cred layout unresolved |
 | #85 | POCO M8 Pro 5G (flourite, OS3.0.308) | `6.1.157-android14-11-g78a0a76cd7b7-ab15497637` | 47085513395 | `170F522945150985B5965F0788C2807F5F8B284397F50CC454C938ABBC94D002` | 2.5.20-exp / 9021 | promoted to stable 2.5.21 (3/3) |
@@ -29,6 +30,7 @@ row for a sibling device even when the kernel string matches.
   it to #66's OP12 profile.
 - #74 BTF also uses `k_itimer.it=0x78`.
 - #35 is stopped until the tester restores a clean SELinux policy and cold boots. Its APK was verified to contain `oppo-reno16f-6.1.157`, `PYB110_MANAGER_PKG`, and the manager-launch fallback.
+
 
 
 
