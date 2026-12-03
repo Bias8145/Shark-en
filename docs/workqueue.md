@@ -63,13 +63,14 @@ only a status report while an item below is executable.
 
 ## Rules
 
-- Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- Before replying to a device/kernel issue, complete the trace in
+- Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
 - Exact `uname -r` only; no offset reuse across builds or sibling devices.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot,
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
