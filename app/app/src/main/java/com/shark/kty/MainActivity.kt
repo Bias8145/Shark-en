@@ -506,6 +506,7 @@ class MainActivity : ComponentActivity() {
         }
         if (!BuildConfig.ALLOW_EXPERIMENTAL_PROFILES &&
             (exploit == ExploitKind.CVE66118_X8PROMAX ||
+                exploit == ExploitKind.CVE66118_PADMINI ||
                 exploit == ExploitKind.CVE66118_HYPEROS4)
         ) {
             exploit = ExploitKind.UNSUPPORTED
@@ -2786,6 +2787,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE66118_X8PROMAX -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_X7PRO -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_F7 -> arrayOf("$nativeDir/libk66118.so", "run")
+                    ExploitKind.CVE66118_PADMINI -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_HYPEROS4 -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_ANNIBALE -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE61157 -> arrayOf("$nativeDir/libk61157.so", "ksu")
@@ -2972,6 +2974,7 @@ class MainActivity : ComponentActivity() {
         CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
         CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
         CVE66118_F7("CVE-2026-98260-6.6.118-F7"),
+        CVE66118_PADMINI("CVE-2026-98260-6.6.118-PadMini"),
         CVE66118_HYPEROS4("CVE-2026-98260-6.6.118-HyperOS4"),
         CVE66118_ANNIBALE("CVE-2026-98260-6.6.118-Annibale"),
         CVE61157("CVE-2026-98260-6.1.157"),
@@ -3011,6 +3014,8 @@ class MainActivity : ComponentActivity() {
         return when {
             identity.contains("ANNIBALE") -> ExploitKind.CVE66118_ANNIBALE
             identity.contains("ONYX") || identity.contains("F7") -> ExploitKind.CVE66118_F7
+            identity.contains("PAD MINI") || identity.contains("PADMINI") ||
+                identity.contains("TURNER") -> ExploitKind.CVE66118_PADMINI
             identity.contains("RODIN") || identity.contains("X7") -> ExploitKind.CVE66118_X7PRO
             else -> ExploitKind.CVE66118_HYPEROS4
         }
