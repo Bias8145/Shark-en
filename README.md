@@ -61,15 +61,15 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.21)
+## Current stable (2.5.22)
 
-`Shark-en_2.5.21` is the current stable release. Verified devices and exact
+`Shark-en_2.5.22` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); only
 3/3-verified profiles are stable.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.21>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.22>
 
 Test builds are Actions artifacts, not GitHub releases:
 

@@ -20,6 +20,14 @@ one of the versions below **exactly**; anything else is rejected.
   POCO X7 Pro but remains a separate device and was verified separately.
 - No flashing required.
 
+```text
+versionCode 1070
+APK SHA-256
+2F0D77DBE8ECAA84568915D7C3F84CB22E65370838789BC967C09EAE5D805A17
+Signer certificate SHA-256
+46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
+```
+
 ## What's new in 2.5.21
 
 **Stable: POCO M8 Pro 5G (flourite), HyperOS 3.0.308.0.WPRMIXM.**

@@ -7,8 +7,9 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.5.21** — POCO M8 Pro 5G (flourite OS3.0.308), 3/3. APK SHA-256
-`8098FEE5B22F07C04A3C753E37BE92DC096ACFF9DC6FA0DEC25476C93B0B0AC2`, versionCode 1069.
+**2.5.22** — POCO F7 (onyx OS4.0.2.0), 3/3. APK SHA-256
+`2F0D77DBE8ECAA84568915D7C3F84CB22E65370838789BC967C09EAE5D805A17`, versionCode 1070.
+Previously stable: 2.5.21 (flourite OS3.0.308).
 
 ## Active test builds
 

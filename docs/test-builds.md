@@ -1,12 +1,14 @@
 # Active test builds
 
-Stable baseline: **2.5.21** (`8098FEE5B22F07C04A3C753E37BE92DC096ACFF9DC6FA0DEC25476C93B0B0AC2`, versionCode 1069). The stable source also contains the Pad Go 2 (`g0d62917f9b14`) profile; it is not 3/3-verified and must not be treated as stable support.
+Stable baseline: **2.5.22** (`2F0D77DBE8ECAA84568915D7C3F84CB22E65370838789BC967C09EAE5D805A17`, versionCode 1070). The stable source also contains the Pad Go 2 (`g0d62917f9b14`) profile; it is not 3/3-verified and must not be treated as stable support.
 
 Test builds are Actions artifacts only. One row per device/kernel; never reuse a
 row for a sibling device even when the kernel string matches.
 
 | Issue | Device | Kernel | Run | APK SHA-256 | Version | State |
 |---|---|---|---|---|---|---|
+| #84 | POCO F7 (onyx, OS4.0.2.0) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 47105735970 | `7C2588504B0F715CCE9410FF82D11555CA9F6ED495DDAB3D4F1C7D79FCD55F59` | 2.5.21-exp / 9022 | promoted to stable 2.5.22 (3/3) |
+| #83 | Samsung A56 5G (a56x) | `6.6.127-android15-8-abA566BXXSFDZK1-4k` | 47117664171 | `A692D24691EFA7CBF5D57369A9864EDB5F2BBEB06E25C8D3B445D7D264F630FF` | 2.5.21-exp / 9023 | 0/3: `FAIL_EXIT=cred`; profile needs review |
 | #85 | POCO M8 Pro 5G (flourite, OS3.0.308) | `6.1.157-android14-11-g78a0a76cd7b7-ab15497637` | 47085513395 | `170F522945150985B5965F0788C2807F5F8B284397F50CC454C938ABBC94D002` | 2.5.20-exp / 9021 | promoted to stable 2.5.21 (3/3) |
 | #35 | OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 46866432337 | `E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` | 2.5.16-exp / 9016 | stopped: post-run SELinux context crash |
 | #74 | OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 46888782736 | `47E4F5AA668044C803D1C67FB7465FBD247A13E3715A61CFA2F5D95D7CB02464` | 2.5.17-exp / 9026 | 1/3 validated (`RESULT=SUCCESS`, `exit=0`); two more clean boots requested |
