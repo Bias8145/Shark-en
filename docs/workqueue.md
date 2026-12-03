@@ -39,7 +39,7 @@ only a status report while an item below is executable.
 
 
 - **#81 Xiaomi 15 (dada)** — 3/3 on stable 2.5.17, released as 2.5.18; closed. POCO C75 remains separate.
-- **#83 Samsung Galaxy A56 (SM-A566B)** — kernel `6.6.127-android15-8-abA566BXXSFDZK1-4k`; no profile. Tester is downloading the exact boot.img (ETA ~40 min); Unsupported screenshot/log is sufficient for now.
+- **#83 Samsung A56** — 6.6.127 profile added; test 47117664171 (2.5.21-exp / 9023, `A692D246...`); 3/3 needed.
 - **#82 iQOO Neo 10 (I2405)** — kernel `6.6.127...g94150e51ff28`; no matching profile. filewale 403; tester supplied the same 6.6.89 boot image twice (SHA 24B7032D..., kernel 0674085E...); rejected. Exact 22.0 / 6.6.127 boot still required.
 - **#80 POCO M7 4G** — model name only; waiting for device/kernel/OTA details.
 - **#50 OPPO A5 Pro 5G** — exact `CPH2695_17.0.0.100(EX01)` image unavailable;
@@ -75,6 +75,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
