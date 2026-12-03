@@ -7,6 +7,7 @@ row for a sibling device even when the kernel string matches.
 
 | Issue | Device | Kernel | Run | APK SHA-256 | Version | State |
 |---|---|---|---|---|---|---|
+| #85 | POCO M8 Pro 5G (flourite, OS3.0.308) | `6.1.157-android14-11-g78a0a76cd7b7-ab15497637` | 47085513395 | `170F522945150985B5965F0788C2807F5F8B284397F50CC454C938ABBC94D002` | 2.5.20-exp / 9021 | waiting for 3/3 |
 | #35 | OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 46866432337 | `E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` | 2.5.16-exp / 9016 | stopped: post-run SELinux context crash |
 | #74 | OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 46888782736 | `47E4F5AA668044C803D1C67FB7465FBD247A13E3715A61CFA2F5D95D7CB02464` | 2.5.17-exp / 9026 | 1/3 validated (`RESULT=SUCCESS`, `exit=0`); two more clean boots requested |
 | #75 | OnePlus 13R (CPH2691) | `6.1.157-android14-11-o-g00d81d97d759` | 46867978735 | `2FB11E822E131E1E7A1C852D9B3A4478B5C70E4EBB3D777A97A633F5EF30766C` | 2.5.16-exp / 9016 | waiting for tester |
