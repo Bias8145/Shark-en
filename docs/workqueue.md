@@ -31,6 +31,9 @@ only a status report while an item below is executable.
 
 ## Blocked / waiting on external input
 
+- **#90 HONOR Magic7 Pro (PTP-N49)** — kernel 6.6.118-android15-8-gc901ea41aa32-ab15981388-4k maps to CVE66118; 1 success reported, no Logs. Security patch + full uname + 2 more clean boots requested.
+- **#91 Realme P4x 5G (RMX5108)** — kernel 6.1.157-android14-11-o-g3d06d91724c unmapped; full template/firmware/OTA/logs requested.
+
 
 - **#88 Redmi Note 15 5G (kunzite)** — kernel 6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k maps to CVE66118; plant1 burst missed race. 0/3 (slide, page-not-freed, burst missed). Boot SHA verified; timer/copy sites match. Exploit-side reliability; not stable and no further boots for now.
 
@@ -74,6 +77,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
