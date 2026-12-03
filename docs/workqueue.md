@@ -31,7 +31,6 @@ only a status report while an item below is executable.
 
 ## Blocked / waiting on external input
 
-- **#89 Xiaomi 18 Pro (duplicate tracker)** — same kernel/profile as the deleted earlier report; full log confirms [cred] hello=0. Consolidated here; code-side investigation.
 
 - **#88 Redmi Note 15 5G (kunzite)** — kernel 6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k maps to CVE66118; plant1 burst missed race. 0/3 (slide, page-not-freed, burst missed). Boot SHA verified; timer/copy sites match. Exploit-side reliability; not stable and no further boots for now.
 
@@ -75,6 +74,7 @@ only a status report while an item below is executable.
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
