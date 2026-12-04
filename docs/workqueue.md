@@ -53,7 +53,6 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 
 - **#81 Xiaomi 15 (dada)** — 3/3 on stable 2.5.17, released as 2.5.18; closed. POCO C75 remains separate.
 - **#83 Samsung A56** — 6.6.127 profile test 47117664171 (2.5.21-exp / 9023, `A692D246...`): 0/3, all `FAIL_EXIT=cred`. Profile needs code-side correction; no further boots.
-- **#82 iQOO Neo 10 (I2405)** — kernel `6.6.127...g94150e51ff28`; no matching profile. filewale 403; tester supplied the same 6.6.89 boot image twice (SHA 24B7032D..., kernel 0674085E...); rejected. Exact boot received (SHA `5AA10F54...`); test 47241997313 (2.5.22-exp / 9026) posted; 3/3 needed.
 - **#80 POCO M7 4G** — model name only; waiting for device/kernel/OTA details.
 - **#50 OPPO A5 Pro 5G** — exact `CPH2695_17.0.0.100(EX01)` image unavailable;
   older `16.0.5.1301` must not be used.
