@@ -1,6 +1,6 @@
 # Active test builds
 
-Stable baseline: **2.5.22** (`2F0D77DBE8ECAA84568915D7C3F84CB22E65370838789BC967C09EAE5D805A17`, versionCode 1070). The stable source also contains the Pad Go 2 (`g0d62917f9b14`) profile; it is not 3/3-verified and must not be treated as stable support.
+Stable baseline: **2.5.24** (`ACCD0402796F68017E40344579A014708F1F57DD32586ECE105BD0C17D013249`, versionCode 1072). The stable source also contains the Pad Go 2 (`g0d62917f9b14`) profile; it is not 3/3-verified and must not be treated as stable support.
 
 Test builds are Actions artifacts only. One row per device/kernel; never reuse a
 row for a sibling device even when the kernel string matches.
@@ -17,7 +17,9 @@ row for a sibling device even when the kernel string matches.
 | #35 | OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 46866432337 | `E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` | 2.5.16-exp / 9016 | stopped: post-run SELinux context crash |
 | #74 | OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 46888782736 | `47E4F5AA668044C803D1C67FB7465FBD247A13E3715A61CFA2F5D95D7CB02464` | 2.5.17-exp / 9026 | 1/3 validated (`RESULT=SUCCESS`, `exit=0`); two more clean boots requested |
 | #75 | OnePlus 13R (CPH2691) | `6.1.157-android14-11-o-g00d81d97d759` | 46867978735 | `2FB11E822E131E1E7A1C852D9B3A4478B5C70E4EBB3D777A97A633F5EF30766C` | 2.5.16-exp / 9016 | waiting for tester |
-| #66 | OnePlus 12 (CPH2581) | `6.1.157-android14-11-o-g00d81d97d759` | 46868820903 | `512242AC9237CA43E3A0FBA58501BF8DE6B8008A8AF7E07CCE5BC2160EE7B599` | 2.5.16-exp / 9016 | 1/3 success; two more clean boots + logs requested |
+| #66 | OnePlus 12 (CPH2573) | `6.1.157-android14-11-o-g00d81d97d759` | 47407495240 | `E2869C148E3890DE1D4DDD87A4BCB41C89D58BFED4DDC96EAC713AD076858F81` | 2.5.23-exp / 9032 | 2/3; inline stage fallback confirmed; three clean boots needed |
+| #87 | Xiaomi 18 Pro (M610BB) | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` | 47332238410 | `F56E81966A46DCEA3A7E274B046DF518D09FF58A58411F3B87946EF5B8B6FCC8` | 2.5.22-exp / 9027 | 2/3; third boot blank/restart; testing paused |
+| #24 | Xiaomi Pad 8 (yupei) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 46192360824 | `cbdb49ccc1c3c6fa80ee9d552e22db521a90594ff0aed9f4fdbbf9b1a0355955` | 2.5.7-exp1 | 1/3; older build; full clean-boot logs still needed |
 | #77 | POCO C75 (lake) | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` | 46791274131 | `59FB902783C925EDFB2786F642AD02E6C02726B8018417FD52FDBF53378AB3D1` | 2.5.15-exp / 9015 | waiting for tester |
 | #76 / #41 | Redmi Note 14 Pro 5G (malachite) | `6.1.157-android14-11-g22bc711aead3-ab15897457` | 46772464213 | `7FE8E302082B871E4BFBC415F733D1270D2F7C06DBCF904178471BB80FED0E9A` | 2.5.15-exp / 9015 | waiting for tester |
 | #73 | Redmi Turbo 4 (rodin) | `6.6.118-android15-8-gf72a02f47f4b-abogki551678766-4k` | 46751727813 | `104D0B790654BC2E2DB14682062EC88159468016AA2D0D82DEC460ABD1E8762C` | 2.5.13-exp / 9013 | waiting for tester |
@@ -33,6 +35,7 @@ row for a sibling device even when the kernel string matches.
   it to #66's OP12 profile.
 - #74 BTF also uses `k_itimer.it=0x78`.
 - #35 is stopped until the tester restores a clean SELinux policy and cold boots. Its APK was verified to contain `oppo-reno16f-6.1.157`, `PYB110_MANAGER_PKG`, and the manager-launch fallback.
+
 
 
 
