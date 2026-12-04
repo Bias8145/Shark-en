@@ -3,11 +3,11 @@
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
 > [!IMPORTANT]
-> **新規の端末対応依頼を終了しました。**
+> **New device support requests are closed.**
 >
-> - 多忙のため、現在登録されている Issue 以上の新規受付を停止します。
-> - Issue として新規依頼をされた場合は、即 Close します。
-> - 今後 Kernel が更新された場合も、以下の端末以外の更新はしません。
+> - Due to limited availability, no new requests beyond the issues already registered will be accepted.
+> - Any new device request opened as an issue will be closed immediately.
+> - Future kernel updates will only cover the following devices:
 >   - OnePlus 12
 >   - OnePlus 13
 >   - OnePlus 15
