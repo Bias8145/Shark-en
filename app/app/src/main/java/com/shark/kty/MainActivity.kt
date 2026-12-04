@@ -3086,6 +3086,7 @@ class MainActivity : ComponentActivity() {
             "6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k" to ExploitKind.CVE66118,
             "6.6.118-android15-8-gc901ea41aa32-ab15981388-4k" to ExploitKind.CVE66118,
             "6.6.127-android15-8-abA566BXXSFDZK1-4k" to ExploitKind.CVE66118,
+            "6.6.127-android15-8-g94150e51ff28-ab16242081-4k" to ExploitKind.CVE66118,
             "6.1.157-android14-11-o-g3d5d51510424" to ExploitKind.CVE61157,
             "6.1.157-android14-11-o-g7cdd565ce1ed" to ExploitKind.CVE61157_ACE5,
             "6.1.157-android14-11-o-gaf313efe1149" to ExploitKind.CVE61157_ACE5,
