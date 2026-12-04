@@ -3,7 +3,7 @@
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
 > [!IMPORTANT]
-> **Maintenance mode: this project is gradually winding down. Only devices I personally own will receive further kernel updates.**
+> **New device support requests are closed.**
 >
 > - Due to limited availability, no new requests beyond the issues already registered will be accepted.
 > - Any new device request opened as an issue will be closed immediately.
@@ -539,6 +539,7 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
 
 

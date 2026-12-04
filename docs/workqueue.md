@@ -76,7 +76,6 @@ Previously stable: 2.5.23 (Redmi K80).
 - Reply to Issues with the required information only.
 - If the current engine has no realistic path to stable support, close the request as not planned (cannot support) with the reason; reopen only for a new primitive or changed firmware.
 - Close a request when there is no response for 48 hours; reopen only with the requested data.
-- Maintenance mode: the project is winding down. Further kernel work is limited to devices the maintainer personally owns; do not add new-device support work.
 - New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra. Requests sent via Telegram are ignored and deleted.
 
 
