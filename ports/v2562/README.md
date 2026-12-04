@@ -33,11 +33,13 @@ MANAGER_START=com.rifsxd.ksunext/.ui.MainActivity attempt=1
 DONE
 ```
 
-From the UI the run stops after `ALLOWLIST_PERSIST=ok`: the boot-stage replay
-that follows restarts zygote (see "Integration points"), which kills the app
-driving the run. Root, the persisted grants and the modules are already in
-place at that point; the manager is started by the retrying launch only when
-the run survives the replay.
+The boot-stage replay restarts zygote (the installed hide-my-applist module
+does it from `post-fs-data`), so it now runs **only when "Soft reboot after
+root" is enabled**: with the toggle off the run finishes without restarting
+the device, and the modules come up on the next normal boot. With the toggle
+on the replay is still the last step, and the zygote restart can kill the app
+driving the run; root, the persisted grants and the modules are already in
+place at that point.
 
 Origin device and image:
 
@@ -47,9 +49,65 @@ Origin device and image:
 - Manager: KernelSU-Next v3.4.2 (`com.rifsxd.ksunext`)
 - PoC: `timer17` v108 upstream, locally v109 (wait-loop idle fix)
 
-The plant itself is flaky on this image (roughly half the cold boots): it can
-panic during the timer reclaim or the vendor scanner can cold-reboot the phone
-seconds after root is delivered. A cold reboot clears it; retry.
+The vendor scanner can still cold-reboot the phone seconds after root is
+delivered, and a plant can panic inside the timer reclaim; both need a cold
+reboot. The plant also misses its reclaim race on some boots and the ladder
+parks (`cap_effective plant failed`), which is the old per-boot flakiness.
+The ladder no longer loses runs to the three reproducible races it used to:
+
+- **Capability mask.** `cap_effective` is set to the victim node's address, so
+  the caps are whatever that page address carries. Only bit 16
+  (`CAP_SYS_MODULE`, the `finit_module` check) has to be there: `CAP_BPF` is
+  bit 39, which every kernel address already has, and a run that stopped
+  demanding bit 21 loaded BPF and finited normally. Demanding
+  `CAP_SYS_ADMIN` (21) as well only halved the share of usable pages. The
+  slot cannot be changed inside a plant (`exec_thread` armed that timer;
+  reclaiming another object corrupts the write), so each cap plant scans its
+  pool and hands the next attempt a page with bit 16. Two consecutive misses
+  move the slot by 16 pages instead: a single slot can be systematically
+  unreclaimable (one run sat on the same index for 13 attempts).
+- **BPF gatekill load.** The vendor re-forces SELinux enforcing on a ~250 ms
+  poll; when the load lost that race the child had no gates and the parent
+  waited 130 s. An `EPERM`/`EACCES` load now asks the parent to re-fire the
+  `selinux_state` write and re-GO, up to 8 rounds.
+- **Ordering before `finit_module`.** Two writes have to be fresh at the same
+  moment: the `load_module` `pre_handler`s (the vendor re-arms them on its
+  poll) and `cred->cap_effective` (the vendor restores it within a few hundred
+  milliseconds, so a mask planted 0.5 s before GO was already gone and the BPF
+  load took `EPERM`). The child therefore checks its effective caps with
+  `capget` at GO and asks for a re-plant (`pg[24]=2`), and the last handshake
+  (`pg[24]=4`) has the parent wipe the live non-zero gate words and then plant
+  the capability mask in one burst; the child finits on the ack. The
+  notifier head is zeroed before that window, not inside it. The first
+  `pre_handler` is the module's own kprobe: the vendor re-arms it, every
+  successful run finished with it still non-zero, and retrying it only cost a
+  ~5 s round, so the later rounds skip it and stop when nothing else is left.
+
+## Timing
+
+Root is delivered by `finit_module`, so the run is dominated by the plant
+count: `~0.5 s` for a plant that lands, the whole 4 s window for one that
+misses, and roughly one plant in four misses. Measured from a settled cold
+boot, plant start to `MODULE_LOADED`:
+
+- 16 s (27 plants, 6 misses, 3 cap attempts) and 37 s (30 plants, 8 misses, 5)
+  on the current build
+- 45–62 s before the cap-bit and slot changes
+- the pre-fix committed baseline took 58 s
+- app preflight (LKM extract + 228 patches) is ~0.2 s of that
+
+The 4 s window is for the freed page to show up in the trace at all; once it
+does, the spray takes it within tens of ms (p99 47 ms over 17 plants), so a
+plant whose page has not landed 300 ms after the free aborts instead of
+waiting out the rest. A run that never lands parks, and the runner now stops
+waiting as soon as the plant says it parked: before that a failed run sat in
+a 330 s credential wait, which is what made a failure look like ten minutes.
+
+Two things were tried and rejected: skipping the `vr.ko` `funcs[]` wipe (the
+ladder reaches the cap plant immediately, but 13 of 14 plants then miss - the
+armed probes are what make the victim teardown race work), and writing
+FULLCAP into `cap_effective` instead of the address trick (the vendor kills
+the process tree within seconds).
 
 ## Process lifetime
 
@@ -77,26 +135,31 @@ in `pause`/`usleep` instead of yielding.
 
 1. `vr.ko` vendor-hook dispatch wipe: `VR_HOOK_FUNCS[4..13]`. Hooks 0..3 are the
    cred `rvh` hooks and stay armed (nulling them panicked the Pro).
-2. `cred->cap_effective := <canonical kernel pointer>`; the planted node address
-   is a near-all-ones mask that passes the write gate and carries
-   `CAP_SYS_MODULE`/`CAP_BPF` about half the time, so it is re-rolled until both
-   bits are set.
+2. `cred->cap_effective := <canonical kernel pointer>`. The written value is
+   the planted node address, so the mask's low bits are the victim page's: the
+   plant picks a pool object whose address carries `CAP_SYS_MODULE` (bit 16)
+   and `CAP_SYS_ADMIN` (bit 21) instead of re-rolling the victim slot. The
+   child re-checked this mask with `capget` at GO, because the vendor restores
+   the field within a few hundred milliseconds.
 3. `selinux_state.enforcing = 0`. The write is vendor-watched; the window is
    ~130 ms, and the parent re-fires it on demand.
 4. The child loads the BPF gatekill program, reads `kprobe_table` and the
    `hooks_defend` module list, and the parent zeroes six `pre_handler` fields.
 5. `module_notify_list + 0x40` (chain head) is zeroed, so the COMING notifier
    returns `NOTIFY_DONE`.
-6. The grandchild `finit_module`s the staged LKM with `allow_shell=1`.
+6. As the last act before the finit the parent re-wipes the gate `pre_handler`s
+   the vendor re-armed and re-plants the capability mask in the same burst
+   (both expire in a few hundred milliseconds), then the grandchild
+   `finit_module`s the staged LKM with `allow_shell=1`.
 7. The grandchild, still holding the forged cred, `chmod`s `/data/adb` to
    `0711` (`CAP_FOWNER`) as soon as the module is live; the parent then
    restores the cred, runs `ksud debug su` + `setenforce 1`, and parks.
 8. The runner runs `ksud install`, then moves the grant store to
    `/data/local/tmp/.ksu` and proves one real save. See "Integration points"
    for why the late-loaded LKM cannot use `/data/adb/ksu/.allowlist`.
-9. Last, it replays the userspace boot stages (`post-fs-data`, `services`,
-   `boot-completed`) once per boot, because a direct finit never runs them
-   (see below).
+9. With "Soft reboot after root" enabled it replays the userspace boot stages
+   (`post-fs-data`, `services`, `boot-completed`) once per boot, because a
+   direct finit never runs them (see below).
 
 `/proc/sys/kernel/kptr_restrict` and `dmesg_restrict` writes are **vendor-trapped**
 on this build and are skipped; all LKM symbol addresses are baked in userspace.
@@ -181,9 +244,9 @@ CARGO_TARGET_DIR=target/v2562 cargo build --release --target aarch64-linux-andro
     --no-default-features --features v2562
 ```
 
-The result is 1,005,840 bytes, sha256
-`e3603e3539a190938169631c46bb7826649c7e50b527a07c460364f628a2127c`, identical
-across two clean builds on that toolchain (the committed file).
+The result is 1,011,864 bytes, sha256
+`418e23faa225e8651a78ac2c1b2d9b9f3c225365131e7db0b72db0fdcb0efdaa` (the
+committed file).
 `.github/workflows/runner-build.yml` builds `k61258` and `v2562` with the same
 Rust and NDK versions, verifies the LKM checksum and reproduces this hash byte
 for byte. `build-all.sh` rebuilds every runner; the other `lib*.so` in the tree
@@ -205,17 +268,19 @@ are the untouched binaries from `main`.
   and then calls `pm unstop`: a stopped package resolves to no activity, which
   used to strand the manager on the `monkey` fallback.
 - The boot stages are replayed once per boot (marker
-  `/data/local/tmp/.ksu-stages-<boot_id>`, log `ksu-stages.log`). Without them a
-  fresh LKM has an empty in-kernel allowlist, so the manager's Superuser list
-  looks wiped and modules stay unmounted.
+  `/data/local/tmp/.ksu-stages-<boot_id>`, log `ksu-stages.log`) only when the
+  Extras "Soft reboot after root" toggle is on (`PYB110_SOFT_REBOOT=1`). With
+  the toggle off the runner logs `KSU_STAGES=skipped` and leaves the stages for
+  the next normal boot; root and the persisted grants still work, modules stay
+  unmounted until then.
 - The replay is the **last** step for a reason: the installed hide-my-applist
   module (`hma_oss_zygisk`) restarts zygote from its monitor
   (`zygote restart requested...` in `ksu-stages.log`), which kills every app
   process, including the Shark app that started this run. Everything before
   that point is durable, everything after it (SUID check, manager launch,
   `DONE`) may never run. `SYSTEM_RESTART` in `/data/system/dropbox` at the
-  moment of the root is this, not a plant failure, and it is not Shark's
-  "soft reboot after root" toggle.
+  moment of the root is this, and it only happens when the toggle asked for
+  the soft reboot.
 - `MANAGER_START=retry ...` in the log is expected: right after the stage
   replay the hide-applist module is re-injecting into system_server and every
   third-party package query fails for a minute or so (`Error: Activity class
@@ -268,12 +333,13 @@ are the untouched binaries from `main`.
 - If the manager LKM cannot be extracted and the bundled image is missing
   (custom build), the plant prints `FAIL=stage-lkm` and exits before triggering
   anything.
-- An empty Superuser list after a run means the boot stages did not replay (or
-  this was the first boot with the relocated store, see above): the list the
-  manager shows is the kernel's in-memory allowlist, seeded by the load inside
-  `finit_module` and by the module `post-fs-data`. The file itself is intact;
-  rerunning Shark replays the stages (`KSU_STAGES=already-run` when this boot
-  already did), and they seed the list from `/data/local/tmp/.ksu`.
+- An empty Superuser list after a run means the boot stages did not replay
+  (the toggle is off, or this was the first boot with the relocated store, see
+  above): the list the manager shows is the kernel's in-memory allowlist,
+  seeded by the load inside `finit_module` and by the module `post-fs-data`.
+  The file itself is intact; rerunning Shark with the toggle on replays the
+  stages (`KSU_STAGES=already-run` when this boot already did), and they seed
+  the list from `/data/local/tmp/.ksu`.
 - `ALLOWLIST_PERSIST=fail` means the kernel could not write its grant store at
   all. Root still works, but manager grants will not survive a reboot; check
   the `ALLOWLIST_STAT` lines and `save_allow_list create file failed: -13` in

@@ -2899,6 +2899,7 @@ class MainActivity : ComponentActivity() {
             "PYB110_LATE_LOAD=1" +
             "PYB110_UNLOAD_GUARD=${if (unloadGuard) "1" else "0"}" +
             "PYB110_GATE=${if (isGateKernel()) "1" else "0"}" +
+            "PYB110_SOFT_REBOOT=${if (softRebootAfter) "1" else "0"}" +
             "PYB110_DISABLE_ANTIROOT=${if (antiRootGuard) "1" else "0"}" +
             "PYB110_SUSFS=${if (susfsActive) "1" else "0"}" +
             "PYB110_VFS=${if (vfsSupport) "1" else "0"}" +
