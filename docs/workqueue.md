@@ -32,6 +32,8 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 
 ## Blocked / waiting on external input
 
+- **#96 Redmi Note 15 Pro 4G (charoite)** — body empty; exact uname/fingerprint/boot.img/full Logs requested; `page event ids not found` may be a page-owner issue.
+
 - **#83 A56 DEFEX finding** — the A56 kernel contains Samsung DEFEX credential enforcement (`cred wasn't stored`, `stored [euid/fsuid] current [...]`, `credential violation`). This explains why both `cred=0x820` (9023) and `real_cred=0x818` (9024) writes leave the child at `uid=2000`: DEFEX restores/rejects the credential change. BTF offsets are correct; offset swapping is not the fix. A new primitive or a DEFEX bypass is required.
 
 - **#83 A56 BTF finding** — BTF: `real_cred=0x818`, `cred=0x820`; `getuid` reads `[task+0x820]`. 9023 wrote 0x820, 9024 wrote 0x818; both child `uid=2000`. The `setuid(0)=0` line is a zeroed report, not a success. Next diagnostic: confirm the leaked task's pid/comm and read back `task+0x820`; do not swap offsets blindly.
@@ -55,12 +57,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 - **#80 POCO M7 4G** — model name only; waiting for device/kernel/OTA details.
 - **#50 OPPO A5 Pro 5G** — exact `CPH2695_17.0.0.100(EX01)` image unavailable;
   older `16.0.5.1301` must not be used.
-- **#53 Realme P1 5G** — exact boot.img / OTA needed.
-- **#46 Redmi 15C 5G** — provided boot is Android 8-era; current stock boot/OTA needed.
 - **#26 iQOO 15 / X300 Ultra** — same `6.12.58-gdf8d34` kernel, separate devices; exact boot.img/OTA + Logs needed. Public w61258 constants noted but not verified on-device.
-- **#43 Reno 14 5G** — waiting for the requested device/firmware details.
-- **#44 Redmi Turbo 4** — `uname -a` field was empty/unreliable; waiting for a clean value.
-- **#40 Redmi 14C** — model/codename/fingerprint disagree; waiting for clarification.
 
 - **#69 Xiaomi Pad Mini** — exact OS4.0.3.0.XAOMIXM boot received (SHA `B3AF1514...`, kernel `g0908354dac1b`); maps to gated `CVE66118_HYPEROS4`. Test 47230764758 (2.5.22-exp / 9025) posted; 3/3 needed.
 - **#34 Xiaomi 17** — 3 successes / 14 boots (#2,#11,#14), never consecutive; 3/3 consecutive still needed.
