@@ -2930,10 +2930,10 @@ class MainActivity : ComponentActivity() {
             isDaemon = true
             start()
         }
-        waiter.join(180_000)
+        waiter.join(120_000)
         val timedOut = waiter.isAlive
         if (timedOut) {
-            addLog("exploit did not exit within 180s; abandoning the wait")
+            addLog("exploit did not exit within 120s; temp root failed")
             runCatching { out.close() }
             runCatching { err.close() }
         }

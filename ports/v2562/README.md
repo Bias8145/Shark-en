@@ -49,10 +49,16 @@ Origin device and image:
 - Manager: KernelSU-Next v3.4.2 (`com.rifsxd.ksunext`)
 - PoC: `timer17` v108 upstream, locally v109 (wait-loop idle fix)
 
-The vendor scanner can still cold-reboot the phone seconds after root is
-delivered, and a plant can panic inside the timer reclaim; both need a cold
-reboot. The plant also misses its reclaim race on some boots and the ladder
-parks (`cap_effective plant failed`), which is the old per-boot flakiness.
+The two steps the vendor reacts to are now off by default, and with them off
+the phone no longer resets: `vr.ko` `funcs[]` wipes (`nowipe`) and the
+post-root cred-restore plant (`norestore`), see Timing. Measured 2026-12-05
+over 10 settled cold boots: 7 reached `MODULE_LOADED` with `su -c id` = uid 0
+and the phone still up minutes later; the 3 failures never reset the phone
+and were all the same signature - the child's BPF loads returned EPERM
+(`BPF prog_fd=-1 errno=1`) after 3-4 successful `GO-time cap plant` rounds, so
+the gatekill was never armed and the run parked. That is the open reliability
+item. A plant can still panic inside the timer reclaim and needs a cold
+reboot.
 The ladder no longer loses runs to the three reproducible races it used to:
 
 - **Capability mask.** `cap_effective` is set to the victim node's address, so
@@ -86,28 +92,49 @@ The ladder no longer loses runs to the three reproducible races it used to:
 ## Timing
 
 Root is delivered by `finit_module`, so the run is dominated by the plant
-count: `~0.5 s` for a plant that lands, the whole 4 s window for one that
-misses, and roughly one plant in four misses. Measured from a settled cold
-boot, plant start to `MODULE_LOADED`:
+count. A plant that lands takes ~0.4-0.7 s (setup) plus the free window; one
+that misses costs the window. Measured plant start to `MODULE_LOADED` over
+four cold boots (2026-12-05, `nowipe norestore`, 1.2 s window):
 
-- 16 s (27 plants, 6 misses, 3 cap attempts) and 37 s (30 plants, 8 misses, 5)
-  on the current build
-- 45–62 s before the cap-bit and slot changes
-- the pre-fix committed baseline took 58 s
-- app preflight (LKM extract + 228 patches) is ~0.2 s of that
+- 11.3 s, 11.8 s, 14.1 s, 24.2 s (7/7, 6/6, 7/7, 6/6 plants hit, 3-8 missing)
+- 45-62 s before the cap-bit and slot changes, 58 s on the pre-fix baseline
 
-The 4 s window is for the freed page to show up in the trace at all; once it
-does, the spray takes it within tens of ms (p99 47 ms over 17 plants), so a
-plant whose page has not landed 300 ms after the free aborts instead of
-waiting out the rest. A run that never lands parks, and the runner now stops
-waiting as soon as the plant says it parked: before that a failed run sat in
-a 330 s credential wait, which is what made a failure look like ten minutes.
+The two release timings of the victim slab page are what the window has to
+cover. Either the page is released by the kill and the spray takes it 2-160 ms
+after the free record, or the page stays pinned by the held zombie and only
+reappears ~9.1-10.0 s later, when the vendor's own collector reaps it. The
+spray is spent long before the late release, so waiting it out cannot convert
+those pages into hits - it only costs time (an 11 s window saw the free at
+9.1 s and still missed). Fast-fail is therefore the policy: 1.2 s window, then
+let the slot policy move on. The first few plants of a boot miss and the rest
+land, which is why a boot pays ~5 windows once and then runs at ~0.5 s/plant.
 
-Two things were tried and rejected: skipping the `vr.ko` `funcs[]` wipe (the
-ladder reaches the cap plant immediately, but 13 of 14 plants then miss - the
-armed probes are what make the victim teardown race work), and writing
-FULLCAP into `cap_effective` instead of the address trick (the vendor kills
-the process tree within seconds).
+Reaping the zombie is what releases the pinned page, but doing it early is
+fatal: `reapnow` (reap at burst start) and `reapmiss` (reap after a miss, then
+keep watching) both showed the page becoming free immediately, and `reapnow`
+took the phone down on the first plant. A reap at burst start frees a node the
+timer wheel still references. The kernel's own late reap is the only safe one.
+
+The free record is now watched for the whole teardown instead of after it: the
+page is freed during the kill, i.e. before `wait_zombie` returns, so a scan
+that starts at the zombie only works when the record happens to survive the
+system's kmem trace flood. A reader thread over all eight per-cpu raw pipes
+runs from before the timer is armed, so the record cannot be lost to the gap
+between the free and the burst.
+
+`vr.ko` `funcs[]` wipes are lethal on this image: with them the tree dies at
+plant 3-4 (`vr wipe hook 7/14`) and the phone resets. Without them the same
+ladder roots. That reverses the earlier finding, which was measured before the
+free watcher and the bit-16-only mask.
+
+The cred-restore plant is lethal after root: with it, every run that reached
+`MODULE_LOADED` reset the phone ~29 s later, inside the restore plant. The
+forged cred is left in the parked child instead; the vendor's scan may kill
+that process, the module and root survive it. Leaving the phone with
+`enforce=1` still happens after the skip.
+
+Writing FULLCAP into `cap_effective` instead of the address trick was tried and
+rejected: the vendor kills the process tree within seconds.
 
 ## Process lifetime
 
@@ -134,7 +161,8 @@ in `pause`/`usleep` instead of yielding.
 ## Ladder
 
 1. `vr.ko` vendor-hook dispatch wipe: `VR_HOOK_FUNCS[4..13]`. Hooks 0..3 are the
-   cred `rvh` hooks and stay armed (nulling them panicked the Pro).
+   cred `rvh` hooks and stay armed (nulling them panicked the Pro). Disabled on
+   this image by default (`nowipe`): see Timing.
 2. `cred->cap_effective := <canonical kernel pointer>`. The written value is
    the planted node address, so the mask's low bits are the victim page's: the
    plant picks a pool object whose address carries `CAP_SYS_MODULE` (bit 16)
@@ -244,8 +272,8 @@ CARGO_TARGET_DIR=target/v2562 cargo build --release --target aarch64-linux-andro
     --no-default-features --features v2562
 ```
 
-The result is 1,011,864 bytes, sha256
-`418e23faa225e8651a78ac2c1b2d9b9f3c225365131e7db0b72db0fdcb0efdaa` (the
+The result is 1,012,984 bytes, sha256
+`d5fd8d2fe37c13c9688a3e249852a91722fadcc48f0161293bf7a2ab72858359` (the
 committed file).
 `.github/workflows/runner-build.yml` builds `k61258` and `v2562` with the same
 Rust and NDK versions, verifies the LKM checksum and reproduces this hash byte
@@ -330,6 +358,14 @@ are the untouched binaries from `main`.
   retrying.
 - The `selinux_state` write is watched. If the run parks at the cap plant, the
   child died before the window; reboot and retry on a clean boot.
+- `rd prog_fd=-1` with "program of this type cannot use helper
+  bpf_probe_read_kernel#113" means the capability mask was not in place at
+  load time: `SOCKET_FILTER` gets that helper only for a `bpf_capable()` caller.
+  The plant missed its reclaim too often on that boot, the gate never opened,
+  and the run parks. The phone stays up, so reboot and retry.
+- With `norestore` a forged cred is deliberately left in the parked child. The
+  vendor scanner may kill that process later; the module, the allowlist and
+  root are unaffected.
 - If the manager LKM cannot be extracted and the bundled image is missing
   (custom build), the plant prints `FAIL=stage-lkm` and exits before triggering
   anything.
