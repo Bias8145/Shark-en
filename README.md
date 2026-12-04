@@ -196,6 +196,17 @@ firmware, and profile work:
 | Xiaomi Pad 8 (yupei) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 1/3 | [run 46192360824](https://github.com/kpgc10kai/Shark-en/actions/runs/46192360824) — `2.5.7-exp1`<br>`cbdb49ccc1c3c6fa80ee9d552e22db521a90594ff0aed9f4fdbbf9b1a0355955` |
 | OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 1/3, post-run crash | [run 46866432337](https://github.com/kpgc10kai/Shark-en/actions/runs/46866432337) — `2.5.16-exp` / 9016<br>`E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` |
 
+### Reported successes (not verified by the maintainer)
+
+These are user reports of successful root. They were not verified on a
+maintainer-owned device, and the warning above applies unchanged.
+
+| Device | Kernel | Report | Version |
+| --- | --- | --- | --- |
+| HONOR Magic7 Pro (PTP-N49) | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` | 1 successful boot reported; no full Logs | [stable 2.5.22](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.22) |
+| Xiaomi 17 (pudding) | `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` | 3 successes / 14 boots; never 3 consecutive | [stable 2.5.22](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.22) |
+| Redmi Note 15 5G (kunzite) | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` | 3/3 reported with logs; not promoted under the new-request policy | [stable 2.5.23](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.23) |
+
 ## Supported managers
 
 Seven options are supported: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra, SukiSU Nova, YukiSU, and FinaSU.
