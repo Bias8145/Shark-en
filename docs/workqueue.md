@@ -28,7 +28,7 @@ Previously stable: 2.5.22 (POCO F7).
 ## Blocked / waiting on external input
 
 
-- **#66 OnePlus 12** — `/data/local/tmp` is 0771; generic `libk61157` rebuilt with inline `sh -c` in 9032 (47407495240); 3/3 needed.
+- **#66 OnePlus 12** — inline fallback works on 9032; batch 2/3 (one mid-run restart); three fresh clean boots needed.
 
 
 - **#96 Redmi Note 15 Pro 4G (charoite)** — body empty; exact uname/fingerprint/boot.img/full Logs requested; `page event ids not found` may be a page-owner issue.
@@ -79,6 +79,7 @@ Previously stable: 2.5.22 (POCO F7).
 - Close a request when there is no response for 48 hours; reopen only with the requested data.
 - Maintenance mode: the project is winding down. Further kernel work is limited to devices the maintainer personally owns; do not add new-device support work.
 - New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra. Requests sent via Telegram are ignored and deleted.
+
 
 
 
