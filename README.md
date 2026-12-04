@@ -63,15 +63,15 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.23)
+## Current stable (2.5.24)
 
-`Shark-en_2.5.23` is the current stable release. Verified devices and exact
+`Shark-en_2.5.24` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); only
 3/3-verified profiles are stable.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.23>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.24>
 
 Test builds are Actions artifacts, not GitHub releases:
 
@@ -129,6 +129,7 @@ offsets for another kernel profile.
 | POCO | POCO M8 Pro 5G (flourite, OS3.0.308) | HyperOS 3 / Android 16 | `6.1.157-android14-11-g78a0a76cd7b7-ab15497637` — **verified 3/3, stable** ([notes](ports/flourite-308-61157/README.md)) |
 | POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable** |
 | POCO | POCO X8 Pro Max | HyperOS 4 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same as OP13 kernel string, **separate device; experimental** ([notes](ports/pocox8max-66118/README.md)) |
+| Redmi | Redmi Note 14 4G (tanzanite) | HyperOS 3 / Android 16 | `6.12.30-android16-5-g6e872b4863d6-ab13847919-4k` — **verified 3/3, stable** (OS3.0.303.0.WOGMIXM) ([notes](ports/tanzanite-61230/README.md)) |
 | Xiaomi | Redmi Note 14 Pro 5G / POCO X7 (malachite) | HyperOS 4 / Android 16 | `6.1.157-android14-11-g22bc711aead3-ab15897457` — **verified 3/3, stable**; wait ~2 minutes after boot before One-click ([notes](ports/note14pro-61157/README.md)) |
 | POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)) |
 | POCO | POCO F7 (onyx) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string as X7 Pro, **separate device; verified 3/3, stable** |
@@ -538,6 +539,7 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
 
 

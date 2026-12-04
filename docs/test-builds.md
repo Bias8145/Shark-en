@@ -7,7 +7,7 @@ row for a sibling device even when the kernel string matches.
 
 | Issue | Device | Kernel | Run | APK SHA-256 | Version | State |
 |---|---|---|---|---|---|---|
-| #95 | Redmi Note 14 4G (tanzanite) | `6.12.30-android16-5-g6e872b4863d6-ab13847919-4k` | 47370055157 | `71C6A41FDE377BA11FFAA9755F7A9568E7FFC4D23C903C91C2DFD221841C2CD3` | 2.5.23-exp / 9030 | 3/3 needed |
+| #95 | Redmi Note 14 4G (tanzanite) | `6.12.30-android16-5-g6e872b4863d6-ab13847919-4k` | 47370055157 | `71C6A41FDE377BA11FFAA9755F7A9568E7FFC4D23C903C91C2DFD221841C2CD3` | 2.5.23-exp / 9030 | 3/3; released as stable 2.5.24 |
 | #97 | Redmi K80 (zorn) | `6.1.157-android14-11-g2de7246565ac-mi` | 47335053972 | `4613F72BACAD418BCE6B9A2325526CFB72C52A064BE95D0AABC6E195F50E1C46` | 2.5.22-exp / 9028 | 3/3; released as stable 2.5.23 |
 | #82 | iQOO Neo 10 (I2405) | `6.6.127-android15-8-g94150e51ff28-ab16242081-4k` | 47241997313 | `21A03091F94ED1BEF8BBBDF488A566B979A24F6BC2DAC359B2A115C16A8F910B` | 2.5.22-exp / 9026 | 0/1; `child report missing (n=0)`; code-side fix needed |
 | #69 | Xiaomi Pad Mini (turner) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 47230764758 | `7236E5389A87D5C1BF9703DF1007C06CA45079AB5CF4F5E0D0CA636C67A4F0AE` | 2.5.22-exp / 9025 | experimental; 3/3 needed |
@@ -33,6 +33,7 @@ row for a sibling device even when the kernel string matches.
   it to #66's OP12 profile.
 - #74 BTF also uses `k_itimer.it=0x78`.
 - #35 is stopped until the tester restores a clean SELinux policy and cold boots. Its APK was verified to contain `oppo-reno16f-6.1.157`, `PYB110_MANAGER_PKG`, and the manager-launch fallback.
+
 
 
 

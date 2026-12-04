@@ -8,6 +8,31 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.24
+
+**Stable: Redmi Note 14 4G (tanzanite), HyperOS 3 OS3.0.303.0.WOGMIXM.**
+
+- Kernel `6.12.30-android16-5-g6e872b4863d6-ab13847919-4k`: 3/3 separate
+  clean boots (5, 6, 7) with `RESULT=SUCCESS`, `exploit exit=0`,
+  `uid=0(root)`, `context=u:r:ksu:s0`, KernelSU late-load, and SELinux
+  Enforcing. No reboot, hang, or post-run crash.
+- The profile was derived from the exact boot image extracted from the
+  official recovery ROM:
+  - ROM MD5 `8fd3c45ff687d38ff884deef46aa762c`
+  - boot.img SHA-256
+    `A5DB10906AA5790720C099EB4E5DD7399DCE8D6D0092CE3E56038BECDBF926D9`
+- Uses the dedicated 6.12.30 profile with `task.cred=0x900`,
+  `cred.uid=0x8`, and `k_itimer.it=0x78`.
+- No flashing required.
+
+```text
+versionCode 1072
+APK SHA-256
+PENDING
+Signer certificate SHA-256
+46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
+```
+
 ## What's new in 2.5.23
 
 **Stable: Redmi K80 (zorn), HyperOS 4 OS4.0.3.0.XOKCNXM.**
