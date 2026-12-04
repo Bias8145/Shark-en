@@ -13,31 +13,25 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 
 ## Active test builds
 
-- **#35 OPPO Reno16F** — manager package fix and `oppo_reno16f` profile selector
   verified in the APK. Root/module reached `RESULT=SUCCESS`, but the device hit
   a post-run SELinux-context crash; testing stopped pending clean policy.
 - **#74 OnePlus Pad Go 2** — `padgo2-6.1.157`, BTF `k_itimer.it=0x78`. Build
   2.5.17-exp / 9026 (`47E4F5AA...`) with `-o-` match; run 1 validated, two more
   clean boots with full logs requested.
-- **#75 OnePlus 13R** — dedicated `cph2691-6.1.157`; BTF `k_itimer.it=0x78`,
   distinct from OP12. Test `46867978735` posted.
-- **#66 OnePlus 12** — `op12-g00d-6.1.157`; BTF `k_itimer.it=0x78`. Test
   `46868820903`; 1/3 success (KernelSU Working), two more clean boots + logs requested.
 - **#85 POCO M8 Pro 5G (OS3.0.308)** — released as **2.5.21** after 3/3
   clean boots; no longer a test build. See `ports/flourite-308-61157/README.md`.
-- **#77 POCO C75** — `lake` profile, test `46791274131` posted.
 - **#76 / #41 Redmi Note 14 Pro 5G** — note14pro profile, test `46772464213`
   posted; exact boot SHA still needed from #41's tester.
 
 ## Blocked / waiting on external input
 
-- **#97 Redmi K80 (zorn)** — 6.1.157-android14-11-g2de7246565ac-mi unmapped; 7.8 GB OTA not fetched; exact boot.img + full Logs requested.
+- **#97 Redmi K80 (zorn)** — OTA fetched, boot verified; test 47335053972 (2.5.22-exp / 9028); 3/3 needed.
 
 - **#96 Redmi Note 15 Pro 4G (charoite)** — body empty; exact uname/fingerprint/boot.img/full Logs requested; `page event ids not found` may be a page-owner issue.
 
-- **#83 A56 DEFEX finding** — the A56 kernel contains Samsung DEFEX credential enforcement (`cred wasn't stored`, `stored [euid/fsuid] current [...]`, `credential violation`). This explains why both `cred=0x820` (9023) and `real_cred=0x818` (9024) writes leave the child at `uid=2000`: DEFEX restores/rejects the credential change. BTF offsets are correct; offset swapping is not the fix. A new primitive or a DEFEX bypass is required.
 
-- **#83 A56 BTF finding** — BTF: `real_cred=0x818`, `cred=0x820`; `getuid` reads `[task+0x820]`. 9023 wrote 0x820, 9024 wrote 0x818; both child `uid=2000`. The `setuid(0)=0` line is a zeroed report, not a success. Next diagnostic: confirm the leaked task's pid/comm and read back `task+0x820`; do not swap offsets blindly.
 
 - **#95 Redmi Note 14 4G (tanzanite)** — 6.12.30-android16-5-g6e872b4863d6-ab13847919-4k unmapped; exact boot.img + full Logs requested.
 
@@ -52,9 +46,6 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 
 
 - **#81 Xiaomi 15 (dada)** — 3/3 on stable 2.5.17, released as 2.5.18; closed. POCO C75 remains separate.
-- **#83 Samsung A56** — 6.6.127 profile test 47117664171 (2.5.21-exp / 9023, `A692D246...`): 0/3, all `FAIL_EXIT=cred`. Profile needs code-side correction; no further boots.
-- **#80 POCO M7 4G** — model name only; waiting for device/kernel/OTA details.
-- **#50 OPPO A5 Pro 5G** — exact `CPH2695_17.0.0.100(EX01)` image unavailable;
   older `16.0.5.1301` must not be used.
 - **#26 iQOO 15 / X300 Ultra** — same `6.12.58-gdf8d34` kernel, separate devices; exact boot.img/OTA + Logs needed. Public w61258 constants noted but not verified on-device.
 
