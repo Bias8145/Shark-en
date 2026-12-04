@@ -69,6 +69,7 @@ Previously stable: 2.5.22 (POCO F7).
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
 - Exact `uname -r` only; no offset reuse across builds or sibling devices.
+- Do not rely on a requester-provided link alone: resolve the exact OTA/boot image from an independent official or mirror source and verify its hash and kernel string before use.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot,
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
@@ -76,6 +77,7 @@ Previously stable: 2.5.22 (POCO F7).
 - If the current engine has no realistic path to stable support, close the request as not planned (cannot support) with the reason; reopen only for a new primitive or changed firmware.
 - Close a request when there is no response for 48 hours; reopen only with the requested data.
 - New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra. Requests sent via Telegram are ignored and deleted.
+
 
 
 
