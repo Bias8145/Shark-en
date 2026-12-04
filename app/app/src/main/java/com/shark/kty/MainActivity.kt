@@ -507,6 +507,7 @@ class MainActivity : ComponentActivity() {
         if (!BuildConfig.ALLOW_EXPERIMENTAL_PROFILES &&
             (exploit == ExploitKind.CVE66118_X8PROMAX ||
                 exploit == ExploitKind.CVE66118_PADMINI ||
+                exploit == ExploitKind.CVE61157_K80 ||
                 exploit == ExploitKind.CVE66118_HYPEROS4)
         ) {
             exploit = ExploitKind.UNSUPPORTED
@@ -2791,6 +2792,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE66118_HYPEROS4 -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_ANNIBALE -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE61157 -> arrayOf("$nativeDir/libk61157.so", "ksu")
+                    ExploitKind.CVE61157_K80 -> arrayOf("$nativeDir/libk61157k80.so", "ksu")
                     ExploitKind.CVE61157_ACE5 -> arrayOf("$nativeDir/libkace5.so", "ksu")
                     ExploitKind.CVE61157_FLOURITE -> arrayOf("$nativeDir/libflourite.so", "ksu")
                     ExploitKind.CVE61157_FLOURITE_308 -> arrayOf("$nativeDir/libflourite308.so", "ksu")
@@ -2911,7 +2913,7 @@ class MainActivity : ComponentActivity() {
             "PYB110_FILES_DIR=${filesDir.absolutePath}" +
             "PYB110_SUSFS_KO=$susfsKo" +
             "PYB110_VFS_KO=${applicationInfo.nativeLibraryDir}/libhybridmount.so" +
-            if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_FLOURITE_308 || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO || exploit == ExploitKind.CVE61157_OP12G00D) "PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh" else ""
+            if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61157_K80 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_FLOURITE_308 || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO || exploit == ExploitKind.CVE61157_OP12G00D) "PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh" else ""
         val p = PrivService.newProcess(cmd, env, dir)
         val out = p.getInputStream()
         val err = p.getErrorStream()
@@ -2978,6 +2980,7 @@ class MainActivity : ComponentActivity() {
         CVE66118_HYPEROS4("CVE-2026-98260-6.6.118-HyperOS4"),
         CVE66118_ANNIBALE("CVE-2026-98260-6.6.118-Annibale"),
         CVE61157("CVE-2026-98260-6.1.157"),
+        CVE61157_K80("CVE-2026-98260-6.1.157-K80"),
         CVE61157_ACE5("CVE-2026-98260-6.1.157-Ace5/13R"),
         CVE61157_FLOURITE("CVE-2026-98260-6.1.157-flourite"),
         CVE61157_FLOURITE_308("CVE-2026-98260-6.1.157-flourite308"),
@@ -3095,6 +3098,7 @@ class MainActivity : ComponentActivity() {
             "6.1.157-android14-11-g22bc711aead3-ab15897457" to ExploitKind.CVE61157_NOTE14PRO,
             "6.1.157-android14-11-gb3d4cdadf339-ab16160610" to ExploitKind.CVE61157_LAPIS,
             "6.1.157-android14-11-o-g0d62917f9b14" to ExploitKind.CVE61157_PADGO2,
+            "6.1.157-android14-11-g2de7246565ac-mi" to ExploitKind.CVE61157_K80,
             "6.1.157-android14-11-g0baf70f2581d-ab15659624" to ExploitKind.CVE61157_XIAOMI14TPRO,
         )
     }
