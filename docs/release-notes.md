@@ -8,6 +8,27 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.23
+
+**Stable: Redmi K80 (zorn), HyperOS 4 OS4.0.3.0.XOKCNXM.**
+
+- Kernel `6.1.157-android14-11-g2de7246565ac-mi`: 3/3 separate clean boots
+  with `RESULT=SUCCESS`, `exploit exit=0`, `uid=0(root)`,
+  `context=u:r:ksu:s0`, KernelSU late-load, and SELinux Enforcing. No reboot,
+  hang, or post-run crash.
+- K80 uses the dedicated `CVE61157_K80` profile. It was derived from the
+  exact boot image extracted from the official full OTA, not reused from
+  another 6.1.157 device.
+- No flashing required.
+
+```text
+versionCode 1071
+APK SHA-256
+PENDING
+Signer certificate SHA-256
+46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
+```
+
 ## What's new in 2.5.22
 
 **Stable: POCO F7 (onyx), HyperOS 4 OS4.0.2.0.XOLMIXM.**
