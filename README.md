@@ -2,16 +2,17 @@
 
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
-<p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/issues/new?template=device-support.yml">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/badges/request-support-card-dark.png">
-      <img src="docs/badges/request-support-card-light.png" alt="Need Shark-en on your device? Open the device support form. Exact kernel, firmware, and logs required. No flashing." width="1100">
-    </picture>
-  </a>
-</p>
-
-<h3 align="center"><a href="docs/request-support.md"><img src="docs/badges/arrow-right-red.svg" alt="→" height="24">&nbsp;&nbsp;What you need before submitting&nbsp;&nbsp;<img src="docs/badges/arrow-left-red.svg" alt="←" height="24"></a></h3>
+> [!IMPORTANT]
+> **新規の端末対応依頼を終了しました。**
+>
+> - 多忙のため、現在登録されている Issue 以上の新規受付を停止します。
+> - Issue として新規依頼をされた場合は、即 Close します。
+> - 今後 Kernel が更新された場合も、以下の端末以外の更新はしません。
+>   - OnePlus 12
+>   - OnePlus 13
+>   - OnePlus 15
+>   - OnePlus 16
+>   - Find X9 Ultra
 
 <p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release.svg" alt="Release"></a>

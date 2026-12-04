@@ -82,7 +82,9 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
-- If the current engine has no realistic path to stable support, close the request as not planned ("cannot support") with the reason; reopen only for a new primitive or changed firmware.
+- If the current engine has no realistic path to stable support, close the request as not planned (cannot support) with the reason; reopen only for a new primitive or changed firmware.
+- New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra.
+
 
 
 
