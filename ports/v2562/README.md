@@ -51,27 +51,32 @@ Origin device and image:
 
 The two steps the vendor reacts to are now off by default, and with them off
 the phone no longer resets: `vr.ko` `funcs[]` wipes (`nowipe`) and the
-post-root cred-restore plant (`norestore`), see Timing. Measured 2026-12-05
-over 10 settled cold boots: 7 reached `MODULE_LOADED` with `su -c id` = uid 0
-and the phone still up minutes later; the 3 failures never reset the phone
-and were all the same signature - the child's BPF loads returned EPERM
-(`BPF prog_fd=-1 errno=1`) after 3-4 successful `GO-time cap plant` rounds, so
-the gatekill was never armed and the run parked. That is the open reliability
-item. A plant can still panic inside the timer reclaim and needs a cold
-reboot.
-The ladder no longer loses runs to the three reproducible races it used to:
+post-root cred-restore plant (`norestore`), see Timing. The capability-mask
+failure class is gone in this build: the mask always lands with `CAP_SYS_MODULE`
+and `CAP_SYS_ADMIN` set on the first plant, so the child never re-plants at GO
+and the BPF load never takes `EPERM`. What is left is the reclaim race below;
+on a busy boot it can miss every plant and the run then fails (or lands past
+the 120 s cap) without resetting the phone. A plant can still panic inside the
+timer reclaim and needs a cold reboot.
+
+The ladder no longer loses runs to these reproducible races:
 
 - **Capability mask.** `cap_effective` is set to the victim node's address, so
-  the caps are whatever that page address carries. Only bit 16
-  (`CAP_SYS_MODULE`, the `finit_module` check) has to be there: `CAP_BPF` is
-  bit 39, which every kernel address already has, and a run that stopped
-  demanding bit 21 loaded BPF and finited normally. Demanding
-  `CAP_SYS_ADMIN` (21) as well only halved the share of usable pages. The
-  slot cannot be changed inside a plant (`exec_thread` armed that timer;
-  reclaiming another object corrupts the write), so each cap plant scans its
-  pool and hands the next attempt a page with bit 16. Two consecutive misses
-  move the slot by 16 pages instead: a single slot can be systematically
-  unreclaimable (one run sat on the same index for 13 attempts).
+  the caps are whatever that page address carries, and both bit 16
+  (`CAP_SYS_MODULE`, the `finit_module` check) and bit 21 (`CAP_SYS_ADMIN`,
+  the BPF load) are needed. Accepting a bit-16-only mask was the whole EPERM
+  failure: the child saw the mask lacked bit 21 at GO, re-planted in a loop,
+  and the last round could time out with a stale value and load BPF with no
+  caps. The bits are pfn bits, so a whole 8 KB slab either has them or does
+  not, and they are anti-correlated on some boots: one boot made 54 attempts
+  on pages that never carried both, because re-rolling the victim slot means
+  re-rolling the whole pool from a fresh fork. A cap plant therefore arms one
+  timer per slab (index `i % 32 == 0`; the allocator fills a slab before the
+  next, so that is one armed node on each of the 128 pages), the parent scans
+  the pool and picks an armed page that has both bits, preferring the node
+  offset `0x1978` and a page near the tuned slot. The write still sees the
+  single-armed-node geometry of every other plant; the choice is made inside
+  one pool, where dozens of usable pages exist.
 - **BPF gatekill load.** The vendor re-forces SELinux enforcing on a ~250 ms
   poll; when the load lost that race the child had no gates and the parent
   waited 130 s. An `EPERM`/`EACCES` load now asks the parent to re-fire the
@@ -88,16 +93,34 @@ The ladder no longer loses runs to the three reproducible races it used to:
   `pre_handler` is the module's own kprobe: the vendor re-arms it, every
   successful run finished with it still non-zero, and retrying it only cost a
   ~5 s round, so the later rounds skip it and stop when nothing else is left.
+  A wipe plant lands about half the time (the reclaim race: on some plants the
+  vendor's injector freezes the SIGKILLed target and its slab stays pinned), so
+  the final handshake gets 6 rounds and the parent retries a missed gate once
+  inside a round. The runner's module budget is 90 s for this port: at 40 s a
+  slow boot was cut off mid-round and reported `LATE_LOAD_FAIL` while the
+  exploit was still wiping.
 
 ## Timing
 
 Root is delivered by `finit_module`, so the run is dominated by the plant
 count. A plant that lands takes ~0.4-0.7 s (setup) plus the free window; one
-that misses costs the window. Measured plant start to `MODULE_LOADED` over
-four cold boots (2026-12-05, `nowipe norestore`, 1.2 s window):
+that misses costs the window. The last boots with this build, plant start to
+`MODULE_LOADED` (2026-12-05, `nowipe norestore`, 1.2 s window):
 
-- 11.3 s, 11.8 s, 14.1 s, 24.2 s (7/7, 6/6, 7/7, 6/6 plants hit, 3-8 missing)
-- 45-62 s before the cap-bit and slot changes, 58 s on the pre-fix baseline
+- 13.7 s, 16.4 s
+- 19.1-25.3 s on the picker boots before the wipe-round and budget changes
+- 11.3-24.2 s on the pre-picker build; 45-62 s before the cap-bit and slot
+  changes
+
+The boot-to-boot variance is the dominant effect, not the plant policy. On a
+quiet boot the first cap plant takes a page with both bits, the gates land on
+the first or second try, and the run is done in 15-25 s. On a busy boot the
+victim page is never returned to the buddy - `free_seen=0` with the kmem trace
+still delivering records, i.e. the slab cache keeps the empty slab on its
+partial lists - so every plant misses however many are tried. One such boot
+planted 36 pages with 0 frees, and 120 s expired. Freeing the page earlier or
+reaping the zombie early is not safe (see below), so the plant now spends the
+window then moves on, and the ladder retries as long as its budget allows.
 
 The two release timings of the victim slab page are what the window has to
 cover. Either the page is released by the kill and the spray takes it 2-160 ms
@@ -164,11 +187,12 @@ in `pause`/`usleep` instead of yielding.
    cred `rvh` hooks and stay armed (nulling them panicked the Pro). Disabled on
    this image by default (`nowipe`): see Timing.
 2. `cred->cap_effective := <canonical kernel pointer>`. The written value is
-   the planted node address, so the mask's low bits are the victim page's: the
-   plant picks a pool object whose address carries `CAP_SYS_MODULE` (bit 16)
-   and `CAP_SYS_ADMIN` (bit 21) instead of re-rolling the victim slot. The
-   child re-checked this mask with `capget` at GO, because the vendor restores
-   the field within a few hundred milliseconds.
+   the planted node address, so the mask's low bits are the victim page's.
+   A cap plant arms one timer per slab, so the parent can pick a page that
+   carries `CAP_SYS_MODULE` (bit 16) and `CAP_SYS_ADMIN` (bit 21) before the
+   write; the mask is usable on the first plant. The child re-checked this
+   mask with `capget` at GO, because the vendor restores the field within a
+   few hundred milliseconds.
 3. `selinux_state.enforcing = 0`. The write is vendor-watched; the window is
    ~130 ms, and the parent re-fires it on demand.
 4. The child loads the BPF gatekill program, reads `kprobe_table` and the
@@ -272,8 +296,8 @@ CARGO_TARGET_DIR=target/v2562 cargo build --release --target aarch64-linux-andro
     --no-default-features --features v2562
 ```
 
-The result is 1,012,984 bytes, sha256
-`d5fd8d2fe37c13c9688a3e249852a91722fadcc48f0161293bf7a2ab72858359` (the
+The result is 1,013,240 bytes, sha256
+`dff9f4059dbc3e17757641880e90fe3fdea1404601e9c332bff8731391c1d1fd` (the
 committed file).
 `.github/workflows/runner-build.yml` builds `k61258` and `v2562` with the same
 Rust and NDK versions, verifies the LKM checksum and reproduces this hash byte
@@ -361,8 +385,12 @@ are the untouched binaries from `main`.
 - `rd prog_fd=-1` with "program of this type cannot use helper
   bpf_probe_read_kernel#113" means the capability mask was not in place at
   load time: `SOCKET_FILTER` gets that helper only for a `bpf_capable()` caller.
-  The plant missed its reclaim too often on that boot, the gate never opened,
-  and the run parks. The phone stays up, so reboot and retry.
+  The cap plant now picks a page with bits 16 and 21, so this should only
+  happen if the vendor restored the cred between the plant and GO and the
+  GO-time re-plant timed out. The phone stays up, so reboot and retry.
+- A run where every plant reports `free_seen=0 burst hit=0` is a busy boot: the
+  victim slab never reaches the buddy, so no plant can land. The phone stays
+  up and the run parks; reboot and retry when the device is idle.
 - With `norestore` a forged cred is deliberately left in the parked child. The
   vendor scanner may kill that process later; the module, the allowlist and
   root are unaffected.
