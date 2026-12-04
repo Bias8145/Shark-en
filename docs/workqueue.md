@@ -51,7 +51,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
   older `16.0.5.1301` must not be used.
 - **#53 Realme P1 5G** — exact boot.img / OTA needed.
 - **#46 Redmi 15C 5G** — provided boot is Android 8-era; current stock boot/OTA needed.
-- **#26 iQOO 15** — waiting for the direct ROM link.
+- **#26 iQOO 15 / X300 Ultra** — same `6.12.58-gdf8d34` kernel, separate devices; exact boot.img/OTA + Logs needed. Public w61258 constants noted but not verified on-device.
 - **#43 Reno 14 5G** — waiting for the requested device/firmware details.
 - **#44 Redmi Turbo 4** — `uname -a` field was empty/unreliable; waiting for a clean value.
 - **#40 Redmi 14C** — model/codename/fingerprint disagree; waiting for clarification.
@@ -80,6 +80,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
