@@ -28,7 +28,6 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 - **#77 POCO C75** — `lake` profile, test `46791274131` posted.
 - **#76 / #41 Redmi Note 14 Pro 5G** — note14pro profile, test `46772464213`
   posted; exact boot SHA still needed from #41's tester.
-- **#73 Redmi Turbo 4** — `rodin` profile, test `46751727813` posted.
 
 ## Blocked / waiting on external input
 
