@@ -46,7 +46,6 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 - **#91 Realme P4x 5G (RMX5108)** — kernel 6.1.157-android14-11-o-g3d06d91724c unmapped; full template/firmware/OTA/logs requested.
 
 
-- **#88 Redmi Note 15 5G (kunzite)** — kernel 6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k maps to CVE66118; plant1 burst missed race. 0/3 (slide, page-not-freed, burst missed). Boot SHA verified; timer/copy sites match. Exploit-side reliability; not stable and no further boots for now.
 
 - **Honor Magic 7 Pro (Telegram lead)** — KernelSU-Next history shows CVE-2026-98260-6.6.118 successes, but exact uname -r, firmware, full logs and 3 separate cold boots are missing. Not stable.
 
@@ -82,6 +81,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+- If the current engine has no realistic path to stable support, close the request as not planned ("cannot support") with the reason; reopen only for a new primitive or changed firmware.
 
 
 
