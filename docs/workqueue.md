@@ -27,7 +27,6 @@ Previously stable: 2.5.22 (POCO F7).
 
 ## Blocked / waiting on external input
 
-- **#98 Redmi Note 15 5G (kunzite)** — follow-up to #88; 2/3 on 2.5.12, but attempts were not confirmed as separate clean boots. No engine difference for this kernel in 2.5.23; needs 3 clean-boot logs before any reconsideration.
 
 - **#66 OnePlus 12** — 1/3; two more clean-boot logs requested; reopened after a UTC/JST elapsed-time error.
 
