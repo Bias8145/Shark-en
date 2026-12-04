@@ -59,7 +59,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 - **#40 Redmi 14C** — model/codename/fingerprint disagree; waiting for clarification.
 
 - **#69 Xiaomi Pad Mini** — exact OS4.0.3.0.XAOMIXM boot received (SHA `B3AF1514...`, kernel `g0908354dac1b`); maps to gated `CVE66118_HYPEROS4`. Test 47230764758 (2.5.22-exp / 9025) posted; 3/3 needed.
-- **#34 Xiaomi 17** — stable 2.5.22 test requested; three clean boots + logs.
+- **#34 Xiaomi 17** — 1 success / 9 failures on 2.5.22 (success uses BakaSU, exit=0); not stable; 3/3 clean boots still needed.
 - **#24 Xiaomi Pad 8** — 1/3; two more clean boots requested.
 - **PR #68 Find X9** — merged (`2019d9c`); own OPG07 boot image, 3/3 logs, lib SHA verified. Released as 2.5.19.
 
@@ -82,6 +82,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
