@@ -32,6 +32,8 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 
 ## Blocked / waiting on external input
 
+- **#97 Redmi K80 (zorn)** — 6.1.157-android14-11-g2de7246565ac-mi unmapped; 7.8 GB OTA not fetched; exact boot.img + full Logs requested.
+
 - **#96 Redmi Note 15 Pro 4G (charoite)** — body empty; exact uname/fingerprint/boot.img/full Logs requested; `page event ids not found` may be a page-owner issue.
 
 - **#83 A56 DEFEX finding** — the A56 kernel contains Samsung DEFEX credential enforcement (`cred wasn't stored`, `stored [euid/fsuid] current [...]`, `credential violation`). This explains why both `cred=0x820` (9023) and `real_cred=0x818` (9024) writes leave the child at `uid=2000`: DEFEX restores/rejects the credential change. BTF offsets are correct; offset swapping is not the fix. A new primitive or a DEFEX bypass is required.
@@ -82,6 +84,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
 - If the current engine has no realistic path to stable support, close the request as not planned ("cannot support") with the reason; reopen only for a new primitive or changed firmware.
+
 
 
 
