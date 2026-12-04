@@ -32,6 +32,8 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 
 ## Blocked / waiting on external input
 
+- **#83 A56 DEFEX finding** — the A56 kernel contains Samsung DEFEX credential enforcement (`cred wasn't stored`, `stored [euid/fsuid] current [...]`, `credential violation`). This explains why both `cred=0x820` (9023) and `real_cred=0x818` (9024) writes leave the child at `uid=2000`: DEFEX restores/rejects the credential change. BTF offsets are correct; offset swapping is not the fix. A new primitive or a DEFEX bypass is required.
+
 - **#83 A56 BTF finding** — BTF: `real_cred=0x818`, `cred=0x820`; `getuid` reads `[task+0x820]`. 9023 wrote 0x820, 9024 wrote 0x818; both child `uid=2000`. The `setuid(0)=0` line is a zeroed report, not a success. Next diagnostic: confirm the leaked task's pid/comm and read back `task+0x820`; do not swap offsets blindly.
 
 - **#95 Redmi Note 14 4G (tanzanite)** — 6.12.30-android16-5-g6e872b4863d6-ab13847919-4k unmapped; exact boot.img + full Logs requested.
@@ -84,6 +86,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
