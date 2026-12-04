@@ -7,9 +7,9 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.5.23** — Redmi K80 (zorn OS4.0.3.0), 3/3. APK SHA-256
-`B16D8FA74E821AF6756920FA0B4DA22D098E92AA8351477CE2BD845E811A5787`, versionCode 1071.
-Previously stable: 2.5.22 (POCO F7).
+**2.5.24** — Redmi Note 14 4G (tanzanite OS3.0.303.0), 3/3. APK SHA-256
+`ACCD0402796F68017E40344579A014708F1F57DD32586ECE105BD0C17D013249`, versionCode 1072.
+Previously stable: 2.5.23 (Redmi K80).
 
 ## Active test builds
 
@@ -78,6 +78,7 @@ Previously stable: 2.5.22 (POCO F7).
 - Close a request when there is no response for 48 hours; reopen only with the requested data.
 - Maintenance mode: the project is winding down. Further kernel work is limited to devices the maintainer personally owns; do not add new-device support work.
 - New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra. Requests sent via Telegram are ignored and deleted.
+
 
 
 
