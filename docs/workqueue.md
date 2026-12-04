@@ -35,7 +35,7 @@ Previously stable: 2.5.22 (POCO F7).
 
 
 
-- **#95 Redmi Note 14 4G (tanzanite)** — 6.12.30 profile added from the verified OS3.0.303.0.WOGMIXM boot; test 47370055157 (2.5.23-exp / 9030); 3/3 needed.
+- **#95 Redmi Note 14 4G (tanzanite)** — 6.12.30 profile works, but the latest batch was 1 success + one same-boot retry + one power-off; 3 separate clean boots still needed.
 
 - **#93 OPPO Reno14 F 5G (CPH2743)** — kernel 6.6.127-android15-8-g1a029ed73e0c-ab15135097-4k unmapped; exact boot.img/OTA + full Logs requested.
 
@@ -79,6 +79,7 @@ Previously stable: 2.5.22 (POCO F7).
 - Close a request when there is no response for 48 hours; reopen only with the requested data.
 - Maintenance mode: the project is winding down. Further kernel work is limited to devices the maintainer personally owns; do not add new-device support work.
 - New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra. Requests sent via Telegram are ignored and deleted.
+
 
 
 
