@@ -7,6 +7,7 @@
 >
 > - Due to limited availability, no new requests beyond the issues already registered will be accepted.
 > - Any new device request opened as an issue will be closed immediately.
+> - Requests sent via Telegram will be ignored and deleted.
 > - Future kernel updates will only cover the following devices:
 >   - OnePlus 12
 >   - OnePlus 13
