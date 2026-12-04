@@ -59,7 +59,6 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 - **#26 iQOO 15 / X300 Ultra** — same `6.12.58-gdf8d34` kernel, separate devices; exact boot.img/OTA + Logs needed. Public w61258 constants noted but not verified on-device.
 
 - **#69 Xiaomi Pad Mini** — exact OS4.0.3.0.XAOMIXM boot received (SHA `B3AF1514...`, kernel `g0908354dac1b`); maps to gated `CVE66118_HYPEROS4`. Test 47230764758 (2.5.22-exp / 9025) posted; 3/3 needed.
-- **#34 Xiaomi 17** — 3 successes / 14 boots (#2,#11,#14), never consecutive; tester paused, no new build.
 - **#24 Xiaomi Pad 8** — 1/3; two more clean boots requested.
 - **PR #68 Find X9** — merged (`2019d9c`); own OPG07 boot image, 3/3 logs, lib SHA verified. Released as 2.5.19.
 
