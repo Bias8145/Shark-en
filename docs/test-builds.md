@@ -7,7 +7,7 @@ row for a sibling device even when the kernel string matches.
 
 | Issue | Device | Kernel | Run | APK SHA-256 | Version | State |
 |---|---|---|---|---|---|---|
-| #82 | iQOO Neo 10 (I2405) | `6.6.127-android15-8-g94150e51ff28-ab16242081-4k` | 47241997313 | `21A03091F94ED1BEF8BBBDF488A566B979A24F6BC2DAC359B2A115C16A8F910B` | 2.5.22-exp / 9026 | 0/1; fails at fake_uid/cred; full logs needed |
+| #82 | iQOO Neo 10 (I2405) | `6.6.127-android15-8-g94150e51ff28-ab16242081-4k` | 47241997313 | `21A03091F94ED1BEF8BBBDF488A566B979A24F6BC2DAC359B2A115C16A8F910B` | 2.5.22-exp / 9026 | 0/1; `child report missing (n=0)`; code-side fix needed |
 | #69 | Xiaomi Pad Mini (turner) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 47230764758 | `7236E5389A87D5C1BF9703DF1007C06CA45079AB5CF4F5E0D0CA636C67A4F0AE` | 2.5.22-exp / 9025 | experimental; 3/3 needed |
 | #84 | POCO F7 (onyx, OS4.0.2.0) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 47105735970 | `7C2588504B0F715CCE9410FF82D11555CA9F6ED495DDAB3D4F1C7D79FCD55F59` | 2.5.21-exp / 9022 | promoted to stable 2.5.22 (3/3) |
 | #83 | Samsung A56 5G (a56x) | `6.6.127-android15-8-abA566BXXSFDZK1-4k` | 47202037731 | `DC5CCA3B26445C6CDD212840C1C71170632E4512D6A1EDF0FC0A686752481951` | 2.5.22-exp / 9024 | 0/3; child still uid=2000; task cred layout unresolved |
@@ -31,6 +31,7 @@ row for a sibling device even when the kernel string matches.
   it to #66's OP12 profile.
 - #74 BTF also uses `k_itimer.it=0x78`.
 - #35 is stopped until the tester restores a clean SELinux policy and cold boots. Its APK was verified to contain `oppo-reno16f-6.1.157`, `PYB110_MANAGER_PKG`, and the manager-launch fallback.
+
 
 
 
