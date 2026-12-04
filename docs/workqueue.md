@@ -27,6 +27,8 @@ Previously stable: 2.5.22 (POCO F7).
 
 ## Blocked / waiting on external input
 
+- **#98 Redmi Note 15 5G (kunzite)** — follow-up to #88; 2/3 on 2.5.12, but attempts were not confirmed as separate clean boots. No engine difference for this kernel in 2.5.23; needs 3 clean-boot logs before any reconsideration.
+
 - **#66 OnePlus 12** — 1/3; two more clean-boot logs requested; reopened after a UTC/JST elapsed-time error.
 
 
@@ -77,6 +79,7 @@ Previously stable: 2.5.22 (POCO F7).
 - If the current engine has no realistic path to stable support, close the request as not planned (cannot support) with the reason; reopen only for a new primitive or changed firmware.
 - Close a request when there is no response for 48 hours; reopen only with the requested data.
 - New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra. Requests sent via Telegram are ignored and deleted.
+
 
 
 
