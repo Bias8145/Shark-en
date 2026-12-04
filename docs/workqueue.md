@@ -7,9 +7,9 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.5.22** — POCO F7 (onyx OS4.0.2.0), 3/3. APK SHA-256
-`2F0D77DBE8ECAA84568915D7C3F84CB22E65370838789BC967C09EAE5D805A17`, versionCode 1070.
-Previously stable: 2.5.21 (flourite OS3.0.308).
+**2.5.23** — Redmi K80 (zorn OS4.0.3.0), 3/3. APK SHA-256
+`B16D8FA74E821AF6756920FA0B4DA22D098E92AA8351477CE2BD845E811A5787`, versionCode 1071.
+Previously stable: 2.5.22 (POCO F7).
 
 ## Active test builds
 
@@ -76,6 +76,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 - If the current engine has no realistic path to stable support, close the request as not planned (cannot support) with the reason; reopen only for a new primitive or changed firmware.
 - Close a request when there is no response for 48 hours; reopen only with the requested data.
 - New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra. Requests sent via Telegram are ignored and deleted.
+
 
 
 

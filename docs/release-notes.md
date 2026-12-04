@@ -24,7 +24,7 @@ one of the versions below **exactly**; anything else is rejected.
 ```text
 versionCode 1071
 APK SHA-256
-PENDING
+B16D8FA74E821AF6756920FA0B4DA22D098E92AA8351477CE2BD845E811A5787
 Signer certificate SHA-256
 46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
 ```
@@ -432,6 +432,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 
