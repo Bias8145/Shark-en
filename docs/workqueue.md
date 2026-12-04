@@ -32,6 +32,8 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
 
 ## Blocked / waiting on external input
 
+- **#95 Redmi Note 14 4G (tanzanite)** — 6.12.30-android16-5-g6e872b4863d6-ab13847919-4k unmapped; exact boot.img + full Logs requested.
+
 - **#93 OPPO Reno14 F 5G (CPH2743)** — kernel 6.6.127-android15-8-g1a029ed73e0c-ab15135097-4k unmapped; exact boot.img/OTA + full Logs requested.
 
 - **#90 HONOR Magic7 Pro (PTP-N49)** — kernel 6.6.118-android15-8-gc901ea41aa32-ab15981388-4k maps to CVE66118; 1 success reported, no Logs. Security patch + full uname + 2 more clean boots requested.
@@ -80,6 +82,7 @@ Previously stable: 2.5.21 (flourite OS3.0.308).
   no post-run crash.
 - Test builds are Actions artifacts, never GitHub Releases.
 - Reply to Issues with the required information only.
+
 
 
 
