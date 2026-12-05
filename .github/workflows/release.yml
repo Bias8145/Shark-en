@@ -63,9 +63,19 @@ jobs:
           chmod +x gradlew
           # Gradle reads these while configuring, so export them in this shell
           # (GITHUB_ENV only applies to later steps).
-          export SHARK_VERSION_NAME="${GITHUB_REF_NAME#Shark-en_}"
+          version_name="${GITHUB_REF_NAME#Shark-en_}"
+          export SHARK_VERSION_NAME="$version_name"
           echo "SHARK_VERSION_NAME=$SHARK_VERSION_NAME" >> "$GITHUB_ENV"
-          export SHARK_VERSION_CODE="$((1000 + GITHUB_RUN_NUMBER))"
+          # Stable versionCode follows the tag (2.5.26 -> 20526) instead of
+          # GITHUB_RUN_NUMBER, which can collide with the previous release.
+          if [[ "$version_name" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            major=$((10#${BASH_REMATCH[1]}))
+            minor=$((10#${BASH_REMATCH[2]}))
+            patch=$((10#${BASH_REMATCH[3]}))
+            export SHARK_VERSION_CODE=$((major * 10000 + minor * 100 + patch))
+          else
+            export SHARK_VERSION_CODE="$((1000 + GITHUB_RUN_NUMBER))"
+          fi
           if [[ "$GITHUB_REF_NAME" == *-exp* ]]; then
             export SHARK_ALLOW_EXPERIMENTAL=true
           fi
