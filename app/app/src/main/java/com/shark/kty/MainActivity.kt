@@ -84,6 +84,7 @@ import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tune
@@ -185,7 +186,7 @@ import com.itos.coui.topappbar.TopAppBar
 import com.itos.coui.topappbar.TopAppBarButton
 import android.content.Context
 
-private const val PROJECT_URL = "https://github.com/Yunnijian/Shark"
+private const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 
 private data class LicenseText(
     val name: String,
@@ -212,7 +213,7 @@ private data class LocalLicense(
 
 private val localLicenses = listOf(
     LocalLicense(
-        "Shark (this project)",
+        "Shark-en (this project)",
         "Project's own code",
         "GPL-3.0",
         "licenses/GPL-3.0.txt",
@@ -311,7 +312,7 @@ class MainActivity : ComponentActivity() {
     /* UI-only state hoisted for the COUI top bar / dialogs. */
     private var aboutPage by mutableStateOf(AboutPage.HOME)
     private var aboutLicense by mutableStateOf<LicenseItem?>(null)
-    private var showDonate by mutableStateOf(false)
+    
 
     private val permissionListener = Shizuku.OnRequestPermissionResultListener { code, result ->
         if (code == REQ_SHIZUKU) onPermissionResult(result == PackageManager.PERMISSION_GRANTED)
@@ -497,12 +498,24 @@ class MainActivity : ComponentActivity() {
         val savedManager = getSharedPreferences("pyb110", MODE_PRIVATE).getString("manager", null)
         manager = runCatching { ManagerKind.valueOf(savedManager ?: "") }.getOrDefault(ManagerKind.KERNELSU)
         kernelVersion = runCatching { android.system.Os.uname().release }.getOrDefault(getString(R.string.unknown))
-        exploit = PROFILE_BY_RELEASE[kernelVersion] ?: ExploitKind.UNSUPPORTED
-        // The vivo chain's bundled fallback LKM is KernelSU-Next and the port
-        // is only verified with its manager, so this chain ignores a manager
-        // saved on another kernel instead of pairing a foreign manager with
-        // the loaded module.
-        if (exploit == ExploitKind.V2562) {
+        val mapped = PROFILE_BY_RELEASE[kernelVersion] ?: ExploitKind.UNSUPPORTED
+        exploit = when (mapped) {
+            ExploitKind.CVE66118_HYPEROS4 -> resolveHyperOs4Variant()
+            ExploitKind.CVE66118 -> resolveOnePlus13Variant()
+            else -> mapped
+        }
+        if (!BuildConfig.ALLOW_EXPERIMENTAL_PROFILES &&
+            (exploit == ExploitKind.CVE66118_X8PROMAX ||
+                exploit == ExploitKind.CVE66118_PADMINI ||
+                exploit == ExploitKind.CVE61157_K80 ||
+                exploit == ExploitKind.CVE66118_HYPEROS4)
+        ) {
+            exploit = ExploitKind.UNSUPPORTED
+        }
+        // Both vivo chains bundle KernelSU-Next and are verified only with its
+        // manager, so ignore a manager saved on another kernel instead of
+        // pairing a foreign manager with the loaded module.
+        if (exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO) {
             manager = ManagerKind.NEXT
         }
         if (manager == ManagerKind.DYNAMIC && !supportsUniversal()) {
@@ -546,8 +559,18 @@ class MainActivity : ComponentActivity() {
                     tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES ->
                         AppTopBar(stringResource(R.string.licenses), onBack = { aboutPage = AboutPage.HOME })
                     else -> AppTopBar(
-                        title = if (tab == AppTab.HOME) "Shark" else stringResource(tab.labelRes),
-                        large = tab == AppTab.HOME
+                        title = if (tab == AppTab.HOME) "Shark-en" else stringResource(tab.labelRes),
+                        large = tab == AppTab.HOME,
+                        actions = if (tab == AppTab.LOGS) {
+                            {
+                                val label = stringResource(R.string.export_log)
+                                TopAppBarButton(onClick = { shareCurrentLog() }) {
+                                    AppIcon(Icons.Filled.Share, label, Modifier.size(24.dp))
+                                }
+                            }
+                        } else {
+                            null
+                        }
                     )
                 }
             },
@@ -608,11 +631,16 @@ class MainActivity : ComponentActivity() {
         UpdateDialog()
         DroidspacesDialog()
         LicenseDetailDialog()
-        DonateDialog()
+
     }
 
     @Composable
-    private fun AppTopBar(title: String, onBack: (() -> Unit)? = null, large: Boolean = false) {
+    private fun AppTopBar(
+        title: String,
+        onBack: (() -> Unit)? = null,
+        large: Boolean = false,
+        actions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)? = null,
+    ) {
         TopAppBar(
             title = {
                 if (large) {
@@ -640,7 +668,8 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             },
-            navigationIcon = { if (onBack != null) CouiBackButton(onBack) }
+            navigationIcon = { if (onBack != null) CouiBackButton(onBack) },
+            actions = actions ?: {}
         )
     }
 
@@ -1122,76 +1151,6 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun DonateDialog() {
-        if (!showDonate) return
-        val accent = CouiTheme.colorScheme.accent
-        Dialog(
-            onDismissRequest = { showDonate = false },
-            title = stringResource(R.string.support_dev),
-            confirmAction = CouiDialogAction(
-                text = stringResource(R.string.close),
-                onClick = { showDonate = false },
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
-            ),
-            visible = true
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = CouiDialogDefaults.contentPadding)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    DonateQr(
-                        label = stringResource(R.string.wechat_tip),
-                        assetPath = "donate/wechat.png",
-                        modifier = Modifier.weight(1f)
-                    )
-                    DonateQr(
-                        label = stringResource(R.string.alipay),
-                        assetPath = "donate/alipay.png",
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-        }
-    }
-
-    @Composable
-    private fun DonateQr(label: String, assetPath: String, modifier: Modifier = Modifier) {
-        val context = LocalContext.current
-        val bitmap = remember(assetPath) {
-            runCatching {
-                context.assets.open(assetPath).use { BitmapFactory.decodeStream(it) }?.asImageBitmap()
-            }.getOrNull()
-        }
-        Column(
-            modifier = modifier,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            if (bitmap != null) {
-                Image(
-                    bitmap = bitmap,
-                    contentDescription = label,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(1f)
-                        .clip(RoundedCornerShape(12.dp))
-                )
-            }
-            Text(
-                text = label,
-                kind = CouiTextKind.PreferenceSummary,
-                color = CouiTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-
-    @Composable
     private fun LicenseDetailDialog() {
         val item = aboutLicense ?: return
         val context = LocalContext.current
@@ -1543,6 +1502,15 @@ class MainActivity : ComponentActivity() {
                     Icons.Filled.Warning,
                     stringResource(R.string.vivo_chain_warning_title),
                     summary = stringResource(R.string.vivo_chain_warning)
+                )
+            }
+        }
+        if (exploit == ExploitKind.CVE61258_X300PRO) {
+            Group {
+                SettingItem(
+                    Icons.Filled.Warning,
+                    stringResource(R.string.v2502_chain_warning_title),
+                    summary = stringResource(R.string.v2502_chain_warning)
                 )
             }
         }
@@ -2074,7 +2042,43 @@ class MainActivity : ComponentActivity() {
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Shark log ${entry.startTime}")
+                    putExtra(Intent.EXTRA_SUBJECT, "Shark-en log ${entry.startTime}")
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                runCatching {
+                    startActivity(Intent.createChooser(send, getString(R.string.export_log)))
+                }.onFailure { addLog("Failed to open share sheet: $it") }
+            }
+        }
+    }
+
+    /** Share the live Logs tab contents; the tester-facing path until a dedicated report screen exists. */
+    private fun shareCurrentLog() {
+        val text = logs.joinToString("\n")
+        if (text.isBlank()) {
+            addLog("No log lines to export")
+            return
+        }
+        lifecycleScope.launch(Dispatchers.IO) {
+            val dir = File(cacheDir, "export").apply { mkdirs() }
+            val out = File(dir, "shark-en-live-log-${System.currentTimeMillis()}.txt")
+            out.writeText(text)
+            val uri = runCatching {
+                FileProvider.getUriForFile(
+                    applicationContext,
+                    "$packageName.fileprovider",
+                    out
+                )
+            }.getOrNull()
+            withContext(Dispatchers.Main) {
+                if (uri == null) {
+                    addLog("Failed to prepare log for sharing")
+                    return@withContext
+                }
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    putExtra(Intent.EXTRA_SUBJECT, "Shark-en live log")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 runCatching {
@@ -2150,14 +2154,14 @@ class MainActivity : ComponentActivity() {
                         ) {
                             Image(
                                 painter = painterResource(R.mipmap.ic_launcher_foreground),
-                                contentDescription = "Shark",
+                                contentDescription = "Shark-en",
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .padding(6.dp)
                             )
                         }
                         Text(
-                            text = "Shark",
+                            text = "Shark-en",
                             kind = CouiTextKind.SectionTitle,
                             color = colors.title
                         )
@@ -2199,8 +2203,8 @@ class MainActivity : ComponentActivity() {
                     SettingItem(
                         icon = Icons.Filled.Forum,
                         title = stringResource(R.string.join_community),
-                        summary = stringResource(R.string.join_qq),
-                        onClick = { uriHandler.openUri("https://qm.qq.com/q/HMg4ngAC8W") },
+                        summary = stringResource(R.string.join_telegram),
+                        onClick = { uriHandler.openUri("https://t.me/kpgc10kai") },
                         trailing = { Chevron() }
                     )
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
@@ -2208,7 +2212,7 @@ class MainActivity : ComponentActivity() {
                         icon = Icons.Filled.BugReport,
                         title = stringResource(R.string.feedback),
                         summary = stringResource(R.string.feedback_summary),
-                        onClick = { uriHandler.openUri("$PROJECT_URL/issues") },
+                        onClick = { uriHandler.openUri(PROJECT_URL) },
                         trailing = { Chevron() }
                     )
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
@@ -2220,13 +2224,6 @@ class MainActivity : ComponentActivity() {
                         trailing = { Chevron() }
                     )
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                    SettingItem(
-                        icon = Icons.Filled.Favorite,
-                        title = stringResource(R.string.support_dev),
-                        summary = stringResource(R.string.support_summary),
-                        onClick = { showDonate = true },
-                        trailing = { Chevron() }
-                    )
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         icon = Icons.Filled.Copyright,
@@ -2792,10 +2789,28 @@ class MainActivity : ComponentActivity() {
                         "run"
                     )
                     ExploitKind.CVE61269 -> arrayOf("$nativeDir/libk61269.so", "run")
+                    ExploitKind.CVE61269_NOTE15 -> arrayOf("$nativeDir/libk61269.so", "run")
                     ExploitKind.CVE61238 -> arrayOf("$nativeDir/libk61238.so", "run")
                     ExploitKind.CVE61258 -> arrayOf("$nativeDir/libk61258.so", "run")
                     ExploitKind.V2562 -> arrayOf("$nativeDir/libv2562.so", "run")
+                    ExploitKind.CVE61258_X300PRO -> arrayOf("$nativeDir/libv2502.so", "run")
                     ExploitKind.CVE66118 -> arrayOf("$nativeDir/libk66118.so", "run")
+                    ExploitKind.CVE66118_X8PROMAX -> arrayOf("$nativeDir/libk66118.so", "run")
+                    ExploitKind.CVE66118_X7PRO -> arrayOf("$nativeDir/libk66118.so", "run")
+                    ExploitKind.CVE66118_F7 -> arrayOf("$nativeDir/libk66118.so", "run")
+                    ExploitKind.CVE66118_PADMINI -> arrayOf("$nativeDir/libk66118.so", "run")
+                    ExploitKind.CVE66118_HYPEROS4 -> arrayOf("$nativeDir/libk66118.so", "run")
+                    ExploitKind.CVE66118_ANNIBALE -> arrayOf("$nativeDir/libk66118.so", "run")
+                    ExploitKind.CVE61157 -> arrayOf("$nativeDir/libk61157.so", "ksu")
+                    ExploitKind.CVE61157_K80 -> arrayOf("$nativeDir/libk61157k80.so", "ksu")
+                    ExploitKind.CVE61157_ACE5 -> arrayOf("$nativeDir/libkace5.so", "ksu")
+                    ExploitKind.CVE61157_FLOURITE -> arrayOf("$nativeDir/libflourite.so", "ksu")
+                    ExploitKind.CVE61157_FLOURITE_308 -> arrayOf("$nativeDir/libflourite308.so", "ksu")
+            ExploitKind.CVE61157_NOTE14PRO -> arrayOf("$nativeDir/libnote14pro.so", "ksu")
+            ExploitKind.CVE61157_LAPIS -> arrayOf("$nativeDir/liblapis.so", "ksu")
+            ExploitKind.CVE61157_PADGO2 -> arrayOf("$nativeDir/libpadgo2.so", "ksu")
+            ExploitKind.CVE61157_XIAOMI14TPRO -> arrayOf("$nativeDir/libxiaomi14tpro.so", "ksu")
+            ExploitKind.CVE61157_OP12G00D -> arrayOf("$nativeDir/libop12g00d.so", "ksu")
                     ExploitKind.UNSUPPORTED -> null
                 } ?: run {
                     withContext(Dispatchers.Main) {
@@ -2896,6 +2911,7 @@ class MainActivity : ComponentActivity() {
         val universal = dynamicSwitching && supportsUniversal()
         val initialManager = if (manager == ManagerKind.DYNAMIC) ManagerKind.KERNELSU else manager
         val env = shizukuEnv() + "PYB110_DIR=$dir" + "PYB110_MANAGER=${initialManager.manager}" +
+            "PYB110_MANAGER_PKG=${initialManager.pkg}" +
             "PYB110_LATE_LOAD=1" +
             "PYB110_UNLOAD_GUARD=${if (unloadGuard) "1" else "0"}" +
             "PYB110_GATE=${if (isGateKernel()) "1" else "0"}" +
@@ -2907,7 +2923,8 @@ class MainActivity : ComponentActivity() {
             "PYB110_UNIVERSAL_KSUD=${applicationInfo.nativeLibraryDir}/libksud_universal.so" +
             "PYB110_FILES_DIR=${filesDir.absolutePath}" +
             "PYB110_SUSFS_KO=$susfsKo" +
-            "PYB110_VFS_KO=${applicationInfo.nativeLibraryDir}/libhybridmount.so"
+            "PYB110_VFS_KO=${applicationInfo.nativeLibraryDir}/libhybridmount.so" +
+            if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61157_K80 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_FLOURITE_308 || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO || exploit == ExploitKind.CVE61157_OP12G00D) "PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh" else ""
         val p = PrivService.newProcess(cmd, env, dir)
         val out = p.getInputStream()
         val err = p.getErrorStream()
@@ -2962,10 +2979,28 @@ class MainActivity : ComponentActivity() {
     private enum class ExploitKind(val fullLabel: String) {
         CVE61821("CVE-2026-98260-6.18"),
         CVE61269("CVE-2026-98260-6.12.69"),
+        CVE61269_NOTE15("CVE-2026-98260-6.12.69-Note15"),
         CVE61238("CVE-2026-98260-6.12.38"),
         CVE61258("CVE-2026-98260-6.12.58"),
+        CVE61258_X300PRO("CVE-2026-98260-6.12.58-vivoX300Pro"),
         CVE66118("CVE-2026-98260-6.6.118"),
         V2562("CVE-2026-98260-6.12.58 vivo"),
+        CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
+        CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
+        CVE66118_F7("CVE-2026-98260-6.6.118-F7"),
+        CVE66118_PADMINI("CVE-2026-98260-6.6.118-PadMini"),
+        CVE66118_HYPEROS4("CVE-2026-98260-6.6.118-HyperOS4"),
+        CVE66118_ANNIBALE("CVE-2026-98260-6.6.118-Annibale"),
+        CVE61157("CVE-2026-98260-6.1.157"),
+        CVE61157_K80("CVE-2026-98260-6.1.157-K80"),
+        CVE61157_ACE5("CVE-2026-98260-6.1.157-Ace5/13R"),
+        CVE61157_FLOURITE("CVE-2026-98260-6.1.157-flourite"),
+        CVE61157_FLOURITE_308("CVE-2026-98260-6.1.157-flourite308"),
+        CVE61157_NOTE14PRO("CVE-2026-98260-6.1.157-Note14Pro"),
+        CVE61157_LAPIS("CVE-2026-98260-6.1.157-lapis"),
+        CVE61157_PADGO2("CVE-2026-98260-6.1.157-PadGo2"),
+        CVE61157_XIAOMI14TPRO("CVE-2026-98260-6.1.157-Xiaomi14TPro"),
+        CVE61157_OP12G00D("CVE-2026-98260-6.1.157-OP12-g00d"),
         UNSUPPORTED("Unsupported device")
     }
 
@@ -2980,13 +3015,34 @@ class MainActivity : ComponentActivity() {
         DYNAMIC("Dynamic Switching", "me.weishu.kernelsu", "kernelsu")
     }
 
+    private fun resolveOnePlus13Variant(): ExploitKind {
+        val identity = "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase()
+        return if (identity.contains("X8") || identity.contains("X8PRO")) {
+            ExploitKind.CVE66118_X8PROMAX
+        } else {
+            ExploitKind.CVE66118
+        }
+    }
+
+    private fun resolveHyperOs4Variant(): ExploitKind {
+        val identity = "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase()
+        return when {
+            identity.contains("ANNIBALE") -> ExploitKind.CVE66118_ANNIBALE
+            identity.contains("ONYX") || identity.contains("F7") -> ExploitKind.CVE66118_F7
+            identity.contains("PAD MINI") || identity.contains("PADMINI") ||
+                identity.contains("TURNER") -> ExploitKind.CVE66118_PADMINI
+            identity.contains("RODIN") || identity.contains("X7") -> ExploitKind.CVE66118_X7PRO
+            else -> ExploitKind.CVE66118_HYPEROS4
+        }
+    }
+
     /** The OPPO anti-root actions are meaningless on the Xiaomi-port kernels. */
     private fun isXiaomiPortKernel(): Boolean =
         kernelVersion == "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k" ||
             kernelVersion == "6.18.21-android17-5-g284297031c53-abogki555938958-4k"
 
     private fun hidesOplusOnlyOptions(): Boolean =
-        isXiaomiPortKernel() || exploit == ExploitKind.V2562
+        isXiaomiPortKernel() || exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO
 
     /** No gate kernels remain. */
     private fun isGateKernel(): Boolean = false
@@ -3000,14 +3056,15 @@ class MainActivity : ComponentActivity() {
     private fun supportsSusfs(): Boolean =
         !isGateKernel() && exploit != ExploitKind.CVE66118 &&
             exploit != ExploitKind.V2562 &&
+            exploit != ExploitKind.CVE61258_X300PRO &&
             exploit != ExploitKind.UNSUPPORTED
 
     private fun managerChoices(): List<ManagerKind> =
         when {
-            // Only KernelSU-Next is verified with the vivo chain's bundled
+            // Only KernelSU-Next is verified with the vivo chains' bundled
             // fallback LKM; offering the others would pair a manager with a
             // kernel module nobody tested.
-            exploit == ExploitKind.V2562 -> listOf(ManagerKind.NEXT)
+            (exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO) -> listOf(ManagerKind.NEXT)
             supportsUniversal() -> ManagerKind.entries
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         }
@@ -3025,16 +3082,43 @@ class MainActivity : ComponentActivity() {
             "6.18.21-android17-5-g1d099fcb35e0-abogki540753930-4k" to ExploitKind.CVE61821,
             "6.18.21-android17-5-g805aa6adea19-abogki576585092-4k" to ExploitKind.CVE61821,
             "6.18.21-android17-5-g805aa6adea19-abogki565292102-4k" to ExploitKind.CVE61821,
+            "6.18.21-android17-5-g73d8f0bd19e0-ab16191870-4k" to ExploitKind.CVE61821,
+            "6.18.21-android17-5-gedb80646c73d-ab16663371-4k" to ExploitKind.CVE61821,
             "6.12.69-android16-6-g242e1a07f878-ab15865446-4k" to ExploitKind.CVE61269,
             "6.12.69-android16-6-g5fd39602326e-ab16372235-4k" to ExploitKind.CVE61269,
             "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k" to ExploitKind.CVE61269,
+            "6.12.69-android16-6-g014ca48a80ee-ab15889839-4k" to ExploitKind.CVE61269_NOTE15,
+            "6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k" to ExploitKind.CVE61269_NOTE15,
+            "6.12.30-android16-5-g6e872b4863d6-ab13847919-4k" to ExploitKind.CVE61269,
             "6.12.38-android16-5-g844001fb8721-ab14552068-4k" to ExploitKind.CVE61238,
             "6.12.58-android16-6-g7704a1ae279b-ab15213644-4k" to ExploitKind.CVE61258,
             "6.12.58-android16-6-g09eda8c8505a-ab15950084-4k" to ExploitKind.V2562,
+            "6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k" to ExploitKind.CVE61258_X300PRO,
+            "6.12.58-android16-6-g925a103d123c-ab15898589-4k" to ExploitKind.CVE61258,
             "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k" to ExploitKind.CVE66118,
+            "6.6.118-android15-8-gf72a02f47f4b-abogki551678766-4k" to ExploitKind.CVE66118,
+            "6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k" to ExploitKind.CVE66118,
             "6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k" to ExploitKind.CVE66118,
+            "6.6.118-android15-8-g0908354dac1b-ab16143355-4k" to ExploitKind.CVE66118_HYPEROS4,
             "6.6.118-android15-8-gb1422e39c313-abogki552867473-4k" to ExploitKind.CVE66118,
+            "6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k" to ExploitKind.CVE66118,
             "6.6.118-android15-8-gc901ea41aa32-ab15981388-4k" to ExploitKind.CVE66118,
+            "6.6.127-android15-8-abA566BXXSFDZK1-4k" to ExploitKind.CVE66118,
+            "6.6.127-android15-8-g94150e51ff28-ab16242081-4k" to ExploitKind.CVE66118,
+            "6.1.157-android14-11-o-g3d5d51510424" to ExploitKind.CVE61157,
+            "6.1.157-android14-11-o-ge6e1b4945763" to ExploitKind.CVE61157,
+            "6.1.157-android14-11-o-g7cdd565ce1ed" to ExploitKind.CVE61157_ACE5,
+            "6.1.157-android14-11-o-gaf313efe1149" to ExploitKind.CVE61157_ACE5,
+            "6.1.157-android14-11-g14047afecd8b-ab16012876" to ExploitKind.CVE61157_FLOURITE,
+            "6.1.157-android14-11-g78a0a76cd7b7-ab15497637" to ExploitKind.CVE61157_FLOURITE_308,
+            "6.1.157-android14-11-g22bc711aead3-ab15897457" to ExploitKind.CVE61157_NOTE14PRO,
+            "6.1.157-android14-11-gb3d4cdadf339-ab16160610" to ExploitKind.CVE61157_LAPIS,
+            "6.1.157-android14-11-o-g0d62917f9b14" to ExploitKind.CVE61157_PADGO2,
+            "6.1.157-android14-11-g2de7246565ac-mi" to ExploitKind.CVE61157_K80,
+            "6.1.157-android14-11-g0baf70f2581d-ab15659624" to ExploitKind.CVE61157_XIAOMI14TPRO,
         )
     }
 }
+
+
+
