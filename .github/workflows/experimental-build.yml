@@ -1,12 +1,23 @@
 name: experimental-build
 
 # Manual-only build for the experimental branch. Signed with the release key so
-# it can update an installed build in place, but it never creates a release.
+# it can update an installed build in place. The APK is also attached to an
+# experimental pre-release so it can be linked directly; this is never a stable
+# release and must not become "Latest".
 on:
   workflow_dispatch:
+    inputs:
+      version_name:
+        description: "versionName (for example 2.5.25-exp)"
+        required: true
+        default: "2.5.25-exp"
+      version_code:
+        description: "versionCode (must be greater than stable)"
+        required: true
+        default: "9100"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -38,6 +49,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "KEYSTORE_BASE64 secret is not set" >&2
+            exit 1
+          fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/shark-release.p12"
           {
             echo "SHARK_KEYSTORE=$RUNNER_TEMP/shark-release.p12"
@@ -48,12 +63,20 @@ jobs:
 
       - name: Build the signed experimental APK
         working-directory: app
+        env:
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ inputs.version_code }}
         run: |
           set -euo pipefail
           chmod +x gradlew
-          export SHARK_VERSION_NAME="2.5.23-exp"
-          export SHARK_VERSION_CODE="9032"
+          version_name="$VERSION_NAME"
+          version_code="$VERSION_CODE"
+          [[ "$version_code" =~ ^[0-9]+$ ]] || { echo "version_code must be numeric" >&2; exit 1; }
+          export SHARK_VERSION_NAME="$version_name"
+          export SHARK_VERSION_CODE="$version_code"
           export SHARK_ALLOW_EXPERIMENTAL="true"
+          echo "SHARK_VERSION_NAME=$SHARK_VERSION_NAME" >> "$GITHUB_ENV"
+          echo "SHARK_VERSION_CODE=$SHARK_VERSION_CODE" >> "$GITHUB_ENV"
           URLS=(
             "https://mirrors.cloud.tencent.com/gradle/gradle-9.7.0-bin.zip"
             "https://mirrors.huaweicloud.com/gradle/gradle-9.7.0-bin.zip"
@@ -75,33 +98,16 @@ jobs:
           path: app/app/build/outputs/apk/release/*.apk
           retention-days: 7
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+      - name: Publish experimental pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="exp-${SHARK_VERSION_CODE}-${GITHUB_RUN_NUMBER}"
+          apk="$(ls app/app/build/outputs/apk/release/*.apk | head -n1)"
+          gh release create "$tag" "$apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Shark-en ${SHARK_VERSION_NAME} (${SHARK_VERSION_CODE})" \
+            --notes "Experimental build. Not stable. Test at your own risk. One-click only; verify the APK SHA-256 before installing." \
+            --prerelease \
+            --latest=false

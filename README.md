@@ -187,15 +187,16 @@ firmware, and profile work:
 > support. If you choose to test one, you do so **at your own risk**; expect
 > reboots, hangs, or a failed root. The 3/3 clean-boot gate still applies.
 >
-> Test builds are GitHub Actions artifacts only, not releases. Use the direct
-> ZIP links below, unpack the APK, and verify the SHA-256 before installing.
+> Experimental builds are published as **pre-release** assets, not stable
+> releases. Download the APK from the link below and verify the SHA-256 before
+> installing. These tags are never marked Latest.
 
 | Device | Kernel | Best result | Test build |
 | --- | --- | --- | --- |
-| OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 1/3 | [ZIP](https://github.com/kpgc10kai/Shark-en/actions/runs/46888782736/artifacts/15607549362) — `2.5.17-exp` / 9026<br>`47E4F5AA668044C803D1C67FB7465FBD247A13E3715A61CFA2F5D95D7CB02464` |
-| Xiaomi Pad 8 (yupei) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 1/3 | [ZIP](https://github.com/kpgc10kai/Shark-en/actions/runs/46192360824/artifacts/15282595974) — `2.5.7-exp1`<br>`cbdb49ccc1c3c6fa80ee9d552e22db521a90594ff0aed9f4fdbbf9b1a0355955` |
-| OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 1/3, post-run crash | [ZIP](https://github.com/kpgc10kai/Shark-en/actions/runs/46866432337/artifacts/15596471380) — `2.5.16-exp` / 9016<br>`E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` |
-| Xiaomi 18 Pro (M610BB) | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` | 2/3; third boot crash, closed | [ZIP](https://github.com/kpgc10kai/Shark-en/actions/runs/47332238410/artifacts/15838449547) — `2.5.22-exp` / 9027<br>`F56E81966A46DCEA3A7E274B046DF518D09FF58A58411F3B87946EF5B8B6FCC8` |
+| OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 1/3 | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-9026-46888782736/Shark-en_2.5.17-exp.apk) — `2.5.17-exp` / 9026<br>`47E4F5AA668044C803D1C67FB7465FBD247A13E3715A61CFA2F5D95D7CB02464` |
+| Xiaomi Pad 8 (yupei) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 1/3 | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-1055-46192360824/Shark-en_2.5.7-exp1.apk) — `2.5.7-exp1`<br>`cbdb49ccc1c3c6fa80ee9d552e22db521a90594ff0aed9f4fdbbf9b1a0355955` |
+| OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 1/3, post-run crash | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-9016-46866432337/Shark-en_2.5.16-exp.apk) — `2.5.16-exp` / 9016<br>`E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` |
+| Xiaomi 18 Pro (M610BB) | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` | 2/3; third boot crash, closed | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-9027-47332238410/Shark-en_2.5.22-exp.apk) — `2.5.22-exp` / 9027<br>`F56E81966A46DCEA3A7E274B046DF518D09FF58A58411F3B87946EF5B8B6FCC8` |
 
 ### Reported successes (not verified by the maintainer)
 
