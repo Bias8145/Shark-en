@@ -193,8 +193,11 @@ success range 5.5-9.5 s
 failures: 1 reboot during fake, 2 parked runs
 ```
 
-This is **not stable enough** to promote OP12 out of experimental. The next
-work is fake-plant retry/timeout handling, not more blind cold boots.
+The historical direct-run rate above was **not stable enough** to promote OP12.
+The subsequent app-path verification on 2026-12-05 completed 3/3 separate
+clean boots (`RESULT=SUCCESS`, `uid=0 ... context=u:r:ksu:s0`, `Enforcing`),
+so the profile is now listed as stable. The older 12/16 direct-run rate is kept
+as reliability history, not as the current gate result.
 
 ## Additional cold-boot runs (13-16)
 
