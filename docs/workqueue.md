@@ -14,8 +14,13 @@ Previously stable: 2.5.25 (profile identity); 2.5.24 (Redmi Note 14 4G); 2.5.23 
 OnePlus 12 6.1 profile: 3/3 clean boots on 9032; included in the stable
 supported table (no new version/tag required; the profile is already in 2.5.24).
 
-## Active test builds
+## Open PRs
 
+- **#108 vivo X300 Ultra all-manager support** — CI green; blocked on the
+  body/manual 3/3 conflict and on provenance for the new `yukisu_ksu.ko`
+  (self-hash is not enough; needs an upstream release/commit + CI compare).
+
+## Active test builds
   verified in the APK. Root/module reached `RESULT=SUCCESS`, but the device hit
   a post-run SELinux-context crash; testing stopped pending clean policy.
 - **#74 OnePlus Pad Go 2** — `padgo2-6.1.157`, BTF `k_itimer.it=0x78`. Build
