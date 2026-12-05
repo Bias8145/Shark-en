@@ -16,8 +16,10 @@ one of the versions below **exactly**; anything else is rejected.
 - Final build completed **10/10 app-driven cold boots** (5.5-7.8 s from tap to
   `kernelsu module live`, 10-13 s until `su` answered).
 - Separate `v2562` chain: vivo blocks `ksud late-load`, so the chain clears the
-  vendor hooks/notifier, loads the KernelSU-Next LKM directly, and restores
-  SELinux. KernelSU-Next is the only verified manager.
+  vendor hooks/notifier, loads the selected manager's own LKM directly, and
+  restores SELinux. KernelSU-Next is the verified default; BakaSU and SukiSU
+  Ultra were proven on-device with the wide table. KernelSU, FinaSU, SukiSU
+  Nova and YukiSU are selectable but not yet re-verified in this build.
 - The adb soak had 27/30 roots; 3 landed zero-write plants panicked in
   `release_task`. This is a known class documented in `ports/v2562/README.md`;
   cold reboot before retrying.

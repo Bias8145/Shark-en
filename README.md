@@ -231,9 +231,9 @@ uploads and re-uploaded APKs are not accepted. See
   6.12.69 / 6.12.38 / 6.12.58 / 6.6.118. Two vivo 6.12.58 builds have their
   own chains: the X300 Pro (PD2502) `v2502` chain, verified on its exact
   release, and the X300 Ultra (V2562) `v2562` chain, verified with 10/10
-  app-driven cold boots, because the vendor blocks `ksud late-load`. Both load
-  the bundled KernelSU-Next LKM directly after clearing the device's vendor
-  gates.
+  app-driven cold boots, because the vendor blocks `ksud late-load`. The Pro
+  loads its bundled KernelSU-Next LKM; the Ultra loads the LKM extracted from
+  the selected manager, with KernelSU-Next as the verified default.
   Tap **One-click root** to complete privilege escalation, module installation,
   and manager launch. Temporary root disappears after a reboot; just run it again
   on the next boot.

@@ -512,10 +512,15 @@ class MainActivity : ComponentActivity() {
         ) {
             exploit = ExploitKind.UNSUPPORTED
         }
-        // Both vivo chains bundle KernelSU-Next and are verified only with its
-        // manager, so ignore a manager saved on another kernel instead of
-        // pairing a foreign manager with the loaded module.
-        if (exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO) {
+        // The X300 Ultra chain loads the LKM extracted from the selected
+        // manager, so every manager is selectable; only the X300 Pro chain
+        // still pairs its bundled KernelSU-Next image exclusively.  A fresh
+        // X300 Ultra install defaults to Next because it has the longest
+        // on-device record on this kernel.
+        if (exploit == ExploitKind.V2562 && savedManager == null) {
+            manager = ManagerKind.NEXT
+        }
+        if (exploit == ExploitKind.CVE61258_X300PRO) {
             manager = ManagerKind.NEXT
         }
         if (manager == ManagerKind.DYNAMIC && !supportsUniversal()) {
@@ -3063,10 +3068,13 @@ class MainActivity : ComponentActivity() {
 
     private fun managerChoices(): List<ManagerKind> =
         when {
-            // Only KernelSU-Next is verified with the vivo chains' bundled
-            // fallback LKM; offering the others would pair a manager with a
-            // kernel module nobody tested.
-            (exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO) -> listOf(ManagerKind.NEXT)
+            // The X300 Ultra chain loads each manager's own LKM, so all of
+            // them are offered.  Dynamic switching is the universal-LKM
+            // feature and does not apply here.
+            exploit == ExploitKind.V2562 ->
+                ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
+            // The X300 Pro chain still pairs its bundled Next image only.
+            exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
             supportsUniversal() -> ManagerKind.entries
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         }

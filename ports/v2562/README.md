@@ -51,7 +51,11 @@ Origin device and image:
 - vivo X300 Ultra (V2562, SM8750), bootloader locked, SELinux Enforcing
 - OriginOS 16.0.7.10 W30 and 17.1.6.41 W30 (same kernel image)
 - Kernel `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k`
-- Manager: KernelSU-Next v3.4.2 (`com.rifsxd.ksunext`)
+- Manager: KernelSU-Next v3.4.2 (`com.rifsxd.ksunext`) by default. The app
+  offers every Shark manager on this chain; each loads its own extracted LKM.
+  KernelSU-Next is the verified default. BakaSU and SukiSU Ultra were proven on
+  this device with the wide table; KernelSU, FinaSU, SukiSU Nova and YukiSU are
+  offered but not yet re-verified in this build.
 - PoC: `timer17` v108 upstream, locally v109 (wait-loop idle fix)
 
 The two steps the vendor reacts to are now off by default, and with them off
@@ -269,19 +273,29 @@ vivo kernel, so the module loader cannot resolve them. `exploit/src/ko_patch.inc
 `init_cred` reference (`ADRP`+`LDR` -> `ADRP`+`ADD`), NOPs the `setenforce` call,
 and sets the vermagic to the running release.
 
-Source order:
+Each manager loads its own `android16-6.12_kernelsu.ko`, so the root environment
+is the manager's native one. Source order:
 
 1. `ksud debug extract-binary android16-6.12_kernelsu.ko` from the installed
-   manager, so normal mode keeps manager freedom.
+   manager. KernelSU, KernelSU-Next, FinaSU, BakaSU, SukiSU Ultra and SukiSU
+   Nova all ship this subcommand.
 2. If extraction fails or the module needs a symbol the table does not carry,
-   the bundled KernelSU-Next image
-   `exploit/payload/v2562_ksu.ko` (500,656 bytes, sha256
-   `67c5d9e8…c211e7`) is patched instead. It is the exact
-   image the PoC validated: patching it with the PoC's slide reproduces the
-   proven `ksu-p.ko` byte for byte except for the module name
-   (`kernelsu` here, `kernelsv` in the PoC asset).
+   the bundled image is used **only when it belongs to that manager**
+   (the runner sets `PYB110_KO_FALLBACK`): KernelSU-Next falls back to
+   `exploit/payload/v2562_ksu.ko`, YukiSU to `exploit/payload/yukisu_ksu.ko`
+   (its ksud has no `debug extract-binary`). Any other manager fails with
+   `FAIL=stage-lkm manager=<pkg>` instead of loading a foreign driver.
 
-The payload and the symbol table are embedded in `libv2562.so` and written to
+Two symbol tables travel with the runner:
+
+- `exploit/payload/v2562_syms.txt` (228 entries) is the original KernelSU-Next
+  table. Next always uses it, so the verified path patches exactly as before.
+- `exploit/payload/v2562_syms_all.txt` (441 entries) is the union of every
+  manager's imports, resolved from the matching firmware kallsyms image. It is
+  used by every non-Next manager. `ports/v2562/tools/gen-manager-syms.py`
+  regenerates it from `ksyms-fw.txt` plus the manager LKMs.
+
+The payloads and the symbol table are embedded in `libv2562.so` and written to
 `/data/local/tmp` by the runner, because the shell-uid plant cannot read
 app-private assets. The patched image is always `/data/local/tmp/ksu-p.ko`,
 which the fake-cred child pre-opens before any tamper.
@@ -313,6 +327,12 @@ printf 'ksud debug extract-binary android16-6.12_kernelsu.ko /data/local/tmp/k.k
 It prints the hash in `exploit/payload/v2562_ksu.ko.sha256`, so the payload can
 also be checked without a device with `sha256sum -c`.
 
+`exploit/payload/yukisu_ksu.ko` is the release `android16-6.12_kernelsu.ko`
+inside the official YukiSU v1.9.0 APK (`org.rouyashiki.yukisu`). That ksud
+stores its eight KMI modules as one XZ stream instead of exposing
+`debug extract-binary`, so the runner stages the 6.12 image itself. Hash in
+`exploit/payload/yukisu_ksu.ko.sha256`.
+
 `libv2562.so` is built from this tree with Rust 1.99.1 and NDK 28.2.13676358:
 
 ```sh
@@ -323,8 +343,8 @@ CARGO_TARGET_DIR=target/v2562 cargo build --release --target aarch64-linux-andro
     --no-default-features --features v2562
 ```
 
-The result is 1,014,200 bytes, sha256
-`14c19228bf8ef2612833a70da48a3103b894f80c7d30227894fa02c4913eee34` (the
+The result is 2,898,808 bytes, sha256
+`b8a89943f63d12084a21c23588fe43208f286b547a8883a478ba27352739a553` (the
 committed file).
 `.github/workflows/runner-build.yml` builds `k61258` and `v2562` with the same
 Rust and NDK versions, verifies the LKM checksum and reproduces this hash byte
@@ -337,6 +357,9 @@ are the untouched binaries from `main`.
 - `PROFILE_BY_RELEASE` maps the exact release to `ExploitKind.V2562`.
 - The runner passes `__plant fast manager=<pkg>`; `fast` stops the PoC's
   soft-reboot watcher, since Shark's Extras toggle owns that.
+- The runner also passes `PYB110_MANAGER` (name) and `PYB110_KO_FALLBACK`
+  (`1` only for Next and YukiSU), so the plant never pairs a manager with a
+  foreign bundled LKM.
 - `PYB110_KSUD` is mirrored to `/data/local/tmp/ksud` and `ksud-mgr` (the child
   and grandchild re-exec with a fixed env and cannot inherit it).
 - `wait_module` accepts `kernelsu` and `kernelsv` and waits up to 300 s.
@@ -432,9 +455,10 @@ are the untouched binaries from `main`.
 - With `norestore` a forged cred is deliberately left in the parked child. The
   vendor scanner may kill that process later; the module, the allowlist and
   root are unaffected.
-- If the manager LKM cannot be extracted and the bundled image is missing
-  (custom build), the plant prints `FAIL=stage-lkm` and exits before triggering
-  anything.
+- If the manager LKM cannot be extracted and patched, the plant fails with
+  `FAIL=stage-lkm manager=<pkg>` and exits before triggering anything. Only
+  KernelSU-Next and YukiSU fall back to their own bundled image; every other
+  manager refuses a foreign driver on purpose.
 - An empty Superuser list after a run means the boot stages did not replay
   (the toggle is off, or this was the first boot with the relocated store, see
   above): the list the manager shows is the kernel's in-memory allowlist,
