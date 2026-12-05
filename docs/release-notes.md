@@ -22,6 +22,13 @@ one of the versions below **exactly**; anything else is rejected.
   matches the existing `CVE66118` profile. 3/3 pending.
 - OnePlus 13 CPH2653 GLO/EU: both boot images share the same kernel Image
   SHA-256 as CPH2649; treated as one profile alias.
+- OnePlus 15 CPH2745 / CPH2747: GLO and EU builds use the already mapped
+  g5fd and g242 profiles; the GLO 17.0.1.201 boot image is identical to
+  CPH2745, and EU 17.0.0.102 matches g242.
+- OPPO Find X9 Ultra CPH2841 IN/MY: g5fd profile; both boot images share the
+  same Image SHA-256.
+- OnePlus 16 PYB110 and Find X9 Ultra PMA110 remain on their existing
+  K61821 / K61269 profiles; no new offsets were introduced.
 - Region/model aliases are accepted only after boot-image and profile
   comparison. No offsets are borrowed from a model name alone.
 
