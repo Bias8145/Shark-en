@@ -29,8 +29,8 @@ android {
         minSdk = 33
         targetSdk = 37
         // CI stamps the release tag so the in-app updater can compare versions.
-        versionCode = System.getenv("SHARK_VERSION_CODE")?.toIntOrNull() ?: 1073
-        versionName = System.getenv("SHARK_VERSION_NAME") ?: "2.5.25"
+        versionCode = System.getenv("SHARK_VERSION_CODE")?.toIntOrNull() ?: 20526
+        versionName = System.getenv("SHARK_VERSION_NAME") ?: "2.5.26"
         buildConfigField(
             "boolean",
             "ALLOW_EXPERIMENTAL_PROFILES",

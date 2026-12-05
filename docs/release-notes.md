@@ -23,6 +23,14 @@ one of the versions below **exactly**; anything else is rejected.
   cold reboot before retrying.
 - No flashing required. One One-click per clean boot.
 
+```text
+versionCode 20526
+APK SHA-256
+b486884fb4d19acad505b152e8cf1a4cde9bc734314366b6652561d285be2b59
+Signer certificate SHA-256
+46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
+```
+
 ## What's new in 2.5.25
 
 **Profile-identity release: OnePlus 12 PJD110 and OnePlus 13 regional aliases.**
