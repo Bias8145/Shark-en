@@ -1,9 +1,9 @@
 name: runner-build
 
-# Rebuilds the Rust runners from source, proves the bundled vivo LKM is the
-# pinned KernelSU-Next v3.4.2 asset, and checks that ko_patch turns it into a
-# 6.12.58 module with no unresolved imports.  The APK job then proves the
-# packaged vivo runners are the checked-in artifacts.
+# Rebuilds the Rust runners from source, proves the bundled vivo LKMs are the
+# pinned KernelSU-Next v3.4.2 and YukiSU v1.9.0 assets, and checks that ko_patch
+# turns them into 6.12.58 modules with no unresolved imports.  The APK job then
+# proves the packaged vivo runners are the checked-in artifacts.
 #
 # The vivo chains are the only ones that ship a kernel module, so they get the
 # strict byte-for-byte checks.  k61258 is rebuilt to prove the shared runner
@@ -44,7 +44,7 @@ jobs:
           fi
           echo "ANDROID_NDK_HOME=$NDK_ROOT" >> "$GITHUB_ENV"
 
-      - name: Verify the bundled LKM is the pinned KernelSU-Next v3.4.2 asset
+      - name: Verify the bundled LKMs are the pinned upstream assets
         run: |
           set -euo pipefail
           cd exploit/payload
@@ -55,9 +55,16 @@ jobs:
             https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android16-6.12_kernelsu.ko
           cmp v2502_ksu.ko "$RUNNER_TEMP/kernelsu-next-v3.4.2.ko"
           cmp v2562_ksu.ko "$RUNNER_TEMP/kernelsu-next-v3.4.2.ko"
+          curl -fsSL -o "$RUNNER_TEMP/yukisu-v1.9.0.ko" \
+            https://github.com/Rouyashiki/YukiSU/releases/download/v1.9.0/android16-6.12_kernelsu.ko
+          cmp yukisu_ksu.ko "$RUNNER_TEMP/yukisu-v1.9.0.ko"
           test "$(wc -l < v2502_syms.txt)" -eq 232
           test "$(wc -l < v2562_syms.txt)" -eq 228
           test "$(wc -l < v2562_syms_all.txt)" -eq 442
+          # 442 lines, 442 distinct names: the wide table is the 441 manager
+          # imports plus init_cred, which ko_patch appends.
+          test "$(awk '{ print $1 }' v2562_syms_all.txt | sort -u | wc -l)" -eq 442
+          grep -qx 'init_cred .*' v2562_syms_all.txt
           # The verified Next table must stay a subset of the wide table.
           awk '{ print $1 }' v2562_syms.txt | sort -u \
             > "$RUNNER_TEMP/next-syms.txt"

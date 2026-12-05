@@ -53,9 +53,9 @@ Origin device and image:
 - Kernel `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k`
 - Manager: KernelSU-Next v3.4.2 (`com.rifsxd.ksunext`) by default. The app
   offers every Shark manager on this chain; each loads its own extracted LKM.
-  KernelSU-Next is the verified default. BakaSU and SukiSU Ultra were proven on
-  this device with the wide table; KernelSU, FinaSU, SukiSU Nova and YukiSU are
-  offered but not yet re-verified in this build.
+  KernelSU-Next stays the default. Every manager was proven on this device on
+  2026-12-06 with the wide table: 3/3 cold boots each from the runner, and one
+  app-driven run each (FinaSU last).
 - PoC: `timer17` v108 upstream, locally v109 (wait-loop idle fix)
 
 The two steps the vendor reacts to are now off by default, and with them off
@@ -291,9 +291,11 @@ Two symbol tables travel with the runner:
 - `exploit/payload/v2562_syms.txt` (228 entries) is the original KernelSU-Next
   table. Next always uses it, so the verified path patches exactly as before.
 - `exploit/payload/v2562_syms_all.txt` (442 entries) is the union of every
-  manager's imports, resolved from the matching firmware kallsyms image. It is
-  used by every non-Next manager. `ports/v2562/tools/gen-manager-syms.py`
-  regenerates it from `ksyms-fw.txt` plus the manager LKMs.
+  manager's imports, resolved from the matching firmware kallsyms image: 441
+  symbols imported by the seven 6.12 LKMs, plus `init_cred`, which `ko_patch`
+  appends to the import list. It is used by every non-Next manager.
+  `ports/v2562/tools/gen-manager-syms.py` regenerates it from `ksyms-fw.txt`
+  plus the manager LKMs.
 
 The payloads and the symbol table are embedded in `libv2562.so` and written to
 `/data/local/tmp` by the runner, because the shell-uid plant cannot read
@@ -347,10 +349,13 @@ It prints the hash in `exploit/payload/v2562_ksu.ko.sha256`, so the payload can
 also be checked without a device with `sha256sum -c`.
 
 `exploit/payload/yukisu_ksu.ko` is the release `android16-6.12_kernelsu.ko`
-inside the official YukiSU v1.9.0 APK (`org.rouyashiki.yukisu`). That ksud
-stores its eight KMI modules as one XZ stream instead of exposing
-`debug extract-binary`, so the runner stages the 6.12 image itself. Hash in
-`exploit/payload/yukisu_ksu.ko.sha256`.
+inside the official YukiSU v1.9.0 APK (`org.rouyashiki.yukisu`), byte-identical
+to the v1.9.0 asset published at
+<https://github.com/Rouyashiki/YukiSU/releases/tag/v1.9.0> (1,868,992 B,
+SHA-256 `be6612a8…f0dab438b`); the runner-build job downloads that asset and
+`cmp`s it against the bundled copy. That ksud stores its eight KMI modules as
+one XZ stream instead of exposing `debug extract-binary`, so the runner stages
+the 6.12 image itself. Hash in `exploit/payload/yukisu_ksu.ko.sha256`.
 
 `libv2562.so` is built from this tree with Rust 1.99.1 and NDK 28.2.13676358:
 
