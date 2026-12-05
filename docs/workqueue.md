@@ -20,10 +20,10 @@ None.
 
 ## Post-merge gates
 
-- **#108 vivo X300 Ultra all-manager support** — merged as `75295e3`. Do not
-  publish a stable release until V2502 is retested on the new canonical
-  `libv2502.so` `2E283702…` (the existing 3/3 was `8614B7D4…`; 4-byte delta).
-  V2562 remains the tested route.
+- **#108 vivo X300 Ultra all-manager support** — merged as `75295e3`. V2502 is
+  not touched: the build ships the tested `8614B7D4…` runner and CI pins that
+  artifact, while still compiling the post-merge source. Retest V2502 before
+  shipping a rebuilt `libv2502.so`. V2562 remains the tested route.
 
 ## Active test builds
   verified in the APK. Root/module reached `RESULT=SUCCESS`, but the device hit
