@@ -44,7 +44,7 @@ None.
 
 - **#96 Redmi Note 15 Pro 4G (charoite)** — body empty; exact uname/fingerprint/boot.img/full Logs requested; `page event ids not found` may be a page-owner issue.
 
-- **#106 OPPO Find X9 Pro (PLG110)** — existing 6.12.69 profile; log shows `ALREADY_LOADED`, so module mounting was not exercised. Cold boot + one Shark run + full Logs and manager/module state requested; do not retry on the same boot.
+- **#106 OPPO Find X9 Pro (PLG110)** — existing 6.12.69 profile. Clean cold-boot log still shows `ALREADY_LOADED`; need to identify the pre-Shark LKM loader (`/proc/modules`, dmesg, `/data/adb/ksu`/modules, init scripts) before any code change. Modules installed: `rezygisk`, `zygisk_vector`.
 
 
 
