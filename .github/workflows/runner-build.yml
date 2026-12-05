@@ -1,9 +1,9 @@
 name: runner-build
 
-# Rebuilds the Rust runners from source, proves the bundled vivo LKM is the
-# pinned KernelSU-Next v3.4.2 asset, and checks that ko_patch turns it into a
-# 6.12.58 module with no unresolved imports.  The APK job then proves the
-# packaged vivo runners are the checked-in artifacts.
+# Rebuilds the Rust runners from source, proves the bundled vivo LKMs are the
+# pinned KernelSU-Next v3.4.2 and YukiSU v1.9.0 assets, and checks that ko_patch
+# turns them into 6.12.58 modules with no unresolved imports.  The APK job then
+# proves the packaged vivo runners are the checked-in artifacts.
 #
 # The vivo chains are the only ones that ship a kernel module, so they get the
 # strict byte-for-byte checks.  k61258 is rebuilt to prove the shared runner
@@ -44,18 +44,35 @@ jobs:
           fi
           echo "ANDROID_NDK_HOME=$NDK_ROOT" >> "$GITHUB_ENV"
 
-      - name: Verify the bundled LKM is the pinned KernelSU-Next v3.4.2 asset
+      - name: Verify the bundled LKMs are the pinned upstream assets
         run: |
           set -euo pipefail
           cd exploit/payload
           sha256sum -c v2502_ksu.ko.sha256
           sha256sum -c v2562_ksu.ko.sha256
+          sha256sum -c yukisu_ksu.ko.sha256
           curl -fsSL -o "$RUNNER_TEMP/kernelsu-next-v3.4.2.ko" \
             https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android16-6.12_kernelsu.ko
           cmp v2502_ksu.ko "$RUNNER_TEMP/kernelsu-next-v3.4.2.ko"
           cmp v2562_ksu.ko "$RUNNER_TEMP/kernelsu-next-v3.4.2.ko"
+          curl -fsSL -o "$RUNNER_TEMP/yukisu-v1.9.0.ko" \
+            https://github.com/Rouyashiki/YukiSU/releases/download/v1.9.0/android16-6.12_kernelsu.ko
+          cmp yukisu_ksu.ko "$RUNNER_TEMP/yukisu-v1.9.0.ko"
           test "$(wc -l < v2502_syms.txt)" -eq 232
           test "$(wc -l < v2562_syms.txt)" -eq 228
+          test "$(wc -l < v2562_syms_all.txt)" -eq 442
+          # 442 lines, 442 distinct names: the wide table is the 441 manager
+          # imports plus init_cred, which ko_patch appends.
+          test "$(awk '{ print $1 }' v2562_syms_all.txt | sort -u | wc -l)" -eq 442
+          grep -qx 'init_cred .*' v2562_syms_all.txt
+          # The verified Next table must stay a subset of the wide table.
+          awk '{ print $1 }' v2562_syms.txt | sort -u \
+            > "$RUNNER_TEMP/next-syms.txt"
+          awk '{ print $1 }' v2562_syms_all.txt | sort -u \
+            > "$RUNNER_TEMP/all-syms.txt"
+          comm -23 "$RUNNER_TEMP/next-syms.txt" "$RUNNER_TEMP/all-syms.txt" \
+            > "$RUNNER_TEMP/next-not-all.txt"
+          test ! -s "$RUNNER_TEMP/next-not-all.txt"
 
       - name: Check the symbol tables cover every import
         run: |
@@ -76,6 +93,24 @@ jobs:
             fi
             echo "${v}: 227/227 imports covered"
           done
+          # The wide table drives every non-Next manager, including the
+          # bundled YukiSU image and the init_cred import ko_patch appends.
+          awk '{ print $1 }' exploit/payload/v2562_syms_all.txt \
+            | sort -u > "$RUNNER_TEMP/all-syms.txt"
+          for ko in v2562_ksu.ko yukisu_ksu.ko; do
+            readelf -Ws "exploit/payload/${ko}" \
+              | awk '$7 == "UND" && $8 != "" { print $8 }' \
+              | sort -u > "$RUNNER_TEMP/${ko}-imports.txt"
+            comm -23 "$RUNNER_TEMP/${ko}-imports.txt" \
+              "$RUNNER_TEMP/all-syms.txt" > "$RUNNER_TEMP/${ko}-missing.txt"
+            if [ -s "$RUNNER_TEMP/${ko}-missing.txt" ]; then
+              echo "symbols missing from v2562_syms_all.txt for ${ko}:"
+              cat "$RUNNER_TEMP/${ko}-missing.txt"
+              exit 1
+            fi
+          done
+          grep -q '^init_cred ' exploit/payload/v2562_syms_all.txt
+          echo "wide table covers both bundled images"
 
       - name: Prove ko_patch produces the target vermagic and no imports
         run: |
@@ -121,9 +156,9 @@ jobs:
               "$RUNNER_TEMP/checked-$f.canon.so"
             cmp "$RUNNER_TEMP/fresh-$f.canon.so" "$RUNNER_TEMP/checked-$f.canon.so"
           done
-          echo "8614B7D44DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5  $RUNNER_TEMP/fresh-v2502.canon.so" \
+          echo "6EA16C4B76D8FD2FF1175EBF453F4BA3471D92B87EC316557ECDB2664D884362  $RUNNER_TEMP/fresh-v2502.canon.so" \
             | sha256sum -c -
-          echo "6B8215E9EF628A98555BD551DBB7654C93C07C07FD6D81E6F2F55E7020B033F8  $RUNNER_TEMP/fresh-v2562.canon.so" \
+          echo "B8DA3AADBF691BF0B0075AC82D86BD500C844929AE8F30BF123B855444FD52F8  $RUNNER_TEMP/fresh-v2562.canon.so" \
             | sha256sum -c -
           sha256sum "$RUNNER_TEMP"/lib*.so \
             app/app/src/main/jniLibs/arm64-v8a/libk61258.so \
