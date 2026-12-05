@@ -56,8 +56,8 @@ failure class is gone in this build: the mask always lands with `CAP_SYS_MODULE`
 and `CAP_SYS_ADMIN` set on the first plant, so the child never re-plants at GO
 and the BPF load never takes `EPERM`. What is left is the reclaim race below;
 on a busy boot it can miss every plant and the run then fails (or lands past
-the 120 s cap) without resetting the phone. A plant can still panic inside the
-timer reclaim and needs a cold reboot.
+the 120 s cap) without resetting the phone. A landed plant can still panic, see
+Failure modes: 3 of the last 30 boots, every one on a zero-write plant.
 
 The ladder no longer loses runs to these reproducible races:
 
@@ -70,13 +70,24 @@ The ladder no longer loses runs to these reproducible races:
   caps. The bits are pfn bits, so a whole 8 KB slab either has them or does
   not, and they are anti-correlated on some boots: one boot made 54 attempts
   on pages that never carried both, because re-rolling the victim slot means
-  re-rolling the whole pool from a fresh fork. A cap plant therefore arms one
-  timer per slab (index `i % 32 == 0`; the allocator fills a slab before the
-  next, so that is one armed node on each of the 128 pages), the parent scans
-  the pool and picks an armed page that has both bits, preferring the node
-  offset `0x1978` and a page near the tuned slot. The write still sees the
-  single-armed-node geometry of every other plant; the choice is made inside
-  one pool, where dozens of usable pages exist.
+  re-rolling the whole pool from a fresh fork. A cap plant therefore arms
+  every timer, the parent scans the pool and picks a page that has both bits,
+  preferring the node offset `0x1978`, and the child disarms the rest. The
+  write still sees the single-armed-node geometry of every other plant; the
+  choice is made inside one pool, where dozens of usable pages exist.
+- **Victim slab ownership.** The plant reclaims the victim slab page from the
+  buddy, which only happens if the target's exit empties that slab. A slab
+  holding even one POSIX timer owned by another process can never empty, and
+  across 345 measured plants such a victim landed once in 36 attempts while a
+  fully owned one landed 116 times in 309. Mode 2 therefore only picks fully
+  owned pages, and the single-armed modes re-fork instead of spending a window
+  on a slab that cannot come back.
+- **Burst timing.** The timers are freed by the target's exit, which happens
+  before the zombie is observable, so a spray released after `wait_zombie` is
+  already late: on a busy boot another allocator takes the page in that gap
+  and the plant misses with no free record. The spray is now released before
+  the target is let go, and the second wave is released at the zombie whether
+  or not the free record survived the kmem trace flood.
 - **BPF gatekill load.** The vendor re-forces SELinux enforcing on a ~250 ms
   poll; when the load lost that race the child had no gates and the parent
   waited 130 s. An `EPERM`/`EACCES` load now asks the parent to re-fire the
@@ -93,24 +104,26 @@ The ladder no longer loses runs to these reproducible races:
   `pre_handler` is the module's own kprobe: the vendor re-arms it, every
   successful run finished with it still non-zero, and retrying it only cost a
   ~5 s round, so the later rounds skip it and stop when nothing else is left.
-  A wipe plant lands about half the time (the reclaim race: on some plants the
-  vendor's injector freezes the SIGKILLed target and its slab stays pinned), so
-  the final handshake gets 6 rounds and the parent retries a missed gate once
-  inside a round. The runner's module budget is 90 s for this port: at 40 s a
-  slow boot was cut off mid-round and reported `LATE_LOAD_FAIL` while the
-  exploit was still wiping.
+  A wipe plant lands about half the time (the reclaim race), so the parent
+  retries a missed gate once inside a round. The phase is bounded to three
+  rounds and 12 s: a gate the vendor kept re-arming used to eat 46 s of the
+  budget on a boot whose module had already loaded with that gate non-zero,
+  and a finit that does gate still hits the EPERM handshake. The runner's
+  module budget is 90 s for this port: at 40 s a slow boot was cut off
+  mid-round and reported `LATE_LOAD_FAIL` while the exploit was still wiping.
 
 ## Timing
 
 Root is delivered by `finit_module`, so the run is dominated by the plant
 count. A plant that lands takes ~0.4-0.7 s (setup) plus the free window; one
-that misses costs the window. The last boots with this build, plant start to
-`MODULE_LOADED` (2026-12-05, `nowipe norestore`, 1.2 s window):
+that misses costs the window. The last two soaks with this build, plant start
+to `MODULE_LOADED` (2026-12-05, `nowipe norestore`, 1.2 s window):
 
-- 13.7 s, 16.4 s
+- 6.4-16.2 s across 27 of 30 boots, median ~11 s; the wall time from the
+  settled runner start to `DONE` is 21-30 s. The longest clean streak is 10
+  consecutive boots.
 - 19.1-25.3 s on the picker boots before the wipe-round and budget changes
-- 11.3-24.2 s on the pre-picker build; 45-62 s before the cap-bit and slot
-  changes
+- 45-62 s before the cap-bit and slot changes
 
 The boot-to-boot variance is the dominant effect, not the plant policy. On a
 quiet boot the first cap plant takes a page with both bits, the gates land on
@@ -188,11 +201,11 @@ in `pause`/`usleep` instead of yielding.
    this image by default (`nowipe`): see Timing.
 2. `cred->cap_effective := <canonical kernel pointer>`. The written value is
    the planted node address, so the mask's low bits are the victim page's.
-   A cap plant arms one timer per slab, so the parent can pick a page that
-   carries `CAP_SYS_MODULE` (bit 16) and `CAP_SYS_ADMIN` (bit 21) before the
-   write; the mask is usable on the first plant. The child re-checked this
-   mask with `capget` at GO, because the vendor restores the field within a
-   few hundred milliseconds.
+   A cap plant arms every timer and the child disarms all but the page the
+   parent picks, so the parent can choose one that carries `CAP_SYS_MODULE`
+   (bit 16) and `CAP_SYS_ADMIN` (bit 21) before the write; the mask is usable
+   on the first plant. The child re-checked this mask with `capget` at GO,
+   because the vendor restores the field within a few hundred milliseconds.
 3. `selinux_state.enforcing = 0`. The write is vendor-watched; the window is
    ~130 ms, and the parent re-fires it on demand.
 4. The child loads the BPF gatekill program, reads `kprobe_table` and the
@@ -296,8 +309,8 @@ CARGO_TARGET_DIR=target/v2562 cargo build --release --target aarch64-linux-andro
     --no-default-features --features v2562
 ```
 
-The result is 1,013,240 bytes, sha256
-`dff9f4059dbc3e17757641880e90fe3fdea1404601e9c332bff8731391c1d1fd` (the
+The result is 1,014,200 bytes, sha256
+`14c19228bf8ef2612833a70da48a3103b894f80c7d30227894fa02c4913eee34` (the
 committed file).
 `.github/workflows/runner-build.yml` builds `k61258` and `v2562` with the same
 Rust and NDK versions, verifies the LKM checksum and reproduces this hash byte
@@ -378,6 +391,17 @@ are the untouched binaries from `main`.
 
 - Every failed plant parks without reaping; a reaped uncontrolled timer node
   panics this kernel. **A cold reboot is the only cleanup after a failed run.**
+- A landed plant can still panic, and it panics inside the reap. The erase that
+  lands the write also leaves that CPU's cached hrtimer root pointing at the
+  target word, so a later timer event on the same base can walk a module word as
+  a timer. It is not a reclaim miss: `burst hit=1` is only recorded for a page
+  allocation performed by one of our own spray threads, and the victim slab is
+  required to be fully owned before the plant starts. Leaving the target
+  unreaped avoids the panic but loses every write, because the timer is erased
+  during `release_task`; the reap therefore stays. Measured 3 panics in the
+  last 30 boots, on the `selinux_state`, module-notify and gate zero-writes.
+  After a panic the phone can take several minutes to boot, or land in vivo's
+  USB repair mode until it is power-cycled.
 - `STALE_PLANT` from the runner means a parked plant survived; reboot before
   retrying.
 - The `selinux_state` write is watched. If the run parks at the cap plant, the
