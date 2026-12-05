@@ -28,7 +28,7 @@ Previously stable: 2.5.23 (Redmi K80).
 ## Blocked / waiting on external input
 
 
-- **#66 OnePlus 12** — inline fallback works on 9032; batch 2/3 (one mid-run restart); three fresh clean boots needed.
+- **#66 OnePlus 12** — 9032: 5 attempts, 4 success; 4th froze and required a hard reboot. Only the 5th log has a `START=` / manager header; clean-boot confirmation and three consecutive clean boots requested.
 
 
 - **#96 Redmi Note 15 Pro 4G (charoite)** — body empty; exact uname/fingerprint/boot.img/full Logs requested; `page event ids not found` may be a page-owner issue.
