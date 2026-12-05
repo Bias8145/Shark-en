@@ -105,12 +105,12 @@ boot, no retries. Installed `libv2502.so` raw SHA-256
 (canonical `8614b7d4…`) matches the packaged APK and the checked-in library.
 Logs: [retest gist](https://gist.github.com/HieuTrungMc/058e4846ebb160929a9b0d00feec884c).
 
-Post-#108 source rebuilds `libv2502.so` to canonical
-`2E2837022C65F020452D5C6C187AEC8704E29F8018910B1AC21318D07FC77574`
-(the only delta is 4 bytes of panic line metadata). That exact binary has
-**not** been retested on V2502. The existing 3/3 and the 2.5.26 APK still refer
-to `8614B7D4…`; do not treat the post-#108 runner as a stable release until
-V2502 cold-boot 3/3 is reported on `2E283702…`.
+A source rebuild from the 2.5.27 tree moves three panic line numbers by
++15/+29/+66 (the X300 Ultra additions shifted them) and changes nothing else.
+This build therefore keeps shipping the tested `8614B7D4…` runner and
+`runner-build.yml` pins that artifact instead of a rebuild, which is still
+compiled in CI to prove it builds. Ship a rebuilt `libv2502.so` only after
+V2502 cold-boot 3/3 is reported on the new hash.
 
 The runner embeds the 8,044-byte LF form of
 `exploit/payload/v2502_syms.txt`; `runner-build.yml` rebuilds it on Linux,
