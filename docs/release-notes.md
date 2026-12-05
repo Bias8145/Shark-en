@@ -8,6 +8,21 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.26
+
+**Stable: vivo X300 Ultra (V2562), OriginOS 16 / 17.**
+
+- Kernel `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` (SM8750).
+- Final build completed **10/10 app-driven cold boots** (5.5-7.8 s from tap to
+  `kernelsu module live`, 10-13 s until `su` answered).
+- Separate `v2562` chain: vivo blocks `ksud late-load`, so the chain clears the
+  vendor hooks/notifier, loads the KernelSU-Next LKM directly, and restores
+  SELinux. KernelSU-Next is the only verified manager.
+- The adb soak had 27/30 roots; 3 landed zero-write plants panicked in
+  `release_task`. This is a known class documented in `ports/v2562/README.md`;
+  cold reboot before retrying.
+- No flashing required. One One-click per clean boot.
+
 ## What's new in 2.5.25
 
 **Profile-identity release: OnePlus 12 PJD110 and OnePlus 13 regional aliases.**
