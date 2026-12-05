@@ -290,7 +290,7 @@ Two symbol tables travel with the runner:
 
 - `exploit/payload/v2562_syms.txt` (228 entries) is the original KernelSU-Next
   table. Next always uses it, so the verified path patches exactly as before.
-- `exploit/payload/v2562_syms_all.txt` (441 entries) is the union of every
+- `exploit/payload/v2562_syms_all.txt` (442 entries) is the union of every
   manager's imports, resolved from the matching firmware kallsyms image. It is
   used by every non-Next manager. `ports/v2562/tools/gen-manager-syms.py`
   regenerates it from `ksyms-fw.txt` plus the manager LKMs.
@@ -299,6 +299,25 @@ The payloads and the symbol table are embedded in `libv2562.so` and written to
 `/data/local/tmp` by the runner, because the shell-uid plant cannot read
 app-private assets. The patched image is always `/data/local/tmp/ksu-p.ko`,
 which the fake-cred child pre-opens before any tamper.
+
+FinaSU, BakaSU, SukiSU Ultra and YukiSU crown their manager from
+`track_throne()`, and vivo breaks that scan twice:
+
+- `/data/system/packages.list` ends with two-field `shared uid` lines, so the
+  kernel's uid token keeps the trailing newline, `kstrtou32()` fails and the
+  parse stops before any crown is attempted.
+- the scan opens the file with the module's own `ksu_cred`, which vivo's policy
+  refuses on `packages_list_file` (`EACCES` in `do_track_throne`).
+
+Without a crown the manager shows "Not installed" even though `su` works. After
+a successful load the runner builds the same list with a third field on those
+lines, moves it in carrying a temporary `system_data_file` label (readable by
+both the old and new forks, `CROWN_PL_RC=0`) so the `packages.list` watcher
+re-runs the scan, then restores the original bytes, owner, mode and
+`packages_list_file` label. KernelSU, KernelSU-Next and SukiSU Nova crown at
+load and are left alone. The v2502 chain only needs the rename
+(`MANAGER_CROWN_RC`), because its Pro `packages.list` parses and its policy
+lets `ksu_cred` read it.
 
 ### Payload provenance and reproducibility
 
@@ -343,8 +362,8 @@ CARGO_TARGET_DIR=target/v2562 cargo build --release --target aarch64-linux-andro
     --no-default-features --features v2562
 ```
 
-The result is 2,898,808 bytes, sha256
-`b8a89943f63d12084a21c23588fe43208f286b547a8883a478ba27352739a553` (the
+The result is 2,899,960 bytes, sha256
+`b8da3aadbf691bf0b0075ac82d86bd500c844929ae8f30bf123b855444fd52f8` (the
 committed file).
 `.github/workflows/runner-build.yml` builds `k61258` and `v2562` with the same
 Rust and NDK versions, verifies the LKM checksum and reproduces this hash byte
@@ -360,6 +379,10 @@ are the untouched binaries from `main`.
 - The runner also passes `PYB110_MANAGER` (name) and `PYB110_KO_FALLBACK`
   (`1` only for Next and YukiSU), so the plant never pairs a manager with a
   foreign bundled LKM.
+- After root, FinaSU, BakaSU, SukiSU Ultra and YukiSU get the repaired
+  `packages.list` moved in and out again (`CROWN_PL_RC`) before the manager is
+  launched; that is what makes the app show "Working" instead of "Not
+  installed".
 - `PYB110_KSUD` is mirrored to `/data/local/tmp/ksud` and `ksud-mgr` (the child
   and grandchild re-exec with a fixed env and cannot inherit it).
 - `wait_module` accepts `kernelsu` and `kernelsv` and waits up to 300 s.
