@@ -61,7 +61,7 @@ supported table (no new version/tag required; the profile is already in 2.5.24).
 - **#85 POCO M8 Pro 5G (flourite OS3.0.308)** — 3/3, released as 2.5.21.
 - **#78 Redmi Note 15 Pro 5G** — 3/3, released as 2.5.16.
 - **#42 REDMAGIC 12 Pro** — released as 2.5.15.
-- **#58 vivo X300 Pro PR** — merged, released as 2.5.13.
+- **#58 vivo X300 Pro PR** — merged, released as 2.5.13. Merged runner retested 3/3 on 2026-12-05 (run `47534600363`, canonical `8614b7d4…`); no pending retest.
 - **#45 Lenovo / #51 vivo X300 / #54 OPPO A6 5G / #56 / #62 / #63** — closed
   after failed or unsupported testing.
 

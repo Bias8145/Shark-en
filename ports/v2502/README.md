@@ -93,10 +93,19 @@ DONE
 All three runs used the pre-merge runner (`libv2502.so` SHA-256
 `2CD73CC2B677E2E2E58D3B992C62A4B3381295D1104C4EC9B15F64504B6C23D9`,
 1,008,248 bytes). Merging the V2562 chain moved shared runner code, so the
-committed runner now builds to `8614B7D4DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5`
-(1,008,256 bytes) and the logs above describe the older build. A retest of the
-rebuilt runner is pending; treat the merged binary as unverified until that
-reports 3/3. The runner embeds the 8,044-byte LF form of
+committed runner builds to
+`8614B7D4DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5`
+(1,008,256 bytes).
+
+The merged runner was retested on 2026-12-05 from `android-build` run
+[47534600363](https://github.com/kpgc10kai/Shark-en/actions/runs/47534600363)
+(`74cffc6`, APK `2.5.25` code `1073`): **3/3 clean cold boots**, one run per
+boot, no retries. Installed `libv2502.so` raw SHA-256
+`d65eb3cff244a805e2fd80fe6e14a6cd2e7f0633f0a3b0d89de0c88a51344d5a`
+(canonical `8614b7d4…`) matches the packaged APK and the checked-in library.
+Logs: [retest gist](https://gist.github.com/HieuTrungMc/058e4846ebb160929a9b0d00feec884c).
+
+The runner embeds the 8,044-byte LF form of
 `exploit/payload/v2502_syms.txt`; `runner-build.yml` rebuilds it on Linux,
 canonicalizes both files with `llvm-objcopy` (LLD does not keep
 `.shstrtab` in a stable order), and requires a byte-for-byte match.

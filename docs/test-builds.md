@@ -29,6 +29,9 @@ verified identical; never infer it from the model name or kernel string alone.
 
 ## Notes
 
+- V2502 (vivo X300 Pro) is stable; the merged runner was retested 3/3 on
+  2026-12-05 (run 47534600363, canonical `8614b7d4…`). Its original
+  pre-merge 3/3 is recorded in `ports/v2502/README.md`.
 - All cached APKs above were checked on 2026-12-02: `classes.dex` contains the
   exact kernel string for the listed device, and versionCode matches the run.
 - `2.5.16-exp` is shared by several test builds; verify the run URL or SHA, not

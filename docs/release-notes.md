@@ -21,6 +21,9 @@ one of the versions below **exactly**; anything else is rejected.
 - The adb soak had 27/30 roots; 3 landed zero-write plants panicked in
   `release_task`. This is a known class documented in `ports/v2562/README.md`;
   cold reboot before retrying.
+- The existing V2502 (X300 Pro) stable chain was retested on the merged runner:
+  3/3 clean cold boots on 2026-12-05, canonical `libv2502.so`
+  `8614b7d4…`. No pending V2502 retest remains.
 - No flashing required. One One-click per clean boot.
 
 ```text
