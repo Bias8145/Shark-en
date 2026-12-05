@@ -8,6 +8,31 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.25
+
+**Profile-identity release: OnePlus 12 PJD110 and OnePlus 13 regional aliases.**
+
+- OnePlus 12 CPH2573: 3/3 separate clean boots on 9032
+  (`RESULT=SUCCESS`, `uid=0 ... context=u:r:ksu:s0`, `Enforcing`).
+- OnePlus 12 PJD110: the CP2A.260605.016 boot image was extracted from the
+  full OTA and compared with CPH2573. All derived offsets, call sites and data
+  symbols match, so PJD110 maps to the same `CVE61157` profile. Its own 3/3
+  run is still pending.
+- OnePlus 13 PJZ110: `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k`
+  matches the existing `CVE66118` profile. 3/3 pending.
+- OnePlus 13 CPH2653 GLO/EU: both boot images share the same kernel Image
+  SHA-256 as CPH2649; treated as one profile alias.
+- Region/model aliases are accepted only after boot-image and profile
+  comparison. No offsets are borrowed from a model name alone.
+
+```text
+versionCode 1073
+APK SHA-256
+E10E839015C24AD3640066824D251BDF65ED409F3CE72E044C0F6AA576AEAFDF
+Signer certificate SHA-256
+46beebf04ca1e4675b4a1db9f00a8eadcce82450362750d46efba3a6e2bf02c1
+```
+
 ## What's new in 2.5.24
 
 **Stable: Redmi Note 14 4G (tanzanite), HyperOS 3 OS3.0.303.0.WOGMIXM.**

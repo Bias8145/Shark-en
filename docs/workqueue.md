@@ -7,9 +7,10 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.5.24** — Redmi Note 14 4G (tanzanite OS3.0.303.0), 3/3. APK SHA-256
-`ACCD0402796F68017E40344579A014708F1F57DD32586ECE105BD0C17D013249`, versionCode 1072.
-Previously stable: 2.5.23 (Redmi K80).
+**2.5.25** — profile-identity release (OnePlus 12 PJD110, OnePlus 13 PJZ110,
+OnePlus 13 CPH2653 GLO/EU). APK SHA-256
+`E10E839015C24AD3640066824D251BDF65ED409F3CE72E044C0F6AA576AEAFDF`, versionCode 1073. Previously stable: 2.5.24.
+Previously stable: 2.5.24 (Redmi Note 14 4G); 2.5.23 (Redmi K80).
 
 OnePlus 12 6.1 profile: 3/3 clean boots on 9032; included in the stable
 supported table (no new version/tag required; the profile is already in 2.5.24).

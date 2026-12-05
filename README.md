@@ -63,15 +63,15 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.24)
+## Current stable (2.5.25)
 
-`Shark-en_2.5.24` is the current stable release. Verified devices and exact
+`Shark-en_2.5.25` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); only
 3/3-verified profiles are stable.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.24>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.25>
 
 Test builds are Actions artifacts, not GitHub releases:
 
@@ -88,7 +88,7 @@ offsets for another kernel profile.
 | Brand | Device | System | Full kernel version |
 | --- | --- | --- | --- |
 | OnePlus | OnePlus 12 (CPH2573) | ColorOS 17 | `6.1.157-android14-11-o-g3d5d51510424` — 3/3 clean-boot verified ([notes](ports/op12-61157/README.md)) |
-| OnePlus | OnePlus 12 (PJD110, CN) | ColorOS 17 | `6.1.157-android14-11-o-ge6e1b4945763` — same profile as CPH2573; all derived offsets/sites/symbols match; mapping added for the next build, 3/3 pending |
+| OnePlus | OnePlus 12 (PJD110, CN) | ColorOS 17 | `6.1.157-android14-11-o-ge6e1b4945763` — same profile as CPH2573; all derived offsets/sites/symbols match; mapped in 2.5.25, 3/3 pending |
 | OnePlus | OnePlus 13 (CPH2649, CPH2653) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — verified on-device ([notes](ports/op13-66118/README.md)) |
 | OnePlus | OnePlus 13 (PJZ110, CN) | ColorOS 17 | `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` — profile available (CVE66118); 3/3 pending |
 | OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — **verified 3/3, stable** |

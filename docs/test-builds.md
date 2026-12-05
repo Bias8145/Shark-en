@@ -1,6 +1,6 @@
 # Active test builds
 
-Stable baseline: **2.5.24** (`ACCD0402796F68017E40344579A014708F1F57DD32586ECE105BD0C17D013249`, versionCode 1072). The stable source also contains the Pad Go 2 (`g0d62917f9b14`) profile; it is not 3/3-verified and must not be treated as stable support.
+Stable baseline: **2.5.25** (`E10E839015C24AD3640066824D251BDF65ED409F3CE72E044C0F6AA576AEAFDF`, versionCode 1073). The stable source also contains the Pad Go 2 (`g0d62917f9b14`) profile; it is not 3/3-verified and must not be treated as stable support.
 
 Test builds are Actions artifacts only. One row per device/firmware. A region or
 model alias may share a row only after the kernel image and derived profile are
