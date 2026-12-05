@@ -16,9 +16,9 @@ supported table (no new version/tag required; the profile is already in 2.5.24).
 
 ## Open PRs
 
-- **#108 vivo X300 Ultra all-manager support** — CI green; blocked on the
-  body/manual 3/3 conflict and on provenance for the new `yukisu_ksu.ko`
-  (self-hash is not enough; needs an upstream release/commit + CI compare).
+- **#108 vivo X300 Ultra all-manager support** — CI green; `yukisu_ksu.ko`
+  matches YukiSU v1.9.0 upstream byte-for-byte. Blocked on the body/manual
+  3/3 conflict and the 441/442 symbol-count wording.
 
 ## Active test builds
   verified in the APK. Root/module reached `RESULT=SUCCESS`, but the device hit
