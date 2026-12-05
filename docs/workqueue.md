@@ -34,6 +34,8 @@ supported table (no new version/tag required; the profile is already in 2.5.24).
 
 - **#96 Redmi Note 15 Pro 4G (charoite)** — body empty; exact uname/fingerprint/boot.img/full Logs requested; `page event ids not found` may be a page-owner issue.
 
+- **#106 OPPO Find X9 Pro (PLG110)** — existing 6.12.69 profile; log shows `ALREADY_LOADED`, so module mounting was not exercised. Cold boot + one Shark run + full Logs and manager/module state requested; do not retry on the same boot.
+
 
 
 
