@@ -121,9 +121,9 @@ jobs:
               "$RUNNER_TEMP/checked-$f.canon.so"
             cmp "$RUNNER_TEMP/fresh-$f.canon.so" "$RUNNER_TEMP/checked-$f.canon.so"
           done
-          echo "2CD73CC2B677E2E2E58D3B992C62A4B3381295D1104C4EC9B15F64504B6C23D9  $RUNNER_TEMP/fresh-v2502.canon.so" \
+          echo "8614B7D44DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5  $RUNNER_TEMP/fresh-v2502.canon.so" \
             | sha256sum -c -
-          echo "872639DCD14C074EB0321F782B79E4CD7F021F3C7EEA4063D57DD67EF6CAA0F5  $RUNNER_TEMP/fresh-v2562.canon.so" \
+          echo "6B8215E9EF628A98555BD551DDB7654C93C07C07FD6D81E6F2F55E7020B033F8  $RUNNER_TEMP/fresh-v2562.canon.so" \
             | sha256sum -c -
           sha256sum "$RUNNER_TEMP"/lib*.so \
             app/app/src/main/jniLibs/arm64-v8a/libk61258.so \

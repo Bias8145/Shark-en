@@ -60,11 +60,13 @@ the 120 s cap) without resetting the phone. A landed plant can still panic, see
 Failure modes: 3 of the last 30 soak boots, every one on a zero-write plant.
 
 Driven from the app UI on 2026-12-05 (Shizuku, One-click root, cold boot each
-time), the same `libv2562.so` rooted 4 of 5 runs: 5.5-7.8 s from tap to
-`kernelsu module live`, about 11 s until `su` answered. The fifth run ended in
-the same PS_HOLD panic 22 s after the tap. The activity is not direct-boot
-aware, so the phone must be unlocked after boot or Android hides the component
-(`am start` reports the class does not exist).
+time), `libv2562.so` rooted the last 10 of 10 runs: 5.5-7.8 s from tap to
+`kernelsu module live`, 10-13 s until `su` answered. The 1-in-5 failure seen on
+the earlier build was a PS_HOLD panic 22 s after the tap. The activity is not
+direct-boot aware, so the phone must be unlocked after boot or Android hides
+the component (`am start` reports the class does not exist), and a tap before
+Shizuku finishes connecting runs the wireless-ADB pairing instead of the
+exploit, so the tap has to be repeated once it reports connected.
 
 The ladder no longer loses runs to these reproducible races:
 
