@@ -512,10 +512,10 @@ class MainActivity : ComponentActivity() {
         ) {
             exploit = ExploitKind.UNSUPPORTED
         }
-        // The Pro chain bundles KernelSU-Next and is verified only with its
+        // Both vivo chains bundle KernelSU-Next and are verified only with its
         // manager, so ignore a manager saved on another kernel instead of
         // pairing a foreign manager with the loaded module.
-        if (exploit == ExploitKind.CVE61258_X300PRO) {
+        if (exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO) {
             manager = ManagerKind.NEXT
         }
         if (manager == ManagerKind.DYNAMIC && !supportsUniversal()) {
@@ -1495,6 +1495,15 @@ class MainActivity : ComponentActivity() {
             SettingItem(Icons.Filled.Fingerprint, stringResource(R.string.system_fingerprint), summary = fingerprint)
             Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.Security, stringResource(R.string.selinux_status), summary = selinux)
+        }
+        if (exploit == ExploitKind.V2562) {
+            Group {
+                SettingItem(
+                    Icons.Filled.Warning,
+                    stringResource(R.string.vivo_chain_warning_title),
+                    summary = stringResource(R.string.vivo_chain_warning)
+                )
+            }
         }
         if (exploit == ExploitKind.CVE61258_X300PRO) {
             Group {
@@ -2783,6 +2792,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE61269_NOTE15 -> arrayOf("$nativeDir/libk61269.so", "run")
                     ExploitKind.CVE61238 -> arrayOf("$nativeDir/libk61238.so", "run")
                     ExploitKind.CVE61258 -> arrayOf("$nativeDir/libk61258.so", "run")
+                    ExploitKind.V2562 -> arrayOf("$nativeDir/libv2562.so", "run")
                     ExploitKind.CVE61258_X300PRO -> arrayOf("$nativeDir/libv2502.so", "run")
                     ExploitKind.CVE66118 -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_X8PROMAX -> arrayOf("$nativeDir/libk66118.so", "run")
@@ -2905,6 +2915,7 @@ class MainActivity : ComponentActivity() {
             "PYB110_LATE_LOAD=1" +
             "PYB110_UNLOAD_GUARD=${if (unloadGuard) "1" else "0"}" +
             "PYB110_GATE=${if (isGateKernel()) "1" else "0"}" +
+            "PYB110_SOFT_REBOOT=${if (softRebootAfter) "1" else "0"}" +
             "PYB110_DISABLE_ANTIROOT=${if (antiRootGuard) "1" else "0"}" +
             "PYB110_SUSFS=${if (susfsActive) "1" else "0"}" +
             "PYB110_VFS=${if (vfsSupport) "1" else "0"}" +
@@ -2936,10 +2947,10 @@ class MainActivity : ComponentActivity() {
             isDaemon = true
             start()
         }
-        waiter.join(180_000)
+        waiter.join(120_000)
         val timedOut = waiter.isAlive
         if (timedOut) {
-            addLog("exploit did not exit within 180s; abandoning the wait")
+            addLog("exploit did not exit within 120s; temp root failed")
             runCatching { out.close() }
             runCatching { err.close() }
         }
@@ -2973,6 +2984,7 @@ class MainActivity : ComponentActivity() {
         CVE61258("CVE-2026-98260-6.12.58"),
         CVE61258_X300PRO("CVE-2026-98260-6.12.58-vivoX300Pro"),
         CVE66118("CVE-2026-98260-6.6.118"),
+        V2562("CVE-2026-98260-6.12.58 vivo"),
         CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
         CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
         CVE66118_F7("CVE-2026-98260-6.6.118-F7"),
@@ -3030,7 +3042,7 @@ class MainActivity : ComponentActivity() {
             kernelVersion == "6.18.21-android17-5-g284297031c53-abogki555938958-4k"
 
     private fun hidesOplusOnlyOptions(): Boolean =
-        isXiaomiPortKernel() || exploit == ExploitKind.CVE61258_X300PRO
+        isXiaomiPortKernel() || exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO
 
     /** No gate kernels remain. */
     private fun isGateKernel(): Boolean = false
@@ -3043,15 +3055,16 @@ class MainActivity : ComponentActivity() {
 
     private fun supportsSusfs(): Boolean =
         !isGateKernel() && exploit != ExploitKind.CVE66118 &&
+            exploit != ExploitKind.V2562 &&
             exploit != ExploitKind.CVE61258_X300PRO &&
             exploit != ExploitKind.UNSUPPORTED
 
     private fun managerChoices(): List<ManagerKind> =
         when {
-            // Only KernelSU-Next is verified with the Pro's bundled LKM;
-            // offering the others would pair a manager with a kernel module
-            // nobody tested.
-            exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
+            // Only KernelSU-Next is verified with the vivo chains' bundled
+            // fallback LKM; offering the others would pair a manager with a
+            // kernel module nobody tested.
+            (exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO) -> listOf(ManagerKind.NEXT)
             supportsUniversal() -> ManagerKind.entries
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         }
@@ -3079,6 +3092,7 @@ class MainActivity : ComponentActivity() {
             "6.12.30-android16-5-g6e872b4863d6-ab13847919-4k" to ExploitKind.CVE61269,
             "6.12.38-android16-5-g844001fb8721-ab14552068-4k" to ExploitKind.CVE61238,
             "6.12.58-android16-6-g7704a1ae279b-ab15213644-4k" to ExploitKind.CVE61258,
+            "6.12.58-android16-6-g09eda8c8505a-ab15950084-4k" to ExploitKind.V2562,
             "6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k" to ExploitKind.CVE61258_X300PRO,
             "6.12.58-android16-6-g925a103d123c-ab15898589-4k" to ExploitKind.CVE61258,
             "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k" to ExploitKind.CVE66118,
