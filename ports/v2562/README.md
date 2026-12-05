@@ -57,7 +57,14 @@ and `CAP_SYS_ADMIN` set on the first plant, so the child never re-plants at GO
 and the BPF load never takes `EPERM`. What is left is the reclaim race below;
 on a busy boot it can miss every plant and the run then fails (or lands past
 the 120 s cap) without resetting the phone. A landed plant can still panic, see
-Failure modes: 3 of the last 30 boots, every one on a zero-write plant.
+Failure modes: 3 of the last 30 soak boots, every one on a zero-write plant.
+
+Driven from the app UI on 2026-12-05 (Shizuku, One-click root, cold boot each
+time), the same `libv2562.so` rooted 4 of 5 runs: 5.5-7.8 s from tap to
+`kernelsu module live`, about 11 s until `su` answered. The fifth run ended in
+the same PS_HOLD panic 22 s after the tap. The activity is not direct-boot
+aware, so the phone must be unlocked after boot or Android hides the component
+(`am start` reports the class does not exist).
 
 The ladder no longer loses runs to these reproducible races:
 
