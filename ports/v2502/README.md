@@ -90,11 +90,13 @@ DONE
 | 2 | 2026-12-02 01:54:04 | SUCCESS | 29.6 s | [log](logs/boot-2-20261202-015404.log) |
 | 3 | 2026-12-02 01:58:51 | SUCCESS | 24.4 s | [log](logs/boot-3-20261202-015851.log) |
 
-All three runs used the Linux-built runner that is checked in
-(`libv2502.so` SHA-256
+All three runs used the pre-merge runner (`libv2502.so` SHA-256
 `2CD73CC2B677E2E2E58D3B992C62A4B3381295D1104C4EC9B15F64504B6C23D9`,
-1,008,248 bytes), so the logs above and the committed artifact are the
-same build. The runner embeds the 8,044-byte LF form of
+1,008,248 bytes). Merging the V2562 chain moved shared runner code, so the
+committed runner now builds to `8614B7D4DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5`
+(1,008,256 bytes) and the logs above describe the older build. A retest of the
+rebuilt runner is pending; treat the merged binary as unverified until that
+reports 3/3. The runner embeds the 8,044-byte LF form of
 `exploit/payload/v2502_syms.txt`; `runner-build.yml` rebuilds it on Linux,
 canonicalizes both files with `llvm-objcopy` (LLD does not keep
 `.shstrtab` in a stable order), and requires a byte-for-byte match.
