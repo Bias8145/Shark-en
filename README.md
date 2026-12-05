@@ -198,6 +198,7 @@ firmware, and profile work:
 | Xiaomi Pad 8 (yupei) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 1/3 | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-1055-46192360824/Shark-en_2.5.7-exp1.apk) — `2.5.7-exp1`<br>`cbdb49ccc1c3c6fa80ee9d552e22db521a90594ff0aed9f4fdbbf9b1a0355955` |
 | OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 1/3, post-run crash | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-9016-46866432337/Shark-en_2.5.16-exp.apk) — `2.5.16-exp` / 9016<br>`E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` |
 | Xiaomi 18 Pro (M610BB) | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` | 2/3; third boot crash, closed | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-9027-47332238410/Shark-en_2.5.22-exp.apk) — `2.5.22-exp` / 9027<br>`F56E81966A46DCEA3A7E274B046DF518D09FF58A58411F3B87946EF5B8B6FCC8` |
+| HONOR Magic7 Pro (PTP-N49) | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` | 1/3 (user report; no logs) | no test build recorded — run/SHA not provided |
 
 ### Reported successes (not verified by the maintainer)
 
