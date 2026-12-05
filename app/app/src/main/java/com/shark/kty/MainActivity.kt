@@ -2947,10 +2947,13 @@ class MainActivity : ComponentActivity() {
             isDaemon = true
             start()
         }
-        waiter.join(120_000)
+        // V2562's ladder fails itself at 120 s, so the wrapper matches that.
+        // Every other chain keeps the old 180 s slack for slow boots.
+        val exitBoundMs = if (exploit == ExploitKind.V2562) 120_000L else 180_000L
+        waiter.join(exitBoundMs)
         val timedOut = waiter.isAlive
         if (timedOut) {
-            addLog("exploit did not exit within 120s; temp root failed")
+            addLog("exploit did not exit within ${exitBoundMs / 1000}s; temp root failed")
             runCatching { out.close() }
             runCatching { err.close() }
         }
