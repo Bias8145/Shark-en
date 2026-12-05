@@ -105,9 +105,11 @@ jobs:
           set -euo pipefail
           tag="exp-${SHARK_VERSION_CODE}-${GITHUB_RUN_NUMBER}"
           apk="$(ls app/app/build/outputs/apk/release/*.apk | head -n1)"
-          gh release create "$tag" "$apk" \
+          asset="$RUNNER_TEMP/Shark-en_${SHARK_VERSION_NAME}.apk"
+          cp "$apk" "$asset"
+          gh release create "$tag" "$asset" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Shark-en ${SHARK_VERSION_NAME} (${SHARK_VERSION_CODE})" \
+            --title "Shark-en ${SHARK_VERSION_NAME} (${SHARK_VERSION_CODE}) — experimental" \
             --notes "Experimental build. Not stable. Test at your own risk. One-click only; verify the APK SHA-256 before installing." \
             --prerelease \
             --latest=false
