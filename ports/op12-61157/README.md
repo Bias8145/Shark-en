@@ -1,6 +1,6 @@
-# OnePlus 12 (CPH2573) — 6.1.157 experiment
+# OnePlus 12 (CPH2573) — 6.1.157 stable
 
-Status: **exploratory / no Shark support yet**
+Status: **3/3 clean-boot verified — stable in the supported table**
 
 ```text
 device     CPH2573 (OnePlus 12, India)
@@ -160,8 +160,9 @@ failure        one cold-boot timer race reboot
 ```
 
 The app-path run that produced the screenshot completed in 7.222 s.
-This is promising, but 5 boots are not enough for a stable designation;
-run 10-20 more before promoting OP12 out of experimental.
+The app-path follow-up on 2026-12-05 completed 3/3 separate clean boots with
+`RESULT=SUCCESS`, `uid=0 ... context=u:r:ksu:s0`, and `Enforcing` on
+`2.5.23-exp (9032)`. The profile is now listed as stable.
 
 ## Cold-boot repetitions 6-10
 

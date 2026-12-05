@@ -87,7 +87,7 @@ offsets for another kernel profile.
 
 | Brand | Device | System | Full kernel version |
 | --- | --- | --- | --- |
-| OnePlus | OnePlus 12 (CPH2573) | ColorOS 17 | `6.1.157-android14-11-o-g3d5d51510424` — experimental 6.1 chain, verified on-device ([notes](ports/op12-61157/README.md)) |
+| OnePlus | OnePlus 12 (CPH2573) | ColorOS 17 | `6.1.157-android14-11-o-g3d5d51510424` — 3/3 clean-boot verified ([notes](ports/op12-61157/README.md)) |
 | OnePlus | OnePlus 13 (CPH2649) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — verified on-device ([notes](ports/op13-66118/README.md)) |
 | OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — **verified 3/3, stable** |
 | OnePlus | OnePlus 15 (PLK110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
@@ -190,7 +190,6 @@ firmware, and profile work:
 
 | Device | Kernel | Best result | Test build |
 | --- | --- | --- | --- |
-| OnePlus 12 (CPH2573) | `6.1.157-android14-11-o-g00d81d97d759` | 2/3 | [run 47407495240](https://github.com/kpgc10kai/Shark-en/actions/runs/47407495240) — `2.5.23-exp` / 9032<br>`E2869C148E3890DE1D4DDD87A4BCB41C89D58BFED4DDC96EAC713AD076858F81` |
 | OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 1/3 | [run 46888782736](https://github.com/kpgc10kai/Shark-en/actions/runs/46888782736) — `2.5.17-exp` / 9026<br>`47E4F5AA668044C803D1C67FB7465FBD247A13E3715A61CFA2F5D95D7CB02464` |
 | Xiaomi Pad 8 (yupei) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 1/3 | [run 46192360824](https://github.com/kpgc10kai/Shark-en/actions/runs/46192360824) — `2.5.7-exp1`<br>`cbdb49ccc1c3c6fa80ee9d552e22db521a90594ff0aed9f4fdbbf9b1a0355955` |
 | OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 1/3, post-run crash | [run 46866432337](https://github.com/kpgc10kai/Shark-en/actions/runs/46866432337) — `2.5.16-exp` / 9016<br>`E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` |
@@ -568,7 +567,6 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
 
 
 

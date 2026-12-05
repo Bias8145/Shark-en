@@ -11,6 +11,9 @@ only a status report while an item below is executable.
 `ACCD0402796F68017E40344579A014708F1F57DD32586ECE105BD0C17D013249`, versionCode 1072.
 Previously stable: 2.5.23 (Redmi K80).
 
+OnePlus 12 6.1 profile: 3/3 clean boots on 9032; included in the stable
+supported table (no new version/tag required; the profile is already in 2.5.24).
+
 ## Active test builds
 
   verified in the APK. Root/module reached `RESULT=SUCCESS`, but the device hit
@@ -27,8 +30,6 @@ Previously stable: 2.5.23 (Redmi K80).
 
 ## Blocked / waiting on external input
 
-
-- **#66 OnePlus 12** — 9032: three separate clean boots succeeded (`RESULT=SUCCESS`, `EXIT=0`). Final SELinux state (`Enforcing` / `u:r:ksu:s0`) and APK versionCode confirmation requested before treating it as 3/3.
 
 
 - **#96 Redmi Note 15 Pro 4G (charoite)** — body empty; exact uname/fingerprint/boot.img/full Logs requested; `page event ids not found` may be a page-owner issue.
