@@ -472,14 +472,9 @@ stable device recommendation.
 ### 6.12.58 / 6.12.38 (Android 16)
 - OnePlus Pad3 Pro (OPD2513), OPPO Pad Mini (OPD2515)
 - OnePlus Ace6T (PLR110), Realme Neo8 (RMX8899)
-
-### Experimental (not part of the stable support list)
-- vivo X300 Ultra (V2562), 6.12.58 — separate `v2562` chain: the vendor blocks
-  `ksud late-load`, so the app wipes the vendor hook table and the module
-  COMING notifier, then loads the LKM directly. Ported from the working
-  `vivoTimer` timer17 PoC. The plant fails or cold-reboots on roughly half of
-  cold boots, and replaying the boot stages restarts the UI once; see
-  `ports/v2562/README.md`.
+- vivo X300 Ultra (V2562) — **verified 10/10 app-driven cold boots, stable**;
+  separate `v2562` chain because vivo blocks `ksud late-load`. The adb soak had
+  3/30 zero-write plant panics, documented in `ports/v2562/README.md`.
 
 ### 6.6.118 (Android 15)
 - OnePlus 13 (CPH2649) — verified on-device

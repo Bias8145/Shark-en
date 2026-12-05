@@ -9,9 +9,14 @@ tasks. This port carries the ladder that was proven on the device for two weeks
 
 ## Status
 
-Experimental. Verified end to end on 2026-11-26 from the built `libv2562.so`,
+Stable. Verified end to end on 2026-11-26 from the built `libv2562.so`,
 both as the `shell` uid (what Shizuku gives the app) and from the Shark UI
-itself:
+itself. The final build also completed 10/10 app-driven cold boots (5.5-7.8 s
+from tap to `kernelsu module live`, 10-13 s until `su` answered). The adb soak
+had 27/30 roots; 3 landed zero-write plants panicked in `release_task`, a known
+class documented under Failure modes.
+
+Representative log:
 
 ```
 PROFILE_V2562=6.12.58-android16-6-g09eda8c8505a-ab15950084-4k
