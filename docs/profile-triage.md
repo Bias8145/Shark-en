@@ -1,7 +1,9 @@
 # Profile triage checklist
 
 Use this before answering any device/kernel issue. The goal is to prevent
-model-name or sibling-device inference from replacing an exact trace.
+model-name or region inference from replacing an exact trace. A region/model
+alias is acceptable only after the boot image and derived profile are verified
+identical.
 
 ## Mandatory trace
 

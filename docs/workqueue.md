@@ -69,7 +69,7 @@ supported table (no new version/tag required; the profile is already in 2.5.24).
 
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
-- Exact `uname -r` only; no offset reuse across builds or sibling devices.
+- Verify profile identity (kernel string, Image SHA-256 and derived offsets/sites/symbols), not model name or region. Region/model aliases with the same verified image may share a profile; different builds need their own boot image check.
 - Do not rely on a requester-provided link alone: resolve the exact OTA/boot image from an independent official or mirror source and verify its hash and kernel string before use.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot,
   no post-run crash.
