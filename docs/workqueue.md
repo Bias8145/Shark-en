@@ -16,9 +16,14 @@ supported table (no new version/tag required; the profile is already in 2.5.24).
 
 ## Open PRs
 
-- **#108 vivo X300 Ultra all-manager support** — CI green; `yukisu_ksu.ko`
-  matches YukiSU v1.9.0 upstream byte-for-byte. Blocked on the body/manual
-  3/3 conflict and the 441/442 symbol-count wording.
+None.
+
+## Post-merge gates
+
+- **#108 vivo X300 Ultra all-manager support** — merged as `75295e3`. Do not
+  publish a stable release until V2502 is retested on the new canonical
+  `libv2502.so` `2E283702…` (the existing 3/3 was `8614B7D4…`; 4-byte delta).
+  V2562 remains the tested route.
 
 ## Active test builds
   verified in the APK. Root/module reached `RESULT=SUCCESS`, but the device hit
