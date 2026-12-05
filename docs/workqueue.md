@@ -74,7 +74,7 @@ supported table (no new version/tag required; the profile is already in 2.5.24).
 - Do not rely on a requester-provided link alone: resolve the exact OTA/boot image from an independent official or mirror source and verify its hash and kernel string before use.
 - Stable requires 3/3 separate clean boots, one One-click per boot, no reboot,
   no post-run crash.
-- Test builds are Actions artifacts, never GitHub Releases.
+- Test builds are experimental pre-release APK assets and Actions artifacts, never stable Releases. Never mark them Latest.
 - Reply to Issues with the required information only.
 - If the current engine has no realistic path to stable support, close the request as not planned (cannot support) with the reason; reopen only for a new primitive or changed firmware.
 - Close a request when there is no response for 48 hours; reopen only with the requested data.

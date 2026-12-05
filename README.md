@@ -73,7 +73,8 @@ Stable download:
 
 <https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.25>
 
-Test builds are Actions artifacts, not GitHub releases:
+Experimental test builds are pre-release APK assets and Actions artifacts,
+never stable releases:
 
 <https://github.com/kpgc10kai/Shark-en/actions/workflows/experimental-build.yml>
 
