@@ -46,7 +46,13 @@ None.
 
 - **#96 Redmi Note 15 Pro 4G (charoite)** — closed 2026-12-06 as a new-device request under the current policy; no triage or profile work.
 
-- **#106 OPPO Find X9 Pro (PLG110)** — existing 6.12.69 profile. Clean cold-boot log still shows `ALREADY_LOADED`; need to identify the pre-Shark LKM loader (`/proc/modules`, dmesg, `/data/adb/ksu`/modules, init scripts) before any code change. Modules installed: `rezygisk`, `zygisk_vector`.
+- **#106 OPPO Find X9 Pro (PLG110)** — existing 6.12.69 profile. Clean cold boot
+  has no preloaded LKM, but the first One-click panics/reboots on
+  `PLG110_17.0.1.201`; the attached post-reboot log then shows
+  `ALREADY_LOADED`. User is on KernelSU Next 3.4.2, while this profile was
+  verified with KernelSU 3.3.1. Need a panic log (`pstore/console-ramoops`) or
+  a 3.3.1 isolation run before any code change. Modules: `rezygisk`,
+  `zygisk_vector`.
 
 
 
