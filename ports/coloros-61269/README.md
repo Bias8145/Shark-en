@@ -92,3 +92,15 @@ The 6.12.69 builds in `exploit/src/K61269_plant.c` are selected exactly by runti
 Verified on-device and passed on 2026-11-10: OPPO Find X9 Pro (PLG110, ColorOS 17,
 `6.12.69-android16-6-g5fd39602326e-ab16372235-4k`), KernelSU 3.3.1 (uapi 5),
 6.1 seconds end to end.
+
+## Manager compatibility (user report, 2026-12-06)
+
+On the same PLG110 build, **KernelSU Next 3.4.2** panicked during the first
+late-load attempt and rebooted; the post-reboot state then showed
+`ALREADY_LOADED`. Switching to official **KernelSU 3.3.1 (uapi 5)** produced a
+clean `LATE_LOAD_RC=0`, `MODULE_LOADED`, `RESULT=SUCCESS` cold boot, with
+ReZygisk and Vector-SR mounted.
+
+Treat KernelSU Next 3.4.x as unverified for this profile; use KernelSU 3.3.1
+when reproducing the verified result. This is a manager/LKM compatibility
+report, not a profile change.
