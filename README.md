@@ -167,6 +167,7 @@ firmware, and profile work:
 | [@pppoplata-cpu](https://github.com/pppoplata-cpu) | POCO F8 Pro — 3/3 clean-boot verification ([#49](https://github.com/kpgc10kai/Shark-en/issues/49)) |
 | [@kaungpyer2026-create](https://github.com/kaungpyer2026-create) | Redmi Turbo 5 Max — 3/3 clean-boot verification ([#47](https://github.com/kpgc10kai/Shark-en/issues/47)) |
 | [@forcitadel11-bot](https://github.com/forcitadel11-bot) | POCO M8 Pro 5G — 3/3 clean-boot verification ([#30](https://github.com/kpgc10kai/Shark-en/issues/30)) |
+| [@HieuTrungMc](https://github.com/HieuTrungMc) | vivo X300 Pro (V2502) — merged-runner retest 3/3 with logs ([gist](https://gist.github.com/HieuTrungMc/058e4846ebb160929a9b0d00feec884c)) |
 | [@spiteful-fox](https://github.com/spiteful-fox) | REDMAGIC 12 Pro — 6.18.21 profile and stock boot image ([#42](https://github.com/kpgc10kai/Shark-en/issues/42)) |
 | [@Script-jpg-commits-sucidie](https://github.com/Script-jpg-commits-sucidie) | Redmi Note 14 Pro 5G — testing and failure logs ([#41](https://github.com/kpgc10kai/Shark-en/issues/41)) |
 | [@lichtlichtlicht](https://github.com/lichtlichtlicht) | Lenovo Legion Y70 — testing and logs ([#45](https://github.com/kpgc10kai/Shark-en/issues/45)) |

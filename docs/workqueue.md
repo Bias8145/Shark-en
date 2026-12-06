@@ -21,9 +21,11 @@ None.
 ## Post-merge gates
 
 - **#108 vivo X300 Ultra all-manager support** — merged as `75295e3`. V2502 is
-  not touched: the build ships the tested `8614B7D4…` runner and CI pins that
-  artifact, while still compiling the post-merge source. Retest V2502 before
-  shipping a rebuilt `libv2502.so`. V2562 remains the tested route.
+  not rebuilt: the build ships the tested `8614B7D4…` runner and CI pins that
+  artifact, while still compiling the post-merge source. V2502 was retested
+  3/3 on `8614B7D4…` (run 47534600363, logs in
+  `ports/v2502/README.md`); do not ship a rebuilt `libv2502.so` until 3/3 is
+  reported on the new hash. V2562 remains the tested route.
 
 ## Active test builds
   verified in the APK. Root/module reached `RESULT=SUCCESS`, but the device hit
