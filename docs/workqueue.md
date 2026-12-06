@@ -61,10 +61,10 @@ None.
 
 - **#81 Xiaomi 15 (dada)** — 3/3 on stable 2.5.17, released as 2.5.18; closed. POCO C75 remains separate.
   older `16.0.5.1301` must not be used.
-- **#26 iQOO 15 / X300 Ultra** — same `6.12.58-gdf8d34` kernel, separate devices; exact boot.img/OTA + Logs needed. Public w61258 constants noted but not verified on-device. 48-hour deadline: 2026-12-06 03:50Z (12:50 JST).
+- **#26 iQOO 15 / X300 Ultra** — closed 2026-12-06; no 1/3 or 2/3 success was reported. Remains unsupported; no stable or partial-success claim.
 
 - **#69 Xiaomi Pad Mini** — 48-hour closure on 2026-12-06; no reply and no 3/3 result after the 2.5.22-exp / 9025 test build. Remains unsupported/experimental; not listed as partial success.
-- **#24 Xiaomi Pad 8** — 1/3; two more clean boots requested. 48-hour deadline: 2026-12-06 09:10Z (18:10 JST).
+- **#24 Xiaomi Pad 8** — closed 2026-12-06 after the 48-hour no-reply window; 1/3 result remains in README's Experimental devices with partial success as unstable/self-risk.
 - **PR #68 Find X9** — merged (`2019d9c`); own OPG07 boot image, 3/3 logs, lib SHA verified. Released as 2.5.19.
 
 ## Recently closed`n`n- **#84 POCO F7** — 3/3, released as 2.5.22.
