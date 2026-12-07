@@ -8,6 +8,26 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.5.27
+
+**Stable fix: Redmi K80 (zorn) is enabled again in stable builds.**
+
+- 2.5.26's stable build disabled every profile behind
+  `ALLOW_EXPERIMENTAL_PROFILES`. K80 was still listed in that gate even though
+  it had been promoted to stable in 2.5.23, so the stable APK mapped the kernel
+  and then reset it to `UNSUPPORTED`.
+- K80 is no longer gated. Its profile, native runner, and manager path are
+  unchanged; other unverified profiles remain gated.
+- Existing K80 validation: 3/3 separate clean boots on `2.5.22-exp`, promoted
+  to stable `2.5.23` with `uid=0(root)` and `context=u:r:ksu:s0`.
+- K80 uses KernelSU. One One-click per clean boot; no flashing is required.
+- No new K80 device run was performed for 2.5.27 at publication time; this is a
+  gate-only fix on the already validated K80 profile.
+
+```text
+versionCode 20527
+```
+
 ## What's new in 2.5.26
 
 **Stable: vivo X300 Ultra (V2562), OriginOS 16 / 17.**
