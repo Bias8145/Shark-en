@@ -21,8 +21,11 @@ one of the versions below **exactly**; anything else is rejected.
 - Existing K80 validation: 3/3 separate clean boots on `2.5.22-exp`, promoted
   to stable `2.5.23` with `uid=0(root)` and `context=u:r:ksu:s0`.
 - K80 uses KernelSU. One One-click per clean boot; no flashing is required.
-- No new K80 device run was performed for 2.5.27 at publication time; this is a
-  gate-only fix on the already validated K80 profile.
+- On 2026-12-07, three separate 2.5.27 clean boots completed with
+  `root confirmed`, `exploit exit=0`, and `KernelSU module loaded`, with no
+  reboot. The logs show SELinux `Permissive` and no `context=u:r:ksu:s0` line;
+  K80 remains stable from 2.5.23, so this is a gate-only regression fix rather
+  than a new stable promotion.
 
 ```text
 versionCode 20527
