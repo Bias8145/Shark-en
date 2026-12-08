@@ -2795,6 +2795,10 @@ class MainActivity : ComponentActivity() {
                         },
                         "run"
                     )
+                    ExploitKind.WACOM61821R -> arrayOf(
+                        "$nativeDir/libk61821r.so",
+                        "--mode=real_cred"
+                    )
                     ExploitKind.CVE61269 -> arrayOf("$nativeDir/libk61269.so", "run")
                     ExploitKind.CVE61269_NOTE15 -> arrayOf("$nativeDir/libk61269.so", "run")
                     ExploitKind.CVE61238 -> arrayOf("$nativeDir/libk61238.so", "run")
@@ -2987,6 +2991,7 @@ class MainActivity : ComponentActivity() {
 
     private enum class ExploitKind(val fullLabel: String) {
         CVE61821("CVE-2026-98260-6.18"),
+        WACOM61821R("CVE-2026-99491-6.18 real_cred"),
         CVE61269("CVE-2026-98260-6.12.69"),
         CVE61269_NOTE15("CVE-2026-98260-6.12.69-Note15"),
         CVE61238("CVE-2026-98260-6.12.38"),
@@ -3089,6 +3094,7 @@ class MainActivity : ComponentActivity() {
         private val PROFILE_BY_RELEASE: Map<String, ExploitKind> = mapOf(
             "6.18.21-android17-5-gf957accaf563-ab15926176-4k" to ExploitKind.CVE61821,
             "6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k" to ExploitKind.CVE61821,
+            "6.18.21-android17-5-g5489049a8442-ab16881216-4k" to ExploitKind.WACOM61821R,
             "6.18.21-android17-5-g284297031c53-abogki555938958-4k" to ExploitKind.CVE61821,
             "6.18.21-android17-5-g284297031c53-abogki553682993-4k" to ExploitKind.CVE61821,
             "6.18.21-android17-5-g1d099fcb35e0-abogki540753930-4k" to ExploitKind.CVE61821,
