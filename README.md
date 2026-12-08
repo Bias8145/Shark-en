@@ -63,15 +63,26 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.5.26)
+## Current stable (2.6.0)
 
-`Shark-en_2.5.26` is the current stable release. Verified devices and exact
+`Shark-en_2.6.0` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); only
 3/3-verified profiles are stable.
 
+2.6.0 adds OnePlus 16 (PYB110) on ColorOS 17.0.2.301:
+
+```text
+6.18.21-android17-5-g5489049a8442-ab16881216-4k
+```
+
+It uses the upstream `libk61821r.so` engine for
+`CVE-2026-99491-6.18 real_cred`. Three consecutive cold boots reached
+`uid=0(root)` with `context=u:r:ksu:s0`; `late-load rc=0` and the KernelSU
+module loaded, with SELinux restored to Enforcing afterwards.
+
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.26>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.0>
 
 Experimental test builds are pre-release APK assets and Actions artifacts,
 never stable releases:
@@ -95,7 +106,7 @@ offsets for another kernel profile.
 | OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — **verified 3/3, stable** |
 | OnePlus | OnePlus 15 (PLK110, CPH2745, CPH2747 GLO/EU) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.58-android16-6-g925a103d123c-ab15898589-4k` — profile available; 3/3 pending |
 | OnePlus | OnePlus 15T (PLZ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
-| OnePlus | OnePlus 16 (PYB110) | ColorOS 17 | `6.18.21-android17-5-gf957accaf563-ab15926176-4k`<br>`6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k` — profile available; 3/3 pending |
+| OnePlus | OnePlus 16 (PYB110) | ColorOS 17 | `6.18.21-android17-5-gf957accaf563-ab15926176-4k`<br>`6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k` — profile available; 3/3 pending<br>`6.18.21-android17-5-g5489049a8442-ab16881216-4k` — **verified 3/3, stable** (2.6.0) |
 | OnePlus | OnePlus Ace5 (PKG110, `PKG110_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-g7cdd565ce1ed` — **verified 3/3, stable** |
 | OnePlus | OnePlus Ace5 Pro (PKR110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | OnePlus | OnePlus Ace6 (PLQ110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k`<br>`6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` |
