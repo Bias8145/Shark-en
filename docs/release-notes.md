@@ -8,6 +8,20 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.0
+
+**Stable: OnePlus 16 (PYB110), ColorOS 17.0.2.301.**
+
+- Kernel `6.18.21-android17-5-g5489049a8442-ab16881216-4k`.
+- New upstream `CVE-2026-99491-6.18 real_cred` engine via `libk61821r.so`.
+- Three consecutive cold-boot runs reached `uid=0(root)` with
+  `context=u:r:ksu:s0`; `late-load rc=0` and KernelSU module loaded.
+- SELinux is restored to Enforcing after the handoff.
+- No bootloader re-lock and no partition writes are performed by the app.
+
+``text
+versionCode 20600
+``
 ## What's new in 2.5.27
 
 **Stable fix: Redmi K80 (zorn) is enabled again in stable builds.**
@@ -543,6 +557,7 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
+
 
 
 
