@@ -1430,7 +1430,7 @@ class MainActivity : ComponentActivity() {
                             else -> runFlow()
                         }
                     }
-                    .padding(vertical = 12.dp, horizontal = 8.dp),
+                    .padding(vertical = 14.dp, horizontal = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
