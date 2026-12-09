@@ -2219,7 +2219,7 @@ class MainActivity : ComponentActivity() {
             )
         ) {
             item {
-                Group {
+                Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF303746) else Color(0xFFEAF0F8))) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
