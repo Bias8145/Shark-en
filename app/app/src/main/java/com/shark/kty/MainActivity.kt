@@ -903,7 +903,7 @@ class MainActivity : ComponentActivity() {
                 Box(
                     modifier = Modifier
                         .size(64.dp)
-                        .clip(RoundedCornerShape(22.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .background(
                             if (enabled) accent.copy(alpha = if (dark) 0.20f else 0.13f)
                             else colors.disabled.copy(alpha = 0.10f)
@@ -913,7 +913,7 @@ class MainActivity : ComponentActivity() {
                     AppIcon(
                         icon,
                         null,
-                        Modifier.size(40.dp),
+                        Modifier.size(32.dp),
                         tint = if (enabled) accent else colors.disabled
                     )
                 }
