@@ -803,7 +803,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(24.dp))
+                            .clip(RoundedCornerShape(22.dp))
                             .couiNavigationFeedback(dark, source)
                             .selectable(
                                 selected = isSelected,
@@ -812,35 +812,24 @@ class MainActivity : ComponentActivity() {
                                 enabled = true,
                                 role = Role.Tab
                             ) { onSelect(entry) }
-                            .padding(vertical = 0.dp),
+                            .background(if (isSelected) scheme.accent else Color.Transparent)
+                            .padding(horizontal = 3.dp, vertical = 1.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .width(60.dp)
-                                .height(34.dp)
-                                .clip(RoundedCornerShape(999.dp))
-                                .background(
-                                    if (isSelected) scheme.accent
-                                    else Color.Transparent
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            AppIcon(
-                                entry.icon,
-                                null,
-                                Modifier.size(if (isSelected) 27.dp else 26.dp),
-                                tint = tint
-                            )
-                        }
-                        Spacer(Modifier.height(3.dp))
+                        AppIcon(
+                            entry.icon,
+                            null,
+                            Modifier.size(if (isSelected) 25.dp else 26.dp),
+                            tint = tint
+                        )
+                        Spacer(Modifier.height(2.dp))
                         BasicText(
                             text = stringResource(entry.labelRes),
                             style = rememberCouiTextStyle(CouiTextKind.Category).copy(
                                 fontSize = 12.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = if (isSelected) scheme.onSurface else scheme.onSurfaceVariant
+                                color = if (isSelected) scheme.onAccent else scheme.onSurfaceVariant
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
