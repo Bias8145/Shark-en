@@ -2263,12 +2263,12 @@ class MainActivity : ComponentActivity() {
         ) {
             item {
                 Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF303746) else Color(0xFFEAF0F8))) {
-                    Column(
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 20.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                            .padding(horizontal = 20.dp, vertical = 24.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(18.dp)
                     ) {
                         Box(
                             modifier = Modifier
@@ -2285,16 +2285,21 @@ class MainActivity : ComponentActivity() {
                                     .padding(6.dp)
                             )
                         }
-                        Text(
-                            text = "Shark-en",
-                            kind = CouiTextKind.SectionTitle,
-                            color = colors.title
-                        )
-                        Text(
-                            text = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                            kind = CouiTextKind.PreferenceSummary,
-                            color = colors.summary
-                        )
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            Text(
+                                text = "Shark-en",
+                                kind = CouiTextKind.PageTitle,
+                                color = colors.title
+                            )
+                            Text(
+                                text = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                                kind = CouiTextKind.PreferenceSummary,
+                                color = colors.summary
+                            )
+                        }
                     }
                 }
             }
