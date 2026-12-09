@@ -814,12 +814,24 @@ class MainActivity : ComponentActivity() {
         Item(
             modifier = modifier,
             icon = {
-                AppIcon(
-                    icon,
-                    null,
-                    Modifier.size(CouiPageDefaults.iconSize),
-                    tint = if (enabled) colors.title else colors.disabled
-                )
+                val accent = CouiTheme.colorScheme.accent
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(
+                            if (enabled) accent.copy(alpha = if (dark) 0.20f else 0.13f)
+                            else colors.disabled.copy(alpha = 0.10f)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    AppIcon(
+                        icon,
+                        null,
+                        Modifier.size(21.dp),
+                        tint = if (enabled) accent else colors.disabled
+                    )
+                }
             },
             summary = if (summary == null) null else {
                 {
