@@ -2314,12 +2314,12 @@ class MainActivity : ComponentActivity() {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 8.dp,
-                start = 8.dp,
-                end = 8.dp,
-                bottom = inner.calculateBottomPadding() + 16.dp
+                top = inner.calculateTopPadding() + 10.dp,
+                start = 10.dp,
+                end = 10.dp,
+                bottom = inner.calculateBottomPadding() + 18.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             item { SectionLabel(stringResource(R.string.section_this_app)) }
             items(localItems) { item ->
