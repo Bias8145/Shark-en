@@ -2166,12 +2166,12 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
-                start = 4.dp,
-                end = 4.dp,
-                bottom = inner.calculateBottomPadding() + 14.dp
+                top = inner.calculateTopPadding() + 12.dp,
+                start = 12.dp,
+                end = 12.dp,
+                bottom = inner.calculateBottomPadding() + 16.dp
             )
         ) {
             item {
@@ -2262,7 +2262,6 @@ class MainActivity : ComponentActivity() {
                         trailing = { Chevron() }
                     )
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         icon = Icons.Filled.Copyright,
                         title = stringResource(R.string.licenses),
@@ -2305,9 +2304,12 @@ class MainActivity : ComponentActivity() {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 4.dp,
-                bottom = inner.calculateBottomPadding() + 12.dp
-            )
+                top = inner.calculateTopPadding() + 8.dp,
+                start = 8.dp,
+                end = 8.dp,
+                bottom = inner.calculateBottomPadding() + 16.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             item { SectionLabel(stringResource(R.string.section_this_app)) }
             items(localItems) { item ->
