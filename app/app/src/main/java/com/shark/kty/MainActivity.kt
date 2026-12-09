@@ -1887,6 +1887,7 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         val colors = CouiPageDefaults.themeColors()
         val dark = CouiTheme.isDark
+        val historySurface = if (dark) Color(0xFF303746) else Color(0xFFEAEFF8)
         val scope = rememberCoroutineScope()
         val offset = remember { Animatable(0f) }
         val density = LocalDensity.current
@@ -1931,7 +1932,7 @@ class MainActivity : ComponentActivity() {
                     .fillMaxWidth()
                     .graphicsLayer { translationX = offset.value }
                     .clip(CouiPageDefaults.shape)
-                    .background(colors.card)
+                    .background(historySurface)
                     .couiButtonFeedback(dark, source, list = true)
                     .clickable {
                         if (offset.value < -1f) {
