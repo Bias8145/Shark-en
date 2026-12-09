@@ -539,27 +539,31 @@ class MainActivity : ComponentActivity() {
             val base = CouiTheme.colorSchemeFor(dark)
             val warmScheme = if (dark) {
                 base.copy(
-                    accent = Color(0xFFE6C18F),
-                    onAccent = Color(0xFF2B2119),
-                    surface = Color(0xFF211A15),
-                    container = Color(0xFF3A2D23),
-                    onSurface = Color(0xFFF2E6D8),
-                    onSurfaceVariant = Color(0xFFC8B8A5),
-                    outlineVariant = Color(0xFF5B4939),
-                    background = Color(0xFF211A15),
-                    card = Color(0xFF3A2D23)
+                    accent = Color(0xFFE8C98F),
+                    onAccent = Color(0xFF30251B),
+                    surface = Color(0xFF211D18),
+                    container = Color(0xFF342B22),
+                    onSurface = Color(0xFFF5EBDD),
+                    onSurfaceVariant = Color(0xFFC8BDAE),
+                    outlineVariant = Color(0xFF514437),
+                    background = Color(0xFF211D18),
+                    card = Color(0xFF302820),
+                    menuSurface = Color(0xFF342B22),
+                    menuCheckboxAccent = Color(0xFFE8C98F)
                 )
             } else {
                 base.copy(
-                    accent = Color(0xFF8A6844),
-                    onAccent = Color(0xFFFFF8EE),
-                    surface = Color(0xFFF7F1E8),
-                    container = Color(0xFFFFF9F0),
-                    onSurface = Color(0xFF382B20),
-                    onSurfaceVariant = Color(0xFF756453),
-                    outlineVariant = Color(0xFFD8C7B1),
-                    background = Color(0xFFF7F1E8),
-                    card = Color(0xFFFFF9F0)
+                    accent = Color(0xFF80613F),
+                    onAccent = Color(0xFFFFFBF3),
+                    surface = Color(0xFFFFF9EF),
+                    container = Color(0xFFF5EBDD),
+                    onSurface = Color(0xFF34291F),
+                    onSurfaceVariant = Color(0xFF746555),
+                    outlineVariant = Color(0xFFE2D4C1),
+                    background = Color(0xFFFFF8EC),
+                    card = Color(0xFFF5EBDD),
+                    menuSurface = Color(0xFFFFF9EF),
+                    menuCheckboxAccent = Color(0xFF80613F)
                 )
             }
             CouiTheme(darkTheme = dark, colorScheme = warmScheme) {
@@ -754,7 +758,7 @@ class MainActivity : ComponentActivity() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(if (dark) Color(0xFF191512) else Color(0xFFF7F1E8))
+                .background(if (dark) Color(0xFF211D18) else Color(0xFFFFF8EC))
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
                 .height(78.dp)
                 .selectableGroup()
@@ -790,7 +794,7 @@ class MainActivity : ComponentActivity() {
                             .clip(RoundedCornerShape(17.dp))
                             .background(
                                 if (isSelected) {
-                                    if (dark) Color(0xFF49382B) else Color(0xFFEAD8BF)
+                                    if (dark) Color(0xFF4A3B2B) else Color(0xFFE9DDBF)
                                 } else Color.Transparent
                             ),
                         contentAlignment = Alignment.Center
@@ -1330,12 +1334,12 @@ class MainActivity : ComponentActivity() {
     private fun HomeScreen(inner: PaddingValues) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
+                top = inner.calculateTopPadding() + 8.dp,
                 start = 14.dp,
                 end = 14.dp,
-                bottom = inner.calculateBottomPadding() + 16.dp
+                bottom = inner.calculateBottomPadding() + 14.dp
             )
         ) {
             item {
@@ -1399,9 +1403,9 @@ class MainActivity : ComponentActivity() {
         val dark = CouiTheme.isDark
         val colors = CouiPageDefaults.themeColors(dark)
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
-        val green = if (dark) Color(0xFF49392B) else Color(0xFFF1DFC6)
-        val greenTint = if (dark) Color(0xFFE4C59C) else Color(0xFF8A6844)
-        val pending = if (dark) Color(0xFF44352A) else Color(0xFFF4E2CC)
+        val green = if (dark) Color(0xFF304036) else Color(0xFFE4EBDD)
+        val greenTint = if (dark) Color(0xFFBBD2B7) else Color(0xFF617B5B)
+        val pending = if (dark) Color(0xFF403528) else Color(0xFFF5E8C9)
         HomeStackCard(
             cardColor = if (granted) green else pending,
             stackColor = if (granted) {
@@ -1479,8 +1483,8 @@ class MainActivity : ComponentActivity() {
                     .clip(CouiShape(20.dp, 2f))
                     .background(
                         if (busy) colors.disabled
-                        else if (CouiTheme.isDark) Color(0xFF49392C)
-                        else Color(0xFFF1E0C8)
+                        else if (CouiTheme.isDark) Color(0xFF3B3328)
+                        else Color(0xFFF4E8D2)
                     )
                     .clickable(enabled = !busy, role = Role.Button) {
                         startWirelessAdbPairing()
@@ -1489,13 +1493,13 @@ class MainActivity : ComponentActivity() {
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF1E0C8) else Color(0xFF795B3C))
+                AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFE8D5B4) else Color(0xFF80613F))
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = if (wirelessReady) stringResource(R.string.wireless_adb_connected_button)
                     else stringResource(R.string.wireless_adb_button),
                     kind = CouiTextKind.Body,
-                    color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF4E6D2) else Color(0xFF795B3C),
+                    color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF0E6D5) else Color(0xFF66533E),
                     textAlign = TextAlign.Center,
                     maxLines = 2
                 )
@@ -1503,12 +1507,12 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 64.dp)
+                    .heightIn(min = 56.dp)
                     .clip(CouiShape(20.dp, 2f))
                     .background(
                         if (busy) colors.disabled
-                        else if (CouiTheme.isDark) Color(0xFF55402E)
-                        else Color(0xFFE9D6B9)
+                        else if (CouiTheme.isDark) Color(0xFF4A3928)
+                        else Color(0xFFEAD9B8)
                     )
                     .clickable(enabled = !busy, role = Role.Button) {
                         when {
@@ -1521,14 +1525,14 @@ class MainActivity : ComponentActivity() {
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AppIcon(Icons.Rounded.CheckCircleOutline, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF0DCC0) else Color(0xFF896642))
+                AppIcon(Icons.Rounded.CheckCircleOutline, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF1DDBD) else Color(0xFF765A3C))
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = label,
                     kind = CouiTextKind.Body,
                     color = if (busy) Color.White
-                    else if (CouiTheme.isDark) Color(0xFFF0DCC0)
-                    else Color(0xFF896642),
+                    else if (CouiTheme.isDark) Color(0xFFF1DDBD)
+                    else Color(0xFF765A3C),
                     textAlign = TextAlign.Center,
                     maxLines = 2
                 )
@@ -1539,8 +1543,8 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun HomeEntriesCard() {
         HomeStackCard(
-            cardColor = if (CouiTheme.isDark) Color(0xFF403329) else Color(0xFFF1E4D2),
-            stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFDCC5A7)
+            cardColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFF5EBDD),
+            stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE8DCCB)
         ) {
             DropdownItem(
                 icon = Icons.Filled.Tag,
