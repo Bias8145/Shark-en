@@ -1366,12 +1366,12 @@ class MainActivity : ComponentActivity() {
     private fun HomeScreen(inner: PaddingValues) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 8.dp,
-                start = 0.dp,
-                end = 0.dp,
-                bottom = inner.calculateBottomPadding() + 14.dp
+                top = inner.calculateTopPadding() + 12.dp,
+                start = 8.dp,
+                end = 8.dp,
+                bottom = inner.calculateBottomPadding() + 18.dp
             )
         ) {
             item {
@@ -1507,7 +1507,7 @@ class MainActivity : ComponentActivity() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 0.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
