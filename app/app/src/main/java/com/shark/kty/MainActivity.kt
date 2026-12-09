@@ -1446,7 +1446,8 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun HomeEntriesCard() {
-        Group {
+        val colors = CouiPageDefaults.themeColors()
+        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF332F42) else Color(0xFFF0E9FC))) {
             DropdownItem(
                 icon = Icons.Filled.Tag,
                 title = stringResource(R.string.root_manager),
