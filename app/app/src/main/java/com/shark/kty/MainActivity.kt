@@ -1327,7 +1327,8 @@ class MainActivity : ComponentActivity() {
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
         val green = if (dark) Color(0xFF263A32) else Color(0xFFDCEFE5)
         val greenTint = if (dark) Color(0xFF91C9AC) else Color(0xFF54896D)
-        Group(colors = colors.copy(card = if (granted) green else colors.card)) {
+        val pending = if (dark) Color(0xFF3B3028) else Color(0xFFFFE9D8)
+        Group(colors = colors.copy(card = if (granted) green else pending)) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
