@@ -1743,7 +1743,7 @@ class MainActivity : ComponentActivity() {
             }.getOrElse { "# Manual\n\nThe manual could not be loaded." }
         }
         val blocks = remember(markdown) { parseManualMarkdown(markdown) }
-        val codeBackground = CouiTheme.colorScheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.12f else 0.055f)
+        val codeBackground = if (CouiTheme.isDark) Color(0xFF302B3D) else Color(0xFFF0EAFB)
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
