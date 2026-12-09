@@ -1225,7 +1225,7 @@ class MainActivity : ComponentActivity() {
                 }
                 SelectionContainer {
                     Box(modifier = Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) {
-                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
                             if (contents.isEmpty()) {
                                 Text(
                                     text = stringResource(R.string.license_text_missing),
