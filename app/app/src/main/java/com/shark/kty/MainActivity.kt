@@ -1268,12 +1268,12 @@ class MainActivity : ComponentActivity() {
     private fun HomeScreen(inner: PaddingValues) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 12.dp,
-                start = 8.dp,
-                end = 8.dp,
-                bottom = inner.calculateBottomPadding() + 18.dp
+                top = inner.calculateTopPadding() + 16.dp,
+                start = 16.dp,
+                end = 16.dp,
+                bottom = inner.calculateBottomPadding() + 24.dp
             )
         ) {
             item {
@@ -1332,17 +1332,16 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(148.dp)
-                    // KernelSU-style badge: the icon overhangs the card edge and
-                    // gets clipped by the rounded corner.
-                    .clip(CouiShape(28.dp, 2f))
+                    .height(176.dp)
+                    // Expressive status surface: generous shape and breathing room.
+                    .clip(CouiShape(32.dp, 2f))
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         // reserve the bottom-right icon's width so long English
                         // lines never run underneath it
-                        .padding(start = 16.dp, top = 14.dp, end = 104.dp, bottom = 14.dp),
+                        .padding(start = 22.dp, top = 22.dp, end = 112.dp, bottom = 20.dp),
                     contentAlignment = Alignment.TopStart
                 ) {
                     Column {
@@ -1370,7 +1369,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     StatusBadge(
                         tint = if (granted) greenTint else Color(0xFF9AA0A6),
-                        modifier = Modifier.size(118.dp)
+                        modifier = Modifier.size(124.dp)
                     )
                 }
             }
@@ -1392,40 +1391,43 @@ class MainActivity : ComponentActivity() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 0.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                .padding(start = 0.dp, end = 0.dp, top = 0.dp, bottom = 0.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Box(
                 modifier = Modifier
                     .weight(0.5f)
-                    .clip(CouiShape(28.dp, 2f))
+                    .clip(CouiShape(24.dp, 2f))
                     .background(
                         if (busy) colors.disabled
-                        else if (CouiTheme.isDark) Color(0xFF34465A)
+                        else if (CouiTheme.isDark) Color(0xFF293D52)
                         else Color(0xFFDCEBFA)
                     )
                     .clickable(enabled = !busy, role = Role.Button) {
                         startWirelessAdbPairing()
                     }
-                    .padding(vertical = 14.dp, horizontal = 10.dp),
+                    .padding(vertical = 18.dp, horizontal = 12.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = if (wirelessReady) stringResource(R.string.wireless_adb_connected_button)
-                    else stringResource(R.string.wireless_adb_button),
-                    kind = CouiTextKind.SectionTitle,
-                    color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFE3EFFC) else Color(0xFF385B7B),
-                    textAlign = TextAlign.Center,
-                    maxLines = 2
-                )
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    AppIcon(Icons.Filled.Wifi, null, Modifier.size(21.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFDCEBFA) else Color(0xFF385B7B))
+                    Text(
+                        text = if (wirelessReady) stringResource(R.string.wireless_adb_connected_button)
+                        else stringResource(R.string.wireless_adb_button),
+                        kind = CouiTextKind.SectionTitle,
+                        color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFE3EFFC) else Color(0xFF385B7B),
+                        textAlign = TextAlign.Center,
+                        maxLines = 2
+                    )
+                }
             }
             Box(
                 modifier = Modifier
                     .weight(0.5f)
-                    .clip(CouiShape(28.dp, 2f))
+                    .clip(CouiShape(24.dp, 2f))
                     .background(
                         if (busy) colors.disabled
-                        else if (CouiTheme.isDark) Color(0xFF3A5148)
+                        else if (CouiTheme.isDark) Color(0xFF29483D)
                         else Color(0xFFD9EFE4)
                     )
                     .clickable(enabled = !busy, role = Role.Button) {
@@ -1435,18 +1437,21 @@ class MainActivity : ComponentActivity() {
                             else -> runFlow()
                         }
                     }
-                    .padding(vertical = 14.dp, horizontal = 8.dp),
+                    .padding(vertical = 18.dp, horizontal = 10.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = label,
-                    kind = CouiTextKind.SectionTitle,
-                    color = if (busy) Color.White
-                    else if (CouiTheme.isDark) Color(0xFFD8F0E3)
-                    else Color(0xFF3F705A),
-                    textAlign = TextAlign.Center,
-                    maxLines = 1
-                )
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    AppIcon(Icons.Filled.VerifiedUser, null, Modifier.size(21.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFD8F0E3) else Color(0xFF3F705A))
+                    Text(
+                        text = label,
+                        kind = CouiTextKind.SectionTitle,
+                        color = if (busy) Color.White
+                        else if (CouiTheme.isDark) Color(0xFFD8F0E3)
+                        else Color(0xFF3F705A),
+                        textAlign = TextAlign.Center,
+                        maxLines = 2
+                    )
+                }
             }
         }
     }
@@ -1540,7 +1545,7 @@ class MainActivity : ComponentActivity() {
         selinux: String
     ) {
         val colors = CouiPageDefaults.themeColors()
-        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF283746) else Color(0xFFE4EFFB))) {
+        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF263544) else Color(0xFFE7EFF9))) {
             SettingItem(Icons.Filled.DeveloperBoard, stringResource(R.string.kernel_version), summary = kernelVersion)
             Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.BugReport, stringResource(R.string.exploit_method), summary = exploitLabel)
