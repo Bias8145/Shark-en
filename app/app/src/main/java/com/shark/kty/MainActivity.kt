@@ -695,9 +695,6 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.statusBars)
-                    .padding(horizontal = 14.dp)
-                    .clip(CouiShape(28.dp, 2f))
-                    .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.22f else 0.16f))
                     .heightIn(min = 76.dp)
                     .padding(horizontal = 18.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -713,9 +710,11 @@ class MainActivity : ComponentActivity() {
                     BasicText(
                         text = title,
                         style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
-                            fontSize = 29.sp,
-                            lineHeight = 34.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontSize = 32.sp,
+                            lineHeight = 36.sp,
+                            fontFamily = FontFamily.SansSerif,
+                            fontWeight = FontWeight.Black,
+                            letterSpacing = (-0.8).sp,
                             color = scheme.onSurface
                         ),
                         maxLines = 1,
