@@ -2073,7 +2073,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .heightIn(max = 340.dp)
                             .clip(RoundedCornerShape(16.dp))
-                            .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.045f))
+                            .background(if (CouiTheme.isDark) Color(0xFF302F3D) else Color(0xFFF0ECF8))
                             .verticalScroll(rememberScrollState())
                             .padding(12.dp)
                     ) {
