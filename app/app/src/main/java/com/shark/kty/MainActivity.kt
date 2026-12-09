@@ -719,7 +719,7 @@ class MainActivity : ComponentActivity() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(if (dark) Color(0xFF191820) else Color(0xFFFBF9FE))
+                .background(scheme.background)
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
                 .height(78.dp)
                 .selectableGroup()
