@@ -32,7 +32,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -1362,8 +1361,8 @@ class MainActivity : ComponentActivity() {
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 8.dp,
-                start = 0.dp,
-                end = 0.dp,
+                start = 14.dp,
+                end = 14.dp,
                 bottom = inner.calculateBottomPadding() + 14.dp
             )
         ) {
@@ -1498,9 +1497,7 @@ class MainActivity : ComponentActivity() {
             else -> stringResource(R.string.one_click_root)
         }
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp),
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
@@ -1739,8 +1736,8 @@ class MainActivity : ComponentActivity() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 18.dp,
-                start = 16.dp,
-                end = 16.dp,
+                start = 14.dp,
+                end = 14.dp,
                 bottom = inner.calculateBottomPadding() + 24.dp
             )
         ) {
@@ -1921,8 +1918,8 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 16.dp,
-                start = 18.dp,
-                end = 18.dp,
+                start = 14.dp,
+                end = 14.dp,
                 bottom = inner.calculateBottomPadding() + 24.dp
             ),
             verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -2010,8 +2007,8 @@ class MainActivity : ComponentActivity() {
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 16.dp,
                 bottom = inner.calculateBottomPadding() + 20.dp,
-                start = 16.dp,
-                end = 16.dp
+                start = 14.dp,
+                end = 14.dp
             ),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -2424,8 +2421,8 @@ class MainActivity : ComponentActivity() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 16.dp,
-                start = 16.dp,
-                end = 16.dp,
+                start = 14.dp,
+                end = 14.dp,
                 bottom = inner.calculateBottomPadding() + 24.dp
             )
         ) {
@@ -2565,8 +2562,8 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 16.dp,
-                start = 16.dp,
-                end = 16.dp,
+                start = 14.dp,
+                end = 14.dp,
                 bottom = inner.calculateBottomPadding() + 24.dp
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -2601,8 +2598,8 @@ class MainActivity : ComponentActivity() {
         ) {
             Box(
                 modifier = Modifier
-                    .size(7.dp)
-                    .clip(CircleShape)
+                    .size(width = 8.dp, height = 8.dp)
+                    .clip(RoundedCornerShape(2.dp))
                     .background(accent)
             )
             Spacer(Modifier.width(9.dp))
