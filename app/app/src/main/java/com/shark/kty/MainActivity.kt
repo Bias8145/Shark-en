@@ -780,7 +780,7 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .padding(start = 14.dp, top = 10.dp, end = 14.dp, bottom = 4.dp),
             contentAlignment = Alignment.Center
         ) {
             Row(
