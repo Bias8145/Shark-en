@@ -1532,7 +1532,7 @@ class MainActivity : ComponentActivity() {
         selinux: String
     ) {
         val colors = CouiPageDefaults.themeColors()
-        Group {
+        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF283746) else Color(0xFFE4EFFB))) {
             SettingItem(Icons.Filled.DeveloperBoard, stringResource(R.string.kernel_version), summary = kernelVersion)
             Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.BugReport, stringResource(R.string.exploit_method), summary = exploitLabel)
