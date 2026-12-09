@@ -2372,9 +2372,9 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(6.dp))
-                .background(scheme.accent.copy(alpha = 0.12f))
-                .padding(horizontal = 8.dp, vertical = 2.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.10f))
+                .padding(horizontal = 9.dp, vertical = 4.dp)
         ) {
             Text(text = text, kind = CouiTextKind.Category, color = scheme.accent)
         }
