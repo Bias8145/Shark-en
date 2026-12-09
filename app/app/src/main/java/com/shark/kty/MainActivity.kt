@@ -692,47 +692,27 @@ class MainActivity : ComponentActivity() {
             title = {
                 if (large) {
                     val scheme = CouiTheme.colorScheme
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(13.dp),
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(1.dp),
                         modifier = Modifier.padding(vertical = 4.dp)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(48.dp)
-                                .clip(RoundedCornerShape(17.dp))
-                                .background(scheme.accent),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            BasicText(
-                                text = "S",
-                                style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
-                                    fontSize = 27.sp,
-                                    lineHeight = 30.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = scheme.onAccent
-                                )
-                            )
-                        }
-                        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                            BasicText(
-                                text = title,
-                                style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
-                                    fontSize = 32.sp,
-                                    lineHeight = 36.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = scheme.onSurface
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Text(
-                                text = "DEVICE COMPANION",
-                                kind = CouiTextKind.GroupTitle,
-                                color = scheme.onSurfaceVariant,
-                                maxLines = 1
-                            )
-                        }
+                        BasicText(
+                            text = title,
+                            style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
+                                fontSize = 32.sp,
+                                lineHeight = 36.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = scheme.onSurface
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = "Android Kernel Exploit Tools",
+                            kind = CouiTextKind.GroupTitle,
+                            color = scheme.onSurfaceVariant,
+                            maxLines = 1
+                        )
                     }
                 } else {
                     Text(
@@ -1517,7 +1497,10 @@ class MainActivity : ComponentActivity() {
             else -> stringResource(R.string.one_click_root)
         }
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                // Match the horizontal inset used by the surrounding Home cards.
+                .padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
