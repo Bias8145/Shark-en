@@ -895,7 +895,7 @@ class MainActivity : ComponentActivity() {
                 .fillMaxWidth()
                 .height(10.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.72f else 0.90f))
+                .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.08f))
         ) {
             Box(
                 modifier = Modifier
@@ -923,7 +923,7 @@ class MainActivity : ComponentActivity() {
                     .fillMaxWidth()
                     .heightIn(max = maxHeight)
                     .clip(RoundedCornerShape(22.dp))
-                    .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.34f else 0.62f))
+                    .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.06f))
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp)
             ) {
@@ -1902,7 +1902,7 @@ class MainActivity : ComponentActivity() {
                 Column(
                     modifier = Modifier.fillMaxWidth()
                         .clip(RoundedCornerShape(28.dp))
-                        .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.30f else 0.58f))
+                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -1949,7 +1949,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.34f else 0.62f))
+                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.06f))
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                 )
             }
@@ -1971,7 +1971,7 @@ class MainActivity : ComponentActivity() {
                 Column(
                     modifier = Modifier.fillMaxWidth()
                         .clip(RoundedCornerShape(28.dp))
-                        .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.30f else 0.58f))
+                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(10.dp)
