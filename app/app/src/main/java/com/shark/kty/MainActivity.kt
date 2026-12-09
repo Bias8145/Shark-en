@@ -1600,7 +1600,7 @@ class MainActivity : ComponentActivity() {
             )
         ) {
             item {
-                Group {
+                Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF2D3948) else Color(0xFFE7F0FB))) {
                     if (exploit != ExploitKind.UNSUPPORTED) {
                         if (!hidesOplusOnlyOptions()) {
                             SettingSwitchItem(
