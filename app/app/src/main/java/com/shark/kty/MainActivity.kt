@@ -32,6 +32,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -2201,6 +2202,7 @@ class MainActivity : ComponentActivity() {
         onDismiss: () -> Unit,
         onDelete: () -> Unit
     ) {
+        val scheme = CouiTheme.colorScheme
         var lastEntry by remember { mutableStateOf(entry) }
         if (entry != null) lastEntry = entry
         val displayEntry = lastEntry ?: return
