@@ -72,6 +72,7 @@
     <!-- Home / settings -->
     <string name="root_manager">Root manager</string>
     <string name="extras">Extras</string>
+    <string name="extras_summary">Additional preferences and app options</string>
     <string name="manual">Manual</string>
     <string name="manual_summary">First steps, features and troubleshooting</string>
     <string name="kernel_version">Kernel version</string>
