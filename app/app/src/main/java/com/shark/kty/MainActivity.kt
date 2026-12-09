@@ -106,6 +106,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
@@ -776,54 +777,80 @@ class MainActivity : ComponentActivity() {
     private fun AppBottomBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
         val scheme = CouiTheme.colorScheme
         val dark = CouiTheme.isDark
-        Row(
+        val shape = RoundedCornerShape(30.dp)
+
+        // Floating, full-width expressive navigation with a clear gap from screen edges.
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                .background(scheme.surface)
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                .height(82.dp)
-                .selectableGroup()
-                .padding(horizontal = 10.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            contentAlignment = Alignment.Center
         ) {
-            AppTab.entries.forEach { entry ->
-                val source = remember { MutableInteractionSource() }
-                val isSelected = entry == selected
-                val tint = if (isSelected) scheme.accent else scheme.onSurfaceVariant
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(20.dp))
-                        .couiNavigationFeedback(dark, source)
-                        .selectable(
-                            selected = isSelected,
-                            interactionSource = source,
-                            indication = null,
-                            enabled = true,
-                            role = Role.Tab
-                        ) { onSelect(entry) }
-                        .padding(vertical = 2.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Box(
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .shadow(10.dp, shape, clip = false)
+                    .clip(shape)
+                    .background(scheme.container)
+                    .height(86.dp)
+                    .selectableGroup()
+                    .padding(horizontal = 8.dp, vertical = 7.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                AppTab.entries.forEach { entry ->
+                    val source = remember { MutableInteractionSource() }
+                    val isSelected = entry == selected
+                    val tint = if (isSelected) scheme.onAccent else scheme.onSurfaceVariant
+                    Column(
                         modifier = Modifier
-                            .size(width = if (isSelected) 66.dp else 52.dp, height = 36.dp)
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(if (isSelected) scheme.container else Color.Transparent),
-                        contentAlignment = Alignment.Center
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clip(RoundedCornerShape(23.dp))
+                            .couiNavigationFeedback(dark, source)
+                            .selectable(
+                                selected = isSelected,
+                                interactionSource = source,
+                                indication = null,
+                                enabled = true,
+                                role = Role.Tab
+                            ) { onSelect(entry) }
+                            .padding(vertical = 1.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
                     ) {
-                        AppIcon(entry.icon, null, Modifier.size(23.dp), tint = tint)
+                        Box(
+                            modifier = Modifier
+                                .size(
+                                    width = if (isSelected) 70.dp else 54.dp,
+                                    height = 42.dp
+                                )
+                                .clip(RoundedCornerShape(21.dp))
+                                .background(
+                                    if (isSelected) scheme.accent
+                                    else Color.Transparent
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            AppIcon(
+                                entry.icon,
+                                null,
+                                Modifier.size(if (isSelected) 25.dp else 23.dp),
+                                tint = tint
+                            )
+                        }
+                        Spacer(Modifier.height(4.dp))
+                        BasicText(
+                            text = stringResource(entry.labelRes),
+                            style = rememberCouiTextStyle(CouiTextKind.ItemTitle).copy(
+                                fontSize = 12.sp,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (isSelected) scheme.onSurface else scheme.onSurfaceVariant
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
-                    Spacer(Modifier.height(3.dp))
-                    Text(
-                        text = stringResource(entry.labelRes),
-                        kind = CouiTextKind.Category,
-                        color = if (isSelected) scheme.onSurface else scheme.onSurfaceVariant,
-                        maxLines = 1
-                    )
                 }
             }
         }
