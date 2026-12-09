@@ -914,8 +914,9 @@ class MainActivity : ComponentActivity() {
         SelectionContainer {
             Box(
                 modifier = Modifier
+                    .fillMaxWidth()
                     .heightIn(max = 260.dp)
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(22.dp))
                     .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.34f else 0.62f))
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp)
