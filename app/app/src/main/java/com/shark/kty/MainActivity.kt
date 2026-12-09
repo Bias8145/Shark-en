@@ -2400,7 +2400,7 @@ class MainActivity : ComponentActivity() {
     private fun LicenseCard(item: LicenseItem, onClick: () -> Unit) {
         val colors = CouiPageDefaults.themeColors()
         val hasSummary = !item.author.isNullOrBlank() || item.licenses.isNotEmpty()
-        Group {
+        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF332F42) else Color(0xFFF0EAFB))) {
             Item(
                 onClick = onClick,
                 summary = if (!hasSummary) null else {
