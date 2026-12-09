@@ -918,8 +918,10 @@ class MainActivity : ComponentActivity() {
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.14f else 0.09f))
                 .clickable(onClick = onClick)
-                .padding(vertical = 12.dp)
+                .padding(horizontal = 12.dp, vertical = 10.dp)
         )
     }
 
