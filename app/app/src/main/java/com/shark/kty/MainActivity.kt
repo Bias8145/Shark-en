@@ -719,11 +719,11 @@ class MainActivity : ComponentActivity() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(if (dark) Color(0xFF17171D) else Color(0xFFFAF8FD))
+                .background(if (dark) Color(0xFF191820) else Color(0xFFFBF9FE))
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                .height(70.dp)
+                .height(78.dp)
                 .selectableGroup()
-                .padding(horizontal = 8.dp, vertical = 6.dp),
+                .padding(horizontal = 10.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppTab.entries.forEach { entry ->
@@ -737,11 +737,6 @@ class MainActivity : ComponentActivity() {
                         .weight(1f)
                         .fillMaxHeight()
                         .clip(RoundedCornerShape(22.dp))
-                        .background(
-                            if (isSelected) {
-                                if (dark) Color(0xFF393044) else Color(0xFFEDE4FA)
-                            } else Color.Transparent
-                        )
                         .couiNavigationFeedback(dark, source)
                         .selectable(
                             selected = isSelected,
@@ -754,8 +749,20 @@ class MainActivity : ComponentActivity() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    AppIcon(entry.icon, null, Modifier.size(24.dp), tint = tint)
-                    Spacer(Modifier.height(2.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(width = 58.dp, height = 34.dp)
+                            .clip(RoundedCornerShape(17.dp))
+                            .background(
+                                if (isSelected) {
+                                    if (dark) Color(0xFF40364F) else Color(0xFFE9DFFA)
+                                } else Color.Transparent
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        AppIcon(entry.icon, null, Modifier.size(23.dp), tint = tint)
+                    }
+                    Spacer(Modifier.height(3.dp))
                     Text(
                         text = stringResource(entry.labelRes),
                         kind = CouiTextKind.Category,
@@ -1230,7 +1237,10 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = CouiDialogDefaults.contentPadding)
             ) {
                 if (item.licenses.isNotEmpty()) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         item.licenses.forEach { LicenseChip(it.name) }
                     }
                     Spacer(Modifier.height(12.dp))
@@ -2115,10 +2125,10 @@ class MainActivity : ComponentActivity() {
                     Box(
                         modifier = Modifier
                             .heightIn(max = 340.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(if (CouiTheme.isDark) Color(0xFF302F3D) else Color(0xFFF0ECF8))
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.34f else 0.62f))
                             .verticalScroll(rememberScrollState())
-                            .padding(12.dp)
+                            .padding(16.dp)
                     ) {
                         BasicText(
                             text = if (text.isEmpty()) stringResource(R.string.no_logs) else text,
