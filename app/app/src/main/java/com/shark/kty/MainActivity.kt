@@ -721,9 +721,9 @@ class MainActivity : ComponentActivity() {
                 .fillMaxWidth()
                 .background(if (dark) Color(0xFF17171D) else Color(0xFFFAF8FD))
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                .height(68.dp)
+                .height(70.dp)
                 .selectableGroup()
-                .padding(horizontal = 8.dp, vertical = 5.dp),
+                .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppTab.entries.forEach { entry ->
