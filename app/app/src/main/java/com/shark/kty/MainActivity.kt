@@ -880,6 +880,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth(progress.coerceIn(0f, 1f))
                     .fillMaxHeight()
+                    .clip(RoundedCornerShape(4.dp))
                     .background(scheme.accent)
             )
         }
