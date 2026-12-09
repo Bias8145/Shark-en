@@ -1387,7 +1387,11 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .weight(0.5f)
                     .clip(CouiShape(28.dp, 2f))
-                    .background(if (busy) colors.disabled else scheme.accent)
+                    .background(
+                        if (busy) colors.disabled
+                        else if (CouiTheme.isDark) Color(0xFF34465A)
+                        else Color(0xFFDCEBFA)
+                    )
                     .clickable(enabled = !busy, role = Role.Button) {
                         startWirelessAdbPairing()
                     }
@@ -1398,7 +1402,7 @@ class MainActivity : ComponentActivity() {
                     text = if (wirelessReady) stringResource(R.string.wireless_adb_connected_button)
                     else stringResource(R.string.wireless_adb_button),
                     kind = CouiTextKind.SectionTitle,
-                    color = Color.White,
+                    color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFE3EFFC) else Color(0xFF385B7B),
                     textAlign = TextAlign.Center,
                     maxLines = 1
                 )
