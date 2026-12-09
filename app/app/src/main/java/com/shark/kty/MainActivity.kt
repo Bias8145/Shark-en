@@ -690,35 +690,41 @@ class MainActivity : ComponentActivity() {
     ) {
         if (large) {
             val scheme = CouiTheme.colorScheme
-            Column(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(scheme.background)
+                    .heightIn(min = 76.dp)
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                TopAppBar(
-                    title = {
-                        BasicText(
-                            text = title,
-                            style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
-                                fontSize = 32.sp,
-                                lineHeight = 38.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = scheme.onSurface
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    },
-                    navigationIcon = { if (onBack != null) CouiBackButton(onBack) },
-                    actions = actions ?: {}
-                )
-                Text(
-                    text = "Android Kernel Exploit Tools",
-                    kind = CouiTextKind.GroupTitle,
-                    color = scheme.onSurfaceVariant,
-                    maxLines = 1,
-                    modifier = Modifier.padding(start = 24.dp, end = 16.dp, top = 0.dp, bottom = 12.dp)
-                )
+                if (onBack != null) {
+                    CouiBackButton(onBack)
+                    Spacer(modifier = Modifier.width(8.dp))
+                }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    BasicText(
+                        text = title,
+                        style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
+                            fontSize = 29.sp,
+                            lineHeight = 34.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = scheme.onSurface
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = "Kernel & Device Toolkit",
+                        kind = CouiTextKind.GroupTitle,
+                        color = scheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                }
+                actions?.invoke(this)
             }
         } else {
             TopAppBar(
@@ -1615,24 +1621,8 @@ class MainActivity : ComponentActivity() {
         onSelect: (T) -> Unit
     ) {
         var expanded by remember { mutableStateOf(false) }
-        // Center the selector in the available screen width and keep its
-        // side margins aligned with the floating navigation panel.
         val anchor = rememberCouiMenuAnchor()
-        val dark = CouiTheme.isDark
         val colors = CouiPageDefaults.themeColors()
-        val menuBaseStyle = CouiMenuDefaults.style(dark)
-        val menuStyle = menuBaseStyle.copy(
-            colors = menuBaseStyle.colors.copy(
-                surface = if (dark) Color(0xFF2B241D) else Color(0xFFFFF8ED),
-                container = if (dark) Color(0xFF382D22) else Color(0xFFF5EBDD),
-                primary = if (dark) Color(0xFFEBCB91) else Color(0xFF89663F),
-                onSurface = if (dark) Color(0xFFF3E8D8) else Color(0xFF3D3024),
-                onSurfaceVariant = if (dark) Color(0xFFC9BBA8) else Color(0xFF77634E),
-                outlineVariant = if (dark) Color(0xFF594838) else Color(0xFFE1D2BC)
-            ),
-            shape = RoundedCornerShape(30.dp),
-            itemShape = RoundedCornerShape(22.dp)
-        )
         Box {
             SettingItem(
                 icon = icon,
@@ -1660,7 +1650,6 @@ class MainActivity : ComponentActivity() {
                 onClick = { anchor.open { expanded = true } }
             )
             Menu(
-                modifier = Modifier.fillMaxWidth(),
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
                 items = values.map { CouiMenuItem(value = it, text = label(it), selected = it == selected) },
@@ -1668,7 +1657,6 @@ class MainActivity : ComponentActivity() {
                     onSelect(item.value)
                     expanded = false
                 },
-                style = menuStyle,
                 anchor = anchor
             )
         }
