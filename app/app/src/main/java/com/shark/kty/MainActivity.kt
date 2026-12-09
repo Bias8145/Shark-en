@@ -1331,7 +1331,7 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(140.dp)
+                    .height(148.dp)
                     // KernelSU-style badge: the icon overhangs the card edge and
                     // gets clipped by the rounded corner.
                     .clip(CouiShape(28.dp, 2f))
