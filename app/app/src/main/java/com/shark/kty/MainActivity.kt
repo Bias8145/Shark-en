@@ -1721,12 +1721,12 @@ class MainActivity : ComponentActivity() {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 20.dp,
-                start = 20.dp,
-                end = 20.dp,
-                bottom = inner.calculateBottomPadding() + 28.dp
+                top = inner.calculateTopPadding() + 16.dp,
+                start = 16.dp,
+                end = 16.dp,
+                bottom = inner.calculateBottomPadding() + 22.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             itemsIndexed(blocks) { _, block ->
                 MdBlockView(block, codeBackground)
