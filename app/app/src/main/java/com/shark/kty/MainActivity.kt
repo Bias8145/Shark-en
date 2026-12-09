@@ -1295,7 +1295,7 @@ class MainActivity : ComponentActivity() {
     private fun HomeScreen(inner: PaddingValues) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 16.dp,
                 start = 16.dp,
@@ -1359,16 +1359,15 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(176.dp)
-                    // Expressive status surface: generous shape and breathing room.
-                    .clip(CouiShape(32.dp, 2f))
+                    .height(148.dp)
+                    .clip(CouiShape(28.dp, 2f))
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         // reserve the bottom-right icon's width so long English
                         // lines never run underneath it
-                        .padding(start = 22.dp, top = 22.dp, end = 112.dp, bottom = 20.dp),
+                        .padding(start = 20.dp, top = 18.dp, end = 92.dp, bottom = 16.dp),
                     contentAlignment = Alignment.TopStart
                 ) {
                     Column {
@@ -1391,12 +1390,12 @@ class MainActivity : ComponentActivity() {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .offset(x = 13.dp, y = 19.dp),
+                        .offset(x = 10.dp, y = 12.dp),
                     contentAlignment = Alignment.BottomEnd
                 ) {
                     StatusBadge(
                         tint = if (granted) greenTint else Color(0xFF9AA0A6),
-                        modifier = Modifier.size(124.dp)
+                        modifier = Modifier.size(100.dp)
                     )
                 }
             }
@@ -1416,15 +1415,14 @@ class MainActivity : ComponentActivity() {
             else -> stringResource(R.string.one_click_root)
         }
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 0.dp, end = 0.dp, top = 0.dp, bottom = 0.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Box(
+            Row(
                 modifier = Modifier
-                    .weight(0.5f)
-                    .clip(CouiShape(24.dp, 2f))
+                    .weight(1f)
+                    .heightIn(min = 64.dp)
+                    .clip(CouiShape(20.dp, 2f))
                     .background(
                         if (busy) colors.disabled
                         else if (CouiTheme.isDark) Color(0xFF293D52)
@@ -1433,25 +1431,26 @@ class MainActivity : ComponentActivity() {
                     .clickable(enabled = !busy, role = Role.Button) {
                         startWirelessAdbPairing()
                     }
-                    .padding(vertical = 18.dp, horizontal = 12.dp),
-                contentAlignment = Alignment.Center
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    AppIcon(Icons.Filled.Wifi, null, Modifier.size(21.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFDCEBFA) else Color(0xFF385B7B))
-                    Text(
-                        text = if (wirelessReady) stringResource(R.string.wireless_adb_connected_button)
-                        else stringResource(R.string.wireless_adb_button),
-                        kind = CouiTextKind.SectionTitle,
-                        color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFE3EFFC) else Color(0xFF385B7B),
-                        textAlign = TextAlign.Center,
-                        maxLines = 2
-                    )
-                }
+                AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFDCEBFA) else Color(0xFF385B7B))
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = if (wirelessReady) stringResource(R.string.wireless_adb_connected_button)
+                    else stringResource(R.string.wireless_adb_button),
+                    kind = CouiTextKind.Body,
+                    color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFE3EFFC) else Color(0xFF385B7B),
+                    textAlign = TextAlign.Center,
+                    maxLines = 2
+                )
             }
-            Box(
+            Row(
                 modifier = Modifier
-                    .weight(0.5f)
-                    .clip(CouiShape(24.dp, 2f))
+                    .weight(1f)
+                    .heightIn(min = 64.dp)
+                    .clip(CouiShape(20.dp, 2f))
                     .background(
                         if (busy) colors.disabled
                         else if (CouiTheme.isDark) Color(0xFF29483D)
@@ -1464,21 +1463,21 @@ class MainActivity : ComponentActivity() {
                             else -> runFlow()
                         }
                     }
-                    .padding(vertical = 18.dp, horizontal = 10.dp),
-                contentAlignment = Alignment.Center
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    AppIcon(Icons.Rounded.CheckCircleOutline, null, Modifier.size(21.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFD8F0E3) else Color(0xFF3F705A))
-                    Text(
-                        text = label,
-                        kind = CouiTextKind.SectionTitle,
-                        color = if (busy) Color.White
-                        else if (CouiTheme.isDark) Color(0xFFD8F0E3)
-                        else Color(0xFF3F705A),
-                        textAlign = TextAlign.Center,
-                        maxLines = 2
-                    )
-                }
+                AppIcon(Icons.Rounded.CheckCircleOutline, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFD8F0E3) else Color(0xFF3F705A))
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = label,
+                    kind = CouiTextKind.Body,
+                    color = if (busy) Color.White
+                    else if (CouiTheme.isDark) Color(0xFFD8F0E3)
+                    else Color(0xFF3F705A),
+                    textAlign = TextAlign.Center,
+                    maxLines = 2
+                )
             }
         }
     }
