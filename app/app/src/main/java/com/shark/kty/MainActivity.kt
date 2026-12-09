@@ -655,8 +655,8 @@ class MainActivity : ComponentActivity() {
                     // header is the app title. BasicText does not inherit the
                     // COUI content colour, so set it explicitly.
                     val style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
-                        fontSize = 43.sp,
-                        lineHeight = 47.sp,
+                        fontSize = 39.sp,
+                        lineHeight = 44.sp,
                         color = CouiTheme.colorScheme.onSurface
                     )
                     BasicText(
@@ -1314,8 +1314,8 @@ class MainActivity : ComponentActivity() {
         val dark = CouiTheme.isDark
         val colors = CouiPageDefaults.themeColors(dark)
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
-        val green = if (dark) Color(0xFF1A3825) else Color(0xFFDFFAE4)
-        val greenTint = Color(0xFF36D167)
+        val green = if (dark) Color(0xFF263A32) else Color(0xFFDCEFE5)
+        val greenTint = if (dark) Color(0xFF91C9AC) else Color(0xFF54896D)
         Group(colors = colors.copy(card = if (granted) green else colors.card)) {
             Box(
                 modifier = Modifier
