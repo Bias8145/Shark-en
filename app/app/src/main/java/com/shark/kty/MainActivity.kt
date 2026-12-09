@@ -895,8 +895,8 @@ class MainActivity : ComponentActivity() {
                 val accent = CouiTheme.colorScheme.accent
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(12.dp))
                         .background(
                             if (enabled) accent.copy(alpha = if (dark) 0.20f else 0.13f)
                             else colors.disabled.copy(alpha = 0.10f)
@@ -906,7 +906,7 @@ class MainActivity : ComponentActivity() {
                     AppIcon(
                         icon,
                         null,
-                        Modifier.size(21.dp),
+                        Modifier.size(25.dp),
                         tint = if (enabled) accent else colors.disabled
                     )
                 }
