@@ -1627,6 +1627,34 @@ class MainActivity : ComponentActivity() {
             )
         ) {
             item {
+                val scheme = CouiTheme.colorScheme
+                Group(
+                    colors = colors.copy(
+                        card = if (CouiTheme.isDark) Color(0xFF2D3948) else Color(0xFFE7F0FB)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp, vertical = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.extras),
+                            kind = CouiTextKind.PageTitle,
+                            color = scheme.onSurface,
+                            textAlign = TextAlign.Start
+                        )
+                        Text(
+                            text = "Preferensi tambahan dan opsi aplikasi",
+                            kind = CouiTextKind.Description,
+                            color = scheme.onSurfaceVariant,
+                            textAlign = TextAlign.Start
+                        )
+                    }
+                }
+            }
+            item {
                 Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF2D3948) else Color(0xFFE7F0FB))) {
                     if (exploit != ExploitKind.UNSUPPORTED) {
                         if (!hidesOplusOnlyOptions()) {
