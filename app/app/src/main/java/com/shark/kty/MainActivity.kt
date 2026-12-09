@@ -694,10 +694,12 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(scheme.background)
                     .windowInsetsPadding(WindowInsets.statusBars)
+                    .padding(horizontal = 14.dp)
+                    .clip(CouiShape(28.dp, 2f))
+                    .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.22f else 0.16f))
                     .heightIn(min = 76.dp)
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = 18.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (onBack != null) {
@@ -720,7 +722,7 @@ class MainActivity : ComponentActivity() {
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "Kernel & Device Toolkit",
+                        text = "Android Kernel Exploit Tools",
                         kind = CouiTextKind.GroupTitle,
                         color = scheme.onSurfaceVariant,
                         maxLines = 1
@@ -1372,7 +1374,7 @@ class MainActivity : ComponentActivity() {
     private fun HomeScreen(inner: PaddingValues) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 12.dp,
                 start = 8.dp,
