@@ -1218,7 +1218,7 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = CouiDialogDefaults.contentPadding)
             ) {
                 if (item.licenses.isNotEmpty()) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         item.licenses.forEach { LicenseChip(it.name) }
                     }
                     Spacer(Modifier.height(12.dp))
