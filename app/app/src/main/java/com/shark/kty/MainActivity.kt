@@ -1759,8 +1759,8 @@ class MainActivity : ComponentActivity() {
         }
         val logStyle = rememberCouiTextStyle(CouiTextKind.Description).copy(
             fontFamily = FontFamily.Monospace,
-            fontSize = 11.sp,
-            lineHeight = 12.sp,
+            fontSize = 12.sp,
+            lineHeight = 15.sp,
             letterSpacing = 0.sp,
             color = scheme.onSurface
         )
@@ -1783,7 +1783,7 @@ class MainActivity : ComponentActivity() {
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
                         .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.045f))
-                        .padding(horizontal = 8.dp, vertical = 5.dp)
+                        .padding(horizontal = 9.dp, vertical = 6.dp)
                 )
             }
         }
