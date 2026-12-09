@@ -1721,12 +1721,12 @@ class MainActivity : ComponentActivity() {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 16.dp,
-                start = 20.dp,
-                end = 20.dp,
+                top = inner.calculateTopPadding() + 18.dp,
+                start = 18.dp,
+                end = 18.dp,
                 bottom = inner.calculateBottomPadding() + 24.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             itemsIndexed(blocks) { _, block ->
                 MdBlockView(block, codeBackground)
@@ -1768,12 +1768,12 @@ class MainActivity : ComponentActivity() {
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 8.dp,
-                bottom = inner.calculateBottomPadding() + 12.dp,
-                start = 16.dp,
-                end = 16.dp
+                top = inner.calculateTopPadding() + 10.dp,
+                bottom = inner.calculateBottomPadding() + 14.dp,
+                start = 14.dp,
+                end = 14.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(0.dp)
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             items(state) { line -> BasicText(text = line, style = logStyle) }
         }
@@ -2166,9 +2166,12 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 4.dp,
-                bottom = inner.calculateBottomPadding() + 12.dp
+                top = inner.calculateTopPadding() + 10.dp,
+                start = 4.dp,
+                end = 4.dp,
+                bottom = inner.calculateBottomPadding() + 14.dp
             )
         ) {
             item {
@@ -2176,7 +2179,7 @@ class MainActivity : ComponentActivity() {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 24.dp),
+                            .padding(vertical = 20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
