@@ -1491,13 +1491,20 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier.couiMenuAnchor(anchor),
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = label(selected),
-                            kind = CouiTextKind.PreferenceValue,
-                            color = colors.summary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.10f))
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                        ) {
+                            Text(
+                                text = label(selected),
+                                kind = CouiTextKind.PreferenceValue,
+                                color = CouiTheme.colorScheme.accent,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                         Chevron()
                     }
                 },
