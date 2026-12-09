@@ -1773,9 +1773,19 @@ class MainActivity : ComponentActivity() {
                 start = 14.dp,
                 end = 14.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            items(state) { line -> BasicText(text = line, style = logStyle) }
+            items(state) { line ->
+                BasicText(
+                    text = line,
+                    style = logStyle,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.045f))
+                        .padding(horizontal = 8.dp, vertical = 5.dp)
+                )
+            }
         }
     }
 
