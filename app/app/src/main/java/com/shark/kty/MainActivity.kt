@@ -1348,6 +1348,27 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
+    private fun HomeStackCard(
+        cardColor: Color,
+        stackColor: Color,
+        content: @Composable () -> Unit
+    ) {
+        val colors = CouiPageDefaults.themeColors()
+        Box(modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .padding(top = 5.dp)
+                    .clip(CouiShape(26.dp, 2f))
+                    .background(stackColor)
+            )
+            Group(colors = colors.copy(card = cardColor)) {
+                content()
+            }
+        }
+    }
+
+    @Composable
     private fun StatusCard(granted: Boolean) {
         val dark = CouiTheme.isDark
         val colors = CouiPageDefaults.themeColors(dark)
@@ -1355,7 +1376,14 @@ class MainActivity : ComponentActivity() {
         val green = if (dark) Color(0xFF263A32) else Color(0xFFDCEFE5)
         val greenTint = if (dark) Color(0xFF91C9AC) else Color(0xFF54896D)
         val pending = if (dark) Color(0xFF3B3028) else Color(0xFFFFE9D8)
-        Group(colors = colors.copy(card = if (granted) green else pending)) {
+        HomeStackCard(
+            cardColor = if (granted) green else pending,
+            stackColor = if (granted) {
+                if (dark) Color(0xFF1D3029) else Color(0xFFC5E1D3)
+            } else {
+                if (dark) Color(0xFF30251F) else Color(0xFFF3D4BD)
+            }
+        ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1485,7 +1513,10 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun HomeEntriesCard() {
         val colors = CouiPageDefaults.themeColors()
-        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF332F42) else Color(0xFFF0E9FC))) {
+        HomeStackCard(
+            cardColor = if (CouiTheme.isDark) Color(0xFF332F42) else Color(0xFFF0E9FC),
+            stackColor = if (CouiTheme.isDark) Color(0xFF272334) else Color(0xFFDDD2F0)
+        ) {
             DropdownItem(
                 icon = Icons.Filled.Tag,
                 title = stringResource(R.string.root_manager),
@@ -1571,7 +1602,10 @@ class MainActivity : ComponentActivity() {
         selinux: String
     ) {
         val colors = CouiPageDefaults.themeColors()
-        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF263544) else Color(0xFFE7EFF9))) {
+        HomeStackCard(
+            cardColor = if (CouiTheme.isDark) Color(0xFF263544) else Color(0xFFE7EFF9),
+            stackColor = if (CouiTheme.isDark) Color(0xFF1D2B38) else Color(0xFFD0E1F4)
+        ) {
             SettingItem(Icons.Filled.DeveloperBoard, stringResource(R.string.kernel_version), summary = kernelVersion)
             Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.BugReport, stringResource(R.string.exploit_method), summary = exploitLabel)
@@ -1583,7 +1617,10 @@ class MainActivity : ComponentActivity() {
             SettingItem(Icons.Filled.Security, stringResource(R.string.selinux_status), summary = selinux)
         }
         if (exploit == ExploitKind.V2562) {
-            Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF44352D) else Color(0xFFFFE9D8))) {
+            HomeStackCard(
+                cardColor = if (CouiTheme.isDark) Color(0xFF44352D) else Color(0xFFFFE9D8),
+                stackColor = if (CouiTheme.isDark) Color(0xFF33271F) else Color(0xFFF0D5C1)
+            ) {
                 SettingItem(
                     Icons.Filled.Warning,
                     stringResource(R.string.vivo_chain_warning_title),
