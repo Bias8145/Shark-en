@@ -906,7 +906,11 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun DialogBody(text: String, monospace: Boolean = false) {
+    private fun DialogBody(
+        text: String,
+        monospace: Boolean = false,
+        maxHeight: Dp = 260.dp
+    ) {
         val scheme = CouiTheme.colorScheme
         val style = rememberCouiTextStyle(CouiTextKind.Body).let {
             if (monospace) it.copy(fontFamily = FontFamily.Monospace, fontSize = 12.sp) else it
@@ -915,7 +919,7 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 260.dp)
+                    .heightIn(max = maxHeight)
                     .clip(RoundedCornerShape(22.dp))
                     .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.34f else 0.62f))
                     .verticalScroll(rememberScrollState())
@@ -2178,27 +2182,11 @@ class MainActivity : ComponentActivity() {
                     .fillMaxWidth()
                     .padding(horizontal = CouiDialogDefaults.contentPadding)
             ) {
-                SelectionContainer {
-                    Box(
-                        modifier = Modifier
-                            .heightIn(max = 340.dp)
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.34f else 0.62f))
-                            .verticalScroll(rememberScrollState())
-                            .padding(16.dp)
-                    ) {
-                        BasicText(
-                            text = if (text.isEmpty()) stringResource(R.string.no_logs) else text,
-                            style = rememberCouiTextStyle(CouiTextKind.Body).copy(
-                                fontFamily = FontFamily.Monospace,
-                                fontSize = 12.sp,
-                                lineHeight = 16.sp,
-                                letterSpacing = 0.sp,
-                                color = scheme.onSurface
-                            )
-                        )
-                    }
-                }
+                DialogBody(
+                    text = if (text.isEmpty()) stringResource(R.string.no_logs) else text,
+                    monospace = true,
+                    maxHeight = 340.dp
+                )
             }
         }
     }
