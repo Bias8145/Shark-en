@@ -789,9 +789,9 @@ class MainActivity : ComponentActivity() {
                     .shadow(10.dp, shape, clip = false)
                     .clip(shape)
                     .background(scheme.container)
-                    .height(86.dp)
+                    .height(72.dp)
                     .selectableGroup()
-                    .padding(horizontal = 8.dp, vertical = 7.dp),
+                    .padding(horizontal = 8.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AppTab.entries.forEach { entry ->
@@ -802,7 +802,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(23.dp))
+                            .clip(RoundedCornerShape(24.dp))
                             .couiNavigationFeedback(dark, source)
                             .selectable(
                                 selected = isSelected,
@@ -811,14 +811,15 @@ class MainActivity : ComponentActivity() {
                                 enabled = true,
                                 role = Role.Tab
                             ) { onSelect(entry) }
-                            .padding(vertical = 1.dp),
+                            .padding(vertical = 0.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(48.dp)
-                                .clip(RoundedCornerShape(14.dp))
+                                .width(54.dp)
+                                .height(30.dp)
+                                .clip(RoundedCornerShape(999.dp))
                                 .background(
                                     if (isSelected) scheme.accent
                                     else Color.Transparent
@@ -828,15 +829,15 @@ class MainActivity : ComponentActivity() {
                             AppIcon(
                                 entry.icon,
                                 null,
-                                Modifier.size(if (isSelected) 26.dp else 24.dp),
+                                Modifier.size(if (isSelected) 23.dp else 22.dp),
                                 tint = tint
                             )
                         }
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(3.dp))
                         BasicText(
                             text = stringResource(entry.labelRes),
                             style = rememberCouiTextStyle(CouiTextKind.Category).copy(
-                                fontSize = 12.sp,
+                                fontSize = 11.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) scheme.onSurface else scheme.onSurfaceVariant
                             ),
