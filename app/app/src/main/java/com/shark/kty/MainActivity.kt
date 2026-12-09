@@ -1257,12 +1257,12 @@ class MainActivity : ComponentActivity() {
     private fun HomeScreen(inner: PaddingValues) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
-                start = 4.dp,
-                end = 4.dp,
-                bottom = inner.calculateBottomPadding() + 14.dp
+                top = inner.calculateTopPadding() + 12.dp,
+                start = 8.dp,
+                end = 8.dp,
+                bottom = inner.calculateBottomPadding() + 18.dp
             )
         ) {
             item {
