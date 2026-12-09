@@ -1743,12 +1743,12 @@ class MainActivity : ComponentActivity() {
         }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 18.dp,
-                start = 14.dp,
-                end = 14.dp,
-                bottom = inner.calculateBottomPadding() + 24.dp
+                top = inner.calculateTopPadding() + 14.dp,
+                start = 10.dp,
+                end = 10.dp,
+                bottom = inner.calculateBottomPadding() + 18.dp
             )
         ) {
             item {
@@ -1928,8 +1928,8 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 16.dp,
-                start = 14.dp,
-                end = 14.dp,
+                start = 18.dp,
+                end = 18.dp,
                 bottom = inner.calculateBottomPadding() + 24.dp
             ),
             verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -2015,12 +2015,12 @@ class MainActivity : ComponentActivity() {
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 16.dp,
-                bottom = inner.calculateBottomPadding() + 20.dp,
+                top = inner.calculateTopPadding() + 10.dp,
+                bottom = inner.calculateBottomPadding() + 14.dp,
                 start = 14.dp,
                 end = 14.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             items(state) { line ->
                 BasicText(
@@ -2070,12 +2070,12 @@ class MainActivity : ComponentActivity() {
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(
-                    top = inner.calculateTopPadding() + 16.dp,
+                    top = inner.calculateTopPadding() + 12.dp,
                     start = 8.dp,
                     end = 8.dp,
-                    bottom = inner.calculateBottomPadding() + 24.dp
+                    bottom = inner.calculateBottomPadding() + 18.dp
                 )
             ) {
                 items(entries) { e ->
@@ -2428,12 +2428,12 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 16.dp,
-                start = 14.dp,
-                end = 14.dp,
-                bottom = inner.calculateBottomPadding() + 24.dp
+                top = inner.calculateTopPadding() + 12.dp,
+                start = 12.dp,
+                end = 12.dp,
+                bottom = inner.calculateBottomPadding() + 16.dp
             )
         ) {
             item {
@@ -2571,12 +2571,12 @@ class MainActivity : ComponentActivity() {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 16.dp,
-                start = 14.dp,
-                end = 14.dp,
-                bottom = inner.calculateBottomPadding() + 24.dp
+                top = inner.calculateTopPadding() + 10.dp,
+                start = 10.dp,
+                end = 10.dp,
+                bottom = inner.calculateBottomPadding() + 18.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             item { SectionLabel(stringResource(R.string.section_this_app)) }
             items(localItems) { item ->
