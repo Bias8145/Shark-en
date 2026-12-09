@@ -719,32 +719,47 @@ class MainActivity : ComponentActivity() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(scheme.surface)
+                .background(if (dark) Color(0xFF17171D) else Color(0xFFFAF8FD))
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                .height(64.dp)
-                .selectableGroup(),
+                .height(68.dp)
+                .selectableGroup()
+                .padding(horizontal = 8.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppTab.entries.forEach { entry ->
                 val source = remember { MutableInteractionSource() }
-                val tint = if (entry == selected) scheme.accent else scheme.onSurfaceVariant
+                val isSelected = entry == selected
+                val tint = if (isSelected) {
+                    if (dark) Color(0xFFE4D8FF) else Color(0xFF5B477F)
+                } else scheme.onSurfaceVariant
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(percent = 50))
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(
+                            if (isSelected) {
+                                if (dark) Color(0xFF393044) else Color(0xFFEDE4FA)
+                            } else Color.Transparent
+                        )
                         .couiNavigationFeedback(dark, source)
                         .selectable(
-                            selected = entry == selected,
+                            selected = isSelected,
                             interactionSource = source,
                             indication = null,
                             enabled = true,
                             role = Role.Tab
                         ) { onSelect(entry) }
-                        .padding(vertical = 8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                        .padding(vertical = 5.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
                 ) {
-                    AppIcon(entry.icon, null, Modifier.size(24.dp), tint = tint)
-                    Text(text = stringResource(entry.labelRes), kind = CouiTextKind.Category, color = tint)
+                    AppIcon(entry.icon, null, Modifier.size(22.dp), tint = tint)
+                    Text(
+                        text = stringResource(entry.labelRes),
+                        kind = CouiTextKind.Category,
+                        color = tint
+                    )
                 }
             }
         }
@@ -1242,9 +1257,12 @@ class MainActivity : ComponentActivity() {
     private fun HomeScreen(inner: PaddingValues) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 4.dp,
-                bottom = inner.calculateBottomPadding() + 8.dp
+                top = inner.calculateTopPadding() + 10.dp,
+                start = 4.dp,
+                end = 4.dp,
+                bottom = inner.calculateBottomPadding() + 14.dp
             )
         ) {
             item {
