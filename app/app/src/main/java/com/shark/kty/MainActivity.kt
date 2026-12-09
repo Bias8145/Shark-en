@@ -1565,12 +1565,12 @@ class MainActivity : ComponentActivity() {
         }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
-                start = 4.dp,
-                end = 4.dp,
-                bottom = inner.calculateBottomPadding() + 16.dp
+                top = inner.calculateTopPadding() + 12.dp,
+                start = 10.dp,
+                end = 10.dp,
+                bottom = inner.calculateBottomPadding() + 18.dp
             )
         ) {
             item {
