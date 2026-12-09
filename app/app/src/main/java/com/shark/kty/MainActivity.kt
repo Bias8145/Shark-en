@@ -2460,13 +2460,29 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun SectionLabel(text: String) {
         val colors = CouiPageDefaults.themeColors()
-        Text(
-            text = text,
-            kind = CouiTextKind.GroupTitle,
-            color = colors.summary,
-            textAlign = TextAlign.Start,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 2.dp)
-        )
+        val accent = CouiTheme.colorScheme.accent
+        Row(
+            modifier = Modifier
+                .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(accent.copy(alpha = if (CouiTheme.isDark) 0.18f else 0.11f))
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .clip(CircleShape)
+                    .background(accent)
+            )
+            Spacer(Modifier.width(9.dp))
+            Text(
+                text = text,
+                kind = CouiTextKind.GroupTitle,
+                color = if (CouiTheme.isDark) accent.copy(alpha = 0.95f) else colors.title,
+                textAlign = TextAlign.Start
+            )
+        }
     }
 
     @Composable
