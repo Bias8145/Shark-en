@@ -1596,12 +1596,12 @@ class MainActivity : ComponentActivity() {
         }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 14.dp,
-                start = 10.dp,
-                end = 10.dp,
-                bottom = inner.calculateBottomPadding() + 18.dp
+                top = inner.calculateTopPadding() + 18.dp,
+                start = 16.dp,
+                end = 16.dp,
+                bottom = inner.calculateBottomPadding() + 24.dp
             )
         ) {
             item {
@@ -1799,12 +1799,12 @@ class MainActivity : ComponentActivity() {
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
-                bottom = inner.calculateBottomPadding() + 14.dp,
-                start = 14.dp,
-                end = 14.dp
+                top = inner.calculateTopPadding() + 16.dp,
+                bottom = inner.calculateBottomPadding() + 20.dp,
+                start = 16.dp,
+                end = 16.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(5.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(state) { line ->
                 BasicText(
@@ -1812,9 +1812,9 @@ class MainActivity : ComponentActivity() {
                     style = logStyle,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.045f))
-                        .padding(horizontal = 10.dp, vertical = 7.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.72f else 0.82f))
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
                 )
             }
         }
@@ -1841,12 +1841,12 @@ class MainActivity : ComponentActivity() {
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
                 contentPadding = PaddingValues(
-                    top = inner.calculateTopPadding() + 12.dp,
+                    top = inner.calculateTopPadding() + 16.dp,
                     start = 8.dp,
                     end = 8.dp,
-                    bottom = inner.calculateBottomPadding() + 18.dp
+                    bottom = inner.calculateBottomPadding() + 24.dp
                 )
             ) {
                 items(entries) { e ->
@@ -1901,8 +1901,8 @@ class MainActivity : ComponentActivity() {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(top = 12.dp)
+                .padding(horizontal = 8.dp)
+                .padding(top = 2.dp)
         ) {
             val reveal = (-offset.value).coerceIn(0f, actionWidth)
             Box(
@@ -1936,7 +1936,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .graphicsLayer { translationX = offset.value }
-                    .clip(CouiPageDefaults.shape)
+                    .clip(CouiShape(24.dp, 2f))
                     .background(historySurface)
                     .couiButtonFeedback(dark, source, list = true)
                     .clickable {
@@ -1962,7 +1962,7 @@ class MainActivity : ComponentActivity() {
                             }
                         )
                     }
-                    .padding(16.dp)
+                    .padding(18.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(
@@ -2215,12 +2215,12 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 12.dp,
-                start = 12.dp,
-                end = 12.dp,
-                bottom = inner.calculateBottomPadding() + 16.dp
+                top = inner.calculateTopPadding() + 16.dp,
+                start = 16.dp,
+                end = 16.dp,
+                bottom = inner.calculateBottomPadding() + 24.dp
             )
         ) {
             item {
@@ -2234,8 +2234,8 @@ class MainActivity : ComponentActivity() {
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(60.dp)
-                                .clip(RoundedCornerShape(20.dp))
+                                .size(76.dp)
+                                .clip(RoundedCornerShape(26.dp))
                                 .background(Color.White),
                             contentAlignment = Alignment.Center
                         ) {
