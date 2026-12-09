@@ -727,7 +727,7 @@ class MainActivity : ComponentActivity() {
                             )
                             Text(
                                 text = "DEVICE COMPANION",
-                                kind = CouiTextKind.Label,
+                                kind = CouiTextKind.GroupTitle,
                                 color = scheme.onSurfaceVariant,
                                 maxLines = 1
                             )
