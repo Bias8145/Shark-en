@@ -790,7 +790,7 @@ class MainActivity : ComponentActivity() {
                     .shadow(10.dp, shape, clip = false)
                     .clip(shape)
                     .background(scheme.container)
-                    .height(72.dp)
+                    .height(76.dp)
                     .selectableGroup()
                     .padding(horizontal = 8.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -818,8 +818,8 @@ class MainActivity : ComponentActivity() {
                     ) {
                         Box(
                             modifier = Modifier
-                                .width(54.dp)
-                                .height(30.dp)
+                                .width(60.dp)
+                                .height(34.dp)
                                 .clip(RoundedCornerShape(999.dp))
                                 .background(
                                     if (isSelected) scheme.accent
@@ -830,7 +830,7 @@ class MainActivity : ComponentActivity() {
                             AppIcon(
                                 entry.icon,
                                 null,
-                                Modifier.size(if (isSelected) 23.dp else 22.dp),
+                                Modifier.size(if (isSelected) 27.dp else 26.dp),
                                 tint = tint
                             )
                         }
@@ -838,7 +838,7 @@ class MainActivity : ComponentActivity() {
                         BasicText(
                             text = stringResource(entry.labelRes),
                             style = rememberCouiTextStyle(CouiTextKind.Category).copy(
-                                fontSize = 11.sp,
+                                fontSize = 12.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) scheme.onSurface else scheme.onSurfaceVariant
                             ),
@@ -903,7 +903,7 @@ class MainActivity : ComponentActivity() {
                 Box(
                     modifier = Modifier
                         .size(64.dp)
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(22.dp))
                         .background(
                             if (enabled) accent.copy(alpha = if (dark) 0.20f else 0.13f)
                             else colors.disabled.copy(alpha = 0.10f)
