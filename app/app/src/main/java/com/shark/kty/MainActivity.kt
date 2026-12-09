@@ -688,33 +688,41 @@ class MainActivity : ComponentActivity() {
         large: Boolean = false,
         actions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)? = null,
     ) {
-        TopAppBar(
-            title = {
-                if (large) {
-                    val scheme = CouiTheme.colorScheme
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(1.dp),
-                        modifier = Modifier.padding(vertical = 4.dp)
-                    ) {
+        if (large) {
+            val scheme = CouiTheme.colorScheme
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(scheme.background)
+            ) {
+                TopAppBar(
+                    title = {
                         BasicText(
                             text = title,
                             style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
                                 fontSize = 32.sp,
-                                lineHeight = 36.sp,
+                                lineHeight = 38.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = scheme.onSurface
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                        Text(
-                            text = "Android Kernel Exploit Tools",
-                            kind = CouiTextKind.GroupTitle,
-                            color = scheme.onSurfaceVariant,
-                            maxLines = 1
-                        )
-                    }
-                } else {
+                    },
+                    navigationIcon = { if (onBack != null) CouiBackButton(onBack) },
+                    actions = actions ?: {}
+                )
+                Text(
+                    text = "Android Kernel Exploit Tools",
+                    kind = CouiTextKind.GroupTitle,
+                    color = scheme.onSurfaceVariant,
+                    maxLines = 1,
+                    modifier = Modifier.padding(start = 24.dp, end = 16.dp, top = 0.dp, bottom = 12.dp)
+                )
+            }
+        } else {
+            TopAppBar(
+                title = {
                     Text(
                         text = title,
                         kind = CouiTextKind.Toolbar,
@@ -722,11 +730,11 @@ class MainActivity : ComponentActivity() {
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Start
                     )
-                }
-            },
-            navigationIcon = { if (onBack != null) CouiBackButton(onBack) },
-            actions = actions ?: {}
-        )
+                },
+                navigationIcon = { if (onBack != null) CouiBackButton(onBack) },
+                actions = actions ?: {}
+            )
+        }
     }
 
     @Composable
@@ -1361,8 +1369,8 @@ class MainActivity : ComponentActivity() {
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 8.dp,
-                start = 14.dp,
-                end = 14.dp,
+                start = 0.dp,
+                end = 0.dp,
                 bottom = inner.calculateBottomPadding() + 14.dp
             )
         ) {
@@ -1497,7 +1505,9 @@ class MainActivity : ComponentActivity() {
             else -> stringResource(R.string.one_click_root)
         }
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
