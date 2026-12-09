@@ -1722,11 +1722,11 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 16.dp,
-                start = 16.dp,
-                end = 16.dp,
-                bottom = inner.calculateBottomPadding() + 22.dp
+                start = 18.dp,
+                end = 18.dp,
+                bottom = inner.calculateBottomPadding() + 24.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             itemsIndexed(blocks) { _, block ->
                 MdBlockView(block, codeBackground)
