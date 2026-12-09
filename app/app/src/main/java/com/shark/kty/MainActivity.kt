@@ -558,7 +558,9 @@ class MainActivity : ComponentActivity() {
             }
         }
         Scaffold(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .background(if (dark) Color(0xFF191512) else Color(0xFFF7F1E8)),
             topBar = {
                 when {
                     showExtras -> AppTopBar(stringResource(R.string.extras), onBack = { showExtras = false })
@@ -719,7 +721,7 @@ class MainActivity : ComponentActivity() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(scheme.background)
+                .background(if (dark) Color(0xFF191512) else Color(0xFFF7F1E8))
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
                 .height(78.dp)
                 .selectableGroup()
@@ -730,7 +732,7 @@ class MainActivity : ComponentActivity() {
                 val source = remember { MutableInteractionSource() }
                 val isSelected = entry == selected
                 val tint = if (isSelected) {
-                    if (dark) Color(0xFFE4D8FF) else Color(0xFF5B477F)
+                    if (dark) Color(0xFFF2DFC4) else Color(0xFF795B3C)
                 } else scheme.onSurfaceVariant
                 Column(
                     modifier = Modifier
@@ -755,7 +757,7 @@ class MainActivity : ComponentActivity() {
                             .clip(RoundedCornerShape(17.dp))
                             .background(
                                 if (isSelected) {
-                                    if (dark) Color(0xFF40364F) else Color(0xFFE9DFFA)
+                                    if (dark) Color(0xFF49382B) else Color(0xFFEAD8BF)
                                 } else Color.Transparent
                             ),
                         contentAlignment = Alignment.Center
@@ -1373,15 +1375,15 @@ class MainActivity : ComponentActivity() {
         val dark = CouiTheme.isDark
         val colors = CouiPageDefaults.themeColors(dark)
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
-        val green = if (dark) Color(0xFF263A32) else Color(0xFFDCEFE5)
-        val greenTint = if (dark) Color(0xFF91C9AC) else Color(0xFF54896D)
-        val pending = if (dark) Color(0xFF3B3028) else Color(0xFFFFE9D8)
+        val green = if (dark) Color(0xFF49392B) else Color(0xFFF1DFC6)
+        val greenTint = if (dark) Color(0xFFE4C59C) else Color(0xFF8A6844)
+        val pending = if (dark) Color(0xFF44352A) else Color(0xFFF4E2CC)
         HomeStackCard(
             cardColor = if (granted) green else pending,
             stackColor = if (granted) {
-                if (dark) Color(0xFF1D3029) else Color(0xFFC5E1D3)
+                if (dark) Color(0xFF35291F) else Color(0xFFE3CFB2)
             } else {
-                if (dark) Color(0xFF30251F) else Color(0xFFF3D4BD)
+                if (dark) Color(0xFF35271E) else Color(0xFFE7CFB1)
             }
         ) {
             Box(
@@ -1453,8 +1455,8 @@ class MainActivity : ComponentActivity() {
                     .clip(CouiShape(20.dp, 2f))
                     .background(
                         if (busy) colors.disabled
-                        else if (CouiTheme.isDark) Color(0xFF293D52)
-                        else Color(0xFFDCEBFA)
+                        else if (CouiTheme.isDark) Color(0xFF49392C)
+                        else Color(0xFFF1E0C8)
                     )
                     .clickable(enabled = !busy, role = Role.Button) {
                         startWirelessAdbPairing()
@@ -1463,13 +1465,13 @@ class MainActivity : ComponentActivity() {
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFDCEBFA) else Color(0xFF385B7B))
+                AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF1E0C8) else Color(0xFF795B3C))
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = if (wirelessReady) stringResource(R.string.wireless_adb_connected_button)
                     else stringResource(R.string.wireless_adb_button),
                     kind = CouiTextKind.Body,
-                    color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFE3EFFC) else Color(0xFF385B7B),
+                    color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF4E6D2) else Color(0xFF795B3C),
                     textAlign = TextAlign.Center,
                     maxLines = 2
                 )
@@ -1481,8 +1483,8 @@ class MainActivity : ComponentActivity() {
                     .clip(CouiShape(20.dp, 2f))
                     .background(
                         if (busy) colors.disabled
-                        else if (CouiTheme.isDark) Color(0xFF29483D)
-                        else Color(0xFFD9EFE4)
+                        else if (CouiTheme.isDark) Color(0xFF55402E)
+                        else Color(0xFFE9D6B9)
                     )
                     .clickable(enabled = !busy, role = Role.Button) {
                         when {
@@ -1495,14 +1497,14 @@ class MainActivity : ComponentActivity() {
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AppIcon(Icons.Rounded.CheckCircleOutline, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFD8F0E3) else Color(0xFF3F705A))
+                AppIcon(Icons.Rounded.CheckCircleOutline, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF0DCC0) else Color(0xFF896642))
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = label,
                     kind = CouiTextKind.Body,
                     color = if (busy) Color.White
-                    else if (CouiTheme.isDark) Color(0xFFD8F0E3)
-                    else Color(0xFF3F705A),
+                    else if (CouiTheme.isDark) Color(0xFFF0DCC0)
+                    else Color(0xFF896642),
                     textAlign = TextAlign.Center,
                     maxLines = 2
                 )
@@ -1513,8 +1515,8 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun HomeEntriesCard() {
         HomeStackCard(
-            cardColor = if (CouiTheme.isDark) Color(0xFF332F42) else Color(0xFFF0E9FC),
-            stackColor = if (CouiTheme.isDark) Color(0xFF272334) else Color(0xFFDDD2F0)
+            cardColor = if (CouiTheme.isDark) Color(0xFF403329) else Color(0xFFF1E4D2),
+            stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFDCC5A7)
         ) {
             DropdownItem(
                 icon = Icons.Filled.Tag,
@@ -1602,8 +1604,8 @@ class MainActivity : ComponentActivity() {
     ) {
         val colors = CouiPageDefaults.themeColors()
         HomeStackCard(
-            cardColor = if (CouiTheme.isDark) Color(0xFF263544) else Color(0xFFE7EFF9),
-            stackColor = if (CouiTheme.isDark) Color(0xFF1D2B38) else Color(0xFFD0E1F4)
+            cardColor = if (CouiTheme.isDark) Color(0xFF352F29) else Color(0xFFE8DDCC),
+            stackColor = if (CouiTheme.isDark) Color(0xFF28231E) else Color(0xFFD5C2A7)
         ) {
             SettingItem(Icons.Filled.DeveloperBoard, stringResource(R.string.kernel_version), summary = kernelVersion)
             Divider(startIndent = itemDividerIndent(), color = colors.divider)
@@ -1617,8 +1619,8 @@ class MainActivity : ComponentActivity() {
         }
         if (exploit == ExploitKind.V2562) {
             HomeStackCard(
-                cardColor = if (CouiTheme.isDark) Color(0xFF44352D) else Color(0xFFFFE9D8),
-                stackColor = if (CouiTheme.isDark) Color(0xFF33271F) else Color(0xFFF0D5C1)
+                cardColor = if (CouiTheme.isDark) Color(0xFF45362B) else Color(0xFFF4E2CC),
+                stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFE2C8A8)
             ) {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -1629,8 +1631,8 @@ class MainActivity : ComponentActivity() {
         }
         if (exploit == ExploitKind.CVE61258_X300PRO) {
             HomeStackCard(
-                cardColor = if (CouiTheme.isDark) Color(0xFF44352D) else Color(0xFFFFE9D8),
-                stackColor = if (CouiTheme.isDark) Color(0xFF33271F) else Color(0xFFF0D5C1)
+                cardColor = if (CouiTheme.isDark) Color(0xFF45362B) else Color(0xFFF4E2CC),
+                stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFE2C8A8)
             ) {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -1673,7 +1675,7 @@ class MainActivity : ComponentActivity() {
                 val scheme = CouiTheme.colorScheme
                 Group(
                     colors = colors.copy(
-                        card = if (CouiTheme.isDark) Color(0xFF2D3948) else Color(0xFFE7F0FB)
+                        card = if (CouiTheme.isDark) Color(0xFF3B322A) else Color(0xFFE9DECE)
                     )
                 ) {
                     Column(
@@ -1698,7 +1700,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             item {
-                Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF2D3948) else Color(0xFFE7F0FB))) {
+                Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF3B322A) else Color(0xFFE9DECE))) {
                     if (exploit != ExploitKind.UNSUPPORTED) {
                         if (!hidesOplusOnlyOptions()) {
                             SettingSwitchItem(
@@ -1841,7 +1843,7 @@ class MainActivity : ComponentActivity() {
             }.getOrElse { "# Manual\n\nThe manual could not be loaded." }
         }
         val blocks = remember(markdown) { parseManualMarkdown(markdown) }
-        val codeBackground = if (CouiTheme.isDark) Color(0xFF302B3D) else Color(0xFFF0EAFB)
+        val codeBackground = if (CouiTheme.isDark) Color(0xFF3A3027) else Color(0xFFEFE1CC)
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
@@ -1856,7 +1858,7 @@ class MainActivity : ComponentActivity() {
                 val scheme = CouiTheme.colorScheme
                 Group(
                     colors = CouiPageDefaults.themeColors().copy(
-                        card = if (CouiTheme.isDark) Color(0xFF302B3D) else Color(0xFFF0EAFB)
+                        card = if (CouiTheme.isDark) Color(0xFF3A3027) else Color(0xFFEFE1CC)
                     )
                 ) {
                     Column(
@@ -2039,7 +2041,7 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         val colors = CouiPageDefaults.themeColors()
         val dark = CouiTheme.isDark
-        val historySurface = if (dark) Color(0xFF303746) else Color(0xFFEAEFF8)
+        val historySurface = if (dark) Color(0xFF332A22) else Color(0xFFE8DDCC)
         val scope = rememberCoroutineScope()
         val offset = remember { Animatable(0f) }
         val density = LocalDensity.current
@@ -2354,7 +2356,7 @@ class MainActivity : ComponentActivity() {
             )
         ) {
             item {
-                Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF303746) else Color(0xFFEAF0F8))) {
+                Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF332A22) else Color(0xFFEFE3D2))) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -2556,7 +2558,7 @@ class MainActivity : ComponentActivity() {
     private fun LicenseCard(item: LicenseItem, onClick: () -> Unit) {
         val colors = CouiPageDefaults.themeColors()
         val hasSummary = !item.author.isNullOrBlank() || item.licenses.isNotEmpty()
-        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF332F42) else Color(0xFFF0EAFB))) {
+        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF403329) else Color(0xFFEFE1CC))) {
             Item(
                 onClick = onClick,
                 summary = if (!hasSummary) null else {
