@@ -1773,7 +1773,7 @@ class MainActivity : ComponentActivity() {
                 start = 14.dp,
                 end = 14.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             items(state) { line ->
                 BasicText(
@@ -1783,7 +1783,7 @@ class MainActivity : ComponentActivity() {
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
                         .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.045f))
-                        .padding(horizontal = 9.dp, vertical = 6.dp)
+                        .padding(horizontal = 10.dp, vertical = 7.dp)
                 )
             }
         }
