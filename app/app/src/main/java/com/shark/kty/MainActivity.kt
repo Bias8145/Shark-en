@@ -1544,7 +1544,7 @@ class MainActivity : ComponentActivity() {
             SettingItem(Icons.Filled.Security, stringResource(R.string.selinux_status), summary = selinux)
         }
         if (exploit == ExploitKind.V2562) {
-            Group {
+            Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF44352D) else Color(0xFFFFE9D8))) {
                 SettingItem(
                     Icons.Filled.Warning,
                     stringResource(R.string.vivo_chain_warning_title),
@@ -1553,7 +1553,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         if (exploit == ExploitKind.CVE61258_X300PRO) {
-            Group {
+            Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF44352D) else Color(0xFFFFE9D8))) {
                 SettingItem(
                     Icons.Filled.Warning,
                     stringResource(R.string.v2502_chain_warning_title),
