@@ -755,6 +755,7 @@ class MainActivity : ComponentActivity() {
                     verticalArrangement = Arrangement.Center
                 ) {
                     AppIcon(entry.icon, null, Modifier.size(24.dp), tint = tint)
+                    Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(entry.labelRes),
                         kind = CouiTextKind.Category,
