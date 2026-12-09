@@ -1607,7 +1607,7 @@ class MainActivity : ComponentActivity() {
         var expanded by remember { mutableStateOf(false) }
         // Center the selector in the available screen width and keep its
         // side margins aligned with the floating navigation panel.
-        val anchor = rememberCouiMenuAnchor(horizontalMargin = 14.dp)
+        val anchor = rememberCouiMenuAnchor()
         val dark = CouiTheme.isDark
         val colors = CouiPageDefaults.themeColors()
         val menuBaseStyle = CouiMenuDefaults.style(dark)
