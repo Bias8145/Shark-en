@@ -893,7 +893,14 @@ class MainActivity : ComponentActivity() {
             if (monospace) it.copy(fontFamily = FontFamily.Monospace, fontSize = 12.sp) else it
         }
         SelectionContainer {
-            Box(modifier = Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState())) {
+            Box(
+                modifier = Modifier
+                    .heightIn(max = 260.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.045f))
+                    .verticalScroll(rememberScrollState())
+                    .padding(12.dp)
+            ) {
                 BasicText(
                     text = text,
                     style = style.copy(color = scheme.onSurface)
