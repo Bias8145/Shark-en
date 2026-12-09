@@ -2164,7 +2164,6 @@ class MainActivity : ComponentActivity() {
         var lastEntry by remember { mutableStateOf(entry) }
         if (entry != null) lastEntry = entry
         val displayEntry = lastEntry ?: return
-        val scheme = CouiTheme.colorScheme
         Dialog(
             onDismissRequest = onDismiss,
             title = "${displayEntry.startTime}  ${displayEntry.manager}",
