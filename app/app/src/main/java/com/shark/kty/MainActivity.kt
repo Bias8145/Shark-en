@@ -1785,14 +1785,27 @@ class MainActivity : ComponentActivity() {
         val state = logs.toList()
         if (state.isEmpty()) {
             Box(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().padding(28.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = stringResource(R.string.no_logs),
-                    kind = CouiTextKind.Body,
-                    color = scheme.onSurfaceVariant
-                )
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.30f else 0.58f))
+                        .padding(horizontal = 24.dp, vertical = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(20.dp))
+                            .background(scheme.accent.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        AppIcon(Icons.Filled.Notes, null, Modifier.size(27.dp), tint = scheme.accent)
+                    }
+                    Text(text = stringResource(R.string.no_logs), kind = CouiTextKind.SectionTitle,
+                        color = scheme.onSurface, textAlign = TextAlign.Center)
+                }
             }
             return
         }
@@ -1825,8 +1838,8 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.055f))
-                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                        .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.34f else 0.62f))
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
                 )
             }
         }
@@ -1841,14 +1854,27 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         if (entries.isEmpty()) {
             Box(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().padding(28.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = stringResource(R.string.no_history),
-                    kind = CouiTextKind.Body,
-                    color = scheme.onSurfaceVariant
-                )
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.30f else 0.58f))
+                        .padding(horizontal = 24.dp, vertical = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(20.dp))
+                            .background(scheme.accent.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        AppIcon(Icons.Filled.History, null, Modifier.size(27.dp), tint = scheme.accent)
+                    }
+                    Text(text = stringResource(R.string.no_history), kind = CouiTextKind.SectionTitle,
+                        color = scheme.onSurface, textAlign = TextAlign.Center)
+                }
             }
         } else {
             LazyColumn(
@@ -2043,9 +2069,9 @@ class MainActivity : ComponentActivity() {
     private fun CouiStatusTag(label: String, backgroundColor: Color, contentColor: Color) {
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(9.dp))
                 .background(backgroundColor)
-                .padding(horizontal = 4.dp, vertical = 2.dp)
+                .padding(horizontal = 8.dp, vertical = 4.dp)
         ) {
             Text(
                 text = label,
@@ -2365,12 +2391,12 @@ class MainActivity : ComponentActivity() {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
-                start = 10.dp,
-                end = 10.dp,
-                bottom = inner.calculateBottomPadding() + 18.dp
+                top = inner.calculateTopPadding() + 16.dp,
+                start = 16.dp,
+                end = 16.dp,
+                bottom = inner.calculateBottomPadding() + 24.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item { SectionLabel(stringResource(R.string.section_this_app)) }
             items(localItems) { item ->
@@ -2396,7 +2422,7 @@ class MainActivity : ComponentActivity() {
             kind = CouiTextKind.GroupTitle,
             color = colors.summary,
             textAlign = TextAlign.Start,
-            modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 12.dp, bottom = 4.dp)
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 2.dp)
         )
     }
 
