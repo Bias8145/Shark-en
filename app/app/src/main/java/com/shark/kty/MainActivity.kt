@@ -1717,16 +1717,16 @@ class MainActivity : ComponentActivity() {
             }.getOrElse { "# Manual\n\nThe manual could not be loaded." }
         }
         val blocks = remember(markdown) { parseManualMarkdown(markdown) }
-        val codeBackground = CouiTheme.colorScheme.onSurface.copy(alpha = 0.08f)
+        val codeBackground = CouiTheme.colorScheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.12f else 0.055f)
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 18.dp,
-                start = 18.dp,
-                end = 18.dp,
-                bottom = inner.calculateBottomPadding() + 24.dp
+                top = inner.calculateTopPadding() + 20.dp,
+                start = 20.dp,
+                end = 20.dp,
+                bottom = inner.calculateBottomPadding() + 28.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             itemsIndexed(blocks) { _, block ->
                 MdBlockView(block, codeBackground)
