@@ -1441,7 +1441,7 @@ class MainActivity : ComponentActivity() {
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    AppIcon(Icons.Filled.VerifiedUser, null, Modifier.size(21.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFD8F0E3) else Color(0xFF3F705A))
+                    AppIcon(Icons.Rounded.CheckCircleOutline, null, Modifier.size(21.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFD8F0E3) else Color(0xFF3F705A))
                     Text(
                         text = label,
                         kind = CouiTextKind.SectionTitle,
@@ -1813,7 +1813,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.72f else 0.82f))
+                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.055f))
                         .padding(horizontal = 14.dp, vertical = 10.dp)
                 )
             }
