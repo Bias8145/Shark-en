@@ -889,23 +889,12 @@ class MainActivity : ComponentActivity() {
             modifier = modifier,
             icon = {
                 val accent = CouiTheme.colorScheme.accent
-                Box(
-                    modifier = Modifier
-                        .size(64.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            if (enabled) accent.copy(alpha = if (dark) 0.20f else 0.13f)
-                            else colors.disabled.copy(alpha = 0.10f)
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    AppIcon(
-                        icon,
-                        null,
-                        Modifier.size(32.dp),
-                        tint = if (enabled) accent else colors.disabled
-                    )
-                }
+                AppIcon(
+                    icon,
+                    null,
+                    Modifier.size(44.dp),
+                    tint = if (enabled) accent else colors.disabled
+                )
             },
             summary = if (summary == null) null else {
                 {
