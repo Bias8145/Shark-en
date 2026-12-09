@@ -181,6 +181,7 @@ import com.itos.coui.switch.Switch
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.Text
 import com.itos.coui.text.rememberCouiTextStyle
+import com.itos.coui.theme.CouiColorScheme
 import com.itos.coui.theme.CouiTheme
 import com.itos.coui.theme.LocalCouiContentColor
 import com.itos.coui.topappbar.TopAppBar
@@ -535,7 +536,34 @@ class MainActivity : ComponentActivity() {
         refreshStaticStateAsync()
         refreshKsuAsync()
         setContent {
-            CouiTheme(darkTheme = isSystemInDarkTheme()) {
+            val dark = isSystemInDarkTheme()
+            val base = CouiTheme.colorSchemeFor(dark)
+            val warmScheme = if (dark) {
+                base.copy(
+                    accent = Color(0xFFE6C18F),
+                    onAccent = Color(0xFF2B2119),
+                    surface = Color(0xFF211A15),
+                    container = Color(0xFF3A2D23),
+                    onSurface = Color(0xFFF2E6D8),
+                    onSurfaceVariant = Color(0xFFC8B8A5),
+                    outlineVariant = Color(0xFF5B4939),
+                    background = Color(0xFF211A15),
+                    card = Color(0xFF3A2D23)
+                )
+            } else {
+                base.copy(
+                    accent = Color(0xFF8A6844),
+                    onAccent = Color(0xFFFFF8EE),
+                    surface = Color(0xFFF7F1E8),
+                    container = Color(0xFFFFF9F0),
+                    onSurface = Color(0xFF382B20),
+                    onSurfaceVariant = Color(0xFF756453),
+                    outlineVariant = Color(0xFFD8C7B1),
+                    background = Color(0xFFF7F1E8),
+                    card = Color(0xFFFFF9F0)
+                )
+            }
+            CouiTheme(darkTheme = dark, colorScheme = warmScheme) {
                 AppRoot()
             }
         }
@@ -561,7 +589,8 @@ class MainActivity : ComponentActivity() {
         Scaffold(
             modifier = Modifier
                 .fillMaxSize()
-                .background(if (dark) Color(0xFF191512) else Color(0xFFF7F1E8)),
+                .background(if (dark) Color(0xFF211A15) else Color(0xFFF7F1E8)),
+            containerColor = if (dark) Color(0xFF211A15) else Color(0xFFF7F1E8),
             topBar = {
                 when {
                     showExtras -> AppTopBar(stringResource(R.string.extras), onBack = { showExtras = false })
