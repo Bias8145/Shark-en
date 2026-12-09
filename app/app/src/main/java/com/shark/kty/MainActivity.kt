@@ -842,7 +842,7 @@ class MainActivity : ComponentActivity() {
                         Spacer(Modifier.height(4.dp))
                         BasicText(
                             text = stringResource(entry.labelRes),
-                            style = rememberCouiTextStyle(CouiTextKind.ItemTitle).copy(
+                            style = rememberCouiTextStyle(CouiTextKind.Category).copy(
                                 fontSize = 12.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) scheme.onSurface else scheme.onSurfaceVariant
