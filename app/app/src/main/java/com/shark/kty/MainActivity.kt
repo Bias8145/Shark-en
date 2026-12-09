@@ -592,8 +592,8 @@ class MainActivity : ComponentActivity() {
         Scaffold(
             modifier = Modifier
                 .fillMaxSize()
-                .background(if (dark) Color(0xFF211A15) else Color(0xFFF7F1E8)),
-            containerColor = if (dark) Color(0xFF211A15) else Color(0xFFF7F1E8),
+                .background(CouiTheme.colorScheme.background),
+            containerColor = CouiTheme.colorScheme.background,
             topBar = {
                 when {
                     showExtras -> AppTopBar(stringResource(R.string.extras), onBack = { showExtras = false })
@@ -625,7 +625,7 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(if (dark) Color(0xFF211A15) else Color(0xFFF7F1E8))
+                    .background(CouiTheme.colorScheme.background)
             ) {
                 AnimatedContent(
                     targetState = tab,
@@ -690,20 +690,49 @@ class MainActivity : ComponentActivity() {
         TopAppBar(
             title = {
                 if (large) {
-                    // 1.5x the PageTitle size, then trimmed to 90%: the home
-                    // header is the app title. BasicText does not inherit the
-                    // COUI content colour, so set it explicitly.
-                    val style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
-                        fontSize = 39.sp,
-                        lineHeight = 44.sp,
-                        color = CouiTheme.colorScheme.onSurface
-                    )
-                    BasicText(
-                        text = title,
-                        style = style,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    val scheme = CouiTheme.colorScheme
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(13.dp),
+                        modifier = Modifier.padding(vertical = 4.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(RoundedCornerShape(17.dp))
+                                .background(scheme.accent),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            BasicText(
+                                text = "S",
+                                style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
+                                    fontSize = 27.sp,
+                                    lineHeight = 30.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = scheme.onAccent
+                                )
+                            )
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                            BasicText(
+                                text = title,
+                                style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
+                                    fontSize = 32.sp,
+                                    lineHeight = 36.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = scheme.onSurface
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = "DEVICE COMPANION",
+                                kind = CouiTextKind.Label,
+                                color = scheme.onSurfaceVariant,
+                                maxLines = 1
+                            )
+                        }
+                    }
                 } else {
                     Text(
                         text = title,
@@ -745,22 +774,15 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun AppBottomBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
-        // Fixed bar, matching the original layout: the floating COUI material
-        // looked different from the app's own screenshots.
-        PlainBottomBar(selected = selected, onSelect = onSelect)
-    }
-
-    /* Floating bottom-bar material is unavailable on API 33, so use flat slots with the same COUI palette. */
-    @Composable
-    private fun PlainBottomBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
-        val dark = CouiTheme.isDark
         val scheme = CouiTheme.colorScheme
+        val dark = CouiTheme.isDark
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(if (dark) Color(0xFF211D18) else Color(0xFFFFF8EC))
+                .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
+                .background(scheme.surface)
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                .height(78.dp)
+                .height(82.dp)
                 .selectableGroup()
                 .padding(horizontal = 10.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -768,14 +790,12 @@ class MainActivity : ComponentActivity() {
             AppTab.entries.forEach { entry ->
                 val source = remember { MutableInteractionSource() }
                 val isSelected = entry == selected
-                val tint = if (isSelected) {
-                    if (dark) Color(0xFFF2DFC4) else Color(0xFF795B3C)
-                } else scheme.onSurfaceVariant
+                val tint = if (isSelected) scheme.accent else scheme.onSurfaceVariant
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clip(RoundedCornerShape(22.dp))
+                        .clip(RoundedCornerShape(20.dp))
                         .couiNavigationFeedback(dark, source)
                         .selectable(
                             selected = isSelected,
@@ -784,19 +804,15 @@ class MainActivity : ComponentActivity() {
                             enabled = true,
                             role = Role.Tab
                         ) { onSelect(entry) }
-                        .padding(vertical = 5.dp),
+                        .padding(vertical = 2.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(width = 58.dp, height = 34.dp)
-                            .clip(RoundedCornerShape(17.dp))
-                            .background(
-                                if (isSelected) {
-                                    if (dark) Color(0xFF4A3B2B) else Color(0xFFE9DDBF)
-                                } else Color.Transparent
-                            ),
+                            .size(width = if (isSelected) 66.dp else 52.dp, height = 36.dp)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(if (isSelected) scheme.container else Color.Transparent),
                         contentAlignment = Alignment.Center
                     ) {
                         AppIcon(entry.icon, null, Modifier.size(23.dp), tint = tint)
@@ -805,7 +821,8 @@ class MainActivity : ComponentActivity() {
                     Text(
                         text = stringResource(entry.labelRes),
                         kind = CouiTextKind.Category,
-                        color = tint
+                        color = if (isSelected) scheme.onSurface else scheme.onSurfaceVariant,
+                        maxLines = 1
                     )
                 }
             }
