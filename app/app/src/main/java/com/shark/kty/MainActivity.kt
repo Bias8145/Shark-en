@@ -1781,6 +1781,34 @@ class MainActivity : ComponentActivity() {
             ),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            item {
+                val scheme = CouiTheme.colorScheme
+                Group(
+                    colors = CouiPageDefaults.themeColors().copy(
+                        card = if (CouiTheme.isDark) Color(0xFF302B3D) else Color(0xFFF0EAFB)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp, vertical = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.manual),
+                            kind = CouiTextKind.PageTitle,
+                            color = scheme.onSurface,
+                            textAlign = TextAlign.Start
+                        )
+                        Text(
+                            text = "Panduan dan informasi Shark-en",
+                            kind = CouiTextKind.Description,
+                            color = scheme.onSurfaceVariant,
+                            textAlign = TextAlign.Start
+                        )
+                    }
+                }
+            }
             itemsIndexed(blocks) { _, block ->
                 MdBlockView(block, codeBackground)
             }
