@@ -590,7 +590,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         ) { inner ->
-            Box(modifier = Modifier.fillMaxSize()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(if (dark) Color(0xFF211A15) else Color(0xFFF7F1E8))
+            ) {
                 AnimatedContent(
                     targetState = tab,
                     transitionSpec = {
@@ -1298,12 +1302,12 @@ class MainActivity : ComponentActivity() {
     private fun HomeScreen(inner: PaddingValues) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 16.dp,
-                start = 16.dp,
-                end = 16.dp,
-                bottom = inner.calculateBottomPadding() + 24.dp
+                top = inner.calculateTopPadding() + 10.dp,
+                start = 14.dp,
+                end = 14.dp,
+                bottom = inner.calculateBottomPadding() + 16.dp
             )
         ) {
             item {
@@ -1357,17 +1361,8 @@ class MainActivity : ComponentActivity() {
         content: @Composable () -> Unit
     ) {
         val colors = CouiPageDefaults.themeColors()
-        Box(modifier = Modifier.fillMaxWidth()) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .padding(top = 5.dp)
-                    .clip(CouiShape(26.dp, 2f))
-                    .background(stackColor)
-            )
-            Group(colors = colors.copy(card = cardColor)) {
-                content()
-            }
+        Group(colors = colors.copy(card = cardColor)) {
+            content()
         }
     }
 
@@ -1390,7 +1385,7 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(148.dp)
+                    .height(126.dp)
                     .clip(CouiShape(28.dp, 2f))
             ) {
                 Box(
@@ -1398,7 +1393,7 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize()
                         // reserve the bottom-right icon's width so long English
                         // lines never run underneath it
-                        .padding(start = 20.dp, top = 18.dp, end = 92.dp, bottom = 16.dp),
+                        .padding(start = 18.dp, top = 14.dp, end = 82.dp, bottom = 12.dp),
                     contentAlignment = Alignment.TopStart
                 ) {
                     Column {
@@ -1426,7 +1421,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     StatusBadge(
                         tint = if (granted) greenTint else Color(0xFF9AA0A6),
-                        modifier = Modifier.size(100.dp)
+                        modifier = Modifier.size(88.dp)
                     )
                 }
             }
@@ -1452,7 +1447,7 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 64.dp)
+                    .heightIn(min = 56.dp)
                     .clip(CouiShape(20.dp, 2f))
                     .background(
                         if (busy) colors.disabled
@@ -1462,7 +1457,7 @@ class MainActivity : ComponentActivity() {
                     .clickable(enabled = !busy, role = Role.Button) {
                         startWirelessAdbPairing()
                     }
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
