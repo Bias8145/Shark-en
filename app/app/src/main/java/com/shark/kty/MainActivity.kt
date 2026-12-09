@@ -2044,7 +2044,7 @@ class MainActivity : ComponentActivity() {
                 SelectionContainer {
                     Box(
                         modifier = Modifier
-                            .heightIn(max = 320.dp)
+                            .heightIn(max = 340.dp)
                             .clip(RoundedCornerShape(16.dp))
                             .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.045f))
                             .verticalScroll(rememberScrollState())
@@ -2055,7 +2055,7 @@ class MainActivity : ComponentActivity() {
                             style = rememberCouiTextStyle(CouiTextKind.Body).copy(
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 12.sp,
-                                lineHeight = 14.sp,
+                                lineHeight = 16.sp,
                                 letterSpacing = 0.sp,
                                 color = scheme.onSurface
                             )
