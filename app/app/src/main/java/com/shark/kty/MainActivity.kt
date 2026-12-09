@@ -1395,7 +1395,7 @@ class MainActivity : ComponentActivity() {
                     .clickable(enabled = !busy, role = Role.Button) {
                         startWirelessAdbPairing()
                     }
-                    .padding(vertical = 12.dp, horizontal = 8.dp),
+                    .padding(vertical = 14.dp, horizontal = 10.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -1404,7 +1404,7 @@ class MainActivity : ComponentActivity() {
                     kind = CouiTextKind.SectionTitle,
                     color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFE3EFFC) else Color(0xFF385B7B),
                     textAlign = TextAlign.Center,
-                    maxLines = 1
+                    maxLines = 2
                 )
             }
             Box(
