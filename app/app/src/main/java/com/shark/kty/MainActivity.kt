@@ -2042,7 +2042,14 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = CouiDialogDefaults.contentPadding)
             ) {
                 SelectionContainer {
-                    Box(modifier = Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+                    Box(
+                        modifier = Modifier
+                            .heightIn(max = 320.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.045f))
+                            .verticalScroll(rememberScrollState())
+                            .padding(12.dp)
+                    ) {
                         BasicText(
                             text = if (text.isEmpty()) stringResource(R.string.no_logs) else text,
                             style = rememberCouiTextStyle(CouiTextKind.Body).copy(
