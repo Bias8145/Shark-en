@@ -1647,7 +1647,7 @@ class MainActivity : ComponentActivity() {
                             textAlign = TextAlign.Start
                         )
                         Text(
-                            text = "Preferensi tambahan dan opsi aplikasi",
+                            text = stringResource(R.string.extras_summary),
                             kind = CouiTextKind.Description,
                             color = scheme.onSurfaceVariant,
                             textAlign = TextAlign.Start
@@ -1830,7 +1830,7 @@ class MainActivity : ComponentActivity() {
                             textAlign = TextAlign.Start
                         )
                         Text(
-                            text = "Panduan dan informasi Shark-en",
+                            text = stringResource(R.string.manual_summary),
                             kind = CouiTextKind.Description,
                             color = scheme.onSurfaceVariant,
                             textAlign = TextAlign.Start
