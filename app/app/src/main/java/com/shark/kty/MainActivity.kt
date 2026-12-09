@@ -171,6 +171,7 @@ import com.itos.coui.layout.Divider
 import com.itos.coui.layout.Group
 import com.itos.coui.layout.Item
 import com.itos.coui.layout.Scaffold
+import com.itos.coui.menu.CouiMenuDefaults
 import com.itos.coui.menu.CouiMenuItem
 import com.itos.coui.menu.Menu
 import com.itos.coui.menu.couiMenuAnchor
@@ -1608,8 +1609,24 @@ class MainActivity : ComponentActivity() {
         onSelect: (T) -> Unit
     ) {
         var expanded by remember { mutableStateOf(false) }
-        val anchor = rememberCouiMenuAnchor()
+        // Center the selector in the available screen width and keep its
+        // side margins aligned with the floating navigation panel.
+        val anchor = rememberCouiMenuAnchor(horizontalMargin = 14.dp)
+        val dark = CouiTheme.isDark
         val colors = CouiPageDefaults.themeColors()
+        val menuBaseStyle = CouiMenuDefaults.style(dark)
+        val menuStyle = menuBaseStyle.copy(
+            colors = menuBaseStyle.colors.copy(
+                surface = if (dark) Color(0xFF2B241D) else Color(0xFFFFF8ED),
+                container = if (dark) Color(0xFF382D22) else Color(0xFFF5EBDD),
+                primary = if (dark) Color(0xFFEBCB91) else Color(0xFF89663F),
+                onSurface = if (dark) Color(0xFFF3E8D8) else Color(0xFF3D3024),
+                onSurfaceVariant = if (dark) Color(0xFFC9BBA8) else Color(0xFF77634E),
+                outlineVariant = if (dark) Color(0xFF594838) else Color(0xFFE1D2BC)
+            ),
+            shape = RoundedCornerShape(30.dp),
+            itemShape = RoundedCornerShape(22.dp)
+        )
         Box {
             SettingItem(
                 icon = icon,
@@ -1637,6 +1654,7 @@ class MainActivity : ComponentActivity() {
                 onClick = { anchor.open { expanded = true } }
             )
             Menu(
+                modifier = Modifier.width(256.dp),
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
                 items = values.map { CouiMenuItem(value = it, text = label(it), selected = it == selected) },
@@ -1644,6 +1662,7 @@ class MainActivity : ComponentActivity() {
                     onSelect(item.value)
                     expanded = false
                 },
+                style = menuStyle,
                 anchor = anchor
             )
         }
