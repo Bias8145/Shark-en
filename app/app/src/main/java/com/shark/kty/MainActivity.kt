@@ -1512,7 +1512,6 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun HomeEntriesCard() {
-        val colors = CouiPageDefaults.themeColors()
         HomeStackCard(
             cardColor = if (CouiTheme.isDark) Color(0xFF332F42) else Color(0xFFF0E9FC),
             stackColor = if (CouiTheme.isDark) Color(0xFF272334) else Color(0xFFDDD2F0)
@@ -1629,7 +1628,10 @@ class MainActivity : ComponentActivity() {
             }
         }
         if (exploit == ExploitKind.CVE61258_X300PRO) {
-            Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF44352D) else Color(0xFFFFE9D8))) {
+            HomeStackCard(
+                cardColor = if (CouiTheme.isDark) Color(0xFF44352D) else Color(0xFFFFE9D8),
+                stackColor = if (CouiTheme.isDark) Color(0xFF33271F) else Color(0xFFF0D5C1)
+            ) {
                 SettingItem(
                     Icons.Filled.Warning,
                     stringResource(R.string.v2502_chain_warning_title),
