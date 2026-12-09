@@ -549,8 +549,8 @@ class MainActivity : ComponentActivity() {
                     outlineVariant = Color(0xFF514437),
                     background = Color(0xFF211D18),
                     card = Color(0xFF302820),
-                    menuSurface = Color(0xFF342B22),
-                    menuCheckboxAccent = Color(0xFFE8C98F)
+                    menuSurface = Color(0xFF403326),
+                    menuCheckboxAccent = Color(0xFFFFD98F)
                 )
             } else {
                 base.copy(
@@ -563,8 +563,8 @@ class MainActivity : ComponentActivity() {
                     outlineVariant = Color(0xFFE2D4C1),
                     background = Color(0xFFFFF8EC),
                     card = Color(0xFFF5EBDD),
-                    menuSurface = Color(0xFFFFF9EF),
-                    menuCheckboxAccent = Color(0xFF80613F)
+                    menuSurface = Color(0xFFFFF4DE),
+                    menuCheckboxAccent = Color(0xFF8A6238)
                 )
             }
             CouiTheme(darkTheme = dark, colorScheme = warmScheme) {
@@ -815,11 +815,8 @@ class MainActivity : ComponentActivity() {
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(
-                                    width = if (isSelected) 70.dp else 54.dp,
-                                    height = 42.dp
-                                )
-                                .clip(RoundedCornerShape(21.dp))
+                                .size(48.dp)
+                                .clip(RoundedCornerShape(14.dp))
                                 .background(
                                     if (isSelected) scheme.accent
                                     else Color.Transparent
@@ -829,7 +826,7 @@ class MainActivity : ComponentActivity() {
                             AppIcon(
                                 entry.icon,
                                 null,
-                                Modifier.size(if (isSelected) 25.dp else 23.dp),
+                                Modifier.size(if (isSelected) 26.dp else 24.dp),
                                 tint = tint
                             )
                         }
@@ -901,8 +898,8 @@ class MainActivity : ComponentActivity() {
                 val accent = CouiTheme.colorScheme.accent
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .size(52.dp)
+                        .clip(RoundedCornerShape(14.dp))
                         .background(
                             if (enabled) accent.copy(alpha = if (dark) 0.20f else 0.13f)
                             else colors.disabled.copy(alpha = 0.10f)
@@ -912,7 +909,7 @@ class MainActivity : ComponentActivity() {
                     AppIcon(
                         icon,
                         null,
-                        Modifier.size(25.dp),
+                        Modifier.size(27.dp),
                         tint = if (enabled) accent else colors.disabled
                     )
                 }
