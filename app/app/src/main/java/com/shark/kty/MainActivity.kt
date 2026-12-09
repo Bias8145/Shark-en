@@ -1362,8 +1362,8 @@ class MainActivity : ComponentActivity() {
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 8.dp,
-                start = 14.dp,
-                end = 14.dp,
+                start = 0.dp,
+                end = 0.dp,
                 bottom = inner.calculateBottomPadding() + 14.dp
             )
         ) {
@@ -1500,8 +1500,7 @@ class MainActivity : ComponentActivity() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                // Match the horizontal inset used by the surrounding Home cards.
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
@@ -1654,7 +1653,7 @@ class MainActivity : ComponentActivity() {
                 onClick = { anchor.open { expanded = true } }
             )
             Menu(
-                modifier = Modifier.width(256.dp),
+                modifier = Modifier.fillMaxWidth(),
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
                 items = values.map { CouiMenuItem(value = it, text = label(it), selected = it == selected) },
