@@ -884,15 +884,15 @@ class MainActivity : ComponentActivity() {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(8.dp)
-                .clip(RoundedCornerShape(4.dp))
-                .background(scheme.onSurface.copy(alpha = 0.12f))
+                .height(10.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.72f else 0.90f))
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(progress.coerceIn(0f, 1f))
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .background(scheme.accent)
             )
         }
@@ -908,10 +908,10 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .heightIn(max = 260.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.045f))
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(scheme.surfaceVariant.copy(alpha = if (CouiTheme.isDark) 0.34f else 0.62f))
                     .verticalScroll(rememberScrollState())
-                    .padding(12.dp)
+                    .padding(16.dp)
             ) {
                 BasicText(
                     text = text,
@@ -930,10 +930,10 @@ class MainActivity : ComponentActivity() {
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.14f else 0.09f))
+                .clip(RoundedCornerShape(16.dp))
+                .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.18f else 0.12f))
                 .clickable(onClick = onClick)
-                .padding(horizontal = 12.dp, vertical = 10.dp)
+                .padding(horizontal = 16.dp, vertical = 13.dp)
         )
     }
 
@@ -2436,9 +2436,9 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(10.dp))
-                .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.10f))
-                .padding(horizontal = 9.dp, vertical = 4.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.20f else 0.13f))
+                .padding(horizontal = 11.dp, vertical = 6.dp)
         ) {
             Text(text = text, kind = CouiTextKind.Category, color = scheme.accent)
         }
