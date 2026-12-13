@@ -62,6 +62,31 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/yukisu-v1.9.0.ko" \
             https://github.com/Rouyashiki/YukiSU/releases/download/v1.9.0/android16-6.12_kernelsu.ko
           cmp yukisu_ksu.ko "$RUNNER_TEMP/yukisu-v1.9.0.ko"
+          sha256sum -c v2502w_ksu.ko.sha256
+          sha256sum -c v2502w_finasu.ko.sha256
+          cmp v2502w_ksu.ko "$RUNNER_TEMP/kernelsu-next-v3.4.2.ko"
+          # FinaSU 2.0.4 ships a mutable release bundle; the exact module is
+          # pinned by SHA-256 above.  Comparing against a re-uploaded zip would
+          # fail on a rebuild even when the bundled artifact is unchanged.
+          test "$(wc -l < v2502w_syms_all_g653286294.txt)" -eq 443
+          test "$(wc -l < v2502w_syms_all_g7dd0640b.txt)" -eq 443
+          test "$(wc -l < v2502w_syms_g653286294.txt)" -eq 228
+          test "$(wc -l < v2502w_syms_g7dd0640b.txt)" -eq 228
+          # Both v2502w builds carry the same names; only addresses move.
+          diff <(awk '{ print $1 }' v2502w_syms_all_g653286294.txt) \
+               <(awk '{ print $1 }' v2502w_syms_all_g7dd0640b.txt)
+          diff <(awk '{ print $1 }' v2502w_syms_g653286294.txt) \
+               <(awk '{ print $1 }' v2502w_syms_g7dd0640b.txt)
+          # The pinned Next table must stay a subset of the wide table.
+          awk '{ print $1 }' v2502w_syms_g653286294.txt | sort -u \
+            > "$RUNNER_TEMP/v2502w-next.txt"
+          awk '{ print $1 }' v2502w_syms_all_g653286294.txt | sort -u \
+            > "$RUNNER_TEMP/v2502w-all.txt"
+          comm -23 "$RUNNER_TEMP/v2502w-next.txt" "$RUNNER_TEMP/v2502w-all.txt" \
+            > "$RUNNER_TEMP/v2502w-next-not-all.txt"
+          test ! -s "$RUNNER_TEMP/v2502w-next-not-all.txt"
+          grep -qx 'init_cred .*' v2502w_syms_all_g653286294.txt
+          grep -qx 'fsnotify_destroy_group .*' v2502w_syms_all_g653286294.txt
           test "$(wc -l < v2502_syms.txt)" -eq 232
           test "$(wc -l < v2562_syms.txt)" -eq 228
           test "$(wc -l < v2562_syms_all.txt)" -eq 442
@@ -145,6 +170,34 @@ jobs:
           done
           grep -q '^init_cred ' exploit/payload/v2562_syms_all.txt
           echo "wide table covers both bundled images"
+          # v2502w: the pinned Next image and the official FinaSU 2.0.4 image.
+          awk '{ print $1 }' exploit/payload/v2502w_syms_all_g653286294.txt \
+            | sort -u > "$RUNNER_TEMP/v2502w-wide.txt"
+          awk '{ print $1 }' exploit/payload/v2502w_syms_g653286294.txt \
+            | sort -u > "$RUNNER_TEMP/v2502w-next.txt"
+          for ko in v2502w_ksu.ko yukisu_ksu.ko; do
+            readelf -Ws "exploit/payload/${ko}" \
+              | awk '$7 == "UND" && $8 != "" { print $8 }' \
+              | sort -u > "$RUNNER_TEMP/${ko}-imports.txt"
+            comm -23 "$RUNNER_TEMP/${ko}-imports.txt" \
+              "$RUNNER_TEMP/v2502w-wide.txt" > "$RUNNER_TEMP/${ko}-missing.txt"
+            if [ -s "$RUNNER_TEMP/${ko}-missing.txt" ]; then
+              echo "symbols missing from v2502w_syms_all for ${ko}:"
+              cat "$RUNNER_TEMP/${ko}-missing.txt"
+              exit 1
+            fi
+          done
+          comm -23 "$RUNNER_TEMP/v2502w_ksu.ko-imports.txt" \
+            "$RUNNER_TEMP/v2502w-next.txt" > "$RUNNER_TEMP/v2502w-next-missing.txt"
+          test ! -s "$RUNNER_TEMP/v2502w-next-missing.txt"
+          readelf -Ws exploit/payload/v2502w_finasu.ko \
+            | awk '$7 == "UND" && $8 != "" { print $8 }' | sort -u \
+            > "$RUNNER_TEMP/v2502w-finasu-imports.txt"
+          test "$(wc -l < "$RUNNER_TEMP/v2502w-finasu-imports.txt")" -eq 247
+          comm -23 "$RUNNER_TEMP/v2502w-finasu-imports.txt" \
+            "$RUNNER_TEMP/v2502w-wide.txt" > "$RUNNER_TEMP/v2502w-finasu-missing.txt"
+          test ! -s "$RUNNER_TEMP/v2502w-finasu-missing.txt"
+          echo "v2502w: Next 227/227, FinaSU 247/247 imports covered"
 
       - name: Prove ko_patch produces the target vermagic and no imports
         run: |
@@ -162,13 +215,38 @@ jobs:
           readelf -Ws "$RUNNER_TEMP/v2502-patched.ko" \
             | awk '$7 == "UND" && $8 != "" { print }' > "$RUNNER_TEMP/left.txt"
           test ! -s "$RUNNER_TEMP/left.txt"
+          # v2502w Next image: the 17.1.13.12 release and its 228-entry table.
+          RELEASE_W=6.12.81-android16-6-g653286294e02-abogki584972954-4k
+          "$RUNNER_TEMP/ko_patch" \
+            exploit/payload/v2502w_ksu.ko \
+            "$RUNNER_TEMP/v2502w-patched.ko" \
+            exploit/payload/v2502w_syms_g653286294.txt \
+            0x0 "$RELEASE_W" | tee "$RUNNER_TEMP/ko_patch-v2502w.log"
+          grep -q '^PATCHED=228 MISSING=0 ' "$RUNNER_TEMP/ko_patch-v2502w.log"
+          readelf -p .modinfo "$RUNNER_TEMP/v2502w-patched.ko" \
+            | grep -F "vermagic=$RELEASE_W SMP preempt mod_unload modversions aarch64"
+          readelf -Ws "$RUNNER_TEMP/v2502w-patched.ko" \
+            | awk '$7 == "UND" && $8 != "" { print }' > "$RUNNER_TEMP/v2502w-left.txt"
+          test ! -s "$RUNNER_TEMP/v2502w-left.txt"
+          # v2502w FinaSU 2.0.4 image: the wide table covers its 247 imports.
+          "$RUNNER_TEMP/ko_patch" \
+            exploit/payload/v2502w_finasu.ko \
+            "$RUNNER_TEMP/v2502w-finasu-patched.ko" \
+            exploit/payload/v2502w_syms_all_g653286294.txt \
+            0x0 "$RELEASE_W" | tee "$RUNNER_TEMP/ko_patch-v2502w-finasu.log"
+          grep -q '^PATCHED=247 MISSING=0 ' "$RUNNER_TEMP/ko_patch-v2502w-finasu.log"
+          readelf -p .modinfo "$RUNNER_TEMP/v2502w-finasu-patched.ko" \
+            | grep -F "vermagic=$RELEASE_W SMP preempt mod_unload modversions aarch64"
+          readelf -Ws "$RUNNER_TEMP/v2502w-finasu-patched.ko" \
+            | awk '$7 == "UND" && $8 != "" { print }' > "$RUNNER_TEMP/v2502w-finasu-left.txt"
+          test ! -s "$RUNNER_TEMP/v2502w-finasu-left.txt"
 
       - name: Build the runners
         run: |
           set -euo pipefail
           cd exploit/rust-kplant
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
-          for f in k61258 v2502; do
+          for f in k61258 v2502 v2502w; do
             CARGO_TARGET_DIR="target/$f" cargo +1.98.1 build --release --target aarch64-linux-android \
               --no-default-features --features "$f"
             cp "target/$f/aarch64-linux-android/release/kplant" "$RUNNER_TEMP/lib$f.so"
@@ -204,17 +282,27 @@ jobs:
           "$OBJCOPY" "$RUNNER_TEMP/libv2502.so" "$RUNNER_TEMP/fresh-v2502.canon.so"
           "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/libv2502.so" \
             "$RUNNER_TEMP/checked-v2502.canon.so"
+          "$OBJCOPY" "$RUNNER_TEMP/libv2502w.so" "$RUNNER_TEMP/fresh-v2502w.canon.so"
+          "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/libv2502w.so" \
+            "$RUNNER_TEMP/checked-v2502w.canon.so"
           echo "75F59630F297E5BCDAC83711DEBC925E626EA4FAD8198026660B55D242037E53  $RUNNER_TEMP/fresh-v2562.canon.so" \
             | sha256sum -c -
           echo "8614B7D44DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5  $RUNNER_TEMP/checked-v2502.canon.so" \
+            | sha256sum -c -
+          # v2502w is the on-device validated artifact.  Pin the checked-in file;
+          # the clean rebuild is reported only because this job's Rust toolchain
+          # is older than the one that produced the shipped runner.
+          echo "070CFD1648E289F54F8A20F493A3C1128913D6E4DC5672C1A9882B1E1CF4AFC4  app/app/src/main/jniLibs/arm64-v8a/libv2502w.so" \
             | sha256sum -c -
           sha256sum "$RUNNER_TEMP"/lib*.so \
             app/app/src/main/jniLibs/arm64-v8a/libk61258.so \
             app/app/src/main/jniLibs/arm64-v8a/libk61269.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so \
+            app/app/src/main/jniLibs/arm64-v8a/libv2502w.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so \
             app/app/src/main/jniLibs/arm64-v8a/libcph2841.so \
             "$RUNNER_TEMP"/fresh-v2502.canon.so "$RUNNER_TEMP"/checked-v2502.canon.so \
+            "$RUNNER_TEMP"/fresh-v2502w.canon.so "$RUNNER_TEMP"/checked-v2502w.canon.so \
             "$RUNNER_TEMP"/fresh-v2562.canon.so "$RUNNER_TEMP"/checked-v2562.canon.so \
             | tee "$RUNNER_TEMP/hashes.txt"
           {
@@ -224,7 +312,7 @@ jobs:
             cat "$RUNNER_TEMP/hashes.txt"
             echo '```'
             echo
-            echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libk61258.so and libcph2841.so are rebuilds reported for validation; libk61269.so is the pinned legacy-Rust build from exploit/rust-kplant-legacy and its clean rebuild is reported only."
+            echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libv2502w ships the on-device validated runner (checked-in hash pinned, clean rebuild reported only); libk61258.so and libcph2841.so are rebuilds reported for validation; libk61269.so is the pinned legacy-Rust build from exploit/rust-kplant-legacy and its clean rebuild is reported only."
           } >> "$GITHUB_STEP_SUMMARY"
 
   apk-lib:
@@ -300,6 +388,9 @@ jobs:
           unzip -p "$APK" lib/arm64-v8a/libv2502.so > "$RUNNER_TEMP/apk-libv2502.so"
           cmp "$RUNNER_TEMP/apk-libv2502.so" \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so
+          unzip -p "$APK" lib/arm64-v8a/libv2502w.so > "$RUNNER_TEMP/apk-libv2502w.so"
+          cmp "$RUNNER_TEMP/apk-libv2502w.so" \
+            app/app/src/main/jniLibs/arm64-v8a/libv2502w.so
           unzip -p "$APK" lib/arm64-v8a/libv2562.so > "$RUNNER_TEMP/apk-libv2562.so"
           cmp "$RUNNER_TEMP/apk-libv2562.so" \
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so
@@ -312,6 +403,8 @@ jobs:
           sha256sum "$APK" \
             "$RUNNER_TEMP/apk-libv2502.so" \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so \
+            "$RUNNER_TEMP/apk-libv2502w.so" \
+            app/app/src/main/jniLibs/arm64-v8a/libv2502w.so \
             "$RUNNER_TEMP/apk-libv2562.so" \
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so \
             "$RUNNER_TEMP/apk-libcph2841.so" \
