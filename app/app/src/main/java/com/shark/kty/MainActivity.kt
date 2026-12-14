@@ -710,6 +710,7 @@ class MainActivity : ComponentActivity() {
         if (large) {
             val scheme = CouiTheme.colorScheme
             val headerShape = RoundedCornerShape(26.dp)
+            val headerDark = CouiTheme.isDark
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -719,9 +720,9 @@ class MainActivity : ComponentActivity() {
                     .clip(headerShape)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(
-                                scheme.surface.copy(alpha = 0.94f),
-                                scheme.surfaceVariant.copy(alpha = 0.88f)
+                            colors = listOf<Color>(
+                                if (headerDark) Color(0xEE30291F) else Color(0xEEF8EBD2),
+                                if (headerDark) Color(0xE6383025) else Color(0xE6EBD8B8)
                             )
                         )
                     )
@@ -1433,7 +1434,6 @@ class MainActivity : ComponentActivity() {
                     text = "Device & System",
                     kind = CouiTextKind.PreferenceTitle,
                     color = colors.title,
-                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
                 )
                 AppIcon(
@@ -1462,7 +1462,6 @@ class MainActivity : ComponentActivity() {
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
                             kind = CouiTextKind.PreferenceSummary,
                             color = colors.title,
-                            fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
