@@ -1403,21 +1403,29 @@ class MainActivity : ComponentActivity() {
             cardColor = if (CouiTheme.isDark) Color(0xFF3A3327) else Color(0xFFF0E2C9),
             stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE3D0AE)
         ) {
-            SettingItem(
-                Icons.Filled.Smartphone,
-                "Device & System",
-                onClick = { expanded = !expanded },
-                trailing = {
-                    AppIcon(
-                        CouiIcons.Next,
-                        null,
-                        Modifier.size(18.dp).graphicsLayer {
-                            rotationZ = if (expanded) -90f else 90f
-                        },
-                        tint = colors.summary
-                    )
-                }
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { expanded = !expanded }
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Device & System",
+                    kind = CouiTextKind.PreferenceTitle,
+                    color = colors.title,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                AppIcon(
+                    CouiIcons.Next,
+                    null,
+                    Modifier.size(18.dp).graphicsLayer {
+                        rotationZ = if (expanded) -90f else 90f
+                    },
+                    tint = colors.summary
+                )
+            }
             AnimatedVisibility(visible = !expanded) {
                 Row(
                     modifier = Modifier
@@ -1435,6 +1443,7 @@ class MainActivity : ComponentActivity() {
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
                             kind = CouiTextKind.PreferenceSummary,
                             color = colors.title,
+                            fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -1451,6 +1460,7 @@ class MainActivity : ComponentActivity() {
                             text = "Android ${Build.VERSION.RELEASE}",
                             kind = CouiTextKind.PreferenceSummary,
                             color = colors.title,
+                            fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -1467,6 +1477,7 @@ class MainActivity : ComponentActivity() {
                             text = selinuxText.ifBlank { getString(R.string.unknown) },
                             kind = CouiTextKind.PreferenceSummary,
                             color = colors.title,
+                            fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
