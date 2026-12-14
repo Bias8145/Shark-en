@@ -81,7 +81,7 @@
     <string name="system_fingerprint">System fingerprint</string>
     <string name="selinux_status">SELinux status</string>
     <string name="vivo_chain_warning_title">Verified on X300 Ultra</string>
-    <string name="vivo_chain_warning">Verified on-device through Shark, 10/10 app-driven cold boots. About 1 in 10 adb-soak boots can panic in the zero-write plant class; cold reboot before retrying. One run per boot.</string>
+    <string name="vivo_chain_warning">Verified through Shark on OriginOS 17.1.6.41 and 17.1.7.6. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
     <string name="v2502_chain_warning_title">Verified on X300 Pro</string>
     <string name="v2502_chain_warning">Verified on-device through Shark, 3/3 cold boots. Loads the bundled KernelSU-Next LKM directly. One run per boot; if the plant fails, cold reboot before retrying. After root, open KernelSU Next, then soft reboot once to activate modules.</string>
     <string name="after_root_disable_popup">Disable security popups after rooting</string>

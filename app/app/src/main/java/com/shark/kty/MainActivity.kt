@@ -502,10 +502,17 @@ class MainActivity : ComponentActivity() {
         manager = runCatching { ManagerKind.valueOf(savedManager ?: "") }.getOrDefault(ManagerKind.KERNELSU)
         kernelVersion = runCatching { android.system.Os.uname().release }.getOrDefault(getString(R.string.unknown))
         val mapped = PROFILE_BY_RELEASE[kernelVersion] ?: ExploitKind.UNSUPPORTED
-        exploit = when (mapped) {
+        val resolved = if (isBlockedDevice())
+            ExploitKind.UNSUPPORTED
+        else if (mapped == ExploitKind.V2562 && !isV2562Device())
+            ExploitKind.UNSUPPORTED
+        else if (isExperimentalOnlyKernel() && !BuildConfig.ALLOW_EXPERIMENTAL_PROFILES)
+            ExploitKind.UNSUPPORTED
+        else mapped
+        exploit = when (resolved) {
             ExploitKind.CVE66118_HYPEROS4 -> resolveHyperOs4Variant()
             ExploitKind.CVE66118 -> resolveOnePlus13Variant()
-            else -> mapped
+            else -> resolved
         }
         // K80 was promoted to stable in 2.5.23 and must not be gated by the
         // experimental-only build flag. Keep the remaining unverified profiles
@@ -516,6 +523,15 @@ class MainActivity : ComponentActivity() {
                 exploit == ExploitKind.CVE66118_HYPEROS4)
         ) {
             exploit = ExploitKind.UNSUPPORTED
+        }
+        // The CVE61157 family invokes its native runner with a hardcoded
+        // "ksu" argument.  Do not offer FinaSU/Next/etc. there until the
+        // native chain accepts a selectable manager; otherwise the app
+        // stages KernelSU while the UI claims another manager.
+        if (isCve61157Family() &&
+            !(exploit == ExploitKind.CVE61157) &&
+            manager != ManagerKind.KERNELSU) {
+            manager = ManagerKind.KERNELSU
         }
         // The X300 Ultra chain loads the LKM extracted from the selected
         // manager, so every manager is selectable; only the X300 Pro chain
@@ -3365,7 +3381,7 @@ class MainActivity : ComponentActivity() {
         CVE61258("CVE-2026-98260-6.12.58"),
         CVE61258_X300PRO("CVE-2026-98260-6.12.58-vivoX300Pro"),
         CVE66118("CVE-2026-98260-6.6.118"),
-        V2562("CVE-2026-98260-6.12.58 vivo"),
+        V2562("CVE-2026-99491-6.12.58 vivo"),
         CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
         CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
         CVE66118_F7("CVE-2026-98260-6.6.118-F7"),
@@ -3417,10 +3433,34 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * The 6.12.58 V2562 engine is layout-specific to the vivo V2562.
+     * V2514 shares the same kernel release string but has a different timer /
+     * cred layout; using the V2562 engine there ends in a timerqueue panic.
+     */
+    private fun isV2562Device(): Boolean =
+        "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase().contains("V2562")
+
+    /**
+     * Devices explicitly known to be unsafe with every mapped profile.
+     * `kunzite` (Redmi Note 15 5G) shares a 6.6.118 release string with the
+     * CVE66118 family but is not a supported target; selecting that engine
+     * caused lag/reboots in #123.
+     */
+    private fun isBlockedDevice(): Boolean =
+        "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase().contains("KUNZITE")
+
+    /** The CVE61157 native runners currently take a fixed "ksu" argument. */
+    private fun isCve61157Family(): Boolean = exploit.name.startsWith("CVE61157")
+
     /** The OPPO anti-root actions are meaningless on the Xiaomi-port kernels. */
     private fun isXiaomiPortKernel(): Boolean =
         kernelVersion == "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k" ||
             kernelVersion == "6.18.21-android17-5-g284297031c53-abogki555938958-4k"
+
+    /** OnePlus 15 / Find X9 Pro share g5fd; gb1d is only the new PMA110 .300 build. */
+    private fun isExperimentalOnlyKernel(): Boolean =
+        kernelVersion == "6.12.69-android16-6-gb1d12d482d76-ab16966461-4k"
 
     private fun hidesOplusOnlyOptions(): Boolean =
         isXiaomiPortKernel() || exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO
@@ -3449,12 +3489,23 @@ class MainActivity : ComponentActivity() {
                 ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
             // The X300 Pro chain still pairs its bundled Next image only.
             exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
+            // The 6.1.157 runner can stage KernelSU, and the base OP12
+            // variant can also stage FinaSU. Other 6.1.157 variants use
+            // their own native libraries, which still hardcode KernelSU.
+            isCve61157Family() ->
+                if (exploit == ExploitKind.CVE61157)
+                    listOf(ManagerKind.KERNELSU, ManagerKind.FINASU)
+                else listOf(ManagerKind.KERNELSU)
             supportsUniversal() -> ManagerKind.entries
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         }
 
     private fun hotManagerChoices(): List<ManagerKind> =
-        ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
+        if (isCve61157Family())
+            if (exploit == ExploitKind.CVE61157)
+                listOf(ManagerKind.KERNELSU, ManagerKind.FINASU)
+            else listOf(ManagerKind.KERNELSU)
+        else ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
 
     companion object {
         private const val REQ_SHIZUKU = 1001
@@ -3471,6 +3522,7 @@ class MainActivity : ComponentActivity() {
             "6.18.21-android17-5-gedb80646c73d-ab16663371-4k" to ExploitKind.CVE61821,
             "6.12.69-android16-6-g242e1a07f878-ab15865446-4k" to ExploitKind.CVE61269,
             "6.12.69-android16-6-g5fd39602326e-ab16372235-4k" to ExploitKind.CVE61269,
+            "6.12.69-android16-6-gb1d12d482d76-ab16966461-4k" to ExploitKind.CVE61269,
             "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k" to ExploitKind.CVE61269,
             "6.12.69-android16-6-g014ca48a80ee-ab15889839-4k" to ExploitKind.CVE61269_NOTE15,
             "6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k" to ExploitKind.CVE61269_NOTE15,
@@ -3478,6 +3530,7 @@ class MainActivity : ComponentActivity() {
             "6.12.38-android16-5-g844001fb8721-ab14552068-4k" to ExploitKind.CVE61238,
             "6.12.58-android16-6-g7704a1ae279b-ab15213644-4k" to ExploitKind.CVE61258,
             "6.12.58-android16-6-g09eda8c8505a-ab15950084-4k" to ExploitKind.V2562,
+            "6.12.58-android16-6-ga0924fec0959-ab16880834-4k" to ExploitKind.V2562,
             "6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k" to ExploitKind.CVE61258_X300PRO,
             "6.12.58-android16-6-g925a103d123c-ab15898589-4k" to ExploitKind.CVE61258,
             "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k" to ExploitKind.CVE66118,

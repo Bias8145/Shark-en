@@ -1,9 +1,10 @@
 name: runner-build
 
 # Rebuilds the Rust runners from source, proves the bundled vivo LKMs are the
-# pinned KernelSU-Next v3.4.2 and YukiSU v1.9.0 assets, and checks that ko_patch
-# turns them into 6.12.58 modules with no unresolved imports.  The APK job then
-# proves the packaged vivo runners are the checked-in artifacts.
+# pinned KernelSU-Next v3.4.2 and YukiSU v1.9.0 assets plus Shark's own FinaSU
+# build, and checks that ko_patch turns them into 6.12.58 modules with no
+# unresolved imports.  The APK job then proves the packaged vivo runners are
+# the checked-in artifacts.
 #
 # The vivo chains are the only ones that ship a kernel module, so they get the
 # strict byte-for-byte checks.  k61258 is rebuilt to prove the shared runner
@@ -73,6 +74,36 @@ jobs:
           comm -23 "$RUNNER_TEMP/next-syms.txt" "$RUNNER_TEMP/all-syms.txt" \
             > "$RUNNER_TEMP/next-not-all.txt"
           test ! -s "$RUNNER_TEMP/next-not-all.txt"
+          # 17.1.7.6 moves addresses only: both per-build tables must carry
+          # exactly the names the verified 17.1.6.41 tables do.
+          test "$(wc -l < v2562_syms_ga0924fec.txt)" -eq 228
+          test "$(wc -l < v2562_syms_all_ga0924fec.txt)" -eq 442
+          diff <(awk '{ print $1 }' v2562_syms.txt) \
+               <(awk '{ print $1 }' v2562_syms_ga0924fec.txt)
+          diff <(awk '{ print $1 }' v2562_syms_all.txt) \
+               <(awk '{ print $1 }' v2562_syms_all_ga0924fec.txt)
+
+      - name: Verify the bundled FinaSU module and its per-build tables
+        run: |
+          set -euo pipefail
+          cd exploit/payload
+          sha256sum -c v2562_finasu.ko.sha256
+          test "$(wc -l < v2562_finasu_syms_g09eda8c.txt)" -eq 245
+          test "$(wc -l < v2562_finasu_syms_ga0924fec.txt)" -eq 245
+          # Both tables carry the same names; only the addresses move per
+          # build, so a new firmware means a new table, never new code.
+          diff <(awk '{ print $1 }' v2562_finasu_syms_g09eda8c.txt) \
+               <(awk '{ print $1 }' v2562_finasu_syms_ga0924fec.txt)
+          readelf -Ws v2562_finasu.ko \
+            | awk '$7 == "UND" && $8 != "" { print $8 }' | sort -u \
+            > "$RUNNER_TEMP/finasu-imports.txt"
+          awk '{ print $1 }' v2562_finasu_syms_g09eda8c.txt | sort -u \
+            > "$RUNNER_TEMP/finasu-syms.txt"
+          test "$(wc -l < "$RUNNER_TEMP/finasu-imports.txt")" -eq 245
+          comm -23 "$RUNNER_TEMP/finasu-imports.txt" \
+            "$RUNNER_TEMP/finasu-syms.txt" > "$RUNNER_TEMP/finasu-missing.txt"
+          test ! -s "$RUNNER_TEMP/finasu-missing.txt"
+          echo "FinaSU: 245/245 imports covered"
 
       - name: Check the symbol tables cover every import
         run: |
@@ -163,7 +194,7 @@ jobs:
           "$OBJCOPY" "$RUNNER_TEMP/libv2502.so" "$RUNNER_TEMP/fresh-v2502.canon.so"
           "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/libv2502.so" \
             "$RUNNER_TEMP/checked-v2502.canon.so"
-          echo "B8DA3AADBF691BF0B0075AC82D86BD500C844929AE8F30BF123B855444FD52F8  $RUNNER_TEMP/fresh-v2562.canon.so" \
+          echo "37F196521684644FBA56690871A4843F8B2F64EDF5229FE6B1455D809549F414  $RUNNER_TEMP/fresh-v2562.canon.so" \
             | sha256sum -c -
           echo "8614B7D44DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5  $RUNNER_TEMP/checked-v2502.canon.so" \
             | sha256sum -c -

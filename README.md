@@ -16,12 +16,12 @@
 >   - Find X9 Ultra
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.1.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
   <img src="docs/badges/compose.svg" alt="Compose">
-  <img src="docs/badges/kernel.svg" alt="Kernel">
+  <img src="docs/badges/kernel-2.6.0.svg" alt="Kernel">
 </p>
 
 > **Unofficial English fork of [Yunnijian/Shark](https://github.com/Yunnijian/Shark).**
@@ -63,13 +63,13 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.0)
+## Current stable (2.6.1)
 
-`Shark-en_2.6.0` is the current stable release. Verified devices and exact
+`Shark-en_2.6.1` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); only
 3/3-verified profiles are stable.
 
-2.6.0 adds OnePlus 16 (PYB110) on ColorOS 17.0.2.301:
+2.6.1 brings the X300 Ultra OriginOS 17.1.7.6 chain (CVE-2026-99491)<br>and keeps OnePlus 16 (PYB110) on ColorOS 17.0.2.301:
 
 ```text
 6.18.21-android17-5-g5489049a8442-ab16881216-4k
@@ -82,7 +82,7 @@ module loaded, with SELinux restored to Enforcing afterwards.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.0>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/v2.6.1>
 
 Experimental test builds are pre-release APK assets and Actions artifacts,
 never stable releases:
@@ -106,7 +106,7 @@ offsets for another kernel profile.
 | OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — **verified 3/3, stable** |
 | OnePlus | OnePlus 15 (PLK110, CPH2745, CPH2747 GLO/EU) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.58-android16-6-g925a103d123c-ab15898589-4k` — profile available; 3/3 pending |
 | OnePlus | OnePlus 15T (PLZ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
-| OnePlus | OnePlus 16 (PYB110) | ColorOS 17 | `6.18.21-android17-5-gf957accaf563-ab15926176-4k`<br>`6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k` — profile available; 3/3 pending<br>`6.18.21-android17-5-g5489049a8442-ab16881216-4k` — **verified 3/3, stable** (2.6.0) |
+| OnePlus | OnePlus 16 (PYB110) | ColorOS 17 | `6.18.21-android17-5-gf957accaf563-ab15926176-4k`<br>`6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k` — profile available; 3/3 pending<br>`6.18.21-android17-5-g5489049a8442-ab16881216-4k` — **verified 3/3, stable** (2.6.1) |
 | OnePlus | OnePlus Ace5 (PKG110, `PKG110_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-g7cdd565ce1ed` — **verified 3/3, stable** |
 | OnePlus | OnePlus Ace5 Pro (PKR110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | OnePlus | OnePlus Ace6 (PLQ110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k`<br>`6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` |
@@ -138,7 +138,7 @@ offsets for another kernel profile.
 | Realme | Realme Neo8 (RMX8899) | ColorOS 16/17 | `6.12.38-android16-5-g844001fb8721-ab14552068-4k`<br>`6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | HONOR | HONOR 600 (VKJ-NX9) | MagicOS 11 / Android 17 | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` |
 | vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 7 / Android 17 | `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` — **verified 3/3, stable** on the merged runner (canonical `8614b7d4…`; PD2502_A_17.1.13.6.W10) ([notes](ports/v2502/README.md)) |
-| vivo | vivo X300 Ultra (V2562) | OriginOS 16 / 17 | `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` — **verified 10/10 app-driven cold boots, stable** ([notes](ports/v2562/README.md)) |
+| vivo | vivo X300 Ultra (V2562) | OriginOS 16 / 17 | `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` (17.1.6.41) — **CVE-2026-99491 chain, verified 3/3 cold boots**<br>`6.12.58-android16-6-ga0924fec0959-ab16880834-4k` (17.1.7.6) — same chain, **verified 7/7 app-driven cold boots** ([notes](ports/v2562/README.md)) |
 | POCO | POCO F7 (onyx) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string as X7 Pro, **separate device; verified 3/3, stable** |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
 | POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable** |
@@ -154,6 +154,7 @@ offsets for another kernel profile.
 | Redmi | Redmi Turbo 5 Max (dash) | HyperOS 4 | `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — **verified 3/3, stable** (OS4.0.4.0.XPLCNXM) |
 | Xiaomi | Xiaomi 14T Pro (rothko) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g0baf70f2581d-ab15659624` — **verified 3/3, stable** |
 | Xiaomi | Xiaomi 15 (dada) | HyperOS 3 / Android 16 | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` — same kernel string as POCO C75, **separate device; verified 3/3, stable** ([notes](ports/xiaomi15-66118/README.md)) |
+| Xiaomi | Xiaomi 17T (chagall) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same kernel string as OnePlus 13, **separate device; verified on-device (1 report, OS4.0.6.0.XPTCNXM); 3/3 pending** |
 | Xiaomi | Xiaomi 18 Fold (lhasa) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` |
 | Xiaomi | Xiaomi 18 Pro (M610BB) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g1d099fcb35e0-abogki540753930-4k` |
 | Xiaomi | Xiaomi 18 Pro Max (2611FPNFAG, madrid) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g73d8f0bd19e0-ab16191870-4k` — verified on-device ([notes](ports/xiaomi18promax-61821/README.md)) |
@@ -242,10 +243,13 @@ uploads and re-uploaded APKs are not accepted. See
   needed; it uses `uname -r` to automatically match a supported chain: 6.18.21 /
   6.12.69 / 6.12.38 / 6.12.58 / 6.6.118. Two vivo 6.12.58 builds have their
   own chains: the X300 Pro (PD2502) `v2502` chain, verified on its exact
-  release, and the X300 Ultra (V2562) `v2562` chain, verified with 10/10
-  app-driven cold boots, because the vendor blocks `ksud late-load`. The Pro
-  loads its bundled KernelSU-Next LKM; the Ultra loads the LKM extracted from
-  the selected manager, with KernelSU-Next as the verified default.
+  release, and the X300 Ultra (V2562) `v2562` chain, which runs CVE-2026-99491
+  because the 17.1.7.6 OTA patched the 98260 timer chain and the vendor blocks
+  `ksud late-load`. The Pro loads its bundled KernelSU-Next LKM; the Ultra
+  loads the LKM extracted from the selected manager, except FinaSU, whose
+  stock module cannot read its grant store on this device and ships as a
+  self-built image instead. All seven managers were verified on the Ultra
+  running 17.1.7.6.
   Tap **One-click root** to complete privilege escalation, module installation,
   and manager launch. Temporary root disappears after a reboot; just run it again
   on the next boot.
@@ -504,6 +508,8 @@ installed alongside this one, but settings and history are not migrated.
   not bundled with Shark-en.
 - KPM is not enabled yet.
 - CVE-2026-98260 is a race-condition UAF; any run can cause a kernel panic or reboot.
+- The X300 Ultra chain uses CVE-2026-99491, a wacom HID use-after-free; it can
+  panic the kernel too. Run it once per boot.
 - Use only on your own devices, at your own risk.
 
 ## Sources and license
@@ -512,6 +518,8 @@ installed alongside this one, but settings and history are not migrated.
 - The universal KSU LKM is based on SukiSU Ultra, GPL-3.0.
 - SUSFS guard and Hybrid Mount are GPL-2.0.
 - The CVE-2026-98260 design references the public port by AzirX1337 (MIT).
+- The X300 Ultra CVE-2026-99491 plant is written from the public CVE
+  description and the kernel source; no third-party code is copied into it.
 - The UI uses COUI-Kit (MPL-2.0), and remote execution uses the Shizuku API (Apache-2.0).
 
 ## Community and feedback
