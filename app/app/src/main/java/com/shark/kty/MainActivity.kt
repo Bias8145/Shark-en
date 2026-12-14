@@ -1388,9 +1388,6 @@ class MainActivity : ComponentActivity() {
             item {
                 DeviceOverviewCard()
             }
-            item {
-                RecentActivityCard()
-            }
         }
     }
 
@@ -1399,15 +1396,17 @@ class MainActivity : ComponentActivity() {
         val colors = CouiPageDefaults.themeColors()
         val wirelessReady = WirelessAdb.connected
         val backendReady = binderReady && authorized
+        val androidSummary = "Android ${Build.VERSION.RELEASE} • API ${Build.VERSION.SDK_INT}"
         var expanded by remember { mutableStateOf(false) }
         HomeStackCard(
-            cardColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFF5EBDD),
-            stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE8DCCB)
+            // A distinct warm bronze surface separates device information from the action list.
+            cardColor = if (CouiTheme.isDark) Color(0xFF3A3327) else Color(0xFFF0E2C9),
+            stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE3D0AE)
         ) {
             SettingItem(
                 Icons.Filled.Smartphone,
                 "Device & System",
-                summary = "$deviceModel • ${Build.MANUFACTURER}",
+                summary = "$deviceModel • ${Build.MANUFACTURER}  |  $androidSummary",
                 onClick = { expanded = !expanded },
                 trailing = {
                     AppIcon(
@@ -1523,24 +1522,6 @@ class MainActivity : ComponentActivity() {
                 Icons.Rounded.CheckCircleOutline,
                 "Privileged Backend",
                 summary = if (backendReady) "Ready" else "Waiting for connection or authorization"
-            )
-        }
-    }
-
-    @Composable
-    private fun RecentActivityCard() {
-        val colors = CouiPageDefaults.themeColors()
-        val count = historyEntries.size
-        HomeStackCard(
-            cardColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFF5EBDD),
-            stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE8DCCB)
-        ) {
-            SettingItem(
-                Icons.Filled.History,
-                "Recent Activity",
-                summary = if (count == 0) "No saved sessions yet" else "$count saved session${if (count == 1) "" else "s"}",
-                onClick = { tab = AppTab.HISTORY },
-                trailing = { Chevron() }
             )
         }
     }
