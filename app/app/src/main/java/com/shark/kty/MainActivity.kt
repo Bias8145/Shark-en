@@ -25,6 +25,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -107,6 +108,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
@@ -707,10 +709,27 @@ class MainActivity : ComponentActivity() {
     ) {
         if (large) {
             val scheme = CouiTheme.colorScheme
+            val headerShape = RoundedCornerShape(26.dp)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.statusBars)
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                    .shadow(12.dp, headerShape, clip = false)
+                    .clip(headerShape)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                scheme.surface.copy(alpha = 0.94f),
+                                scheme.surfaceVariant.copy(alpha = 0.88f)
+                            )
+                        )
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = scheme.onSurface.copy(alpha = 0.10f),
+                        shape = headerShape
+                    )
                     .heightIn(min = 76.dp)
                     .padding(horizontal = 18.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
