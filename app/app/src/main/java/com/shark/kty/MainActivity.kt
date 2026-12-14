@@ -1383,25 +1383,13 @@ class MainActivity : ComponentActivity() {
                 PrimaryActionCard()
             }
             item {
-                DeviceOverviewCard()
-            }
-            item {
-                SystemDiagnosticsCard()
-            }
-            item {
                 HomeEntriesCard()
             }
             item {
-                RecentActivityCard()
+                DeviceOverviewCard()
             }
             item {
-                InfoCard(
-                    kernelVersion = kernelVersion,
-                    exploitLabel = exploit.fullLabel,
-                    deviceModel = deviceModel,
-                    fingerprint = Build.FINGERPRINT,
-                    selinux = selinuxText
-                )
+                RecentActivityCard()
             }
         }
     }
@@ -1409,6 +1397,8 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun DeviceOverviewCard() {
         val colors = CouiPageDefaults.themeColors()
+        val wirelessReady = WirelessAdb.connected
+        val backendReady = binderReady && authorized
         HomeStackCard(
             cardColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFF5EBDD),
             stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE8DCCB)
@@ -1430,6 +1420,65 @@ class MainActivity : ComponentActivity() {
                 "Build ID",
                 summary = Build.DISPLAY.ifBlank { Build.ID.ifBlank { getString(R.string.unknown) } }
             )
+            Divider(startIndent = itemDividerIndent(), color = colors.divider)
+            SettingItem(
+                Icons.Filled.DeveloperBoard,
+                stringResource(R.string.kernel_version),
+                summary = kernelVersion
+            )
+            Divider(startIndent = itemDividerIndent(), color = colors.divider)
+            SettingItem(
+                Icons.Filled.BugReport,
+                stringResource(R.string.exploit_method),
+                summary = exploit.fullLabel
+            )
+            Divider(startIndent = itemDividerIndent(), color = colors.divider)
+            SettingItem(
+                Icons.Filled.Fingerprint,
+                stringResource(R.string.system_fingerprint),
+                summary = Build.FINGERPRINT
+            )
+            Divider(startIndent = itemDividerIndent(), color = colors.divider)
+            SettingItem(
+                Icons.Filled.Security,
+                stringResource(R.string.selinux_status),
+                summary = selinuxText
+            )
+            Divider(startIndent = itemDividerIndent(), color = colors.divider)
+            SettingItem(
+                Icons.Rounded.CheckCircleOutline,
+                "System Diagnostics",
+                summary = when {
+                    backendReady && wirelessReady -> "Wireless ADB connected • Backend ready"
+                    backendReady -> "Backend ready • Wireless ADB disconnected"
+                    authorized -> "Shizuku authorized • Backend starting"
+                    else -> "Backend not ready • Check Shizuku authorization"
+                }
+            )
+        }
+        if (exploit == ExploitKind.V2562) {
+            HomeStackCard(
+                cardColor = if (CouiTheme.isDark) Color(0xFF45362B) else Color(0xFFF4E2CC),
+                stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFE2C8A8)
+            ) {
+                SettingItem(
+                    Icons.Filled.Warning,
+                    stringResource(R.string.vivo_chain_warning_title),
+                    summary = stringResource(R.string.vivo_chain_warning)
+                )
+            }
+        }
+        if (exploit == ExploitKind.CVE61258_X300PRO) {
+            HomeStackCard(
+                cardColor = if (CouiTheme.isDark) Color(0xFF45362B) else Color(0xFFF4E2CC),
+                stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFE2C8A8)
+            ) {
+                SettingItem(
+                    Icons.Filled.Warning,
+                    stringResource(R.string.v2502_chain_warning_title),
+                    summary = stringResource(R.string.v2502_chain_warning)
+                )
+            }
         }
     }
 
