@@ -59,6 +59,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -1399,14 +1400,13 @@ class MainActivity : ComponentActivity() {
         val androidSummary = "Android ${Build.VERSION.RELEASE} • API ${Build.VERSION.SDK_INT}"
         var expanded by remember { mutableStateOf(false) }
         HomeStackCard(
-            // A distinct warm bronze surface separates device information from the action list.
+            // Distinct warm bronze surface keeps the device panel visually separate.
             cardColor = if (CouiTheme.isDark) Color(0xFF3A3327) else Color(0xFFF0E2C9),
             stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE3D0AE)
         ) {
             SettingItem(
                 Icons.Filled.Smartphone,
                 "Device & System",
-                summary = "$deviceModel • ${Build.MANUFACTURER}  |  $androidSummary",
                 onClick = { expanded = !expanded },
                 trailing = {
                     AppIcon(
@@ -1419,6 +1419,62 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             )
+            AnimatedVisibility(visible = !expanded) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        AppIcon(Icons.Filled.Smartphone, null, Modifier.size(22.dp), tint = CouiTheme.colorScheme.accent)
+                        Spacer(Modifier.height(5.dp))
+                        Text(
+                            text = deviceModel.ifBlank { Build.MANUFACTURER },
+                            kind = CouiTextKind.PreferenceSummary,
+                            color = colors.title,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Box(Modifier.width(1.dp).height(38.dp).background(colors.divider))
+                    Column(
+                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        AppIcon(Icons.Filled.Info, null, Modifier.size(22.dp), tint = CouiTheme.colorScheme.accent)
+                        Spacer(Modifier.height(5.dp))
+                        Text(
+                            text = "Android ${Build.VERSION.RELEASE}",
+                            kind = CouiTextKind.PreferenceSummary,
+                            color = colors.title,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Box(Modifier.width(1.dp).height(38.dp).background(colors.divider))
+                    Column(
+                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        AppIcon(Icons.Filled.Security, null, Modifier.size(22.dp), tint = CouiTheme.colorScheme.accent)
+                        Spacer(Modifier.height(5.dp))
+                        Text(
+                            text = selinuxText.ifBlank { getString(R.string.unknown) },
+                            kind = CouiTextKind.PreferenceSummary,
+                            color = colors.title,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
             AnimatedVisibility(visible = expanded) {
                 Column {
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
