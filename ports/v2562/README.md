@@ -23,27 +23,37 @@ SELinux back to Enforcing, and FinaSU keeps its existing data and reports
 Working. The OTA patched CVE-2026-98260 but not 99491, so one runner roots both
 builds.
 
-Representative log from the app:
+FinaSU 2.0.4 (33428, UAPI 7) was verified with its stock APK-extracted module
+on 17.1.7.6 (2026-12-15) through an app-driven cold boot: the runner extracted
+the 622,648-byte `android16-6.12_kernelsu.ko`, patched all 247 imports
+(`PATCHED=247 MISSING=0`), restored Enforcing, `su -c id` returned uid 0,
+`ksud debug version` reported `Kernel Version: 33428`, and the manager
+launched and reported Working (33428-7). Re-saving the shell profile through
+the manager-UID ioctl rewrote `/data/local/tmp/.ksu` in place (same 7848
+bytes, owner and mode), confirming grant persistence.
+
+Representative log from a FinaSU 2.0.4 run on 17.1.7.6:
 
 ```
-V2562_PAYLOAD manager=finasu ota=true release=6.12.58-android16-6-ga0924fec0959-ab16880834-4k
-PROFILE_V2562=6.12.58-android16-6-ga0924fec0959-ab16880834-4k
-[+] slide=0x148d800000
+V2562_PAYLOAD manager=finasu ota=true release=6.12.58-android16-6-ga0924fec0959-ab16880834-4k dir=... ko=500656 bytes syms=15441 bytes
+[stage] extract '.../libksud.so' debug extract-binary android16-6.12_kernelsu.ko '.../manager.ko'
+[+] slide=0x188aa00000
 [i] enforce=0
-[+] agent start pid=17898
-[i] agent=17898 cred=0xffffff884240b300
+[+] agent=10486 cred=0xffffff8a254256c0
     [after root+caps] Uid:	2000	2000	2000	0
-    [after root+caps] CapEff:	0000000e00050005
-created=222 resolved=222 fallback=23
-guard text=0xffffffd5096b3000+0x4000 vr=0xffffffd509fe2000+0x5000 mods=613
+    [after root+caps] CapEff:	0000000e0005000e
+created=401 total=495 resolved=398 fallback=45
+guard text=0xffffffd906ccd000+0x4000 vr=0xffffffd9075fd000+0x5000 mods=613
 kprobes total=96 hit=7 wiped=7
 ko_patch=0 missing=0
-PATCHED=245 MISSING=0 VERMAGIC=6.12.58-android16-6-ga0924fec0959-ab16880834-4k ...
+TRACK_THRONE=no_reloc
+ALLOWLIST_PATH=1
+PATCHED=247 MISSING=0 VERMAGIC=6.12.58-android16-6-ga0924fec0959-ab16880834-4k ...
 finit rc=0 errno=0 (Success)
-[2/3] load rc=0
 [3/3] enforce=1
 PLANT_CHILD_EXIT status=0 signal=0
-KernelSU module loaded
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
 ```
 
 ## Why this needs a separate chain
@@ -76,10 +86,12 @@ is fixed there. 99491 is unpatched on both builds, so one chain roots both.
 5. The parent forks and the child re-execs `/proc/self/exe plant-agent`, so
    `begin_new_exec()` allocates a fresh cred. `kmem_cache_alloc` tracepoints on
    the pinned CPU give the parent that allocation for the child pid, and it
-   writes only what the chain needs: `cap_effective`/`cap_bset` at `+0x42`
-   (CAP_SYS_MODULE and CAP_MAC_ADMIN) and fsuid at `+0x20`. uid and euid stay
-   2000 on purpose; `vr.ko` kills a shell-domain task whose effective uid
-   changes. `patch_cred_retry` reads `/proc/<pid>/status` after each write
+   writes only what the chain needs: `cap_effective` from two overlapping
+   writes at `+0x3e` and `+0x42` (CAP_DAC_OVERRIDE, CAP_DAC_READ_SEARCH,
+   CAP_FOWNER, CAP_SYS_MODULE, CAP_SYS_CHROOT, CAP_MAC_ADMIN, CAP_SYSLOG and
+   CAP_WAKE_ALARM, CapEff `0000000e0005000e`) and fsuid at `+0x20`. uid and
+   euid stay 2000 on purpose; `vr.ko` kills a shell-domain task whose effective
+   uid changes. `patch_cred_retry` reads `/proc/<pid>/status` after each write
    because the uhid write drops a request now and then, and the child blocks in
    `read()` on the go pipe instead of polling.
 6. The agent resolves the module's undefined imports live. For each name it
@@ -89,7 +101,9 @@ is fixed there. 99491 is unpatched on both builds, so one chain roots both.
    SELinux. A read that comes back without a trace record reads as zero and
    would truncate a module name or a chain pointer, so `kread64` retries until
    the probe reports. Names the tracer refuses fall back to the per-build link
-   table plus slide: 23 of 245 on 17.1.6.41, 22 on 17.1.7.6.
+   table plus slide. An import missing from that table is resolved from
+   `/proc/kallsyms` inside `ko_patch` after `panic_off()` clears
+   `kptr_restrict`, so a manager update does not need a new table.
 7. The vendor gates are wiped. Every write here is read back and retried, and
    the kread kprobe is parked while a write is in flight because its openat
    traffic shifts the slab race.
@@ -115,8 +129,9 @@ is fixed there. 99491 is unpatched on both builds, so one chain roots both.
    sets the vermagic to the running release, and the agent calls
    `finit_module` in a forked child. The child may be killed without an oops,
    so the parent keeps the pipe and reports the exit status. The loader's cred
-   is not root, which is why the bundled FinaSU module normalizes `ksu_cred`
-   itself; the parent restores Enforcing once the module is live.
+   gives the module's inherited `ksu_cred` the DAC bits it needs to read
+   `packages.list` and read/write its allowlist; the parent restores Enforcing
+   once the module is live.
 
 ## Constants
 
@@ -142,67 +157,61 @@ Kernel link base is `0xffffffc080000000`. Observed slides include
 
 ## Symbol tables
 
-Two 245-entry tables travel with the runner, one per firmware build:
+Two tables travel with the runner per firmware build: the 228-entry Next table
+(`v2562_syms.txt` / `v2562_syms_ga0924fec.txt`) and the 443-entry wide table
+(`v2562_syms_all.txt` / `v2562_syms_all_ga0924fec.txt`) that covers every other
+manager, FinaSU included. Each line is `<name> 0x<link_addr>`, resolved from
+that build's kallsyms image. The runner picks the table from the kernel release
+and stages it with the module. It must read `/proc/version`, not
+`/proc/sys/kernel/osrelease`: vivo returns EACCES for an app uid there, and an
+empty release silently selected the other build's table. On 17.1.7.6 that
+pointed `alt_cb_patch_nops` (and every other import) at the previous kernel's
+addresses, so `apply_alternatives_module` called a stale callback and the
+loading task died with SIGSEGV and no kernel log entry.
 
-- `exploit/payload/v2562_finasu_syms_g09eda8c.txt` for 17.1.6.41
-- `exploit/payload/v2562_finasu_syms_ga0924fec.txt` for 17.1.7.6
-
-Each line is `<name> 0x<link_addr>`, resolved from that build's kallsyms image.
-The runner picks the table from the kernel release and stages it with the
-module. It must read `/proc/version`, not `/proc/sys/kernel/osrelease`: vivo
-returns EACCES for an app uid there, and an empty release silently selected the
-other build's table. On 17.1.7.6 that pointed `alt_cb_patch_nops` (and every
-other import) at the previous kernel's addresses, so `apply_alternatives_module`
-called a stale callback and the loading task died with SIGSEGV and no kernel
-log entry.
+A module update can add imports the table does not carry, as FinaSU 2.0.4 did
+with `fsnotify_destroy_group`. Those are resolved at patch time from
+`/proc/kallsyms`, so a new manager build does not need a new runner.
 
 ## FinaSU module
 
-FinaSU is the manager this device runs. Its stock `android16-6.12_kernelsu.ko`
-(1.8.2) inherits the loader's narrow credential into `ksu_cred`, so
-`load_allow_list` and the `/data/system/packages.list` read fail with `-13`
-and the app shows "Not installed" even though `su` works.
+FinaSU now uses the `android16-6.12_kernelsu.ko` embedded in its installed APK,
+extracted with `ksud debug extract-binary` like the other managers. This keeps
+the kernel UAPI and driver version in step with the manager app: FinaSU 2.0.4
+(33428, UAPI 7) ships its own matching stock module, so updating the app no
+longer produces "Kernel update required".
 
-`exploit/payload/v2562_finasu.ko` is a self-built 1.8.3 module with two source
-fixes (`lkm/finasu-late-load-cred.patch`):
+The stock module still copies the loader's credential into `ksu_cred` and uses
+it for `packages.list` and the grant store. The loader's widened `cap_effective`
+now includes `CAP_DAC_OVERRIDE` and `CAP_FOWNER`, so that credential can read
+`packages.list` and read/write `/data/local/tmp/.ksu` itself. FinaSU 2.0.4's
+`track_throne` moved its credential use into `do_track_throne`, so the
+`ko_patch` track-throne rewrite reports `TRACK_THRONE=no_reloc` and leaves the
+module's own scan in place; the widened credential and the runner's crown
+rename are what make that path work.
 
-- `ksu_cred` gets the full root capability set, so it opens the grant store.
-- The allowlist open uses that cred instead of the inherited one.
-
-The module is pinned to the official manager certificate
-(`KSU_EXPECTED_SIZE=0x2cc`,
-`KSU_EXPECTED_HASH=2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458`,
-CN=FolkSU), so the official 1.8.3 app is trusted without `ksud install` or a
-dynamic manager entry. `KSU_VERSION` derives from the git commit count of tag
-v1.8.3 (33245).
-
-Build recipe: `lkm/build-finasu-v2562.sh`, in
-`ghcr.io/ylarod/ddk-min:android16-6.12-20260828` with
-`KDIR=/opt/ddk/kdir/android16-6.12`. The checkout must keep its git history, or
-the version falls back and the manager rejects the module. The result is
-603,440 bytes, vermagic
-`6.12.58-android16-6-g09eda8c8505a-ab15950084-4k`, 245 undefined symbols; the
-hash is in `exploit/payload/v2562_finasu.ko.sha256`.
-
-Every other manager extracts its own module from its installed APK with
-`ksud debug extract-binary android16-6.12_kernelsu.ko`. KernelSU-Next and
-YukiSU fall back to their bundled images (`v2562_ksu.ko`, `yukisu_ksu.ko`);
-any other manager fails with `FAIL=stage-lkm` instead of loading a foreign
-driver. FinaSU sets `PYB110_KO_DIRECT=1` and loads the bundled module as-is.
-
-All six stock managers were verified on 17.1.7.6 through the app: KernelSU
-3.3.1, KernelSU-Next 3.4.2, BakaSU (ReSukiSU) 4.2.0-rc3, SukiSU Ultra 4.2.0,
-SukiSU Nova 3.0.0 and YukiSU 1.9.0. Each run ends with `finit rc=0`,
+All six stock managers were verified on 17.1.7.6 through the app on 2026-12-10:
+KernelSU 3.3.1, KernelSU-Next 3.4.2, BakaSU (ReSukiSU) 4.2.0-rc3, SukiSU Ultra
+4.2.0, SukiSU Nova 3.0.0 and YukiSU 1.9.0. Each run ends with `finit rc=0`,
 `KSUD_INSTALL_RC=0`, `SU_ID_RC=0`, `CROWN_PL_RC=0` and `getenforce` back on
 Enforcing, and each manager reports Working
-([screenshots](../../docs/v2562-manager-matrix-1776.png)).
+([screenshots](../../docs/v2562-manager-matrix-1776.png)). FinaSU 2.0.4's stock
+module was verified on 17.1.7.6 through an app-driven cold boot on 2026-12-15
+(`PATCHED=247 MISSING=0`, `ALLOWLIST_PATH=1`, `finit rc=0`, `Kernel Version:
+33428`, `su -c id` uid 0, Enforcing restored, manager launched and Working).
+FinaSU 2.0.4 removed the `ksud
+profile set` subcommand, so the runner's allowlist probe logs
+`ALLOWLIST_PERSIST=skipped`; a manager-UID `SET_APP_PROFILE` ioctl re-save
+rewrote the 7,848-byte store in place, confirming the widened credential can
+persist grants.
 
-Two things make that work for modules that are not Shark's own build:
+Two things make that work for stock modules:
 
-- The loader's `cap_effective` is widened with `CAP_DAC_READ_SEARCH`
-  (bits 0, 2, 16, 18, 33, 34, 35), so the stock module's inherited
-  `ksu_cred` can open `/data/adb` and `packages.list`. Without it every
-  manager but FinaSU fails its allowlist read and never crowns.
+- The loader's `cap_effective` is widened with `CAP_DAC_OVERRIDE`,
+  `CAP_DAC_READ_SEARCH` and `CAP_FOWNER` (bits 1, 2, 3, 16, 18, 33, 34, 35),
+  so the stock module's inherited `ksu_cred` can open `packages.list` and read
+  and write its allowlist. Without it the allowlist read/save fails with
+  `-13` and no manager crowns.
 - ReSukiSU builds its module with `allow_shell` off, so the `su` ioctl
   refuses uid 2000 and every post-load step (install, allowlist, crown)
   fails even though the manager itself shows Working. The runner passes
@@ -218,10 +227,10 @@ Two things make that work for modules that are not Shark's own build:
 - Each run stages the module and table into a fresh
   `/data/local/tmp/v2562-<pid>/`: entries touched by the chain become
   vendor-protected, and reusing a directory silently failed a load.
-- The agent resolver holds 512 names, which covers the 442-entry wide table
+- The agent resolver holds 512 names, which covers the 443-entry wide table
   whole. A 320-entry cap silently dropped the tail of the alphabet and made
   `finit_module` fail with unresolved symbols for managers with more imports
-  (YukiSU has 417); FinaSU's 245-entry table never hit it.
+  (YukiSU has 417).
 - `wait_module` accepts `kernelsu` and `kernelsv` and waits up to 300 s.
 - vivo ships no `su` on PATH, so post-plant steps go through
   `ksud debug su`; `wait_su` checks `uid=0` from the same call.
@@ -271,5 +280,4 @@ Two things make that work for modules that are not Shark's own build:
 
 The plant is written from the public CVE-2026-99491 description and the kernel
 source; no third-party code was copied into it. `ko_patch.inc` comes from the
-x300p-cn handoff used by the earlier vivo port. The FinaSU module is built from
-the manager's own GPL-3.0 source with the two fixes above.
+x300p-cn handoff used by the earlier vivo port.
