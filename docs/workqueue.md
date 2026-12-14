@@ -20,13 +20,11 @@ None.
 
 ## Post-merge gates
 
-- **#122 CVE61157 manager gate** — FinaSU prototype: the base CVE61157
-  (OnePlus 12) stage script now takes `PYB110_MANAGER_PKG`, so it can locate
-  `me.yuki.fina` and its `libksud.so`. KernelSU remains available; FinaSU is
-  offered only on the base CVE61157 profile. Other 6.1.157 profiles remain
-  KernelSU-only until their native libraries are rebuilt the same way.
-  `assembleDebug` passed. Not tested on an OP12, not released; 3/3 clean
-  boots are required before any support claim.
+- **#122 CVE61157 manager gate** — resolved. Official FinaSU 1.8.3 ships
+  `lib/arm64/libksud.so`; the stage now tries `libsud.so` then `libksud.so`
+  and falls back to `/data/app` when `pm path` is empty. 3/3 clean boots on the
+  OP12 6.1.157 chain selected `libksud.so`, reported `ksud 1.8.3 (uapi: 6)`,
+  loaded late-load and started the FinaSU manager. #122 closed as completed.
 
 - **#108 vivo X300 Ultra all-manager support** — merged as `75295e3`. V2502 is
   not rebuilt: the build ships the tested `8614B7D4…` runner and CI pins that
@@ -294,7 +292,8 @@ None.
 - Test builds are experimental pre-release APK assets and Actions artifacts, never stable Releases. Never mark them Latest.
 - Reply to Issues with the required information only.
 - If the current engine has no realistic path to stable support, close the request as not planned (cannot support) with the reason; reopen only for a new primitive or changed firmware.
-- Close a request when there is no response for 48 hours; reopen only with the requested data.
+- Close an issue when 48 hours have passed since its last comment, whoever
+  wrote it; reopen only with the requested data.
 - New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra. Requests sent via Telegram are ignored and deleted.
 
 
@@ -391,3 +390,98 @@ None.
 
 
 
+
+## #148 Redmi Note 15 4G (spinel) — plant misses
+
+- Kernel 6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k.
+- Shark-en 2.6.1 / KernelSU 3.3.1.
+- Test 2: PROBE_OK, fake-cred failed, plant1 burst hit=0.
+- Test 3: PROBE_OK, fake-cred succeeded, selinux failed on the second
+  plant1 burst, hit=0 after ~3.2s.
+- Same kernel profile in both runs; not a profile mismatch.
+- plant1 waits up to 30s for the victim page to be reallocated; on a
+  miss it holds the zombie and exits. A blind in-boot retry is unsafe
+  because the stale node is still held.
+- Next: review whether the spray can be re-armed after a miss, or whether
+  the test gate should report this as a timing limitation.
+
+## OTA snapshot space (2026-12-13)
+
+- Skyward full OTA now reaches `update_engine_sideload` PreparePartitions.
+- Stop point: `Cannot create update snapshots: No space left on device`,
+  then `ErrorCode::kNotEnoughSpace (60)`.
+- AOSP source path:
+  `dynamic_partition_control_android.cc` ->
+  `CheckSuperPartitionAllocatableSpace`.
+- Next: capture the full Skyward engine log with the space/free lines,
+  compare the snapshot required size with OPPO's local-update log.
+- Do not retry on device until that comparison is done.
+
+## COW space numbers (2026-12-14)
+
+OPPO local updater, 15 COW partitions:
+
+```text
+sum cow partition size   5.38 GiB
+sum cow file size        6.16 GiB
+initial free for COW     5,778,640,896 bytes
+```
+
+Skyward's `--clear` removed `_b` partitions but left `_b-cow`
+partitions in the cow group, consuming that free space. Fix: clear
+`*_b-cow` as well before the OTA. Next device test must confirm the free
+space after clearing.
+
+## v0.1.1 boots stock recovery (2026-12-14)
+
+Tester flashed v0.1.1 and `fastboot reboot recovery` entered stock
+recovery; AERA worked. Suspects, in order:
+
+1. `current-slot` is B but only `vendor_boot_a` was flashed.
+2. `fastboot flash vendor_boot` without `_a` / `_b`.
+3. vendor_boot rejected and the bootloader fell back to stock recovery.
+
+Waiting for the tester's actual flash command, `getvar current-slot`,
+model/build, and the image hash. Do not change the release yet.
+
+## PR #157 (2026-12-14)
+
+vivo X300 Pro V2502A / OriginOS 17.1.13.12 profile, 3939 additions.
+High priority, keep open for review.
+
+```text
+apk-lib        pass
+rust-runners   pass
+assemble-debug fail: MavenRepo disabled while resolving
+               org.bouncycastle:bcutil-jdk18on:[1.80,1.81)
+```
+
+CI comment asks for a re-run; no merge decision yet.
+
+## #151 (2026-12-14)
+
+Closed and locked (off-topic) after the banking-app thread drifted
+away from the device report. No support is promised.
+
+## Cred-gate lesson (2026-12-14)
+
+The PMA110 `euid==0` gate used the pre-setuid snapshot. The child had
+already reached `resuid=0/0/0` after setuid(0). This is recorded in
+`docs/cred-gate-lessons.md` with the report contract, a table test for the
+gate, and the release-matrix requirement.
+
+Shipped test build: `2.6.1-exp-cred` (20603), SHA-256
+`B771EFEB524813F4790D29B7D9ED462D3EDE0D7F07AB8448A5DB03EF7AF11582`.
+
+## PR #157 CI green (2026-12-14)
+
+Latest run 49238999519 / 49238999523:
+
+```text
+apk-lib         pass
+rust-runners    pass
+assemble-debug  pass
+mergeStateStatus CLEAN
+```
+
+Keep open for review; no merge decision yet.
