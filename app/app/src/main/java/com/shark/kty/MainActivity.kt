@@ -1349,6 +1349,7 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun HomeScreen(inner: PaddingValues) {
+        LaunchedEffect(Unit) { refreshHistory() }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -1366,7 +1367,16 @@ class MainActivity : ComponentActivity() {
                 PrimaryActionCard()
             }
             item {
+                DeviceOverviewCard()
+            }
+            item {
+                SystemDiagnosticsCard()
+            }
+            item {
                 HomeEntriesCard()
+            }
+            item {
+                RecentActivityCard()
             }
             item {
                 InfoCard(
@@ -1377,6 +1387,80 @@ class MainActivity : ComponentActivity() {
                     selinux = selinuxText
                 )
             }
+        }
+    }
+
+    @Composable
+    private fun DeviceOverviewCard() {
+        val colors = CouiPageDefaults.themeColors()
+        HomeStackCard(
+            cardColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFF5EBDD),
+            stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE8DCCB)
+        ) {
+            SettingItem(
+                Icons.Filled.Smartphone,
+                "Device Overview",
+                summary = "$deviceModel • ${Build.MANUFACTURER}"
+            )
+            Divider(startIndent = itemDividerIndent(), color = colors.divider)
+            SettingItem(
+                Icons.Filled.Info,
+                "Android Version",
+                summary = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
+            )
+            Divider(startIndent = itemDividerIndent(), color = colors.divider)
+            SettingItem(
+                Icons.Filled.DeveloperBoard,
+                "Build ID",
+                summary = Build.DISPLAY.ifBlank { Build.ID.ifBlank { getString(R.string.unknown) } }
+            )
+        }
+    }
+
+    @Composable
+    private fun SystemDiagnosticsCard() {
+        val colors = CouiPageDefaults.themeColors()
+        val wirelessReady = WirelessAdb.connected
+        val backendReady = binderReady && authorized
+        HomeStackCard(
+            cardColor = if (CouiTheme.isDark) Color(0xFF352F29) else Color(0xFFE8DDCC),
+            stackColor = if (CouiTheme.isDark) Color(0xFF28231E) else Color(0xFFD5C2A7)
+        ) {
+            SettingItem(
+                Icons.Filled.Wifi,
+                "Wireless ADB",
+                summary = if (wirelessReady) "Connected" else "Not connected"
+            )
+            Divider(startIndent = itemDividerIndent(), color = colors.divider)
+            SettingItem(
+                Icons.Filled.Security,
+                "Shizuku Authorization",
+                summary = if (authorized) "Authorized" else "Not authorized"
+            )
+            Divider(startIndent = itemDividerIndent(), color = colors.divider)
+            SettingItem(
+                Icons.Rounded.CheckCircleOutline,
+                "Privileged Backend",
+                summary = if (backendReady) "Ready" else "Waiting for connection or authorization"
+            )
+        }
+    }
+
+    @Composable
+    private fun RecentActivityCard() {
+        val colors = CouiPageDefaults.themeColors()
+        val count = historyEntries.size
+        HomeStackCard(
+            cardColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFF5EBDD),
+            stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE8DCCB)
+        ) {
+            SettingItem(
+                Icons.Filled.History,
+                "Recent Activity",
+                summary = if (count == 0) "No saved sessions yet" else "$count saved session${if (count == 1) "" else "s"}",
+                onClick = { tab = AppTab.HISTORY },
+                trailing = { Chevron() }
+            )
         }
     }
 
