@@ -1399,62 +1399,78 @@ class MainActivity : ComponentActivity() {
         val colors = CouiPageDefaults.themeColors()
         val wirelessReady = WirelessAdb.connected
         val backendReady = binderReady && authorized
+        var expanded by remember { mutableStateOf(false) }
         HomeStackCard(
             cardColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFF5EBDD),
             stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE8DCCB)
         ) {
             SettingItem(
                 Icons.Filled.Smartphone,
-                "Device Overview",
-                summary = "$deviceModel • ${Build.MANUFACTURER}"
-            )
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-            SettingItem(
-                Icons.Filled.Info,
-                "Android Version",
-                summary = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
-            )
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-            SettingItem(
-                Icons.Filled.DeveloperBoard,
-                "Build ID",
-                summary = Build.DISPLAY.ifBlank { Build.ID.ifBlank { getString(R.string.unknown) } }
-            )
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-            SettingItem(
-                Icons.Filled.DeveloperBoard,
-                stringResource(R.string.kernel_version),
-                summary = kernelVersion
-            )
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-            SettingItem(
-                Icons.Filled.BugReport,
-                stringResource(R.string.exploit_method),
-                summary = exploit.fullLabel
-            )
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-            SettingItem(
-                Icons.Filled.Fingerprint,
-                stringResource(R.string.system_fingerprint),
-                summary = Build.FINGERPRINT
-            )
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-            SettingItem(
-                Icons.Filled.Security,
-                stringResource(R.string.selinux_status),
-                summary = selinuxText
-            )
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-            SettingItem(
-                Icons.Rounded.CheckCircleOutline,
-                "System Diagnostics",
-                summary = when {
-                    backendReady && wirelessReady -> "Wireless ADB connected • Backend ready"
-                    backendReady -> "Backend ready • Wireless ADB disconnected"
-                    authorized -> "Shizuku authorized • Backend starting"
-                    else -> "Backend not ready • Check Shizuku authorization"
+                "Device & System",
+                summary = "$deviceModel • ${Build.MANUFACTURER}",
+                onClick = { expanded = !expanded },
+                trailing = {
+                    AppIcon(
+                        CouiIcons.Next,
+                        null,
+                        Modifier.size(18.dp).graphicsLayer {
+                            rotationZ = if (expanded) -90f else 90f
+                        },
+                        tint = colors.summary
+                    )
                 }
             )
+            AnimatedVisibility(visible = expanded) {
+                Column {
+                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
+                    SettingItem(
+                        Icons.Filled.Info,
+                        "Android Version",
+                        summary = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
+                    )
+                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
+                    SettingItem(
+                        Icons.Filled.DeveloperBoard,
+                        "Build ID",
+                        summary = Build.DISPLAY.ifBlank { Build.ID.ifBlank { getString(R.string.unknown) } }
+                    )
+                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
+                    SettingItem(
+                        Icons.Filled.DeveloperBoard,
+                        stringResource(R.string.kernel_version),
+                        summary = kernelVersion
+                    )
+                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
+                    SettingItem(
+                        Icons.Filled.BugReport,
+                        stringResource(R.string.exploit_method),
+                        summary = exploit.fullLabel
+                    )
+                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
+                    SettingItem(
+                        Icons.Filled.Fingerprint,
+                        stringResource(R.string.system_fingerprint),
+                        summary = Build.FINGERPRINT
+                    )
+                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
+                    SettingItem(
+                        Icons.Filled.Security,
+                        stringResource(R.string.selinux_status),
+                        summary = selinuxText
+                    )
+                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
+                    SettingItem(
+                        Icons.Rounded.CheckCircleOutline,
+                        "System Diagnostics",
+                        summary = when {
+                            backendReady && wirelessReady -> "Wireless ADB connected • Backend ready"
+                            backendReady -> "Backend ready • Wireless ADB disconnected"
+                            authorized -> "Shizuku authorized • Backend starting"
+                            else -> "Backend not ready • Check Shizuku authorization"
+                        }
+                    )
+                }
+            }
         }
         if (exploit == ExploitKind.V2562) {
             HomeStackCard(
