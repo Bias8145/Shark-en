@@ -1478,7 +1478,6 @@ class MainActivity : ComponentActivity() {
                             text = "Android ${Build.VERSION.RELEASE}",
                             kind = CouiTextKind.PreferenceSummary,
                             color = colors.title,
-                            fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
