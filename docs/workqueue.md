@@ -1490,3 +1490,11 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   are victim capture integrity, target-page ownership at reap, and the
   panic_on_warn ordering.  Upstream readback/retry and capture/page scans
   are not yet ported.
+- Diagnostic branch `diag/op15-k61269-uaf`: 20604 succeeded at 22:23
+  (2.2s), and 20605 succeeded at 22:31 (3.0s) and 22:33 (2.5s).  All three
+  clean-boot runs logged `recs=2048 dup=0 misalign=0 victim_idx=1024`; the
+  two 20605 runs also logged `target_page free_after=0 alloc_after=0` for
+  all three plants.  No failure sample with diagnostics has been observed.
+  20605 is 2/3 for that exact build; the diagnostic sequence is three
+  consecutive successes across the two diagnostic builds.  This is not a
+  2.6.3 release and no stable 3/3 claim is made.

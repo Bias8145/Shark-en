@@ -4,9 +4,9 @@ Date: 2026-12-15
 
 ## Status
 
-Analysis plus one diagnostic device run on 2026-12-15 22:23 JST.  The exact
-kernel oops from the 21:57 failure could not be collected: `/sys/fs/pstore`
-and `dmesg` are not readable from the shell, and
+Analysis plus three diagnostic device runs on 2026-12-15 (22:23, 22:31,
+22:33 JST).  The exact kernel oops from the 21:57 failure could not be
+collected: `/sys/fs/pstore` and `dmesg` are not readable from the shell, and
 `/proc/sys/kernel/panic_on_warn` is not readable without SELinux/root access.
 
 ## Observed runs
@@ -158,7 +158,7 @@ only (the PR #178 source and its 2.6.1 binary pin are unchanged):
   2048 unique, 0x100-aligned pointers;
 - log `about to reap` immediately before `waitpid(T)`.
 
-One clean-boot diagnostic run on the same OnePlus 15/g5fd at 22:23:24 JST
+The first clean-boot diagnostic run on the same OnePlus 15/g5fd at 22:23:24 JST
 with 2.6.3-exp-uafdiag (20604) completed in 2.2s without reboot:
 
 ```text
@@ -175,26 +175,33 @@ RESULT=SUCCESS
 ```
 
 The selinux and fake_uid plants also reported `recs=2048 dup=0 misalign=0`;
-`[ksu] panic_on_warn=0` was logged after the selinux plant.  This single
-success has valid capture integrity and passes the intended reap path, but
-no failure sample with the diagnostic checks has been observed yet.  The
-3/3 validation is still pending.
+`[ksu] panic_on_warn=0` was logged after the selinux plant.
 
-A second diagnostic build (2.6.3-exp-uafdiag2 / 20605) adds a 20 ms
+The second diagnostic build (2.6.3-exp-uafdiag2 / 20605) adds a 20 ms
 page-ownership observation window immediately before `waitpid(T)`.  It reads
 the target pfn's `page_free`/`page_alloc` trace events, logs the result, and
-parks instead of reaping if the ownership changed.  It has not been run on
-the device yet.  The observation cannot cover a change that occurs inside
-the reap itself (a kernel panic then prevents a post-reap log); it records
-the last known state before reaping.
+parks instead of reaping if the ownership changed.  Two clean-boot runs with
+20605 completed successfully without reboot:
+
+- 22:31:35, 3.0s
+- 22:33:52, 2.5s
+
+Both runs reported `recs=2048 dup=0 misalign=0 victim_idx=1024` for all
+three plants and `[diag] ... target_page free_after=0 alloc_after=0 pid=0`.
+No ownership change was observed in the pre-reap window.  The 20605 build
+has two successes (2/3 for that exact build); including the 20604 run, the
+diagnostic sequence is three consecutive successes across the two
+diagnostic builds.  No failure sample with the diagnostic checks has been
+observed yet, and a formal 3/3 on one production build remains pending.
+An ownership change that occurs inside the reap itself cannot be covered by
+the pre-reap observation window.
 
 ## Recommended next work
 
-1. Add capture-integrity checks and armed-index logging to a diagnostic
-   K61269 candidate; abort/park instead of reaping when the captured timer
-   list is invalid.
-2. Keep the target pfn tracing alive through the reap and verify the latest
-   owner is still one of our spray allocations; park on an ownership change.
+1. Capture-integrity checks and armed-index logging (implemented in the
+   diagnostic builds; no invalid capture observed so far).
+2. Pre-reap target-page ownership observation (implemented as a 20 ms window
+   in 20605; no ownership change observed so far).
 3. Add a panic-on-warn guard if a safe pre-fake_cred zero primitive can be
    established.
 4. Add readback/retry for the panic-free silent-miss failures (or at least
