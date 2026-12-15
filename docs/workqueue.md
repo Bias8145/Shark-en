@@ -1468,5 +1468,16 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
 - CI: added a k61269 compile smoke test, k61269 / CPH2841 hash pins, a check
   that the PMA110 credential marker is absent from plant_core.inc, and
   routing assertions (gb1d -> CPH2841; g5fd/g242 -> CVE61269).
-- No 2.6.3 release and no device testing.  Validate g5fd/g242, CVE61157 and
-  X300 Ultra before stable.
+- Candidate device validation (2026-12-15 21:57:47 JST, OP15/g5fd
+  17.0.1.201): one clean-boot attempt with 2.6.3-exp-k61269 (20603)
+  rebooted at the fake_cred plant1 after
+  `[+] plant1 free_seen=1 burst hit=1 after 282ms`, before the
+  `plant1 reaped` log and before `cred writes landed, waking child`.  This
+  is the same pre-wake UAF as 20:46; the 2.6.2 post-wake regression was not
+  reached.  No retry was made; pstore and dmesg remained inaccessible.
+- The post-hit run_plant sequence is `usleep(1000); waitpid(T); log
+  "[+] plant%d reaped..."`.  The 21:57 log stops before that line.  The
+  exploit header documents the stale timerqueue node left by the trigger;
+  a safer post-hit sequence or primitive still needs analysis.
+- No 2.6.3 release.  3/3 validation, CVE61157 and X300 Ultra validation
+  remain pending.
