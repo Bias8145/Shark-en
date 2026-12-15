@@ -1531,3 +1531,30 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
 - Adoption (2026-12-15): B is adopted.  The dedicated crate
   `exploit/rust-kplant-legacy` reproduces the tested 20606 binary exactly
   under Rust 1.100.0; PR #178 now builds and pins it for k61269.
+
+## CVE-2026-99491 cross-device comparison (2026-12-15)
+
+Recorded as context only; no V2562 code change is included in PR #178.
+
+- CPH2841 (.300 / gb1d): the 2.6.2 engine (20623) passed 3/3 with both
+  KernelSU and KernelSU Next.  The B 20606 build passed one clean-boot run
+  with each manager (KernelSU 6.7s, KernelSU Next 8.2s); the 20605 controls
+  also passed (6.2s / 7.9s).  The known first-restore warning
+  `KPTR_RESTORE_FAIL rc=-13` remained in all four logs; the su fallback
+  restored `kptr_restrict` to 2 in every run.
+- vivo X300 Ultra (V2562): 17.1.6.41 recorded 3/3 cold boots and 17.1.7.6
+  recorded 7/7 app-driven cold boots; the adb soak was 27/30 with three
+  zero-write plant panics.  The current v2562 source sets
+  `kptr_restrict=0` and has no `KPTR_ORIG`/restore path; the CPH2841 su
+  fallback is compiled only for the `cph2841` feature.  A final runtime
+  value on V2562 has not been recorded.
+- OnePlus 16 (PYB110 .301): `6.18.21-android17-5-g5489049a8442-ab16881216-4k`
+  recorded 3/3 using the upstream CVE-2026-99491-6.18 `real_cred` engine
+  (`libk61821r`).  The repository has no KPTR-related record for this engine.
+- OPPO Find X9 Ultra (PMA110 .300): uses the CPH2841 path; exp-20620 passed
+  one clean-boot run with KernelSU and one with KernelSU Next.  Final 3/3
+  on the 2.6.2 engine remains pending.
+
+Follow-up recorded only: decide whether to add save/restore of
+`kptr_restrict` to the v2562 chain.  That would require a libv2562 rebuild,
+a CI pin update, and V2562 device validation; it is not part of PR #178.
