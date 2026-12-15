@@ -727,11 +727,6 @@ class MainActivity : ComponentActivity() {
                             )
                         )
                     )
-                    .border(
-                        width = 1.dp,
-                        color = scheme.onSurface.copy(alpha = 0.10f),
-                        shape = headerShape
-                    )
                     .heightIn(min = 76.dp)
                     .padding(horizontal = 18.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -1454,11 +1449,12 @@ class MainActivity : ComponentActivity() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        modifier = Modifier.weight(1f).padding(horizontal = 5.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Smartphone, null, Modifier.size(22.dp), tint = CouiTheme.colorScheme.accent)
-                        Spacer(Modifier.height(5.dp))
+                        AppIcon(Icons.Filled.Smartphone, null, Modifier.size(21.dp), tint = CouiTheme.colorScheme.accent)
+                        Text("DEVICE", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
                             kind = CouiTextKind.PreferenceSummary,
@@ -1468,13 +1464,14 @@ class MainActivity : ComponentActivity() {
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                    Box(Modifier.width(1.dp).height(38.dp).background(colors.divider))
+                    Box(Modifier.width(1.dp).height(48.dp).background(colors.divider))
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        modifier = Modifier.weight(1f).padding(horizontal = 5.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Info, null, Modifier.size(22.dp), tint = CouiTheme.colorScheme.accent)
-                        Spacer(Modifier.height(5.dp))
+                        AppIcon(Icons.Filled.Info, null, Modifier.size(21.dp), tint = CouiTheme.colorScheme.accent)
+                        Text("ANDROID", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = "Android ${Build.VERSION.RELEASE}",
                             kind = CouiTextKind.PreferenceSummary,
@@ -1484,13 +1481,14 @@ class MainActivity : ComponentActivity() {
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                    Box(Modifier.width(1.dp).height(38.dp).background(colors.divider))
+                    Box(Modifier.width(1.dp).height(48.dp).background(colors.divider))
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        modifier = Modifier.weight(1f).padding(horizontal = 5.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Security, null, Modifier.size(22.dp), tint = CouiTheme.colorScheme.accent)
-                        Spacer(Modifier.height(5.dp))
+                        AppIcon(Icons.Filled.Security, null, Modifier.size(21.dp), tint = CouiTheme.colorScheme.accent)
+                        Text("SELINUX", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = selinuxText.ifBlank { getString(R.string.unknown) },
                             kind = CouiTextKind.PreferenceSummary,
@@ -1506,9 +1504,21 @@ class MainActivity : ComponentActivity() {
                 Column {
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
+                        Icons.Filled.Smartphone,
+                        "Device Model",
+                        summary = deviceModel.ifBlank { Build.MANUFACTURER }
+                    )
+                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
+                    SettingItem(
                         Icons.Filled.Info,
                         "Android Version",
-                        summary = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
+                        summary = androidSummary
+                    )
+                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
+                    SettingItem(
+                        Icons.Filled.DeveloperBoard,
+                        "Device Codename",
+                        summary = Build.DEVICE.ifBlank { getString(R.string.unknown) }
                     )
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
@@ -1538,7 +1548,7 @@ class MainActivity : ComponentActivity() {
                     SettingItem(
                         Icons.Filled.Security,
                         stringResource(R.string.selinux_status),
-                        summary = selinuxText
+                        summary = selinuxText.ifBlank { getString(R.string.unknown) }
                     )
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
