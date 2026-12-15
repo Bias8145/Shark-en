@@ -1481,3 +1481,6 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   a safer post-hit sequence or primitive still needs analysis.
 - No 2.6.3 release.  3/3 validation, CVE61157 and X300 Ultra validation
   remain pending.
+- Deferred follow-up: isolate the k61269 Rust build from the shared
+  CPH/vivo `main.rs` before the next CVE61269 chain change.  This PR ships
+  the exact v2.6.1 binary; no Rust source isolation is included.
