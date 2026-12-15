@@ -491,9 +491,10 @@ Keep open for review; no merge decision yet.
 - #160 `Nothing happens`: no device/log details; commented requesting exact
   model, uname, fingerprint, app build, manager/backend and clean-boot log;
   labeled needs-info.
-- #161 Redmi Turbo 4 (rodin): existing supported device, not a new-device
-  request; commented requesting fingerprint/device ID, app build and
-  region/firmware history; labeled needs-info.
+- #161 Redmi Turbo 4 (rodin): existing CVE66118 profile (3/3 pending), not a
+  new-device request; commented requesting fingerprint/device ID, app build
+  and region/firmware history; labeled needs-info.  The public issue comment
+  was corrected on 2026-12-16 to say the profile is 3/3 pending.
 - #149 POCO F7 Ultra (miro): new-device request; closed as not planned with
   README policy comment. Previous one-off exception is not continued.
 - #158 PMA110 tester: paused at our request (own CPH2841 verification).
