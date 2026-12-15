@@ -1507,3 +1507,13 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   The CPH2841 library is still the 2.6.2 `libcph2841` (4260...); this
   confirms the app/CPH path is not affected by the k61269 diagnostic build,
   but it does not validate the shared-Rust k61269 question.
+- Shared-Rust A/B on OP15 / g5fd / KernelSU, same app/C diagnostics/libcph:
+  - A = 20605 (current shared Rust): 3/3 at 22:31 (3.0s), 22:33 (2.5s),
+    22:36 (2.7s).
+  - B = 20606 (v2.6.1 legacy `main.rs`, branch
+    `diag/op15-k61269-legacyrust`): 3/3 at 22:53 (2.4s), 22:54 (2.9s),
+    22:56 (3.1s).
+  - Both A and B logged capture/page checks normal and reached uid 0,
+    Enforcing, KernelSU Live, exit 0.  The shared CPH/vivo Rust changes are
+    not required for k61269 success on this device; no failure sample was
+    obtained for either build.  This is not a 2.6.3 release.

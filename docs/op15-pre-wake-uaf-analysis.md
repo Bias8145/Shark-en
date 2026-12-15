@@ -197,6 +197,28 @@ yet, and production 2.6.3 validation remains pending.  An ownership change
 that occurs inside the reap itself cannot be covered by the pre-reap
 observation window.
 
+## A/B: current shared Rust vs v2.6.1 legacy Rust
+
+Two otherwise-equivalent diagnostic builds were compared on OP15 / g5fd /
+KernelSU.  Both use the same app code, the same C K61269 diagnostic checks,
+and the same checked-in `libcph2841` (4260...).  Only `k61269`'s Rust
+`main.rs` differs.
+
+- **A = 20605**: current shared Rust (includes the CPH/vivo changes).
+  Three clean boots: 22:31:35 (3.0s), 22:33:52 (2.5s), 22:36:33 (2.7s), all
+  Success with capture integrity and pre-reap page-owner checks normal.
+- **B = 20606**: v2.6.1 `main.rs` (legacy Rust), branch
+  `diag/op15-k61269-legacyrust`.  Three clean boots: 22:53:00 (2.4s),
+  22:54:41 (2.9s), 22:56:12 (3.1s), all Success with the same diagnostic
+  checks normal.
+
+Both A and B reached `uid=0(root)`, Enforcing, KernelSU Live and exit 0 in
+every run.  The shared CPH/vivo Rust changes are therefore not required for
+k61269 success on this device in these clean-boot runs, and no
+success-path difference was observed between A and B.  The 20604 run is not
+part of A.  No failure sample was obtained for either build, so the
+pre-wake UAF failure-rate comparison remains open.
+
 ## Recommended next work
 
 1. Capture-integrity checks and armed-index logging (implemented in the
