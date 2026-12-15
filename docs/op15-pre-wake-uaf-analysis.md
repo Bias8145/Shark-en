@@ -1,0 +1,177 @@
+# OP15 g5fd pre-wake fake_cred UAF analysis
+
+Date: 2026-12-15
+
+## Status
+
+Analysis only. No new device execution after the 21:57 attempt was made.
+The exact kernel oops could not be collected: `/sys/fs/pstore` and `dmesg`
+are not readable from the shell, and `/proc/sys/kernel/panic_on_warn` is not
+readable without SELinux/root access.
+
+## Observed runs
+
+Same OnePlus 15 / CPH2745 / 17.0.1.201 / g5fd kernel; manager KernelSU
+3.3.2 (ksud 3.3.2, uapi 7).
+
+| Run | App/lib | Result | fake_cred plant | Reaped? |
+| --- | --- | --- | --- | --- |
+| 20:22:07 | guard test build 2.6.2-exp-op15 | SUCCESS 2.8s | `off=0x78`, `free_seen=0 burst hit=1 after 46ms` | yes, `reaped status=0x9`; then `write mode=fake` and child wake |
+| 20:46:43 | guard test build 2.6.2-exp-op15 | reboot | `off=0xc78`, `free_seen=0 burst hit=1 after 61ms` | no; log stops after hit |
+| 21:57:47 | candidate 2.6.3-exp-k61269 (2.6.1 libk61269) | reboot | `off=0x378`, `free_seen=1 burst hit=1 after 282ms` | no; log stops after hit |
+
+After 21:57 the adb connection dropped immediately; the device came back at
+21:58:38 (about 50 s after the tap) with boot reason plain `reboot` and a new
+boot id. This is consistent with a kernel panic followed by the Qualcomm
+watchdog reset.
+
+The guard build and the 2.6.1 old-lib candidate both fail at the same pre-wake
+stage. The stage is before `cred writes landed, waking child` and before the
+child report. The 2.6.2 post-wake setuid regression is not involved.
+
+## Confirmed mechanism
+
+The public CVE description for CVE-2026-98260 describes a race in the
+non-leader-thread exec failure path: after `de_thread()` exchanges the tid,
+`exit_itimers()` frees the `k_itimer` while its `cpu_timer` timerqueue node
+is still queued. Reaping the task later runs
+`release_task()` -> `posix_cpu_timers_exit()` -> `cleanup_timerqueue()` ->
+`timerqueue_del()` -> `rb_erase()` on the freed node.
+
+The exploit's fake node is placed at `V + KIT_IT_OFF`:
+
+- `node + 0x00 = A` (node's own address)
+- `node + 0x08 = 0`
+- `node + 0x10 = target`
+
+`RB_EMPTY_NODE(node)` is true and `rb_next()` returns NULL, so the cleanup
+loop pops exactly this node; the rb_erase left-child path is used to write
+the node address to `target` (for fake_cred, `child_task->cred`).
+
+In [`plant_core.inc`](../exploit/src/plant_core.inc), after the victim page
+is found and the spray reports `hit`, `run_plant()` does:
+
+```c
+usleep(1000);
+int st = 0;
+waitpid(T, &st, 0);            /* triggers cleanup_timerqueue -> rb_erase */
+logf("[+] plant%d reaped status=%#x\n", tag, st);
+```
+
+The success run reached the `reaped` log and then `write mode=fake`; the
+failure runs stopped between `hit` and `reaped`. Therefore the current
+failures occur at the reap-triggered `rb_erase` path.
+
+## Working hypotheses
+
+The following are not yet distinguished because no oops was captured.
+
+### 1. Victim timer identification / capture integrity
+
+`exec_thread()` creates 2048 CLOCK_THREAD_CPUTIME_ID timers with the armed
+victim at index 1024. The parent scans the kmem_cache_alloc trace and takes
+`V = kept[VICTIM_IDX]`.
+
+`scan_timer_allocs()` currently filters by pid, call site, allocation size,
+and kernel pointer, but it does not:
+
+- reject duplicate timer addresses,
+- reject misaligned timer addresses,
+- verify that the selected index is the armed victim timer,
+- log the armed pick index/capture integrity.
+
+If the captured list is shifted or contains duplicate/misaligned addresses,
+the payload is placed at the wrong k_itimer address/page. The page can still
+be reclaimed by a spray thread (`hit` true), while the actual victim node
+reaped later is not our fake node, so `rb_erase` can crash.
+
+Related external evidence: the upstream project's release notes for
+v1.4.3/v1.4.5 mention a false-hit guard, capture-integrity checks
+(duplicate/misaligned timer addresses), and armed pick-index logging.  The
+upstream validation reports 20/20 cold-boot chain runs with no spontaneous
+reboots on their 6.12.38/6.12.58 profiles.
+
+### 2. Target page ownership/state through the reap
+
+Our hit guard checks that a page allocation for the victim pfn was performed
+by one of our spray threads. It stops tracing at that point and reaps. It
+does not verify target-page free/realloc events after the hit or immediately
+before the reap.
+
+Upstream release notes v1.4.5 mention a target-page free/realloc scan and
+extending that scan through the reap. A late realloc/ownership change would
+put non-payload contents at the stale node and can explain a fatal rb_erase.
+
+### 3. panic_on_warn and the self-parent erase
+
+The fake node sets `__rb_parent_color` to the node address, which makes
+`RB_EMPTY_NODE(node)` true. The intended self-parent erase takes the
+`RB_EMPTY_NODE` WARN in `timerqueue_del()`. The code comment at the
+fake_cred stage relies on the profile's `panic_on_warn` being 0.
+
+Our code reads `panic_on_warn` only after the fake_cred and SELinux plants.
+The 20:22 success log records:
+
+```text
+[ksu] panic_on_warn=0
+```
+
+The failure boots never reach that read. The boot cmdline on this device has
+no `panic_on_warn=1`, and the success run is evidence that the default can be
+0, so this is a latent risk rather than the leading hypothesis. It would
+still be worth clearing/guarding before the first self-parent fake_cred plant
+if a safe ordering can be established.
+
+### 4. Silent write miss (separate from the panic)
+
+The 20:41:54 failure (`FAIL=cred`) had all plant stages return success, but
+the child woke uid/euid 2000 and setuid(0) failed. That is the known
+readback/silent-miss mode: the write did not land even though the plant
+reported success. Upstream v1.4.3 added post-plant readback and retry for
+this mode; our 2.6.1 path only verifies the result after waking the child, so
+it cannot retry the write and reports a failure.
+
+## Upstream gaps identified
+
+- Post-hit target-page ownership/free-realloc monitoring up to the reap:
+  absent in this K61269 C chain.
+- Capture integrity (duplicate/misaligned timer addresses; armed index):
+  absent.
+- Post-write readback and retry for silent misses: absent; the current
+  failure is detected only after child wake.
+- Spray/latency improvements noted upstream (dual-size socket spray, lower
+  free-to-spray latency): our code uses a single 8 KiB socket size and
+  coarser polling in places; this affects hit reliability, not necessarily
+  the fatal rb_erase path.
+- The deferred `k61269` Rust source isolation matters if this chain is
+  rebuilt: the current shared CPH/vivo Rust tree changes even a rebuilt
+  k61269 binary (see `2.6.2-change-audit.md`). Any chain change will need a
+  controlled baseline before its device results can be interpreted.
+
+## Recommended next work
+
+1. Add capture-integrity checks and armed-index logging to a diagnostic
+   K61269 candidate; abort/park instead of reaping when the captured timer
+   list is invalid.
+2. Keep the target pfn tracing alive through the reap and verify the latest
+   owner is still one of our spray allocations; park on an ownership change.
+3. Add a panic-on-warn guard if a safe pre-fake_cred zero primitive can be
+   established.
+4. Add readback/retry for the panic-free silent-miss failures (or at least
+   make the child-wake failure retryable in the runner).
+5. Only after 1-4, run controlled device validation. Avoid additional blind
+   retries of the current chain: the observed failure is a kernel reboot, not
+   a user-space retry candidate.
+6. If chain changes are started, isolate the k61269 Rust build from the
+   shared CPH/vivo main.rs first so the baseline and test results are not
+   confounded.
+
+## References
+
+- [CVE-2026-98260 vulnerability record](https://vulnerability.circl.lu/vuln/CVE-2026-98260)
+- [woshigenm/CVE-2026-98260](https://github.com/woshigenm/CVE-2026-98260)
+- [Upstream technical notes](https://github.com/woshigenm/CVE-2026-98260/blob/main/docs/analysis.md)
+- [Upstream release notes](https://github.com/woshigenm/CVE-2026-98260/blob/main/docs/release-notes.md)
+- [OnePlus 16 PYB110 port](https://github.com/AzirX1337/CVE-2026-98260-OnePlus16-PYB110-Jailbreak)
+
+No change has been made to the exploit source for this analysis.

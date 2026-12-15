@@ -1484,3 +1484,9 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
 - Deferred follow-up: isolate the k61269 Rust build from the shared
   CPH/vivo `main.rs` before the next CVE61269 chain change.  This PR ships
   the exact v2.6.1 binary; no Rust source isolation is included.
+- Pre-wake fake_cred UAF working analysis:
+  [docs/op15-pre-wake-uaf-analysis.md](op15-pre-wake-uaf-analysis.md).
+  Confirmed failure point is the reap-triggered rb_erase; candidate causes
+  are victim capture integrity, target-page ownership at reap, and the
+  panic_on_warn ordering.  Upstream readback/retry and capture/page scans
+  are not yet ported.
