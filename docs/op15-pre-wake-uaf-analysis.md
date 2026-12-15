@@ -222,7 +222,9 @@ pre-wake UAF failure-rate comparison remains open.
 Decision: B is adopted.  The frozen v2.6.1 wrapper in
 `exploit/rust-kplant-legacy` reproduces the tested 20606 library exactly
 (`C3CA...`, 447,240 bytes) with Rust 1.100.0, and PR #178/CI now builds and
-pins it for k61269.
+pins it for k61269.  CPH2841 with B 20606 also passed under KernelSU
+(6.7s) and KernelSU Next (8.2s); the CPH route remains the 2.6.2
+`libcph2841`.
 
 ## Recommended next work
 

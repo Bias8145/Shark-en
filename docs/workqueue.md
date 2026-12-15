@@ -1512,6 +1512,12 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   The CPH2841 library is still the 2.6.2 `libcph2841` (4260...); this
   confirms the app/CPH path is not affected by the k61269 diagnostic build,
   but it does not validate the shared-Rust k61269 question.
+- CPH2841 controls with the adopted B 20606 app (same CPH route and
+  `libcph2841` 4260...):
+  - KernelSU, boot_id eaca..., 23:16:14: Success 6.7s; ksud 3.3.2 (uapi 7).
+  - KernelSU Next, boot_id 4d76..., 23:17:59: Success 8.2s; ksud 3.4.2 (uapi 5).
+  Both logged `EXPLOIT=99491-6.12.69-cph`, `FAST_ROOT=1`,
+  `LATE_LOAD_STATUS=0`, uid=0(root), Enforcing, KernelSU Live, exit 0.
 - Shared-Rust A/B on OP15 / g5fd / KernelSU, same app/C diagnostics/libcph:
   - A = 20605 (current shared Rust): 3/3 at 22:31 (3.0s), 22:33 (2.5s),
     22:36 (2.7s).
