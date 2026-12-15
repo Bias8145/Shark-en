@@ -180,6 +180,14 @@ success has valid capture integrity and passes the intended reap path, but
 no failure sample with the diagnostic checks has been observed yet.  The
 3/3 validation is still pending.
 
+A second diagnostic build (2.6.3-exp-uafdiag2 / 20605) adds a 20 ms
+page-ownership observation window immediately before `waitpid(T)`.  It reads
+the target pfn's `page_free`/`page_alloc` trace events, logs the result, and
+parks instead of reaping if the ownership changed.  It has not been run on
+the device yet.  The observation cannot cover a change that occurs inside
+the reap itself (a kernel panic then prevents a post-reap log); it records
+the last known state before reaping.
+
 ## Recommended next work
 
 1. Add capture-integrity checks and armed-index logging to a diagnostic
