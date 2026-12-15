@@ -4,8 +4,8 @@ Date: 2026-12-15
 
 ## Status
 
-Analysis plus three diagnostic device runs on 2026-12-15 (22:23, 22:31,
-22:33 JST).  The exact kernel oops from the 21:57 failure could not be
+Analysis plus four diagnostic device runs on 2026-12-15 (22:23, 22:31,
+22:33, 22:36 JST).  The exact kernel oops from the 21:57 failure could not be
 collected: `/sys/fs/pstore` and `dmesg` are not readable from the shell, and
 `/proc/sys/kernel/panic_on_warn` is not readable without SELinux/root access.
 
@@ -180,21 +180,22 @@ The selinux and fake_uid plants also reported `recs=2048 dup=0 misalign=0`;
 The second diagnostic build (2.6.3-exp-uafdiag2 / 20605) adds a 20 ms
 page-ownership observation window immediately before `waitpid(T)`.  It reads
 the target pfn's `page_free`/`page_alloc` trace events, logs the result, and
-parks instead of reaping if the ownership changed.  Two clean-boot runs with
-20605 completed successfully without reboot:
+parks instead of reaping if the ownership changed.  Three clean-boot runs
+with 20605 completed successfully without reboot:
 
 - 22:31:35, 3.0s
 - 22:33:52, 2.5s
+- 22:36:33, 2.7s
 
-Both runs reported `recs=2048 dup=0 misalign=0 victim_idx=1024` for all
+All three runs reported `recs=2048 dup=0 misalign=0 victim_idx=1024` for all
 three plants and `[diag] ... target_page free_after=0 alloc_after=0 pid=0`.
 No ownership change was observed in the pre-reap window.  The 20605 build
-has two successes (2/3 for that exact build); including the 20604 run, the
-diagnostic sequence is three consecutive successes across the two
-diagnostic builds.  No failure sample with the diagnostic checks has been
-observed yet, and a formal 3/3 on one production build remains pending.
-An ownership change that occurs inside the reap itself cannot be covered by
-the pre-reap observation window.
+has three successes (3/3 for that exact build); including the 20604 run, the
+diagnostic sequence is four consecutive successes across the two diagnostic
+builds.  No failure sample with the diagnostic checks has been observed
+yet, and production 2.6.3 validation remains pending.  An ownership change
+that occurs inside the reap itself cannot be covered by the pre-reap
+observation window.
 
 ## Recommended next work
 
