@@ -1558,3 +1558,23 @@ Recorded as context only; no V2562 code change is included in PR #178.
 Follow-up recorded only: decide whether to add save/restore of
 `kptr_restrict` to the v2562 chain.  That would require a libv2562 rebuild,
 a CI pin update, and V2562 device validation; it is not part of PR #178.
+
+## 2.6.3-test public pre-release (20624)
+
+- Built from PR #178 head `7934631`; versionName `2.6.3-test`, versionCode
+  20624.  A 20607 build was made first but replaced because existing
+  experimental CPH builds already reach 20623.
+- Published as a pre-release (not stable):
+  https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20624-2.6.3-test
+  asset: https://github.com/kpgc10kai/Shark-en/releases/download/exp-20624-2.6.3-test/Shark-en_2.6.3-test_20624.apk
+  SHA-256: `B4AB74544B5494A48C36E6F359CFBE4001B0A225280C51936D57605B4AD40CB6`
+- Native libraries: `libk61269` `C3CA...`, `libcph2841` `4260...`,
+  `libv2562` `29C6...`.  This is the same B native content as 20606; the
+  exact 20624 APK has not been separately device-tested.
+- Routing is automatic by `uname`: `g5fd`/`g242` -> CVE61269; `gb1d` ->
+  CPH2841 (CVE-2026-99491).  In particular, Find X9 Ultra 17.0.2.300 /
+  CPH2841 uses gb1d and therefore exercises the CPH2841 path, not k61269.
+- Shared with a Find X9 Ultra tester via Telegram at the user's request.
+  Existing supported profiles only; no new-device support.  Waiting for
+  tester feedback/bug reports.  PR #178 remains draft; no stable 2.6.3
+  release has been made.
