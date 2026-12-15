@@ -1451,3 +1451,22 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
 - The 2.6.2 test build is versionCode 20602; users must uninstall it before
   installing 2.6.1 (20601).  It is not a general 2.6.2 release and the
   CVE-2026-98260 g5fd/g242 regression remains out of scope.
+
+## CVE61269 legacy isolation: option 1 implementation (2026-12-15)
+
+- User selected option 1: restore existing CVE61269 to the 2.6.1 credential
+  behavior and keep CPH2841 / `libcph2841` on its 2.6.2 path.
+- `exploit/src/plant_core.inc` restored to v2.6.1.  The PMA110 credential
+  code (7179901 / 871a105 / e7c44da) is removed from the legacy C source.
+- `libk61269.so` pinned to the v2.6.1 binary (`085EC450...`); CPH2841 pinned
+  to the 2.6.2 binary (`4260A727...`).  `.300` / gb1d is untouched.
+- Shared Rust finding: rebuilding k61269 from the restored plant_core with
+  the current shared `main.rs` produces a different binary (445,896 bytes,
+  different SHA); the current credential source plus the shared tree builds
+  446,088 vs 2.6.2 shipped 445,928.  The shipped k61269 is therefore the
+  exact v2.6.1 binary, not a rebuild.
+- CI: added a k61269 compile smoke test, k61269 / CPH2841 hash pins, a check
+  that the PMA110 credential marker is absent from plant_core.inc, and
+  routing assertions (gb1d -> CPH2841; g5fd/g242 -> CVE61269).
+- No 2.6.3 release and no device testing.  Validate g5fd/g242, CVE61157 and
+  X300 Ultra before stable.

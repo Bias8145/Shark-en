@@ -165,7 +165,7 @@ jobs:
           set -euo pipefail
           cd exploit/rust-kplant
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
-          for f in k61258 v2502; do
+          for f in k61258 v2502 k61269; do
             CARGO_TARGET_DIR="target/$f" cargo +1.98.1 build --release --target aarch64-linux-android \
               --no-default-features --features "$f"
             cp "target/$f/aarch64-linux-android/release/kplant" "$RUNNER_TEMP/lib$f.so"
@@ -203,6 +203,7 @@ jobs:
             | sha256sum -c -
           sha256sum "$RUNNER_TEMP"/lib*.so \
             app/app/src/main/jniLibs/arm64-v8a/libk61258.so \
+            app/app/src/main/jniLibs/arm64-v8a/libk61269.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so \
             app/app/src/main/jniLibs/arm64-v8a/libcph2841.so \
@@ -216,7 +217,7 @@ jobs:
             cat "$RUNNER_TEMP/hashes.txt"
             echo '```'
             echo
-            echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libk61258.so and libcph2841.so are rebuilds reported for validation."
+            echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libk61258.so and libcph2841.so are rebuilds reported for validation; libk61269.so is the pinned 2.6.1 legacy runner and its current-source rebuild is reported only."
           } >> "$GITHUB_STEP_SUMMARY"
 
   apk-lib:
@@ -224,6 +225,20 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+
+      - name: Verify CVE61269 legacy source, pins and kernel routing
+        run: |
+          set -euo pipefail
+          if grep -q 'child gained root after wake setuid' exploit/src/plant_core.inc; then
+            echo "PMA110 credential code is present in the legacy plant_core.inc"
+            exit 1
+          fi
+          echo "085EC4505BD42A384FD59F54065F30D8D0C65B5CEC6275CF9159ECA5DB8D9EAB  app/app/src/main/jniLibs/arm64-v8a/libk61269.so" | sha256sum -c -
+          echo "4260A7270C10C826785C6D481973F2EC1083DADCC27312B3675ABEB80FF9A5EE  app/app/src/main/jniLibs/arm64-v8a/libcph2841.so" | sha256sum -c -
+          F=app/app/src/main/java/com/shark/kty/MainActivity.kt
+          grep -F '"6.12.69-android16-6-gb1d12d482d76-ab16966461-4k" to ExploitKind.CPH2841' "$F"
+          grep -F '"6.12.69-android16-6-g5fd39602326e-ab16372235-4k" to ExploitKind.CVE61269' "$F"
+          grep -F '"6.12.69-android16-6-g242e1a07f878-ab15865446-4k" to ExploitKind.CVE61269' "$F"
 
       - uses: actions/setup-java@v5
         with:
@@ -284,6 +299,9 @@ jobs:
           unzip -p "$APK" lib/arm64-v8a/libcph2841.so > "$RUNNER_TEMP/apk-libcph2841.so"
           cmp "$RUNNER_TEMP/apk-libcph2841.so" \
             app/app/src/main/jniLibs/arm64-v8a/libcph2841.so
+          unzip -p "$APK" lib/arm64-v8a/libk61269.so > "$RUNNER_TEMP/apk-libk61269.so"
+          cmp "$RUNNER_TEMP/apk-libk61269.so" \
+            app/app/src/main/jniLibs/arm64-v8a/libk61269.so
           sha256sum "$APK" \
             "$RUNNER_TEMP/apk-libv2502.so" \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so \
@@ -291,6 +309,8 @@ jobs:
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so \
             "$RUNNER_TEMP/apk-libcph2841.so" \
             app/app/src/main/jniLibs/arm64-v8a/libcph2841.so \
+            "$RUNNER_TEMP/apk-libk61269.so" \
+            app/app/src/main/jniLibs/arm64-v8a/libk61269.so \
             | tee "$RUNNER_TEMP/apk-hashes.txt"
           {
             echo "## APK check"
