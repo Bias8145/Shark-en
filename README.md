@@ -422,6 +422,7 @@ Shark-en/
 ├── exploit/
 │   ├── rust-k61821/             6.18.21 Rust runner
 │   ├── rust-kplant/             6.12 / 6.6 Rust runner (feature selects the K source file)
+│   ├── rust-kplant-legacy/      frozen v2.6.1 Rust wrapper for k61269
 │   ├── payload/                 vivo bundled LKM + symbol table
 │   └── src/                     plant_core.inc + K<version>_plant.c (one per kernel)
 ├── lkm/
@@ -480,7 +481,9 @@ cargo build --release --target aarch64-linux-android \
     --no-default-features --features k66118
 ```
 
-Available features: `k61269`, `k61238`, `k61258`, `k66118`;
+The shared crate declares features `k61238`, `k61258`, `k66118` and
+`k61269` (the last is kept for comparison only). The shipped k61269 runner
+is built from the frozen v2.6.1 wrapper in `exploit/rust-kplant-legacy`.
 6.18.21 is built separately by `rust-k61821`.
 
 The universal KO and dual-KMI loader are built in
@@ -607,7 +610,6 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
 
 
 

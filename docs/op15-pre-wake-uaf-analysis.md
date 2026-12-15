@@ -219,6 +219,11 @@ success-path difference was observed between A and B.  The 20604 run is not
 part of A.  No failure sample was obtained for either build, so the
 pre-wake UAF failure-rate comparison remains open.
 
+Decision: B is adopted.  The frozen v2.6.1 wrapper in
+`exploit/rust-kplant-legacy` reproduces the tested 20606 library exactly
+(`C3CA...`, 447,240 bytes) with Rust 1.100.0, and PR #178/CI now builds and
+pins it for k61269.
+
 ## Recommended next work
 
 1. Capture-integrity checks and armed-index logging (implemented in the
@@ -244,5 +249,7 @@ pre-wake UAF failure-rate comparison remains open.
 - [Upstream release notes](https://github.com/woshigenm/CVE-2026-98260/blob/main/docs/release-notes.md)
 - [OnePlus 16 PYB110 port](https://github.com/AzirX1337/CVE-2026-98260-OnePlus16-PYB110-Jailbreak)
 
-The PR #178 source still pins the exact v2.6.1 k61269 binary; this diagnostic
-branch is only instrumentation for the reliability investigation.
+The PR #178 source now uses the frozen legacy-Rust crate
+(`exploit/rust-kplant-legacy`), which reproduces the tested B binary
+(`C3CA...`, 447,240 bytes) under Rust 1.100.0.  The old exact-v2.6.1-binary
+pin is superseded; A=20605 remains the comparison arm.

@@ -1458,16 +1458,21 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   behavior and keep CPH2841 / `libcph2841` on its 2.6.2 path.
 - `exploit/src/plant_core.inc` restored to v2.6.1.  The PMA110 credential
   code (7179901 / 871a105 / e7c44da) is removed from the legacy C source.
-- `libk61269.so` pinned to the v2.6.1 binary (`085EC450...`); CPH2841 pinned
-  to the 2.6.2 binary (`4260A727...`).  `.300` / gb1d is untouched.
+- The initial implementation pinned `libk61269.so` to the v2.6.1 binary
+  (`085EC450...`), but this was superseded by the frozen v2.6.1 Rust wrapper
+  (`exploit/rust-kplant-legacy`) with the C capture/page checks.  CPH2841
+  remains pinned to the 2.6.2 binary (`4260A727...`).  `.300` / gb1d is
+  untouched.
 - Shared Rust finding: rebuilding k61269 from the restored plant_core with
   the current shared `main.rs` produces a different binary (445,896 bytes,
   different SHA); the current credential source plus the shared tree builds
-  446,088 vs 2.6.2 shipped 445,928.  The shipped k61269 is therefore the
-  exact v2.6.1 binary, not a rebuild.
-- CI: added a k61269 compile smoke test, k61269 / CPH2841 hash pins, a check
-  that the PMA110 credential marker is absent from plant_core.inc, and
-  routing assertions (gb1d -> CPH2841; g5fd/g242 -> CVE61269).
+  446,088 vs 2.6.2 shipped 445,928.  The final k61269 route is the frozen
+  v2.6.1 Rust crate, which reproduces the tested B binary (`C3CA...`).
+- CI: now builds `exploit/rust-kplant-legacy` with Rust 1.100.0 and pins the
+  B library (`C3CA...`); the shared-crate k61269 build is no longer part of
+  the shipping path.  The CPH2841 pin, the check that the PMA110 credential
+  marker is absent from plant_core.inc, and the routing assertions
+  (gb1d -> CPH2841; g5fd/g242 -> CVE61269) remain.
 - Candidate device validation (2026-12-15 21:57:47 JST, OP15/g5fd
   17.0.1.201): one clean-boot attempt with 2.6.3-exp-k61269 (20603)
   rebooted at the fake_cred plant1 after
@@ -1481,9 +1486,9 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   a safer post-hit sequence or primitive still needs analysis.
 - No 2.6.3 release.  3/3 validation, CVE61157 and X300 Ultra validation
   remain pending.
-- Deferred follow-up: isolate the k61269 Rust build from the shared
-  CPH/vivo `main.rs` before the next CVE61269 chain change.  This PR ships
-  the exact v2.6.1 binary; no Rust source isolation is included.
+- Deferred follow-up completed: `exploit/rust-kplant-legacy` is the frozen
+  v2.6.1 Rust wrapper; Rust 1.100.0 reproduces B (`C3CA...`) exactly.
+  PR #178 uses it instead of the old v2.6.1 exact-binary pin.
 - Pre-wake fake_cred UAF working analysis:
   [docs/op15-pre-wake-uaf-analysis.md](op15-pre-wake-uaf-analysis.md).
   Confirmed failure point is the reap-triggered rb_erase; candidate causes
@@ -1517,3 +1522,6 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
     Enforcing, KernelSU Live, exit 0.  The shared CPH/vivo Rust changes are
     not required for k61269 success on this device; no failure sample was
     obtained for either build.  This is not a 2.6.3 release.
+- Adoption (2026-12-15): B is adopted.  The dedicated crate
+  `exploit/rust-kplant-legacy` reproduces the tested 20606 binary exactly
+  under Rust 1.100.0; PR #178 now builds and pins it for k61269.
