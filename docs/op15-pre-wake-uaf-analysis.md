@@ -4,10 +4,10 @@ Date: 2026-12-15
 
 ## Status
 
-Analysis only. No new device execution after the 21:57 attempt was made.
-The exact kernel oops could not be collected: `/sys/fs/pstore` and `dmesg`
-are not readable from the shell, and `/proc/sys/kernel/panic_on_warn` is not
-readable without SELinux/root access.
+Analysis plus one diagnostic device run on 2026-12-15 22:23 JST.  The exact
+kernel oops from the 21:57 failure could not be collected: `/sys/fs/pstore`
+and `dmesg` are not readable from the shell, and
+`/proc/sys/kernel/panic_on_warn` is not readable without SELinux/root access.
 
 ## Observed runs
 
@@ -136,7 +136,7 @@ it cannot retry the write and reports a failure.
 - Post-hit target-page ownership/free-realloc monitoring up to the reap:
   absent in this K61269 C chain.
 - Capture integrity (duplicate/misaligned timer addresses; armed index):
-  absent.
+  absent in the PR #178 candidate; the diagnostic branch adds the checks.
 - Post-write readback and retry for silent misses: absent; the current
   failure is detected only after child wake.
 - Spray/latency improvements noted upstream (dual-size socket spray, lower
@@ -147,6 +147,38 @@ it cannot retry the write and reports a failure.
   rebuilt: the current shared CPH/vivo Rust tree changes even a rebuilt
   k61269 binary (see `2.6.2-change-audit.md`). Any chain change will need a
   controlled baseline before its device results can be interpreted.
+
+## Diagnostic build and run
+
+Branch `diag/op15-k61269-uaf` adds the checks below to the K61269 source
+only (the PR #178 source and its 2.6.1 binary pin are unchanged):
+
+- log `recs`, duplicate count, misalignment count, and `victim_idx`;
+- abort before triggering exec if the 2048 timer captures are not exactly
+  2048 unique, 0x100-aligned pointers;
+- log `about to reap` immediately before `waitpid(T)`.
+
+One clean-boot diagnostic run on the same OnePlus 15/g5fd at 22:23:24 JST
+with 2.6.3-exp-uafdiag (20604) completed in 2.2s without reboot:
+
+```text
+[cap] plant1 recs=2048 expected=2048 dup=0 misalign=0 victim_idx=1024
+[+] plant1 free_seen=0 burst hit=1 after 50ms
+[diag] plant1 about to reap T=29003
+[+] plant1 reaped status=0x9
+[+] plant1 write mode=fake target=0xffffff8884c53580
+...
+[+] child report stage=2 uid=0 euid=0 setuid(0)=0 ...
+Enforcing
+kernelsu 253952 1 - Live ...
+RESULT=SUCCESS
+```
+
+The selinux and fake_uid plants also reported `recs=2048 dup=0 misalign=0`;
+`[ksu] panic_on_warn=0` was logged after the selinux plant.  This single
+success has valid capture integrity and passes the intended reap path, but
+no failure sample with the diagnostic checks has been observed yet.  The
+3/3 validation is still pending.
 
 ## Recommended next work
 
@@ -174,4 +206,5 @@ it cannot retry the write and reports a failure.
 - [Upstream release notes](https://github.com/woshigenm/CVE-2026-98260/blob/main/docs/release-notes.md)
 - [OnePlus 16 PYB110 port](https://github.com/AzirX1337/CVE-2026-98260-OnePlus16-PYB110-Jailbreak)
 
-No change has been made to the exploit source for this analysis.
+The PR #178 source still pins the exact v2.6.1 k61269 binary; this diagnostic
+branch is only instrumentation for the reliability investigation.
