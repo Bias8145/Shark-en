@@ -1454,7 +1454,7 @@ class MainActivity : ComponentActivity() {
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         AppIcon(Icons.Filled.Smartphone, null, Modifier.size(21.dp), tint = CouiTheme.colorScheme.accent)
-                        Text("DEVICE", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
+                        Text(text = "DEVICE", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
                             kind = CouiTextKind.PreferenceSummary,
@@ -1471,7 +1471,7 @@ class MainActivity : ComponentActivity() {
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         AppIcon(Icons.Filled.Info, null, Modifier.size(21.dp), tint = CouiTheme.colorScheme.accent)
-                        Text("ANDROID", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
+                        Text(text = "ANDROID", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = "Android ${Build.VERSION.RELEASE}",
                             kind = CouiTextKind.PreferenceSummary,
@@ -1488,7 +1488,7 @@ class MainActivity : ComponentActivity() {
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         AppIcon(Icons.Filled.Security, null, Modifier.size(21.dp), tint = CouiTheme.colorScheme.accent)
-                        Text("SELINUX", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
+                        Text(text = "SELINUX", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = selinuxText.ifBlank { getString(R.string.unknown) },
                             kind = CouiTextKind.PreferenceSummary,
