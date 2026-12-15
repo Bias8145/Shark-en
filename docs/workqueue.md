@@ -1498,3 +1498,10 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   and the diagnostic sequence is four consecutive successes across the two
   diagnostic builds.  No failure sample with diagnostics has been observed;
   production 2.6.3 validation remains pending.  This is not a release.
+- CPH2841 control test with the same 20605 app (CPH2841IN 17.0.2.300,
+  kernel gb1d, KernelSU Next, boot_id 5899...): Success 7.9s.
+  `EXPLOIT=99491-6.12.69-cph`, `FAST_ROOT=1`, `LATE_LOAD_STATUS=0`,
+  uid=0(root), Enforcing, KernelSU Live, exit 0.  The CPH2841 library is
+  still the 2.6.2 `libcph2841` (4260...); this confirms the app/CPH path is
+  not affected by the k61269 diagnostic build, but it does not validate the
+  shared-Rust k61269 question.
