@@ -1737,6 +1737,14 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Accuracy check: #185 cites #155 as a possible memory-reclamation race,
   but #155 is a closed new-device request for POCO X8 Pro Max (dash) with
   one refusal comment.  No current issue or PR in this repository contains
-  that analysis.  Ask for the correct reference at the next issue patrol.
-- No additional issue comment was posted beyond the needs-info request;
-  no code or pin changes.
+  that analysis.  A clarification asking for the correct reference was
+  posted at 20:00Z.
+- Log check: successful K66118 runs on the OnePlus 13 .202 device (the
+  2.6.1 baseline retry and the 20624 clean boot) also show multiple
+  `plant1 mm_page_free ... order=1` and `burst hit=1` events before DONE or
+  late-load success.  Plain `order=1` frees are therefore a normal part of
+  this path, not by themselves evidence of the #185 crash cause.  The #185
+  paste stops at that stage because the device panicked; it does not show
+  a divergent page order before the panic.
+- No further issue comment was posted beyond the needs-info request and
+  the #155 correction; no code or pin changes.
