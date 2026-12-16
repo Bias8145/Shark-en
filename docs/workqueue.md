@@ -1572,8 +1572,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Native libraries: `libk61269` `C3CA...`, `libcph2841` `4260...`,
   `libv2562` `29C6...`.  This is the same B native content as 20606; the
   exact 20624 APK was device-tested on 2026-12-16: OP16 passed 3/3 clean
-  boots, and OP12 CVE61157 recorded one fake_cred failure followed by 6
-  consecutive clean-boot successes; details below.
+  boots; OP12 CVE61157 recorded one fake_cred failure followed by 6
+  consecutive clean-boot successes; OP13 CVE66118 on 17.0.1.202 recorded
+  1 success and 2 failures at fake_uid/selinux; details below.
 - Routing is automatic by `uname`: `g5fd`/`g242` -> CVE61269; `gb1d` ->
   CPH2841 (CVE-2026-99491).  In particular, Find X9 Ultra 17.0.2.300 /
   CPH2841 uses gb1d and therefore exercises the CPH2841 path, not k61269.
@@ -1582,7 +1583,7 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   tester feedback/bug reports.  PR #178 remains draft; no stable 2.6.3
   release has been made.
 
-## 2.6.3-test (20624) OP16 / OP12 clean-boot checks (2026-12-16)
+## 2.6.3-test (20624) OP16 / OP12 / OP13 clean-boot checks (2026-12-16)
 
 - OP16 (PYB110 .301, `6.18.21-android17-5-g5489049a8442-ab16881216-4k`):
   after restoring stock `init_boot_a` (`47289F1E...`), three clean boots at
@@ -1613,6 +1614,20 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   #148 and the OP15 pre-wake UAF notes.  The earlier OP12 3/3 record in
   #122 used FinaSU 1.8.3 and an older app.  Pending: X300 Ultra, the
   release-version APK and a decision on the OP12 first-boot failure.
+- OP13 (CPH2649 17.0.1.202,
+  `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`): 2.6.3-test 20624 was
+  installed after uninstalling 2.5.25 (signature mismatch).  KernelSU 3.3.1
+  (32680-5), Shizuku 13.6.0 backend.  Each clean boot had no kernelsu/su and
+  was Enforcing before the run.  The first clean boot (22:23:22 JST)
+  succeeded: DONE, SU_ID_RC=0, uid=0, Enforcing, kernelsu live and Manager
+  Working [Jailbreak mode].  The second clean boot failed at fake_uid
+  (`plant1 free_seen=1 burst hit=0 after 3013ms`, exploit exit=13,
+  Permissive); the third failed at selinux (burst hit=0 after 3023ms,
+  exploit exit=13, Enforcing).  The device was rebooted after each failure.
+- OP13 CVE66118 net result: 3 clean-boot attempts, 1 success and 2
+  failures; not 3/3.  The earlier OP13 on-device record was build
+  17.0.0.102 (2026-11-27); the current build is 17.0.1.202.  Pending: OP13
+  .202 validation and the release decision.
 
 ## Issue patrol 13:00Z (2026-12-16)
 
