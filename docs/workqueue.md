@@ -1722,8 +1722,11 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 
 - #185 reports intermittent kernel panics on POCO X7 Pro / rodin with
   2.6.0, then six successful runs after updating to 2.6.1 and a full
-  power-off.  The report is needs-info (fingerprint, versionCode, complete
-  clean-boot log missing).
+  power-off.  At 22:14Z the author supplied `rodin`, model `2412DPC0AG`,
+  fingerprint `POCO/rodin_global/rodin:17/CP2A.260605.016/OS4.0.2.0.XOJMIXM:user/release-keys`,
+  versionName 2.6.1 / versionCode 20601, and confirmed that the crash log
+  is all the output available from the failed run.  needs-info was removed
+  at 23:00Z.
 - Local release APK comparison: 2.6.0 (20600) and 2.6.1 (20601) both carry
   `libk66118.so` at 451,232 bytes with SHA-256
   `85cd138691604557096ceb0217efbbb69e78a8c11d98a03698bdb1205140a37b`.
@@ -1732,13 +1735,12 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - The reported improvement therefore cannot be attributed to a K66118
   native/library change in 2.6.1.  Full power-off/device state or UAF
   timing remain candidates.  Do not change the K66118 pin or shared UAF
-  code from this report alone; wait for the missing data and a controlled
-  test.
+  code from this report alone; no controlled A/B exists yet.
 - Accuracy check: #185 cites #155 as a possible memory-reclamation race,
   but #155 is a closed new-device request for POCO X8 Pro Max (dash) with
   one refusal comment.  No current issue or PR in this repository contains
   that analysis.  A clarification asking for the correct reference was
-  posted at 20:00Z.
+  posted at 20:00Z; the author acknowledged the correction at 22:14Z.
 - Log check: successful K66118 runs on the OnePlus 13 .202 device (the
   2.6.1 baseline retry and the 20624 clean boot) also show multiple
   `plant1 mm_page_free ... order=1` and `burst hit=1` events before DONE or
@@ -1746,5 +1748,6 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   this path, not by themselves evidence of the #185 crash cause.  The #185
   paste stops at that stage because the device panicked; it does not show
   a divergent page order before the panic.
-- No further issue comment was posted beyond the needs-info request and
-  the #155 correction; no code or pin changes.
+- At 23:00Z a response recorded the binary/order findings, the missing
+  #180 link, and that no fix is promised; needs-info was removed.  No code
+  or pin changes were made.
