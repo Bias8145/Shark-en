@@ -1678,3 +1678,28 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   OP13 .202 sample comparing 2.6.1 (3 successes + one unconfirmed timeout)
   with 20624 (1 success / 2 failures); no code, pin or stable release
   changes were made.
+
+## OP13 20604 additional check and route comparison (2026-12-16)
+
+- 20604 is `2.6.3-exp-uafdiag`; its K61269 runner has the capture/page
+  diagnostics, while K66118 is byte-identical to 2.6.1 and 20624.  OP13
+  .202 therefore exercises the same K66118 native chain.
+- Three clean-boot attempts at 22:54-22:57 JST:
+  - attempt 1: device rebooted about 2 s after the One-click root tap
+    (boot ID changed; no success/failure marker captured).  Cause not
+    captured;
+  - attempts 2 and 3: SUCCESS at 22:56:23 and 22:57:30 (DONE, SU_ID_RC=0,
+    uid=0, Enforcing, kernelsu live, Manager started).
+  - Net 20604: 2 successes + 1 immediate reboot; not 3/3.  This does not
+    test the K61269 diagnostics because K66118 carries none.
+- Route comparison: 2.6.1 and HEAD both map CVE66118 to
+  `libk66118.so "run"`; for CVE66118 the env content is equivalent
+  (shizukuEnv + PYB110_DIR/MANAGER/MANAGER_PKG; the array refactor did not
+  add other values).  20604/20624 still differ as app builds and in other
+  profile routes (CVE61157 manager package, CPH2841, K61269 legacy, etc.).
+- OP13 .202 clean-boot results across app builds: 2.6.1 3 confirmed
+  successes (+1 unconfirmed reboot/timeout), 20604 2 successes + 1
+  immediate reboot, 20624 1 success + 2 failures.  The K66118 binary is
+  constant; the intermittent behavior is not a K66118 code change in PR
+  #178, but no controlled A/B exists yet.  Testing the K61269 diagnostic
+  checks requires the OP15/g5fd target.
