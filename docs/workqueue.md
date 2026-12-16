@@ -1572,7 +1572,7 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Native libraries: `libk61269` `C3CA...`, `libcph2841` `4260...`,
   `libv2562` `29C6...`.  This is the same B native content as 20606; the
   exact 20624 APK was device-tested on 2026-12-16: OP16 passed 3/3 clean
-  boots, and OP12 CVE61157 recorded one fake_cred failure followed by 3
+  boots, and OP12 CVE61157 recorded one fake_cred failure followed by 6
   consecutive clean-boot successes; details below.
 - Routing is automatic by `uname`: `g5fd`/`g242` -> CVE61269; `gb1d` ->
   CPH2841 (CVE-2026-99491).  In particular, Find X9 Ultra 17.0.2.300 /
@@ -1604,11 +1604,11 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `plant1 free_seen=1 burst hit=0 after 30001ms`, `holding zombie`,
   120 s timeout, `exploit exit=-1` and `KernelSU module not loaded`.
   The device was rebooted to clear the held zombie / Permissive state.
-  The next three clean boots succeeded at 21:58:42 (5.9 s), 22:04:44
-  (7.0 s) and 22:07:40 (5.7 s), each with uid=0, Enforcing, kernelsu
-  live and Manager Working [Jailbreak mode].
-- OP12 CVE61157 net result: 4 clean-boot attempts, 1 failure then
-  3 consecutive successes.  This is not a clean 3/3 run because the first
+  The next six clean boots started at 21:58:42, 22:04:44, 22:07:40,
+  22:12:36, 22:13:55 and 22:14:59 JST (5.9–7.7 s), each with uid=0,
+  Enforcing, kernelsu live and Manager Working [Jailbreak mode].
+- OP12 CVE61157 net result: 7 clean-boot attempts, 1 failure then
+  6 consecutive successes.  This is not a clean 3/3 run because the first
   boot failed; the failure is the same fake_cred burst-miss class seen in
   #148 and the OP15 pre-wake UAF notes.  The earlier OP12 3/3 record in
   #122 used FinaSU 1.8.3 and an older app.  Pending: X300 Ultra, the
