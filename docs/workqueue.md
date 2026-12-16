@@ -1637,3 +1637,36 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - No new-device requests.  No needs-info issue reached 48h since its
   latest comment.  Next: #161 at 2026-12-16 15:05:27Z and #180 at
   2026-12-17 19:00:41Z.
+
+## OP13 .202 baseline and 2.6.3-test binary triage (2026-12-16)
+
+- OP13 2.6.1 stable (20601) was installed for a baseline after clearing
+  20624 (Android rejected an in-place downgrade).  The 20624 APK remains
+  available.  Clean-boot baseline used KernelSU 3.3.1 (32680-5),
+  Shizuku 13.6.0 and the same `CPH2649_17.0.1.202(EX01)` build:
+  - attempt 1 (22:34:25 JST): SUCCESS, DONE, SU_ID_RC=0, uid=0,
+    Enforcing, kernelsu live;
+  - attempt 2: SUCCESS (4 s);
+  - attempt 3: no success/failure marker; the device rebooted during the
+    exploit, uptime reset, boot reason `reboot`, focus returned to the
+    launcher, no root.  The exact panic could not be captured.
+  - Baseline result: 2 successes and 1 reboot timeout; not 3/3.
+- Binary triage:
+  - K66118 is byte-identical in 2.6.1, 2.6.2 and 20624
+    (451,232 bytes, SHA-256
+    `85cd138691604557096ceb0217efbbb69e78a8c11d98a03698bdb1205140a37b`).
+    The OP13 .202 failure therefore is not caused by a K66118 change in
+    20624 or PR #178; it reproduces with 2.6.1 stable.
+  - K61157 changed in 2.6.2 for the OP12 FinaSU handoff
+    (2.6.1: 544,696 bytes, `545f4d9c...`; 2.6.2/20624: 2,579,856 bytes,
+    `335312e8...`; `.text` and `.rodata` differ).  It is not changed by
+    PR #178, and `exploit/build-all.sh` has no K61157 build step
+    (checked-in binary).  The 2.6.2 audit says that change was validated
+    for OP12 + FinaSU, not for OP12 + KernelSU or other CVE61157 devices.
+  - `plant_core.inc` is included by 8 runners (K61238, K61258, K61269,
+    K61821G805, K61821G805B, K61821P, K61821P553, K66118); changing it
+    would affect many profiles.  A fix must therefore be isolated and
+    A/B-tested, not merged directly.
+- Pending: OP12 FinaSU baseline (OP12 currently disconnected); OP13
+  `.202` validation (still unreliable on 2.6.1 and 20624); no code, pin
+  or stable release changes were made.
