@@ -1647,16 +1647,23 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   - attempt 1 (22:34:25 JST): SUCCESS, DONE, SU_ID_RC=0, uid=0,
     Enforcing, kernelsu live;
   - attempt 2: SUCCESS (4 s);
-  - attempt 3: no success/failure marker; the device rebooted during the
-    exploit, uptime reset, boot reason `reboot`, focus returned to the
-    launcher, no root.  The exact panic could not be captured.
-  - Baseline result: 2 successes and 1 reboot timeout; not 3/3.
+  - first attempt-3 run (after 22:35:27): no PYB110 log; the device
+    rebooted at 22:36:41 and the run timed out.  Root start is not
+    confirmed, so this is an unexplained reboot/timeout, not a confirmed
+    root-chain failure.
+  - attempt-3 re-run (22:44:36-40, explicit boot-id and log capture):
+    SUCCESS, DONE, SU_ID_RC=0, uid=0, Enforcing, kernelsu live.
+  - Confirmed baseline result: 3 clean-boot successes plus one
+    unconfirmed timeout/reboot.  2.6.1 stable was not shown to fail the
+    root chain on .202 in these runs.
 - Binary triage:
   - K66118 is byte-identical in 2.6.1, 2.6.2 and 20624
     (451,232 bytes, SHA-256
     `85cd138691604557096ceb0217efbbb69e78a8c11d98a03698bdb1205140a37b`).
-    The OP13 .202 failure therefore is not caused by a K66118 change in
-    20624 or PR #178; it reproduces with 2.6.1 stable.
+    PR #178 introduces no K66118 code change.  The 20624 root failures on
+    .202 are not explained by a K66118 binary change; the 2.6.1 baseline's
+    3 successes and the small sample mean the difference may be app-level
+    or timing, or normal UAF variability.
   - K61157 changed in 2.6.2 for the OP12 FinaSU handoff
     (2.6.1: 544,696 bytes, `545f4d9c...`; 2.6.2/20624: 2,579,856 bytes,
     `335312e8...`; `.text` and `.rodata` differ).  It is not changed by
@@ -1667,6 +1674,7 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
     K61821G805, K61821G805B, K61821P, K61821P553, K66118); changing it
     would affect many profiles.  A fix must therefore be isolated and
     A/B-tested, not merged directly.
-- Pending: OP12 FinaSU baseline (OP12 currently disconnected); OP13
-  `.202` validation (still unreliable on 2.6.1 and 20624); no code, pin
-  or stable release changes were made.
+- Pending: OP12 FinaSU baseline (OP12 currently disconnected); a larger
+  OP13 .202 sample comparing 2.6.1 (3 successes + one unconfirmed timeout)
+  with 20624 (1 success / 2 failures); no code, pin or stable release
+  changes were made.
