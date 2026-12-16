@@ -1717,3 +1717,22 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   implementation; the same-CVE upstream engine is not interchangeable.
   Do not touch the CPH2841 pin without a device A/B.
 - Details: `docs/upstream-shark-v2.6.34-gb1d.md`.  No code or pin changes.
+
+## Issue #185: K66118 2.6.0 vs 2.6.1 binary check (2026-12-16)
+
+- #185 reports intermittent kernel panics on POCO X7 Pro / rodin with
+  2.6.0, then six successful runs after updating to 2.6.1 and a full
+  power-off.  The report is needs-info (fingerprint, versionCode, complete
+  clean-boot log missing).
+- Local release APK comparison: 2.6.0 (20600) and 2.6.1 (20601) both carry
+  `libk66118.so` at 451,232 bytes with SHA-256
+  `85cd138691604557096ceb0217efbbb69e78a8c11d98a03698bdb1205140a37b`.
+  The `CVE66118_X7PRO` route and the CVE66118 environment are unchanged
+  between the tags; other native libraries and app code did change.
+- The reported improvement therefore cannot be attributed to a K66118
+  native/library change in 2.6.1.  Full power-off/device state or UAF
+  timing remain candidates.  Do not change the K66118 pin or shared UAF
+  code from this report alone; wait for the missing data and a controlled
+  test.
+- No additional issue comment was posted beyond the needs-info request;
+  no code or pin changes.
