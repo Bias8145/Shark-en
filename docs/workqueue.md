@@ -1703,3 +1703,17 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   constant; the intermittent behavior is not a K66118 code change in PR
   #178, but no controlled A/B exists yet.  Testing the K61269 diagnostic
   checks requires the OP15/g5fd target.
+
+## Upstream Shark v2.6.34 gb1d analysis (2026-12-16)
+
+- Upstream source is gone; `Yunnijian/Shark-Releases` v2.6.34 (2026-12-16)
+  added OnePlus Ace7 Pro `17.0.2.301` (6.12.69 gb1d) CVE-2026-99491
+  support.
+- The APK has gb1d and CVE-2026-99491 in `libk61821r.so`, no
+  `libcph2841.so`, and no CPH2841/PMA110 device strings.  Its README still
+  lists PMA110 only for g242/g5fd.  Upstream likely has kernel-level gb1d
+  99491 support, but no explicit Find X9 Ultra `.300` claim.
+- Shark-en's CPH2841 chain is a separate V2562-derived fake-cred/late-load
+  implementation; the same-CVE upstream engine is not interchangeable.
+  Do not touch the CPH2841 pin without a device A/B.
+- Details: `docs/upstream-shark-v2.6.34-gb1d.md`.  No code or pin changes.
