@@ -1734,5 +1734,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   timing remain candidates.  Do not change the K66118 pin or shared UAF
   code from this report alone; wait for the missing data and a controlled
   test.
+- Accuracy check: #185 cites #155 as a possible memory-reclamation race,
+  but #155 is a closed new-device request for POCO X8 Pro Max (dash) with
+  one refusal comment.  No current issue or PR in this repository contains
+  that analysis.  Ask for the correct reference at the next issue patrol.
 - No additional issue comment was posted beyond the needs-info request;
   no code or pin changes.
