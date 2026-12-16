@@ -1571,7 +1571,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   SHA-256: `B4AB74544B5494A48C36E6F359CFBE4001B0A225280C51936D57605B4AD40CB6`
 - Native libraries: `libk61269` `C3CA...`, `libcph2841` `4260...`,
   `libv2562` `29C6...`.  This is the same B native content as 20606; the
-  exact 20624 APK has not been separately device-tested.
+  exact 20624 APK was device-tested on 2026-12-16: OP16 passed 3/3 clean
+  boots, and OP12 CVE61157 recorded one fake_cred failure followed by 3
+  consecutive clean-boot successes; details below.
 - Routing is automatic by `uname`: `g5fd`/`g242` -> CVE61269; `gb1d` ->
   CPH2841 (CVE-2026-99491).  In particular, Find X9 Ultra 17.0.2.300 /
   CPH2841 uses gb1d and therefore exercises the CPH2841 path, not k61269.
@@ -1579,3 +1581,44 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Existing supported profiles only; no new-device support.  Waiting for
   tester feedback/bug reports.  PR #178 remains draft; no stable 2.6.3
   release has been made.
+
+## 2.6.3-test (20624) OP16 / OP12 clean-boot checks (2026-12-16)
+
+- OP16 (PYB110 .301, `6.18.21-android17-5-g5489049a8442-ab16881216-4k`):
+  after restoring stock `init_boot_a` (`47289F1E...`), three clean boots at
+  21:35:57, 21:37:06 and 21:38:11 JST each reached uid=0(root), Enforcing,
+  `kernelsu` Live and KernelSU Manager Working [Jailbreak mode] in
+  2.1 / 2.2 / 2.1 s.  No kernelsu/su at boot before each run.  The run
+  used 20624 + KernelSU 3.3.2 (32767-7) with a USB ShellServer.  The log
+  still labelled the profile `OnePlus PYB110 (derived, unverified)`
+  (`verified=0`).  The stock image was then replaced with the
+  KernelSU-patched `init_boot_a` (`1653A548...`), matching
+  `/data/local/tmp/ksu-test/kernelsu_patched_20261213_002211.img` and the
+  Skyward actual25 backup.  The device now loads kernelsu at boot and
+  Manager reports Working (LKM).
+- OP12 (CPH2573 17.0.0.100, `6.1.157-android14-11-o-g3d5d51510424`):
+  2.6.3-test 20624 was installed after uninstalling the older 2.5.3 app
+  (signature mismatch).  KernelSU 3.3.1 (32680-5), Shizuku 13.6.0
+  backend.  The first clean boot (started 21:53:21, failed 21:55:20 JST)
+  failed at the fake_cred stage with
+  `plant1 free_seen=1 burst hit=0 after 30001ms`, `holding zombie`,
+  120 s timeout, `exploit exit=-1` and `KernelSU module not loaded`.
+  The device was rebooted to clear the held zombie / Permissive state.
+  The next three clean boots succeeded at 21:58:42 (5.9 s), 22:04:44
+  (7.0 s) and 22:07:40 (5.7 s), each with uid=0, Enforcing, kernelsu
+  live and Manager Working [Jailbreak mode].
+- OP12 CVE61157 net result: 4 clean-boot attempts, 1 failure then
+  3 consecutive successes.  This is not a clean 3/3 run because the first
+  boot failed; the failure is the same fake_cred burst-miss class seen in
+  #148 and the OP15 pre-wake UAF notes.  The earlier OP12 3/3 record in
+  #122 used FinaSU 1.8.3 and an older app.  Pending: X300 Ultra, the
+  release-version APK and a decision on the OP12 first-boot failure.
+
+## Issue patrol 13:00Z (2026-12-16)
+
+- Scope since the 12:00Z patrol: 5 open issues and 3 open PRs read from
+  body through all comments; no new issues, PRs, comments, review
+  comments or reviews, and no closures.
+- No new-device requests.  No needs-info issue reached 48h since its
+  latest comment.  Next: #161 at 2026-12-16 15:05:27Z and #180 at
+  2026-12-17 19:00:41Z.
