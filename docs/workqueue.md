@@ -1772,4 +1772,8 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Follow-up: test FinaSU v2.0.6 and SukiSU Nova v3.0.0 in normal manager mode
   on a 6.18 device and compare old vs `-kg5` KMI.  Only then add a
   dual-candidate fallback if confirmed.  No code/pin change yet.
+- Related public source: `Yunnijian/CVE-2026-99491` now contains
+  `kmi_split_alt()` in `tools/W61821_plant.c` and `ksu_derive_kmi()` in
+  `tools/realcred/exp.c`; the fix needs both manager-asset probing and
+  late-load retry with the alternate KMI, not only a default-string change.
 - Details: `docs/upstream-shark-v2.6.35-kmi.md`.

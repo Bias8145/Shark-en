@@ -6,6 +6,30 @@ Upstream source remains unavailable. This is APK-only inspection of
 `Yunnijian/Shark-Releases` v2.6.34 vs v2.6.35 plus the current Shark-en tree.
 No device test was performed.
 
+## Related public source
+
+The Shark application source is gone, but the public
+[Yunnijian/CVE-2026-99491](https://github.com/Yunnijian/CVE-2026-99491)
+repository now contains the corresponding 6.18 KMI-split reference logic.
+This is a related exploit source, not proof of the exact code linked into the
+Shark v2.6.35 APK, but the helpers match the release note and the new strings
+seen in the APK:
+
+- `tools/W61821_plant.c` has `kmi_split_alt()` (around lines 326-360) and a
+  two-pass `ksud debug extract-binary` loop (around lines 382-396).  The
+  alternate spelling is `android17-6.18-kg<generation>`, with the generation
+  taken from the kernel banner's `-android17-<N>-` and clamped to 5-6.
+- `tools/realcred/exp.c` has `ksu_derive_kmi()` (around lines 2634-2695).  It
+  probes the manager's `libksud.so` for the split assets
+  (`android17-6.18-kg5_kernelsu.ko` / `-kg6_kernelsu.ko`) and keeps both the
+  primary and alternate KMI.  Its late-load path (around lines 2923-2957)
+  retries with the alternate KMI if the first candidate does not bring the
+  module up.
+
+This confirms that the v2.6.35 change is two-part: manager asset selection
+and late-load candidate fallback.  Passing a different single KMI value is not
+the same fix.
+
 ## Release
 
 - Tag: `v2.6.35`, published 2026-12-17T14:18:52Z
@@ -108,6 +132,7 @@ that library is unchanged in upstream v2.6.35.
 2. Compare `ksud late-load --kmi android17-6.18` vs
    `android17-6.18-kg5` behavior and the manager's embedded LKM filenames.
 3. If the new managers fail with the old KMI, add a dual-candidate KMI fallback
-   to the 6.18 chains and retest old and new managers on a clean boot.
+   to the 6.18 chains (manager asset probe + late-load retry), then retest old
+   and new managers on a clean boot.
 4. Do not change pins/code based only on the release note. No device was
    available for this check.
