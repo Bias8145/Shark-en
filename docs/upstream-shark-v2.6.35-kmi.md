@@ -133,6 +133,30 @@ Shark-en uses the selected manager's own `ksud` and LKM in normal mode.
 `Dynamic Switching` uses the bundled `libksud_universal.so` universal loader;
 that library is unchanged in upstream v2.6.35.
 
+## Shark-en 6.18 binary provenance
+
+The KMI change cannot be fixed by only editing the Rust/C KMI default:
+
+- The app maps the OP16 `.301` kernel
+  `6.18.21-android17-5-g5489049a8442-ab16881216-4k` to
+  `ExploitKind.WACOM61821R`, which launches `libk61821r.so` with
+  `--mode=real_cred` (`MainActivity.kt` around lines 2807 and 3147).
+  The checked-in `jniLibs/arm64-v8a/libk61821r.so` is a prebuilt 2,305,832-byte
+  library; `exploit/build-all.sh` builds `libk61821.so` but not this library.
+- The other 6.18 variants (`libk61821p.so`, `libk61821p553.so`,
+  `libk61821g805.so`, `libk61821g805b.so`) are also prebuilt in `jniLibs` and
+  are not in the current `build-all.sh` list.
+- A byte scan of all six 6.18 libraries in `jniLibs` found zero occurrences of
+  `android17-6.18-kg5`, `android17-6.18-kg6`, `g_ksud_kmi_alt`, or
+  `kmi_split_alt`; their manager KMI handling is the older single-candidate
+  form.
+
+Therefore a proper fix requires updating or rebuilding those prebuilt 6.18
+libs (for example, evaluating the corresponding upstream v2.6.35 binaries or
+building from source) and validating manager asset selection/late-load on a
+device.  Editing only the current Rust/C defaults would not cover the OP16
+real_cred path.
+
 ## Assessment
 
 - **Likely affected**: normal-mode manager loading on 6.18 chains when the

@@ -1781,4 +1781,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Nova v3.0.0 (APK SHA `1202adb8...`) still contains only the bare
   `android17-6.18` KO, so the upstream note's Nova v3.0.0 claim is not
   confirmed; check newer Nova builds separately.
+- The six 6.18 jniLibs (including the prebuilt OP16 `libk61821r.so`) contain
+  no `kg5/kg6` / `g_ksud_kmi_alt` / `kmi_split_alt` markers.  OP16 `.301`
+  uses prebuilt `libk61821r.so`; `build-all.sh` does not rebuild it or the
+  other prebuilt 6.18 variants.  Fixing this requires rebuilding or replacing
+  those binaries, not only changing the Rust/C KMI default.
 - Details: `docs/upstream-shark-v2.6.35-kmi.md`.
