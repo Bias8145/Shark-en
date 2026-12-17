@@ -1751,3 +1751,25 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - At 23:00Z a response recorded the binary/order findings, the missing
   #180 link, and that no fix is promised; needs-info was removed.  No code
   or pin changes were made.
+
+## Upstream Shark v2.6.35 — manager KMI split (2026-12-17)
+
+- Upstream `v2.6.35` (versionCode 138, APK SHA-256
+  `78AB80D704BD1CAAFCE0AF38E87877F3C83B010E9D9C4385B024BA1313CB2D7C`)
+  adapts to new managers (FinaSU v2.0.6, SukiSU Nova v3.0.0, etc.) splitting
+  `android17-6.18` into `android17-6.18-kg5` / `-kg6`.  All chains and all
+  kernel payloads were rebuilt; OP16 (PYB110) 6.18 kernels are explicitly
+  included.
+- APK diff: 141 entries, no additions/removals; changed `AndroidManifest.xml`,
+  `classes.dex`, baseline profile, and nine kernel libs
+  (`libk61157`, `libk61238`, `libk61258x`, `libk61269`, `libk61821`,
+  `libk61821r`, `libk61821w`, `libk61821x`, `libk66118`).
+  `libksud_universal.so` is unchanged.
+- Shark-en currently passes one KMI (`android17-6.18`) from
+  `exploit/src/K61821_plant.c` / `rust-k61821` / `rust-kplant`; no `kg5`,
+  `kg6`, or alternate-KMI fallback was found.  Dynamic Switching uses the
+  unchanged universal loader, so it is a separate path.
+- Follow-up: test FinaSU v2.0.6 and SukiSU Nova v3.0.0 in normal manager mode
+  on a 6.18 device and compare old vs `-kg5` KMI.  Only then add a
+  dual-candidate fallback if confirmed.  No code/pin change yet.
+- Details: `docs/upstream-shark-v2.6.35-kmi.md`.

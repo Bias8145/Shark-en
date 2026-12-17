@@ -1,0 +1,113 @@
+# Upstream Shark v2.6.35 — 6.18 manager KMI split (2026-12-17)
+
+## Scope
+
+Upstream source remains unavailable. This is APK-only inspection of
+`Yunnijian/Shark-Releases` v2.6.34 vs v2.6.35 plus the current Shark-en tree.
+No device test was performed.
+
+## Release
+
+- Tag: `v2.6.35`, published 2026-12-17T14:18:52Z
+- APK: `Shark-v2.6.35.apk` (26,549,242 bytes), SHA-256
+  `78AB80D704BD1CAAFCE0AF38E87877F3C83B010E9D9C4385B024BA1313CB2D7C`
+- versionCode 138 / versionName 2.6.35 (package `com.shark.kty`)
+- Release note summary:
+  - New managers (FinaSU v2.0.6, SukiSU Nova v3.0.0, etc.) split the
+    `android17-6.18` KMI into `android17-6.18-kg5` / `android17-6.18-kg6`
+    builds, selected by the kernel version generation
+    (`-android17-<N>-`).
+  - All chains (finit_module KO retrieval and `ksud late-load`) now use dual
+    KMI candidates with automatic fallback: new managers go to `-kg5`, older
+    managers keep the old name.
+  - All kernel payloads were rebuilt.
+  - Explicitly named: all 6.18 kernels, including OnePlus 16 (PYB110) kernels
+    `6.18.21-android17-5-g5489049a8442-ab16881216-4k` and
+    `6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k`.
+
+## APK diff vs v2.6.34
+
+Both APKs have 141 entries; no entries were added or removed. Changed entries:
+
+- `AndroidManifest.xml`
+- `classes.dex` (same byte size, changed hash)
+- `assets/dexopt/baseline.prof`
+- `lib/arm64-v8a/libk61157.so`
+- `lib/arm64-v8a/libk61238.so`
+- `lib/arm64-v8a/libk61258x.so`
+- `lib/arm64-v8a/libk61269.so`
+- `lib/arm64-v8a/libk61821.so`
+- `lib/arm64-v8a/libk61821r.so`
+- `lib/arm64-v8a/libk61821w.so`
+- `lib/arm64-v8a/libk61821x.so`
+- `lib/arm64-v8a/libk66118.so`
+
+`libksud_universal.so`, `libsusfs_guard_lkm*.so`, `libadb.so`, and the other
+libs are unchanged.
+
+## KMI-related string changes
+
+- All changed kernel libs except `libk61821r.so` gain `-android17-`.
+- `libk61157`, `libk61238`, `libk61258x`, `libk61269`, and `libk66118` gain
+  `android17-6.18`.
+- `libk61821r.so` adds/replaces the manager/ksud diagnostics:
+  - added `[*] manager=%s kmi=%s%s%s`
+  - added `g_ksud_kmi_alt`
+  - changed `[*] ksud` and `[*] late-load` logs to include alternate-KMI state
+- `libk61821w.so` adds `kmi_split_alt`.
+- The DEX string set is unchanged; the logic change is effectively in compiled
+  code and the native payloads, not a new manifest permission or new literal
+  manager name.
+
+This is consistent with the release note: alternate KMI selection and fallback
+logic added across the 6.18 kernel payloads, including the OP16 engine
+(`libk61821r`).
+
+## Current Shark-en behavior
+
+The current Shark-en source has a single KMI value and does not contain
+`kg5` / `kg6` or alternate-KMI candidate logic:
+
+- `exploit/rust-k61821/src/main.rs`
+  - `let kmi = env_or("PYB110_KMI", "android17-6.18");`
+  - passes one KMI to the plant.
+- `exploit/src/K61821_plant.c`
+  - `const char *kmi = getenv("PYB110_KMI");`
+  - falls back to `android17-6.18`
+  - builds one command:
+    `'%s' late-load --kmi %s --allow-shell --package-name %s`
+- `exploit/rust-kplant/src/main.rs`
+  - single KMI selection (`k61821p` uses `android17-6.18`).
+- No `kg5`, `kg6`, `-android17-`, or alternate-KMI helper was found in the
+  current Shark-en tree.
+
+Shark-en uses the selected manager's own `ksud` and LKM in normal mode.
+`Dynamic Switching` uses the bundled `libksud_universal.so` universal loader;
+that library is unchanged in upstream v2.6.35.
+
+## Assessment
+
+- **Likely affected**: normal-mode manager loading on 6.18 chains when the
+  installed manager is one of the new split-KMI managers (FinaSU v2.0.6,
+  SukiSU Nova v3.0.0 or later). Shark-en currently supplies a single
+  `android17-6.18` KMI and has no automatic candidate fallback.
+- **Not confirmed**: no device test with the new manager APKs, and the
+  manager's own `ksud` might accept or internally map the old KMI in some
+  versions. Upstream changed this in the exploit chain, so this needs direct
+  validation.
+- **Different path**: Dynamic Switching's universal loader may not need the
+  same change, since upstream's `libksud_universal.so` is unchanged. Do not
+  assume normal-mode behavior from the universal path.
+- Upstream source is unavailable; no exact upstream code diff can be produced
+  from the APK. The release note is the primary description of intent.
+
+## Follow-up
+
+1. Obtain/test the exact FinaSU v2.0.6 and SukiSU Nova v3.0.0 APKs on an OP16
+   (6.18.21, kernel `g5489049a8442` or `g7fcbffcad3e1`) in normal manager mode.
+2. Compare `ksud late-load --kmi android17-6.18` vs
+   `android17-6.18-kg5` behavior and the manager's embedded LKM filenames.
+3. If the new managers fail with the old KMI, add a dual-candidate KMI fallback
+   to the 6.18 chains and retest old and new managers on a clean boot.
+4. Do not change pins/code based only on the release note. No device was
+   available for this check.
