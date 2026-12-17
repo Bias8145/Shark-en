@@ -1776,4 +1776,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `kmi_split_alt()` in `tools/W61821_plant.c` and `ksu_derive_kmi()` in
   `tools/realcred/exp.c`; the fix needs both manager-asset probing and
   late-load retry with the alternate KMI, not only a default-string change.
+- Direct manager checks: FinaSU v2.0.6 (APK SHA `7bdb0440...`) embeds only
+  `android17-6.18-kg5/kg6` KOs and is confirmed affected.  Official SukiSU
+  Nova v3.0.0 (APK SHA `1202adb8...`) still contains only the bare
+  `android17-6.18` KO, so the upstream note's Nova v3.0.0 claim is not
+  confirmed; check newer Nova builds separately.
 - Details: `docs/upstream-shark-v2.6.35-kmi.md`.

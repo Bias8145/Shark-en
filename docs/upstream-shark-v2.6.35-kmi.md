@@ -30,6 +30,30 @@ This confirms that the v2.6.35 change is two-part: manager asset selection
 and late-load candidate fallback.  Passing a different single KMI value is not
 the same fix.
 
+## Official manager APK checks (2026-12-17)
+
+- [FinaSU v2.0.6](https://github.com/LyraVoid/FinaSU/releases/tag/v2.0.6)
+  (`me.yuki.fina`, versionCode 33434, versionName v2.0.6, APK SHA-256
+  `7bdb0440d9b8cb01b915adc225c6eee0cf3f6d14545f090ac804bd2b4a2c8dad`):
+  - Official release assets include `aarch64_android17-6.18-kg5_kernelsu.ko`
+    and `-kg6`, but no bare `android17-6.18` KO.
+  - The APK's `libksud.so` contains only the split assets (kg5/kg6) and no
+    bare asset; the full APK scan also finds only split spellings.
+  - **FinaSU v2.0.6 is therefore a confirmed split-KMI manager.**
+- [SukiSU Nova v3.0.0](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/tag/v3.0.0)
+  (`com.sukisu.nova`, versionCode 35000, versionName v3.0.0, APK SHA-256
+  `1202adb835a64d8b3df703da7884a2966f8728c131cffb29fb5f48d31d81ac85`):
+  - The released APK contains the bare
+    `android17-6.18_kernelsu.ko`, with no kg5/kg6 strings.
+  - The official release assets likewise list the bare 6.18 KO only.
+  - The upstream v2.6.35 note names SukiSU Nova v3.0.0, but this is **not
+    confirmed by the official v3.0.0 release**; it may refer to a newer
+    SukiSU Nova build.
+
+Consequently, the currently confirmed exposure is **FinaSU v2.0.6 on 6.18**.
+The earlier statement that SukiSU Nova v3.0.0 is already split should not be
+relied on until a newer official build is verified.
+
 ## Release
 
 - Tag: `v2.6.35`, published 2026-12-17T14:18:52Z
@@ -112,9 +136,11 @@ that library is unchanged in upstream v2.6.35.
 ## Assessment
 
 - **Likely affected**: normal-mode manager loading on 6.18 chains when the
-  installed manager is one of the new split-KMI managers (FinaSU v2.0.6,
-  SukiSU Nova v3.0.0 or later). Shark-en currently supplies a single
-  `android17-6.18` KMI and has no automatic candidate fallback.
+  installed manager is a split-KMI manager.  This is **confirmed for FinaSU
+  v2.0.6**.  SukiSU Nova v3.0.0's official build still uses the bare KMI and
+  is not yet confirmed as affected; newer builds may change.  Shark-en
+  currently supplies a single `android17-6.18` KMI and has no automatic
+  candidate fallback.
 - **Not confirmed**: no device test with the new manager APKs, and the
   manager's own `ksud` might accept or internally map the old KMI in some
   versions. Upstream changed this in the exploit chain, so this needs direct
@@ -127,8 +153,8 @@ that library is unchanged in upstream v2.6.35.
 
 ## Follow-up
 
-1. Obtain/test the exact FinaSU v2.0.6 and SukiSU Nova v3.0.0 APKs on an OP16
-   (6.18.21, kernel `g5489049a8442` or `g7fcbffcad3e1`) in normal manager mode.
+1. Obtain/test FinaSU v2.0.6 on an OP16 (6.18.21, kernel `g5489049a8442` or
+   `g7fcbffcad3e1`) in normal manager mode.
 2. Compare `ksud late-load --kmi android17-6.18` vs
    `android17-6.18-kg5` behavior and the manager's embedded LKM filenames.
 3. If the new managers fail with the old KMI, add a dual-candidate KMI fallback
