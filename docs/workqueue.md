@@ -1787,3 +1787,22 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   other prebuilt 6.18 variants.  Fixing this requires rebuilding or replacing
   those binaries, not only changing the Rust/C KMI default.
 - Details: `docs/upstream-shark-v2.6.35-kmi.md`.
+
+## OP15 17.0.2.301 g5fd: 20606 3/3 (2026-12-19)
+
+- User supplied three runtime logs for OnePlus 15 on 17.0.2.301 and confirmed
+  each was a separate clean boot with one One-Click. Runs at 06:01:35,
+  06:44:10 and 06:46:06 JST all reached DONE / exploit exit=0 with KernelSU
+  3.3.2, uid=0, Enforcing and the module Live; no reboot occurred.
+- ADB read-only check: CPH2745IN / CPH2745 / OP611FL1, Android 17,
+  `CPH2745_11.C.86_1860_202611250542` (17.0.2.301), kernel
+  `6.12.69-android16-6-g5fd39602326e-ab16372235-4k`, bootloader locked and
+  verified green. Installed package: `com.shark.kty` versionCode 20606,
+  versionName `2.6.3-exp-uaflegacy`; APK SHA-256
+  `46279513A17CAB8FFB4D7CB7F65090B57D56C97E6A07AAD7C7644FA0365B42D3`;
+  `libk61269.so` 447,240 bytes
+  `C3CAAD9532B8E26FACA56FFC4161CE14962A16A35EA9E13DB470E2DA74FEC075`.
+- This is the B=20606 candidate, not the public 2.6.2 test APK; the three
+  logs do not validate the 2.6.2 test build. They add post-OTA OP15/g5fd
+  coverage for PR #178. Pending items remain: pre-.300 Find X9 Ultra /
+  other g5fd, CVE61157, X300 Ultra, and release-version APK.
