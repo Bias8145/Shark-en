@@ -7,16 +7,24 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.6.0** — OnePlus 16 (PYB110) .301 / CVE-2026-99491. APK SHA-256
-`891F9D994A1D2462914DD68E7AE67A4A1CAAB46F1BE885714582F8424BDB7C20`, versionCode 20600.
-Previously stable: 2.5.27 (Redmi K80 stable-gate fix); 2.5.26 (vivo X300 Ultra V2562); 2.5.25 (profile identity); 2.5.24 (Redmi Note 14 4G).
+**2.6.1** — current stable release (tag `v2.6.1`). APK SHA-256
+`E1CBCF06A3EBAF7316C8DE36127EB559E45B53FEAC6B185FC98D175B033E40A1`, versionCode 20601.
+Previously stable: 2.6.0 (OnePlus 16 (PYB110) .301 / CVE-2026-99491; APK
+SHA-256 `891F9D994A1D2462914DD68E7AE67A4A1CAAB46F1BE885714582F8424BDB7C20`,
+versionCode 20600); 2.5.27 (Redmi K80 stable-gate fix); 2.5.26 (vivo X300 Ultra V2562); 2.5.25 (profile identity); 2.5.24 (Redmi Note 14 4G).
 
 OnePlus 12 6.1 profile: 3/3 clean boots on 9032; included in the stable
 supported table (no new version/tag required; the profile is already in 2.5.24).
 
 ## Open PRs
 
-None.
+- **#178** (draft, mergeable) — restore legacy Rust runner and isolate CPH2841.
+  Pending validations noted in the PR: pre-.300 Find X9 Ultra, other g5fd,
+  CVE61157, X300 Ultra, and the release-version APK.
+- **#157** (open, mergeable) — vivo X300 Pro (V2502A) profile; CI green,
+  maintainer review pending.
+- **#164** (open, conflicting) — FinaSU stock module; merge/rebase decision
+  pending.
 
 ## Post-merge gates
 
