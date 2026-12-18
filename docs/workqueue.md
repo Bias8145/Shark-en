@@ -1806,3 +1806,25 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   logs do not validate the 2.6.2 test build. They add post-OTA OP15/g5fd
   coverage for PR #178. Pending items remain: pre-.300 Find X9 Ultra /
   other g5fd, CVE61157, X300 Ultra, and release-version APK.
+
+## Find X9 Ultra .300 / CPH2841: exact 20624 APK validation (2026-12-19)
+
+- Device: CPH2841IN / CPH2841 / OP627CL1, Android 17, OTA
+  `CPH2841_11.C.14_1140_202612060038` (17.0.2.300), kernel
+  `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`, bootloader verified
+  green and locked. Installed app: 2.6.3-test versionCode 20624, APK SHA-256
+  `B4AB74544B5494A48C36E6F359CFBE4001B0A225280C51936D57605B4AD40CB6`;
+  Shizuku 13.6.0.
+- KernelSU Next (ksud 3.4.2, uapi 5): three separate clean boots with
+  `BOOT_REASON=reboot,userrequested`, one One-Click each. All DONE/exit=0,
+  uid=0, Enforcing, module Live at 07:24:34, 07:26:32 and 07:28:29 JST.
+  This validates the exact 20624 APK on the CPH2841/.300 path with Next.
+- KernelSU (ksud 3.3.2, uapi 7): three separate clean boots with
+  `BOOT_REASON=reboot,userrequested`, one One-Click each. Attempt 1 failed
+  at the root agent with `FAIL=root-securebits sb=47 errno=1`; the child
+  exited 0x100, late-load failed, `exploit exit=15`, no module loaded and no
+  reboot. Attempts 2 and 3 succeeded (DONE/exit=0, uid=0, Enforcing, module
+  Live) at 07:34:55 and 07:37:06 JST. KernelSU is therefore **2/3**, not 3/3.
+- The root-securebits failure cause is still open. The CPH2841/.300
+  KernelSU 3/3 gate is not met; PR #178's pre-.300 Find X9 Ultra / other
+  g5fd, CVE61157, X300 Ultra and release-version APK items also remain.
