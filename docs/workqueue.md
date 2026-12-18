@@ -1831,6 +1831,36 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   follow-up series was 3/3, but the cumulative KernelSU result for the day
   is **5/6** because the first root-securebits failure remains unexplained.
   KernelSU Next was 3/3.
-- The root-securebits failure cause is still open. PR #178's pre-.300
-  Find X9 Ultra / other g5fd, CVE61157, X300 Ultra and release-version APK
-  items also remain.
+- The root-securebits failure analysis is recorded in the next section.
+  PR #178's pre-.300 Find X9 Ultra / other g5fd, CVE61157, X300 Ultra and
+  release-version APK items also remain.
+
+## CPH2841 root-securebits failure: preliminary cause analysis (2026-12-19)
+
+- The single KernelSU failure in the 20624 CPH2841 test ended at
+  `FAIL=root-securebits sb=47 errno=1`.  `0x47` is
+  `SECBIT_NOROOT | SECBIT_NOROOT_LOCKED | SECBIT_NO_SETUID_FIXUP |
+  SECBIT_NO_CAP_AMBIENT_RAISE`.  Because the locked bit is present, the
+  root agent's `PR_SET_SECUREBITS(0)` fallback cannot clear it (EPERM).
+- Flow: `plant_run` forks the agent, which `exec`s and allocates a new cred.
+  The parent then patches that cred through the UAF chain.  The fast-root
+  path writes securebits 0 at `cred+0x28` (`CPH2841_plant.c:3433`), but its
+  cap verification (lines 3470-3478) checks only cap_bset and cap_eff.  When
+  those pass it does not retry the securebits write.  The child checks
+  securebits only after the parent releases it with 'R' and can only clear
+  via `PR_SET_SECUREBITS` when no lock bits are set.
+- The observed value is consistent with the child cred retaining a nonzero
+  securebits value inherited at exec while the parent's securebits UAF write
+  silently missed and the cap writes succeeded.  The initial securebits of
+  that shell/Shizuku launch context has not yet been measured, so the exact
+  source of 0x47 is not independently confirmed.
+- This code predates PR #178: the CPH2841 chain and these checks came from
+  commit 475ebba for 2.6.2, and PR #178 does not modify
+  `CPH2841_plant.c`.  The one failure is therefore not a new k61269/PR #178
+  code regression, but it remains a CPH2841 fast-root reliability issue.
+- Possible fix direction, not yet implemented or tested: verify the
+  child's securebits before releasing it (for example with a child-parent
+  handshake) and retry the securebits write, or force the full-capability
+  path when the launch context has nonzero securebits so the root
+  self-exec is not needed.  Validation requires reconnecting CPH2841 and
+  measuring the initial/child securebits over repeated clean boots.
