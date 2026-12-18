@@ -1825,6 +1825,12 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   exited 0x100, late-load failed, `exploit exit=15`, no module loaded and no
   reboot. Attempts 2 and 3 succeeded (DONE/exit=0, uid=0, Enforcing, module
   Live) at 07:34:55 and 07:37:06 JST. KernelSU is therefore **2/3**, not 3/3.
-- The root-securebits failure cause is still open. The CPH2841/.300
-  KernelSU 3/3 gate is not met; PR #178's pre-.300 Find X9 Ultra / other
-  g5fd, CVE61157, X300 Ultra and release-version APK items also remain.
+- A follow-up KernelSU series performed the next three clean boots with the
+  same 20624 APK, one One-Click each: all succeeded (DONE/exit=0, uid=0,
+  Enforcing, module Live at 07:41:52, 07:43:26 and 07:45:08 JST). The
+  follow-up series was 3/3, but the cumulative KernelSU result for the day
+  is **5/6** because the first root-securebits failure remains unexplained.
+  KernelSU Next was 3/3.
+- The root-securebits failure cause is still open. PR #178's pre-.300
+  Find X9 Ultra / other g5fd, CVE61157, X300 Ultra and release-version APK
+  items also remain.
