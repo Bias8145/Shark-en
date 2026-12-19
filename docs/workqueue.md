@@ -1923,7 +1923,12 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Local test APK: `2.6.3-test` / versionCode 20627, 31,900,086 bytes,
   SHA-256 `17950A0A0AAB1EB67358F84E92576CE21248555185BE7FF677A2A3D4C910CD78`.
   Stored at `E:\rootsec_diag\Shark-en_2.6.3-test_20627.apk`; not published.
+- CI: `runner-build` run
+  https://github.com/kpgc10kai/Shark-en/actions/runs/50421938395 on commit
+  `94bb6b8` completed successfully (`apk-lib` and `rust-runners` both
+  success).
 - 20627 is not device-tested yet.  The CPH2841 test device still has
   diagnostic 20626 installed, and the HDD imaging job must finish before
-  installing/rebooting it.  After that, run normal and forced-retry clean
-  boots of 20627.
+  installing/rebooting it.  After that, run normal clean boots of 20627;
+  the forced-retry path was already exercised on 20626 (same handshake with
+  the older three-retry limit).
