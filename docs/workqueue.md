@@ -2174,3 +2174,15 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   V2502W 25/28 cold boots (one SukiSU Ultra panic), the combined V2562
   binary is CI-verified but not hardware-retested, and the CPH2841
   intermittent reboot remains unresolved.
+
+## Patrol 2026-12-19 08:00Z
+
+- Scope since 07:00Z: open Issues were 8 at discovery (the six existing
+  ones plus new #200/#202); open PRs were 0.  There were no new comments,
+  reviews or review comments from other users.  #201 merged and 2.6.4 was
+  published during the window.
+- #200 "Help" ("Add redmy xiaomi15c") and #202 "Add my device please"
+  (screenshot only) were new-device requests.  Each received one short
+  English policy comment and was closed as not planned with no labels.
+  Open Issues are back to 6.
+- No needs-info aging candidates and no other Issue/PR updates.
