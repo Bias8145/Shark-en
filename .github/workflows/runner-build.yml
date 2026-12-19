@@ -292,6 +292,17 @@ jobs:
             echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libv2502w ships the on-device validated runner (checked-in hash pinned, clean rebuild reported only); libk61258.so and libcph2841.so are rebuilds reported for validation; libk61269.so is the pinned legacy-Rust build from exploit/rust-kplant-legacy and its clean rebuild is reported only."
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Upload V2562 rebuild (temporary PR164 integration)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2562-rebuild-pr164
+          path: |
+            ${{ runner.temp }}/libv2562.so
+            ${{ runner.temp }}/fresh-v2562.canon.so
+            ${{ runner.temp }}/checked-v2562.canon.so
+          retention-days: 3
+
   apk-lib:
     runs-on: ubuntu-latest
     timeout-minutes: 45
