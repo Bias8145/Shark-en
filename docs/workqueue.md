@@ -1909,9 +1909,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `ROOT_AGENT_META ... securebits=0`, uid=0, Enforcing, KernelSU Live,
   exploit exit=0.  The retry path works and needed two retry writes; the
   handshake allows three retries (four queries), leaving one retry of
-  margin.  The marker was removed after the test.  The test device still
-  has diagnostic 20626 installed; the 20627 candidate is next once CPH2841
-  is reconnected (the HDD imaging has finished).  Log:
+  margin.  The marker was removed after the test.  The test device then
+  had diagnostic 20626 installed; CPH2841 was later reconnected and 20627
+  was installed.  Its validation is recorded below.  Log:
   `E:\rootsec_diag\20626-sbretry1.log`.
 
 ### Retry-limit increase (20627)
@@ -1933,10 +1933,30 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`
   (same as 20625); and the embedded arm64 `libcph2841.so` SHA-256 is
   `57A05453DB5E5F96ECEFD456B07BA49AD418E3486B8389CB154E663D49C067F4`.
-- 20627 is not device-tested yet.  The HDD full image completed on
-  2026-12-19 (500,107,862,016 bytes), but the user removed CPH2841 before
-  20627 could be installed; no ADB devices are currently attached.  The
-  device still has diagnostic 20626 installed (test marker removed).
-  Reconnect CPH2841, then install 20627 and run normal clean boots; the
-  forced-retry path was already exercised on 20626 (same handshake with the
-  older three-retry limit).
+- 20627 device validation on 2026-12-19: the user reconnected CPH2841 and
+  20627 was installed over diagnostic 20626 (versionCode 20627 confirmed).
+  KernelSU 3.3.2 / Root manager KernelSU / Shizuku clean-boot tests: five
+  successful boots (success at 14:09:14, 14:11:06, 14:15:07, 14:17:02,
+  14:25:46 JST).  Each success logged `EXPLOIT=99491-6.12.69-cph`,
+  `ROOT_SECUREBITS attempt=0 sb=0`, `DONE`, `exploit exit=0`,
+  `KernelSU module loaded`, uid=0 and Enforcing.  Logs:
+  `E:\rootsec_diag\20627-clean1b.log`, `clean2.log`, `clean3b.log`,
+  `clean4.log`, `clean6.log`.  Every passing run needed no retries, so the
+  new seven-retry path was not exercised.
+- **20627 is NOT validated: two of seven exploit attempts ended in a
+  spontaneous full device reboot during the attempt.**  `20627-clean3.log`
+  ends at `PLANT_PID` before `ROOT_SECUREBITS`; `20627-clean5.log` reaches
+  `FAST_ROOT=1` and `ROOT_SECUREBITS attempt=0 sb=0` but reboots before
+  `ROOT_AGENT_META`/`DONE`.  Both recovered devices reported
+  `BOOT_REASON=reboot` (not `reboot,shell`), and pstore was empty.  The
+  clean5 log shows high load (thermal level 5) and `DeadSystemException`
+  after system_server died; the root cause is not established.  Do not
+  promote 20627 to stable or PR #178; compare against the 20625 baseline
+  (or otherwise resolve the spontaneous reboots) first.  KernelSU Next is
+  also still untested on 20627.
+- Harness note: starting Shizuku with `nohup ... &` let shizuku_server die;
+  a persistent adb shell running `/data/local/tmp/rootlab-shizuku-start.sh`
+  kept it alive.  `20627-clean1.log` records that failed early tap with
+  "no backend"; it is a harness failure, not a 20627 failure.  After the
+  final passing test the phone is connected, booted with KernelSU active,
+  and still has 20627 installed.
