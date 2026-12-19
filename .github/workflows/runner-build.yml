@@ -241,7 +241,7 @@ jobs:
             exit 1
           fi
           echo "C3CAAD9532B8E26FACA56FFC4161CE14962A16A35EA9E13DB470E2DA74FEC075  app/app/src/main/jniLibs/arm64-v8a/libk61269.so" | sha256sum -c -
-          echo "4260A7270C10C826785C6D481973F2EC1083DADCC27312B3675ABEB80FF9A5EE  app/app/src/main/jniLibs/arm64-v8a/libcph2841.so" | sha256sum -c -
+          echo "1FCFFDFFCD443A34E4A977057C40ACBEAADBAD0A48DAD29C30F85A1471D8A745  app/app/src/main/jniLibs/arm64-v8a/libcph2841.so" | sha256sum -c -
           F=app/app/src/main/java/com/shark/kty/MainActivity.kt
           grep -F '"6.12.69-android16-6-gb1d12d482d76-ab16966461-4k" to ExploitKind.CPH2841' "$F"
           grep -F '"6.12.69-android16-6-g5fd39602326e-ab16372235-4k" to ExploitKind.CVE61269' "$F"

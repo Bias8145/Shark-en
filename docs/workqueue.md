@@ -1864,3 +1864,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   path when the launch context has nonzero securebits so the root
   self-exec is not needed.  Validation requires reconnecting CPH2841 and
   measuring the initial/child securebits over repeated clean boots.
+
+## CPH2841 securebits handshake candidate (2026-12-19)
+
+- Branch `fix/cph2841-securebits-handshake` (not tied to PR #178) adds a
+  child-to-parent securebits report.  After the guard unload, the parent
+  sends `S` over the existing pipe; the child returns
+  `PR_GET_SECUREBITS` on a new pipe.  The
+  parent retries the EV_SYN UAF write at `cred+0x28` up to three times and
+  requires a final zero before writing uid/gid 0 and releasing `R`/`B`.
+  This covers both the fast-root and full-capability paths.
+- The direct retry uses the existing `ph_chain_write` EV_SYN path.  The
+  EV_ABS fuzz word is not touched, so the already verified cap writes stay
+  intact.  A failed handshake prints `FAIL=root-securebits-verify` and
+  reaps the waiting child instead of letting the late-load timeout run.
+- Built with Rust 1.99.1 + NDK 28.2: `libcph2841.so` 473,152 bytes,
+  SHA-256 `1FCFFDFFCD443A34E4A977057C40ACBEAADBAD0A48DAD29C30F85A1471D8A745`.
+  The CI workflow pin is updated in this branch.
+- Local test APK: `2.6.3-test` / versionCode 20625, 31,900,090 bytes,
+  SHA-256 `F48F59A1D149FDF7CD57407E57894C5AA62D818F7DE4E112BCAE6EBBB0165A39`,
+  signer SHA-256 `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`.
+  Stored at `E:\rootsec_diag\Shark-en_2.6.3-test_20625.apk`; not published.
+- Not device-tested.  CPH2841 is disconnected.  On reconnect, install 20625
+  and run clean-boot KernelSU and KernelSU Next tests.  Expected new logs:
+  `ROOT_SECUREBITS attempt=0 sb=0` (normal) or `sb=47` followed by a retry
+  and `attempt=1 sb=0` (old failure context).  Keep the fix out of the
+  stable/PR #178 release until this validation passes.
