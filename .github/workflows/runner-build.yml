@@ -12,6 +12,9 @@ name: runner-build
 # toolchain, so its hash is reported but not enforced.  v2562 is compared byte
 # for byte after canonicalization; v2502 is built but ships the frozen runner
 # that has 3/3 on hardware (see the compare step).
+# k61269 is built from the frozen v2.6.1 Rust wrapper in
+# exploit/rust-kplant-legacy, so CPH/vivo changes in the shared runner cannot
+# alter the CVE61269 path.
 on:
   pull_request:
   workflow_dispatch:
@@ -29,7 +32,7 @@ jobs:
       - name: Install the pinned Rust toolchains
         run: |
           set -euo pipefail
-          for t in 1.98.1 1.99.1; do
+          for t in 1.98.1 1.99.1 1.100.0; do
             rustup toolchain install "$t" --profile minimal --target aarch64-linux-android
           done
           echo "RUSTUP_TOOLCHAIN=1.98.1" >> "$GITHUB_ENV"
@@ -176,6 +179,10 @@ jobs:
           CARGO_TARGET_DIR="target/cph2841" cargo +1.99.1 build --release --target aarch64-linux-android \
             --no-default-features --features cph2841
           cp "target/cph2841/aarch64-linux-android/release/kplant" "$RUNNER_TEMP/libcph2841.so"
+          cd ../rust-kplant-legacy
+          CARGO_TARGET_DIR="target/k61269" cargo +1.100.0 build --release --target aarch64-linux-android \
+            --no-default-features --features k61269
+          cp "target/k61269/aarch64-linux-android/release/kplant" "$RUNNER_TEMP/libk61269.so"
 
       - name: Compare the checked-in vivo runners with the clean build
         run: |
@@ -203,6 +210,7 @@ jobs:
             | sha256sum -c -
           sha256sum "$RUNNER_TEMP"/lib*.so \
             app/app/src/main/jniLibs/arm64-v8a/libk61258.so \
+            app/app/src/main/jniLibs/arm64-v8a/libk61269.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so \
             app/app/src/main/jniLibs/arm64-v8a/libcph2841.so \
@@ -216,7 +224,7 @@ jobs:
             cat "$RUNNER_TEMP/hashes.txt"
             echo '```'
             echo
-            echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libk61258.so and libcph2841.so are rebuilds reported for validation."
+            echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libk61258.so and libcph2841.so are rebuilds reported for validation; libk61269.so is the pinned legacy-Rust build from exploit/rust-kplant-legacy and its clean rebuild is reported only."
           } >> "$GITHUB_STEP_SUMMARY"
 
   apk-lib:
@@ -224,6 +232,20 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+
+      - name: Verify CVE61269 legacy source, pins and kernel routing
+        run: |
+          set -euo pipefail
+          if grep -q 'child gained root after wake setuid' exploit/src/plant_core.inc; then
+            echo "PMA110 credential code is present in the legacy plant_core.inc"
+            exit 1
+          fi
+          echo "C3CAAD9532B8E26FACA56FFC4161CE14962A16A35EA9E13DB470E2DA74FEC075  app/app/src/main/jniLibs/arm64-v8a/libk61269.so" | sha256sum -c -
+          echo "1FCFFDFFCD443A34E4A977057C40ACBEAADBAD0A48DAD29C30F85A1471D8A745  app/app/src/main/jniLibs/arm64-v8a/libcph2841.so" | sha256sum -c -
+          F=app/app/src/main/java/com/shark/kty/MainActivity.kt
+          grep -F '"6.12.69-android16-6-gb1d12d482d76-ab16966461-4k" to ExploitKind.CPH2841' "$F"
+          grep -F '"6.12.69-android16-6-g5fd39602326e-ab16372235-4k" to ExploitKind.CVE61269' "$F"
+          grep -F '"6.12.69-android16-6-g242e1a07f878-ab15865446-4k" to ExploitKind.CVE61269' "$F"
 
       - uses: actions/setup-java@v5
         with:
@@ -284,6 +306,9 @@ jobs:
           unzip -p "$APK" lib/arm64-v8a/libcph2841.so > "$RUNNER_TEMP/apk-libcph2841.so"
           cmp "$RUNNER_TEMP/apk-libcph2841.so" \
             app/app/src/main/jniLibs/arm64-v8a/libcph2841.so
+          unzip -p "$APK" lib/arm64-v8a/libk61269.so > "$RUNNER_TEMP/apk-libk61269.so"
+          cmp "$RUNNER_TEMP/apk-libk61269.so" \
+            app/app/src/main/jniLibs/arm64-v8a/libk61269.so
           sha256sum "$APK" \
             "$RUNNER_TEMP/apk-libv2502.so" \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so \
@@ -291,6 +316,8 @@ jobs:
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so \
             "$RUNNER_TEMP/apk-libcph2841.so" \
             app/app/src/main/jniLibs/arm64-v8a/libcph2841.so \
+            "$RUNNER_TEMP/apk-libk61269.so" \
+            app/app/src/main/jniLibs/arm64-v8a/libk61269.so \
             | tee "$RUNNER_TEMP/apk-hashes.txt"
           {
             echo "## APK check"

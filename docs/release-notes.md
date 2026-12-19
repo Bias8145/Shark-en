@@ -8,6 +8,38 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.3
+
+Shark-en 2.6.3 is the current stable release. It adds the fixed CPH2841
+securebits handshake and restores the v2.6.1 CVE-2026-98260 credential path.
+
+### Find X9 Ultra 17.0.2.300 / CPH2841 — CVE-2026-99491
+
+- Adds the child-handshake fix for the securebits state on CPH2841
+  (up to three retries). The 20625 build with KernelSU 3.3.2 completed six
+  clean-boot roots over two validation rounds.
+- **Known issue — intermittent device reboot.** In extended validation, a
+  minority of CVE-2026-99491 root attempts on this kernel ended in a full,
+  unexplained device reboot. The 20625 KernelSU path completed 6/6 clean
+  boots, but the issue reproduced with KernelSU Next (1 success, then 1
+  reboot), with a 7-retry experiment build (3 spontaneous reboots in 9
+  attempts), and with the upstream realcred reference chain (1 reboot in 3
+  attempts). The cause has not been fully identified. This profile is
+  therefore released with residual instability.
+- Use only on hardware you own and can lose. Use one One-click attempt per
+  clean boot; after a failure or reboot, cold-reboot before retrying.
+  KernelSU 3.3.2 is the tested default. KernelSU Next is selectable but did
+  not complete 3/3 validation.
+- The 7-retry experiment build is not part of 2.6.3; 2.6.3 carries the
+  three-retry 20625 engine.
+
+### CVE-2026-98260 and other changes
+
+- Restores the v2.6.1 credential path for the CVE61269 g5fd/g242 profiles and
+  isolates the frozen legacy Rust runner.
+- Keeps the existing pinned native profiles and managers.
+- The 2.6.2 test build is superseded by 2.6.3.
+
 ## What's new in 2.6.2 (Find X9 Ultra 17.0.2.300 test build)
 
 > [!WARNING]
@@ -617,7 +649,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
 
 

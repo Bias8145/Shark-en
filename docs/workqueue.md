@@ -499,9 +499,10 @@ Keep open for review; no merge decision yet.
 - #160 `Nothing happens`: no device/log details; commented requesting exact
   model, uname, fingerprint, app build, manager/backend and clean-boot log;
   labeled needs-info.
-- #161 Redmi Turbo 4 (rodin): existing supported device, not a new-device
-  request; commented requesting fingerprint/device ID, app build and
-  region/firmware history; labeled needs-info.
+- #161 Redmi Turbo 4 (rodin): existing CVE66118 profile (3/3 pending), not a
+  new-device request; commented requesting fingerprint/device ID, app build
+  and region/firmware history; labeled needs-info.  The public issue comment
+  was corrected on 2026-12-16 to say the profile is 3/3 pending.
 - #149 POCO F7 Ultra (miro): new-device request; closed as not planned with
   README policy comment. Previous one-off exception is not continued.
 - #158 PMA110 tester: paused at our request (own CPH2841 verification).
@@ -1459,3 +1460,604 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
 - The 2.6.2 test build is versionCode 20602; users must uninstall it before
   installing 2.6.1 (20601).  It is not a general 2.6.2 release and the
   CVE-2026-98260 g5fd/g242 regression remains out of scope.
+
+## CVE61269 legacy isolation: option 1 implementation (2026-12-15)
+
+- User selected option 1: restore existing CVE61269 to the 2.6.1 credential
+  behavior and keep CPH2841 / `libcph2841` on its 2.6.2 path.
+- `exploit/src/plant_core.inc` restored to v2.6.1.  The PMA110 credential
+  code (7179901 / 871a105 / e7c44da) is removed from the legacy C source.
+- The initial implementation pinned `libk61269.so` to the v2.6.1 binary
+  (`085EC450...`), but this was superseded by the frozen v2.6.1 Rust wrapper
+  (`exploit/rust-kplant-legacy`) with the C capture/page checks.  CPH2841
+  remains pinned to the 2.6.2 binary (`4260A727...`).  `.300` / gb1d is
+  untouched.
+- Shared Rust finding: rebuilding k61269 from the restored plant_core with
+  the current shared `main.rs` produces a different binary (445,896 bytes,
+  different SHA); the current credential source plus the shared tree builds
+  446,088 vs 2.6.2 shipped 445,928.  The final k61269 route is the frozen
+  v2.6.1 Rust crate, which reproduces the tested B binary (`C3CA...`).
+- CI: now builds `exploit/rust-kplant-legacy` with Rust 1.100.0 and pins the
+  B library (`C3CA...`); the shared-crate k61269 build is no longer part of
+  the shipping path.  The CPH2841 pin, the check that the PMA110 credential
+  marker is absent from plant_core.inc, and the routing assertions
+  (gb1d -> CPH2841; g5fd/g242 -> CVE61269) remain.
+- Candidate device validation (2026-12-15 21:57:47 JST, OP15/g5fd
+  17.0.1.201): one clean-boot attempt with 2.6.3-exp-k61269 (20603)
+  rebooted at the fake_cred plant1 after
+  `[+] plant1 free_seen=1 burst hit=1 after 282ms`, before the
+  `plant1 reaped` log and before `cred writes landed, waking child`.  This
+  is the same pre-wake UAF as 20:46; the 2.6.2 post-wake regression was not
+  reached.  No retry was made; pstore and dmesg remained inaccessible.
+- The post-hit run_plant sequence is `usleep(1000); waitpid(T); log
+  "[+] plant%d reaped..."`.  The 21:57 log stops before that line.  The
+  exploit header documents the stale timerqueue node left by the trigger;
+  a safer post-hit sequence or primitive still needs analysis.
+- No 2.6.3 release.  3/3 validation, CVE61157 and X300 Ultra validation
+  remain pending.
+- Deferred follow-up completed: `exploit/rust-kplant-legacy` is the frozen
+  v2.6.1 Rust wrapper; Rust 1.100.0 reproduces B (`C3CA...`) exactly.
+  PR #178 uses it instead of the old v2.6.1 exact-binary pin.
+- Pre-wake fake_cred UAF working analysis:
+  [docs/op15-pre-wake-uaf-analysis.md](op15-pre-wake-uaf-analysis.md).
+  Confirmed failure point is the reap-triggered rb_erase; candidate causes
+  are victim capture integrity, target-page ownership at reap, and the
+  panic_on_warn ordering.  Upstream readback/retry and capture/page scans
+  are not yet ported.
+- Diagnostic branch `diag/op15-k61269-uaf`: 20604 succeeded at 22:23
+  (2.2s); 20605 succeeded at 22:31 (3.0s), 22:33 (2.5s) and 22:36 (2.7s).
+  All four clean-boot runs logged `recs=2048 dup=0 misalign=0 victim_idx=1024`;
+  all three 20605 runs also logged `target_page free_after=0 alloc_after=0`
+  for all three plants.  20605 achieved 3/3 for that exact diagnostic build,
+  and the diagnostic sequence is four consecutive successes across the two
+  diagnostic builds.  No failure sample with diagnostics has been observed;
+  production 2.6.3 validation remains pending.  This is not a release.
+- CPH2841 control tests with the same 20605 app (CPH2841IN 17.0.2.300,
+  kernel gb1d):
+  - KernelSU Next, boot_id 5899..., 22:43:47: Success 7.9s.
+  - KernelSU, boot_id c22b..., 22:46:15: Success 6.2s.
+  Both logged `EXPLOIT=99491-6.12.69-cph`, `FAST_ROOT=1`,
+  `LATE_LOAD_STATUS=0`, uid=0(root), Enforcing, KernelSU Live, exit 0.
+  The CPH2841 library is still the 2.6.2 `libcph2841` (4260...); this
+  confirms the app/CPH path is not affected by the k61269 diagnostic build,
+  but it does not validate the shared-Rust k61269 question.
+- CPH2841 controls with the adopted B 20606 app (same CPH route and
+  `libcph2841` 4260...):
+  - KernelSU, boot_id eaca..., 23:16:14: Success 6.7s; ksud 3.3.2 (uapi 7).
+  - KernelSU Next, boot_id 4d76..., 23:17:59: Success 8.2s; ksud 3.4.2 (uapi 5).
+  Both logged `EXPLOIT=99491-6.12.69-cph`, `FAST_ROOT=1`,
+  `LATE_LOAD_STATUS=0`, uid=0(root), Enforcing, KernelSU Live, exit 0.
+- Shared-Rust A/B on OP15 / g5fd / KernelSU, same app/C diagnostics/libcph:
+  - A = 20605 (current shared Rust): 3/3 at 22:31 (3.0s), 22:33 (2.5s),
+    22:36 (2.7s).
+  - B = 20606 (v2.6.1 legacy `main.rs`, branch
+    `diag/op15-k61269-legacyrust`): 3/3 at 22:53 (2.4s), 22:54 (2.9s),
+    22:56 (3.1s).
+  - Both A and B logged capture/page checks normal and reached uid 0,
+    Enforcing, KernelSU Live, exit 0.  The shared CPH/vivo Rust changes are
+    not required for k61269 success on this device; no failure sample was
+    obtained for either build.  This is not a 2.6.3 release.
+- Adoption (2026-12-15): B is adopted.  The dedicated crate
+  `exploit/rust-kplant-legacy` reproduces the tested 20606 binary exactly
+  under Rust 1.100.0; PR #178 now builds and pins it for k61269.
+
+## CVE-2026-99491 cross-device comparison (2026-12-15)
+
+Recorded as context only; no V2562 code change is included in PR #178.
+
+- CPH2841 (.300 / gb1d): the 2.6.2 engine (20623) passed 3/3 with both
+  KernelSU and KernelSU Next.  The B 20606 build passed one clean-boot run
+  with each manager (KernelSU 6.7s, KernelSU Next 8.2s); the 20605 controls
+  also passed (6.2s / 7.9s).  The known first-restore warning
+  `KPTR_RESTORE_FAIL rc=-13` remained in all four logs; the su fallback
+  restored `kptr_restrict` to 2 in every run.
+- vivo X300 Ultra (V2562): 17.1.6.41 recorded 3/3 cold boots and 17.1.7.6
+  recorded 7/7 app-driven cold boots; the adb soak was 27/30 with three
+  zero-write plant panics.  The current v2562 source sets
+  `kptr_restrict=0` and has no `KPTR_ORIG`/restore path; the CPH2841 su
+  fallback is compiled only for the `cph2841` feature.  A final runtime
+  value on V2562 has not been recorded.
+- OnePlus 16 (PYB110 .301): `6.18.21-android17-5-g5489049a8442-ab16881216-4k`
+  recorded 3/3 using the upstream CVE-2026-99491-6.18 `real_cred` engine
+  (`libk61821r`).  The repository has no KPTR-related record for this engine.
+- OPPO Find X9 Ultra (PMA110 .300): uses the CPH2841 path; exp-20620 passed
+  one clean-boot run with KernelSU and one with KernelSU Next.  Final 3/3
+  on the 2.6.2 engine remains pending.
+
+Follow-up recorded only: decide whether to add save/restore of
+`kptr_restrict` to the v2562 chain.  That would require a libv2562 rebuild,
+a CI pin update, and V2562 device validation; it is not part of PR #178.
+
+## 2.6.3-test public pre-release (20624)
+
+- Built from PR #178 head `7934631`; versionName `2.6.3-test`, versionCode
+  20624.  A 20607 build was made first but replaced because existing
+  experimental CPH builds already reach 20623.
+- Published as a pre-release (not stable):
+  https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20624-2.6.3-test
+  asset: https://github.com/kpgc10kai/Shark-en/releases/download/exp-20624-2.6.3-test/Shark-en_2.6.3-test_20624.apk
+  SHA-256: `B4AB74544B5494A48C36E6F359CFBE4001B0A225280C51936D57605B4AD40CB6`
+- Native libraries: `libk61269` `C3CA...`, `libcph2841` `4260...`,
+  `libv2562` `29C6...`.  This is the same B native content as 20606; the
+  exact 20624 APK was device-tested on 2026-12-16: OP16 passed 3/3 clean
+  boots; OP12 CVE61157 recorded one fake_cred failure followed by 6
+  consecutive clean-boot successes; OP13 CVE66118 on 17.0.1.202 recorded
+  1 success and 2 failures at fake_uid/selinux; details below.
+- Routing is automatic by `uname`: `g5fd`/`g242` -> CVE61269; `gb1d` ->
+  CPH2841 (CVE-2026-99491).  In particular, Find X9 Ultra 17.0.2.300 /
+  CPH2841 uses gb1d and therefore exercises the CPH2841 path, not k61269.
+- Shared with a Find X9 Ultra tester via Telegram at the user's request.
+  Existing supported profiles only; no new-device support.  Waiting for
+  tester feedback/bug reports.  PR #178 remains draft; no stable 2.6.3
+  release has been made.
+
+## 2.6.3-test (20624) OP16 / OP12 / OP13 clean-boot checks (2026-12-16)
+
+- OP16 (PYB110 .301, `6.18.21-android17-5-g5489049a8442-ab16881216-4k`):
+  after restoring stock `init_boot_a` (`47289F1E...`), three clean boots at
+  21:35:57, 21:37:06 and 21:38:11 JST each reached uid=0(root), Enforcing,
+  `kernelsu` Live and KernelSU Manager Working [Jailbreak mode] in
+  2.1 / 2.2 / 2.1 s.  No kernelsu/su at boot before each run.  The run
+  used 20624 + KernelSU 3.3.2 (32767-7) with a USB ShellServer.  The log
+  still labelled the profile `OnePlus PYB110 (derived, unverified)`
+  (`verified=0`).  The stock image was then replaced with the
+  KernelSU-patched `init_boot_a` (`1653A548...`), matching
+  `/data/local/tmp/ksu-test/kernelsu_patched_20261213_002211.img` and the
+  Skyward actual25 backup.  The device now loads kernelsu at boot and
+  Manager reports Working (LKM).
+- OP12 (CPH2573 17.0.0.100, `6.1.157-android14-11-o-g3d5d51510424`):
+  2.6.3-test 20624 was installed after uninstalling the older 2.5.3 app
+  (signature mismatch).  KernelSU 3.3.1 (32680-5), Shizuku 13.6.0
+  backend.  The first clean boot (started 21:53:21, failed 21:55:20 JST)
+  failed at the fake_cred stage with
+  `plant1 free_seen=1 burst hit=0 after 30001ms`, `holding zombie`,
+  120 s timeout, `exploit exit=-1` and `KernelSU module not loaded`.
+  The device was rebooted to clear the held zombie / Permissive state.
+  The next six clean boots started at 21:58:42, 22:04:44, 22:07:40,
+  22:12:36, 22:13:55 and 22:14:59 JST (5.9–7.7 s), each with uid=0,
+  Enforcing, kernelsu live and Manager Working [Jailbreak mode].
+- OP12 CVE61157 net result: 7 clean-boot attempts, 1 failure then
+  6 consecutive successes.  This is not a clean 3/3 run because the first
+  boot failed; the failure is the same fake_cred burst-miss class seen in
+  #148 and the OP15 pre-wake UAF notes.  The earlier OP12 3/3 record in
+  #122 used FinaSU 1.8.3 and an older app.  Pending: X300 Ultra, the
+  release-version APK and a decision on the OP12 first-boot failure.
+- OP13 (CPH2649 17.0.1.202,
+  `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`): 2.6.3-test 20624 was
+  installed after uninstalling 2.5.25 (signature mismatch).  KernelSU 3.3.1
+  (32680-5), Shizuku 13.6.0 backend.  Each clean boot had no kernelsu/su and
+  was Enforcing before the run.  The first clean boot (22:23:22 JST)
+  succeeded: DONE, SU_ID_RC=0, uid=0, Enforcing, kernelsu live and Manager
+  Working [Jailbreak mode].  The second clean boot failed at fake_uid
+  (`plant1 free_seen=1 burst hit=0 after 3013ms`, exploit exit=13,
+  Permissive); the third failed at selinux (burst hit=0 after 3023ms,
+  exploit exit=13, Enforcing).  The device was rebooted after each failure.
+- OP13 CVE66118 net result: 3 clean-boot attempts, 1 success and 2
+  failures; not 3/3.  The earlier OP13 on-device record was build
+  17.0.0.102 (2026-11-27); the current build is 17.0.1.202.  Pending: OP13
+  .202 validation and the release decision.
+
+## Issue patrol 13:00Z (2026-12-16)
+
+- Scope since the 12:00Z patrol: 5 open issues and 3 open PRs read from
+  body through all comments; no new issues, PRs, comments, review
+  comments or reviews, and no closures.
+- No new-device requests.  No needs-info issue reached 48h since its
+  latest comment.  Next: #161 at 2026-12-16 15:05:27Z and #180 at
+  2026-12-17 19:00:41Z.
+
+## OP13 .202 baseline and 2.6.3-test binary triage (2026-12-16)
+
+- OP13 2.6.1 stable (20601) was installed for a baseline after clearing
+  20624 (Android rejected an in-place downgrade).  The 20624 APK remains
+  available.  Clean-boot baseline used KernelSU 3.3.1 (32680-5),
+  Shizuku 13.6.0 and the same `CPH2649_17.0.1.202(EX01)` build:
+  - attempt 1 (22:34:25 JST): SUCCESS, DONE, SU_ID_RC=0, uid=0,
+    Enforcing, kernelsu live;
+  - attempt 2: SUCCESS (4 s);
+  - first attempt-3 run (after 22:35:27): no PYB110 log; the device
+    rebooted at 22:36:41 and the run timed out.  Root start is not
+    confirmed, so this is an unexplained reboot/timeout, not a confirmed
+    root-chain failure.
+  - attempt-3 re-run (22:44:36-40, explicit boot-id and log capture):
+    SUCCESS, DONE, SU_ID_RC=0, uid=0, Enforcing, kernelsu live.
+  - Confirmed baseline result: 3 clean-boot successes plus one
+    unconfirmed timeout/reboot.  2.6.1 stable was not shown to fail the
+    root chain on .202 in these runs.
+- Binary triage:
+  - K66118 is byte-identical in 2.6.1, 2.6.2 and 20624
+    (451,232 bytes, SHA-256
+    `85cd138691604557096ceb0217efbbb69e78a8c11d98a03698bdb1205140a37b`).
+    PR #178 introduces no K66118 code change.  The 20624 root failures on
+    .202 are not explained by a K66118 binary change; the 2.6.1 baseline's
+    3 successes and the small sample mean the difference may be app-level
+    or timing, or normal UAF variability.
+  - K61157 changed in 2.6.2 for the OP12 FinaSU handoff
+    (2.6.1: 544,696 bytes, `545f4d9c...`; 2.6.2/20624: 2,579,856 bytes,
+    `335312e8...`; `.text` and `.rodata` differ).  It is not changed by
+    PR #178, and `exploit/build-all.sh` has no K61157 build step
+    (checked-in binary).  The 2.6.2 audit says that change was validated
+    for OP12 + FinaSU, not for OP12 + KernelSU or other CVE61157 devices.
+  - `plant_core.inc` is included by 8 runners (K61238, K61258, K61269,
+    K61821G805, K61821G805B, K61821P, K61821P553, K66118); changing it
+    would affect many profiles.  A fix must therefore be isolated and
+    A/B-tested, not merged directly.
+- Pending: OP12 FinaSU baseline (OP12 currently disconnected); a larger
+  OP13 .202 sample comparing 2.6.1 (3 successes + one unconfirmed timeout)
+  with 20624 (1 success / 2 failures); no code, pin or stable release
+  changes were made.
+
+## OP13 20604 additional check and route comparison (2026-12-16)
+
+- 20604 is `2.6.3-exp-uafdiag`; its K61269 runner has the capture/page
+  diagnostics, while K66118 is byte-identical to 2.6.1 and 20624.  OP13
+  .202 therefore exercises the same K66118 native chain.
+- Three clean-boot attempts at 22:54-22:57 JST:
+  - attempt 1: device rebooted about 2 s after the One-click root tap
+    (boot ID changed; no success/failure marker captured).  Cause not
+    captured;
+  - attempts 2 and 3: SUCCESS at 22:56:23 and 22:57:30 (DONE, SU_ID_RC=0,
+    uid=0, Enforcing, kernelsu live, Manager started).
+  - Net 20604: 2 successes + 1 immediate reboot; not 3/3.  This does not
+    test the K61269 diagnostics because K66118 carries none.
+- Route comparison: 2.6.1 and HEAD both map CVE66118 to
+  `libk66118.so "run"`; for CVE66118 the env content is equivalent
+  (shizukuEnv + PYB110_DIR/MANAGER/MANAGER_PKG; the array refactor did not
+  add other values).  20604/20624 still differ as app builds and in other
+  profile routes (CVE61157 manager package, CPH2841, K61269 legacy, etc.).
+- OP13 .202 clean-boot results across app builds: 2.6.1 3 confirmed
+  successes (+1 unconfirmed reboot/timeout), 20604 2 successes + 1
+  immediate reboot, 20624 1 success + 2 failures.  The K66118 binary is
+  constant; the intermittent behavior is not a K66118 code change in PR
+  #178, but no controlled A/B exists yet.  Testing the K61269 diagnostic
+  checks requires the OP15/g5fd target.
+
+## Upstream Shark v2.6.34 gb1d analysis (2026-12-16)
+
+- Upstream source is gone; `Yunnijian/Shark-Releases` v2.6.34 (2026-12-16)
+  added OnePlus Ace7 Pro `17.0.2.301` (6.12.69 gb1d) CVE-2026-99491
+  support.
+- The APK has gb1d and CVE-2026-99491 in `libk61821r.so`, no
+  `libcph2841.so`, and no CPH2841/PMA110 device strings.  Its README still
+  lists PMA110 only for g242/g5fd.  Upstream likely has kernel-level gb1d
+  99491 support, but no explicit Find X9 Ultra `.300` claim.
+- Shark-en's CPH2841 chain is a separate V2562-derived fake-cred/late-load
+  implementation; the same-CVE upstream engine is not interchangeable.
+  Do not touch the CPH2841 pin without a device A/B.
+- Details: `docs/upstream-shark-v2.6.34-gb1d.md`.  No code or pin changes.
+
+## Issue #185: K66118 2.6.0 vs 2.6.1 binary check (2026-12-16)
+
+- #185 reports intermittent kernel panics on POCO X7 Pro / rodin with
+  2.6.0, then six successful runs after updating to 2.6.1 and a full
+  power-off.  At 22:14Z the author supplied `rodin`, model `2412DPC0AG`,
+  fingerprint `POCO/rodin_global/rodin:17/CP2A.260605.016/OS4.0.2.0.XOJMIXM:user/release-keys`,
+  versionName 2.6.1 / versionCode 20601, and confirmed that the crash log
+  is all the output available from the failed run.  needs-info was removed
+  at 23:00Z.
+- Local release APK comparison: 2.6.0 (20600) and 2.6.1 (20601) both carry
+  `libk66118.so` at 451,232 bytes with SHA-256
+  `85cd138691604557096ceb0217efbbb69e78a8c11d98a03698bdb1205140a37b`.
+  The `CVE66118_X7PRO` route and the CVE66118 environment are unchanged
+  between the tags; other native libraries and app code did change.
+- The reported improvement therefore cannot be attributed to a K66118
+  native/library change in 2.6.1.  Full power-off/device state or UAF
+  timing remain candidates.  Do not change the K66118 pin or shared UAF
+  code from this report alone; no controlled A/B exists yet.
+- Accuracy check: #185 cites #155 as a possible memory-reclamation race,
+  but #155 is a closed new-device request for POCO X8 Pro Max (dash) with
+  one refusal comment.  No current issue or PR in this repository contains
+  that analysis.  A clarification asking for the correct reference was
+  posted at 20:00Z; the author acknowledged the correction at 22:14Z.
+- Log check: successful K66118 runs on the OnePlus 13 .202 device (the
+  2.6.1 baseline retry and the 20624 clean boot) also show multiple
+  `plant1 mm_page_free ... order=1` and `burst hit=1` events before DONE or
+  late-load success.  Plain `order=1` frees are therefore a normal part of
+  this path, not by themselves evidence of the #185 crash cause.  The #185
+  paste stops at that stage because the device panicked; it does not show
+  a divergent page order before the panic.
+- At 23:00Z a response recorded the binary/order findings, the missing
+  #180 link, and that no fix is promised; needs-info was removed.  No code
+  or pin changes were made.
+
+## Upstream Shark v2.6.35 — manager KMI split (2026-12-17)
+
+- Upstream `v2.6.35` (versionCode 138, APK SHA-256
+  `78AB80D704BD1CAAFCE0AF38E87877F3C83B010E9D9C4385B024BA1313CB2D7C`)
+  adapts to new managers (FinaSU v2.0.6, SukiSU Nova v3.0.0, etc.) splitting
+  `android17-6.18` into `android17-6.18-kg5` / `-kg6`.  All chains and all
+  kernel payloads were rebuilt; OP16 (PYB110) 6.18 kernels are explicitly
+  included.
+- APK diff: 141 entries, no additions/removals; changed `AndroidManifest.xml`,
+  `classes.dex`, baseline profile, and nine kernel libs
+  (`libk61157`, `libk61238`, `libk61258x`, `libk61269`, `libk61821`,
+  `libk61821r`, `libk61821w`, `libk61821x`, `libk66118`).
+  `libksud_universal.so` is unchanged.
+- Shark-en currently passes one KMI (`android17-6.18`) from
+  `exploit/src/K61821_plant.c` / `rust-k61821` / `rust-kplant`; no `kg5`,
+  `kg6`, or alternate-KMI fallback was found.  Dynamic Switching uses the
+  unchanged universal loader, so it is a separate path.
+- Follow-up: test FinaSU v2.0.6 and SukiSU Nova v3.0.0 in normal manager mode
+  on a 6.18 device and compare old vs `-kg5` KMI.  Only then add a
+  dual-candidate fallback if confirmed.  No code/pin change yet.
+- Related public source: `Yunnijian/CVE-2026-99491` now contains
+  `kmi_split_alt()` in `tools/W61821_plant.c` and `ksu_derive_kmi()` in
+  `tools/realcred/exp.c`; the fix needs both manager-asset probing and
+  late-load retry with the alternate KMI, not only a default-string change.
+- Direct manager checks: FinaSU v2.0.6 (APK SHA `7bdb0440...`) embeds only
+  `android17-6.18-kg5/kg6` KOs and is confirmed affected.  Official SukiSU
+  Nova v3.0.0 (APK SHA `1202adb8...`) still contains only the bare
+  `android17-6.18` KO, so the upstream note's Nova v3.0.0 claim is not
+  confirmed; check newer Nova builds separately.
+- The six 6.18 jniLibs (including the prebuilt OP16 `libk61821r.so`) contain
+  no `kg5/kg6` / `g_ksud_kmi_alt` / `kmi_split_alt` markers.  OP16 `.301`
+  uses prebuilt `libk61821r.so`; `build-all.sh` does not rebuild it or the
+  other prebuilt 6.18 variants.  Fixing this requires rebuilding or replacing
+  those binaries, not only changing the Rust/C KMI default.
+- Details: `docs/upstream-shark-v2.6.35-kmi.md`.
+
+## OP15 17.0.2.301 g5fd: 20606 3/3 (2026-12-19)
+
+- User supplied three runtime logs for OnePlus 15 on 17.0.2.301 and confirmed
+  each was a separate clean boot with one One-Click. Runs at 06:01:35,
+  06:44:10 and 06:46:06 JST all reached DONE / exploit exit=0 with KernelSU
+  3.3.2, uid=0, Enforcing and the module Live; no reboot occurred.
+- ADB read-only check: CPH2745IN / CPH2745 / OP611FL1, Android 17,
+  `CPH2745_11.C.86_1860_202611250542` (17.0.2.301), kernel
+  `6.12.69-android16-6-g5fd39602326e-ab16372235-4k`, bootloader locked and
+  verified green. Installed package: `com.shark.kty` versionCode 20606,
+  versionName `2.6.3-exp-uaflegacy`; APK SHA-256
+  `46279513A17CAB8FFB4D7CB7F65090B57D56C97E6A07AAD7C7644FA0365B42D3`;
+  `libk61269.so` 447,240 bytes
+  `C3CAAD9532B8E26FACA56FFC4161CE14962A16A35EA9E13DB470E2DA74FEC075`.
+- This is the B=20606 candidate, not the public 2.6.2 test APK; the three
+  logs do not validate the 2.6.2 test build. They add post-OTA OP15/g5fd
+  coverage for PR #178. Pending items remain: pre-.300 Find X9 Ultra /
+  other g5fd, CVE61157, X300 Ultra, and release-version APK.
+
+## Find X9 Ultra .300 / CPH2841: exact 20624 APK validation (2026-12-19)
+
+- Device: CPH2841IN / CPH2841 / OP627CL1, Android 17, OTA
+  `CPH2841_11.C.14_1140_202612060038` (17.0.2.300), kernel
+  `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`, bootloader verified
+  green and locked. Installed app: 2.6.3-test versionCode 20624, APK SHA-256
+  `B4AB74544B5494A48C36E6F359CFBE4001B0A225280C51936D57605B4AD40CB6`;
+  Shizuku 13.6.0.
+- KernelSU Next (ksud 3.4.2, uapi 5): three separate clean boots with
+  `BOOT_REASON=reboot,userrequested`, one One-Click each. All DONE/exit=0,
+  uid=0, Enforcing, module Live at 07:24:34, 07:26:32 and 07:28:29 JST.
+  This validates the exact 20624 APK on the CPH2841/.300 path with Next.
+- KernelSU (ksud 3.3.2, uapi 7): three separate clean boots with
+  `BOOT_REASON=reboot,userrequested`, one One-Click each. Attempt 1 failed
+  at the root agent with `FAIL=root-securebits sb=47 errno=1`; the child
+  exited 0x100, late-load failed, `exploit exit=15`, no module loaded and no
+  reboot. Attempts 2 and 3 succeeded (DONE/exit=0, uid=0, Enforcing, module
+  Live) at 07:34:55 and 07:37:06 JST. KernelSU is therefore **2/3**, not 3/3.
+- A follow-up KernelSU series performed the next three clean boots with the
+  same 20624 APK, one One-Click each: all succeeded (DONE/exit=0, uid=0,
+  Enforcing, module Live at 07:41:52, 07:43:26 and 07:45:08 JST). The
+  follow-up series was 3/3, but the cumulative KernelSU result for the day
+  is **5/6** because the first root-securebits failure remains unexplained.
+  KernelSU Next was 3/3.
+- The root-securebits failure analysis is recorded in the next section.
+  PR #178's pre-.300 Find X9 Ultra / other g5fd, CVE61157, X300 Ultra and
+  release-version APK items also remain.
+
+## CPH2841 root-securebits failure: preliminary cause analysis (2026-12-19)
+
+- The single KernelSU failure in the 20624 CPH2841 test ended at
+  `FAIL=root-securebits sb=47 errno=1`.  The child prints the value in
+  decimal, so 47 decimal = 0x2f = `SECBIT_NOROOT | SECBIT_NOROOT_LOCKED |
+  SECBIT_NO_SETUID_FIXUP | SECBIT_NO_SETUID_FIXUP_LOCKED |
+  SECBIT_KEEP_CAPS_LOCKED`.  Because locked bits are present, the root
+  agent's `PR_SET_SECUREBITS(0)` fallback cannot clear it (EPERM).
+- Flow: `plant_run` forks the agent, which `exec`s and allocates a new cred.
+  The parent then patches that cred through the UAF chain.  The fast-root
+  path writes securebits 0 at `cred+0x28` (`CPH2841_plant.c:3433`), but its
+  cap verification (lines 3470-3478) checks only cap_bset and cap_eff.  When
+  those pass it does not retry the securebits write.  The child checks
+  securebits only after the parent releases it with 'R' and can only clear
+  via `PR_SET_SECUREBITS` when no lock bits are set.
+- The observed value is consistent with the child cred retaining a nonzero
+  securebits value inherited at exec while the parent's securebits UAF write
+  silently missed and the cap writes succeeded.  The initial securebits of
+  that shell/Shizuku launch context was confirmed as 47 in the forced-retry
+  diagnostic below (the child reported 47 when the initial writes were
+  skipped).
+- This code predates PR #178: the CPH2841 chain and these checks came from
+  commit 475ebba for 2.6.2, and PR #178 does not modify
+  `CPH2841_plant.c`.  The one failure is therefore not a new k61269/PR #178
+  code regression, but it remains a CPH2841 fast-root reliability issue.
+- Fix direction (implemented in the next section): verify the child's
+  securebits before releasing it with a child-parent handshake and retry
+  the securebits write.
+
+## CPH2841 securebits handshake candidate (2026-12-19)
+
+- Branch `fix/cph2841-securebits-handshake` (not tied to PR #178) adds a
+  child-to-parent securebits report.  After the guard unload, the parent
+  sends `S` over the existing pipe; the child returns
+  `PR_GET_SECUREBITS` on a new pipe.  The
+  parent retries the EV_SYN UAF write at `cred+0x28` up to three times in
+  20625 (seven times in 20627) and requires a final zero before writing
+  uid/gid 0 and releasing `R`/`B`.
+  This covers both the fast-root and full-capability paths.
+- The direct retry uses the existing `ph_chain_write` EV_SYN path.  The
+  EV_ABS fuzz word is not touched, so the already verified cap writes stay
+  intact.  A failed handshake prints `FAIL=root-securebits-verify` and
+  reaps the waiting child instead of letting the late-load timeout run.
+- Built with Rust 1.99.1 + NDK 28.2: `libcph2841.so` 473,152 bytes,
+  SHA-256 `1FCFFDFFCD443A34E4A977057C40ACBEAADBAD0A48DAD29C30F85A1471D8A745`.
+  The CI workflow pin is updated in this branch.
+- Local test APK: `2.6.3-test` / versionCode 20625, 31,900,090 bytes,
+  SHA-256 `F48F59A1D149FDF7CD57407E57894C5AA62D818F7DE4E112BCAE6EBBB0165A39`,
+  signer SHA-256 `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`.
+  Stored at `E:\rootsec_diag\Shark-en_2.6.3-test_20625.apk`; not published.
+- CI: `runner-build` run
+  https://github.com/kpgc10kai/Shark-en/actions/runs/50418563463 on commit
+  `38ec50f` completed successfully (`rust-runners` and `apk-lib` both
+  success).
+- Device validation of the exact 20625 APK on CPH2841/.300 (KernelSU 3.3.2,
+  uapi 7) on 2026-12-19: three separate clean boots with no KernelSU module
+  loaded before the run, Shizuku backend, one One-click Root each.  All
+  three succeeded: `ROOT_SECUREBITS attempt=0 sb=0`,
+  `ROOT_AGENT_META ... securebits=0`, uid=0, Enforcing, KernelSU module
+  Live, exploit exit=0.  Results: **KernelSU 3/3**.  Logs are at
+  `E:\rootsec_diag\20625-clean{1,2,3}.log`.
+- The initial UAF securebits write succeeded in all three runs, so the
+  `sb=47` -> retry path was not exercised.  The separate forced-retry test
+  below exercised it.  KernelSU Next has not been revalidated on 20625; keep
+  the fix out of the stable/PR #178 release until the remaining manager and
+  release gates are checked.
+- Forced-retry validation (diagnostic branch `test/cph2841-force-sb-retry`,
+  build 20626): a test marker made the initial securebits UAF writes skip
+  while the handshake retry remained.  One clean boot on CPH2841/KernelSU
+  3.3.2/Shizuku produced `PH_TEST_SKIP_SB=1`,
+  `ROOT_SECUREBITS attempt=0 sb=47`, `attempt=1 sb=47`, `attempt=2 sb=0`,
+  `ROOT_AGENT_META ... securebits=0`, uid=0, Enforcing, KernelSU Live,
+  exploit exit=0.  The retry path works and needed two retry writes; the
+  handshake allows three retries (four queries), leaving one retry of
+  margin.  The marker was removed after the test.  The test device then
+  had diagnostic 20626 installed; CPH2841 was later reconnected and 20627
+  was installed.  Its validation is recorded below.  Log:
+  `E:\rootsec_diag\20626-sbretry1.log`.
+
+### Retry-limit increase (20627)
+
+- After the forced-retry test required two retries, the handshake was raised
+  from four queries / three retries to eight queries / seven retries.
+- Built with Rust 1.99.1 + NDK 28.2: `libcph2841.so` 473,152 bytes,
+  SHA-256 `57A05453DB5E5F96ECEFD456B07BA49AD418E3486B8389CB154E663D49C067F4`.
+  The CI workflow pin is updated for this branch.
+- Local test APK: `2.6.3-test` / versionCode 20627, 31,900,086 bytes,
+  SHA-256 `17950A0A0AAB1EB67358F84E92576CE21248555185BE7FF677A2A3D4C910CD78`.
+  Stored at `E:\rootsec_diag\Shark-en_2.6.3-test_20627.apk`; not published.
+- CI: `runner-build` run
+  https://github.com/kpgc10kai/Shark-en/actions/runs/50421938395 on commit
+  `94bb6b8` completed successfully (`apk-lib` and `rust-runners` both
+  success).
+- Local artifact re-check on 2026-12-19: `aapt2` reports versionCode 20627;
+  the APK signer SHA-256 is
+  `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`
+  (same as 20625); and the embedded arm64 `libcph2841.so` SHA-256 is
+  `57A05453DB5E5F96ECEFD456B07BA49AD418E3486B8389CB154E663D49C067F4`.
+- 20627 device validation on 2026-12-19: the user reconnected CPH2841 and
+  20627 was installed over diagnostic 20626 (versionCode 20627 confirmed).
+  KernelSU 3.3.2 / Root manager KernelSU / Shizuku clean-boot tests: five
+  successful boots (success at 14:09:14, 14:11:06, 14:15:07, 14:17:02,
+  14:25:46 JST).  Each success logged `EXPLOIT=99491-6.12.69-cph`,
+  `ROOT_SECUREBITS attempt=0 sb=0`, `DONE`, `exploit exit=0`,
+  `KernelSU module loaded`, uid=0 and Enforcing.  Logs:
+  `E:\rootsec_diag\20627-clean1b.log`, `clean2.log`, `clean3b.log`,
+  `clean4.log`, `clean6.log`.  Every passing run needed no retries, so the
+  new seven-retry path was not exercised.
+- **20627 is NOT validated: two of seven exploit attempts ended in a
+  spontaneous full device reboot during the attempt.**  `20627-clean3.log`
+  ends at `PLANT_PID` before `ROOT_SECUREBITS`; `20627-clean5.log` reaches
+  `FAST_ROOT=1` and `ROOT_SECUREBITS attempt=0 sb=0` but reboots before
+  `ROOT_AGENT_META`/`DONE`.  Both recovered devices reported
+  `BOOT_REASON=reboot` (not `reboot,shell`), and pstore was empty.  The
+  clean5 log shows high load (thermal level 5) and `DeadSystemException`
+  after system_server died; the root cause is not established.  Do not
+  promote 20627 to stable or PR #178; compare against the 20625 baseline
+  (or otherwise resolve the spontaneous reboots) first.  KernelSU Next is
+  also still untested on 20627.
+- Harness note: starting Shizuku with `nohup ... &` let shizuku_server die;
+  a persistent adb shell running `/data/local/tmp/rootlab-shizuku-start.sh`
+  kept it alive.  `20627-clean1.log` records that failed early tap with
+  "no backend"; it is a harness failure, not a 20627 failure.  That was
+  the state after the initial round; the follow-up and rollback are below.
+- Follow-up comparison and rollback (same day): with CPH2841 still connected,
+  a normal adb downgrade to 20625 was rejected with
+  `INSTALL_FAILED_VERSION_DOWNGRADE`.  A root `pm install -r -d` of 20625
+  succeeded and preserved data/Shizuku auth.  20625 then passed three more
+  clean boots (success 14:34:43, 14:36:16, 14:37:48; logs
+  `20625-baseline1.log`..`baseline3.log`).  20627 was reinstalled with
+  `adb install -r`; its first check needed a Shizuku restart (harness) and
+  then succeeded at 14:41:02 (`20627-recheck1b.log`), but the next clean
+  boot ended in a spontaneous reboot after `PLANT_PID` at 14:42:29
+  (`20627-recheck2.log`).  Totals: 20627 is now 6 successful / 3
+  spontaneous reboots in 9 exploit attempts; 20625 has passed 6/6 clean
+  boots across its two rounds.  The reboot cause is still unknown; the
+  code diff is only the retry limit and the failures do not coincide with
+  its retry writes.  Hold 20627.
+- Rollback/device state: after the last reboot the app was uninstalled
+  with `-k`, but Android kept the data version at 20627 and still blocked
+  20625.  A full `pm uninstall com.shark.kty` cleared the retained data;
+  20625 was then installed fresh, Shizuku was re-granted via the
+  `RequestPermissionActivity`, and one root succeeded at 14:47:22
+  (`20625-postrollback-root.log`).  Current state: CPH2841 connected,
+  versionCode 20625, KernelSU active, uid=0, Enforcing, Shizuku
+  authorized.  App data and Shizuku grants were reset during rollback.
+
+### KernelSU Next validation on 20625 (2026-12-19 afternoon)
+
+- After the rollback, Root manager was switched to KernelSU Next (manager
+  v3.4.2, versionCode 33355) while keeping 20625 (no 20627 retry increase).
+- Clean-boot attempt 1: the first tap saw "no backend" because Shizuku had
+  died (harness only, no exploit started).  After restarting Shizuku in the
+  same clean boot and retrying, root succeeded at 14:54:42:
+  `MANAGER=next`, `KSUD_VERSION=ksud 3.4.2 (uapi: 5)`,
+  `ROOT_SECUREBITS attempt=0 sb=0`, `DONE`, `exploit exit=0`, KernelSU
+  loaded, uid=0, Enforcing.  Logs: `20625-next-clean1.log` (no exploit
+  started) and `20625-next-clean1b.log` (pass).
+- Clean-boot attempt 2: at 15:00:14 the log showed `MANAGER=next` and
+  `KSUD_VERSION=ksud 3.4.2 (uapi: 5)`, then PLANT_PID and
+  `FAST_ROOT_GATE` at 15:00:16.153; the device then rebooted.  The boot ID
+  changed from `c44148df-a709-49b0-b129-c5c20c769b05` to
+  `51d74df0-3b49-44a1-9cff-3901961c455f`; sys.boot.reason changed to
+  `reboot`, boot_count became 195, uptime reset and KernelSU was unloaded.
+  This is a device-side reboot, not a USB reconnect.
+- **KernelSU Next validation FAILED** (1 pass after a harness retry, then
+  1 spontaneous reboot).  Do not proceed with the "Next passes => Stable"
+  plan.  The reboot also occurs with 20625 + KernelSU Next, so it is not
+  specific to the 20627 retry-limit change.  20625 + KernelSU has passed
+  6/6 clean boots, but the 20627 and Next failures leave an unresolved
+  plant-stage instability.  The device currently has 20625 installed,
+  Root manager still set to KernelSU Next, and is unrooted after the
+  reboot.  No Stable promotion.
+- After the Next failure, Root manager was set back to KernelSU and 20625
+  was re-rooted in the same boot (BOOT_ID unchanged
+  `51d74df0-3b49-44a1-9cff-3901961c455f`; success at 15:03:44).  Log:
+  `20625-kernelsu-restore.log`: `MANAGER=kernelsu`, KSUD 3.3.2,
+  `ROOT_SECUREBITS attempt=0 sb=0`, `DONE`, uid=0, Enforcing.  Device left
+  on 20625 + KernelSU, rooted; no Stable promotion.
+- Follow-up lead (not confirmed): the Next2 failure log shows
+  `[i] enforce=0` at 15:00:15.196 followed by audit denials with
+  permissive=1 before the reboot.  In closed issue #35, a different
+  device's post-success crashes were diagnosed as SELinux setcontext
+  failures after the permissive write.  Check whether CPH2841's temporary
+  permissive state is related to the plant-stage reboots; not established.
+
+## Upstream Shark v2.6.35 / realcred gb1d comparison (2026-12-19)
+
+- Downloaded upstream `Shark-v2.6.35.apk` (SHA-256
+  `78AB80D7…`) and cloned the public `Yunnijian/CVE-2026-99491` repo at
+  commit `568521e`.  Upstream source itself remains unavailable.
+- Upstream v2.6.35 has **no** `libcph2841.so`.  Its `libk61821r.so` and
+  `classes.dex` contain the exact CPH2841 kernel release
+  `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`; the public realcred
+  profile `pms110-gb1d12d48-cve99491-profile.json` matches that release
+  (`verified: 0`, manager me.weishu.kernelsu).
+- Compared upstream realcred (init_cred -> setcon -> manager ksud
+  late-load) with Shark-en's custom CPH2841 chain.  Upstream's default
+  W61821 chain has a SELinux policy-reload window and avoids full
+  uid/euid 0; those steps are not present in the upstream realcred gb1d
+  path.  Local CPH2841 writes at `selinux_state-7`, avoiding the
+  initialized/policycap clear that upstream's reload repairs, so porting
+  only that reload is not a like-for-like fix.
+- Ran the upstream realcred binary (SHA-256 `7F41E7D6…`) plus the exact
+  gb1d profile on CPH2841 from adb shell uid 2000: **2 clean-boot
+  successes, then 1 real reboot** (boot ID `2e14ab8d…` ->
+  `9e072a40-4dc3-4824-aada-7d8e24a82bcf`, uptime 8.65 s, boot reason
+  `reboot`).  Logs: `E:\rootsec_diag\upstream-realcred-gb1d-1..3.log`.
+  The same intermittent reboot occurs outside the custom CPH2841 chain.
+- Upstream realcred is a viable alternative engine but not a validated
+  stability fix.  Do not replace the CPH2841 chain/pins from this test or
+  promote Stable.  Candidate ideas to port after further control tests:
+  init_cred -> setcon credential normalization, and the default
+  W61821 guard/policy discipline.  Details:
+  `docs/upstream-realcred-gb1d-comparison.md`.
+- Current device after the failed upstream test: 20625 installed, Root
+  manager still KernelSU, booted with KernelSU not loaded (unrooted after
+  the reboot).  No app code changes made for this comparison.
