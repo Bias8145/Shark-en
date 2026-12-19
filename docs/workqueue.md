@@ -2008,3 +2008,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   plant-stage instability.  The device currently has 20625 installed,
   Root manager still set to KernelSU Next, and is unrooted after the
   reboot.  No Stable promotion.
+- After the Next failure, Root manager was set back to KernelSU and 20625
+  was re-rooted in the same boot (BOOT_ID unchanged
+  `51d74df0-3b49-44a1-9cff-3901961c455f`; success at 15:03:44).  Log:
+  `20625-kernelsu-restore.log`: `MANAGER=kernelsu`, KSUD 3.3.2,
+  `ROOT_SECUREBITS attempt=0 sb=0`, `DONE`, uid=0, Enforcing.  Device left
+  on 20625 + KernelSU, rooted; no Stable promotion.
