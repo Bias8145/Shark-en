@@ -24,10 +24,10 @@ supported table (no new version/tag required; the profile is already in 2.5.24).
 
 ## Open PRs
 
-- **#157** (open, mergeable) — vivo X300 Pro (V2502A) profile; CI green,
-  maintainer review pending.
-- **#164** (open, conflicting) — FinaSU stock module; merge/rebase decision
-  pending.
+- **#157** (open, conflicting after 2.6.3) — vivo X300 Pro (V2502A) profile;
+  earlier CI green, maintainer review/rebase pending.
+- **#164** (open, conflicting after 2.6.3) — FinaSU stock module;
+  merge/rebase decision pending.
 
 ## Post-merge gates
 
