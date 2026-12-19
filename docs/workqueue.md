@@ -1910,8 +1910,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   exploit exit=0.  The retry path works and needed two retry writes; the
   handshake allows three retries (four queries), leaving one retry of
   margin.  The marker was removed after the test.  The test device still
-  has diagnostic 20626 installed; the 20627 candidate is next after the HDD
-  imaging finishes.  Log: `E:\rootsec_diag\20626-sbretry1.log`.
+  has diagnostic 20626 installed; the 20627 candidate is next once CPH2841
+  is reconnected (the HDD imaging has finished).  Log:
+  `E:\rootsec_diag\20626-sbretry1.log`.
 
 ### Retry-limit increase (20627)
 
@@ -1932,8 +1933,10 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`
   (same as 20625); and the embedded arm64 `libcph2841.so` SHA-256 is
   `57A05453DB5E5F96ECEFD456B07BA49AD418E3486B8389CB154E663D49C067F4`.
-- 20627 is not device-tested yet.  The CPH2841 test device still has
-  diagnostic 20626 installed, and the HDD imaging job must finish before
-  installing/rebooting it.  After that, run normal clean boots of 20627;
-  the forced-retry path was already exercised on 20626 (same handshake with
-  the older three-retry limit).
+- 20627 is not device-tested yet.  The HDD full image completed on
+  2026-12-19 (500,107,862,016 bytes), but the user removed CPH2841 before
+  20627 could be installed; no ADB devices are currently attached.  The
+  device still has diagnostic 20626 installed (test marker removed).
+  Reconnect CPH2841, then install 20627 and run normal clean boots; the
+  forced-retry path was already exercised on 20626 (same handshake with the
+  older three-retry limit).
