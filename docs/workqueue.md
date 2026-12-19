@@ -2214,3 +2214,22 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   to 17 payload partitions + 6 cow partitions; `_a bootable true`,
   `_a` active; Android booted (`boot_completed=1`, 301, KernelSU root).
   No further Skyward OTA attempts until a corrected hook is built.
+
+## Skyward full OTA formally parked; gbl UI removed (2026-12-19)
+
+- Owner formally parked the Skyward full OTA work.  Do not retry until
+  explicitly resumed or a corrected metadata-builder hook is built.
+- Skyward commit `98788ef` removes the gbl-root-hawi post-OTA UI from the
+  install page: the "gbl-root-hawi Patcher" heading, its qmcs /
+  vendor_boot / init_boot switches and folding state, the matching Switch
+  variants and action arms, the UI-only state field, and the UI test.
+  The internal gbl detection and post-OTA patch path are kept for a future
+  resumption.  The owner approved removing the UI only, not the backend.
+- `skyward/docs/ota-design.md` now marks the work parked.  The WIP
+  `tools/cota_shim.cpp` AddGroup experiment remains uncommitted (and is
+  archived at `E:\rootsec_diag\skyward-cota-shim-addgroup-wip-20261219.patch`);
+  it is not part of the UI commit.
+- Source-level grep confirms no remaining gbl UI switch references.  Host
+  `cargo check` was blocked before code checking by MSVC cl/c1.dll D8050;
+  rustfmt is not installed for toolchain 1.100.0.  No new Skyward image was
+  built or flashed, and the restored OP16 remains on Android slot A.
