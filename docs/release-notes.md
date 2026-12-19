@@ -8,6 +8,43 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.4
+
+Shark-en 2.6.4 is the current stable release. It adds the vivo X300 Pro
+OriginOS 17.1.13.12 chain and updates FinaSU on the X300 Ultra to the
+manager's own stock module.
+
+### vivo X300 Pro OriginOS 17.1.13.12 — V2502W
+
+- Adds the V2502W CVE-2026-99491 chain for vivo X300 Pro (PD2502 / V2502A)
+  on kernel `6.12.81-android16-6-g653286294e02-abogki584972954-4k`
+  (OriginOS 17.1.13.12.W10), loading each selected manager's LKM.
+- Validation: 25/28 cold-boot runs overall; all seven managers reached a
+  working root. One SukiSU Ultra attempt panicked in the wacom write race;
+  one KernelSU failure came from a missing `fsnotify_destroy_group` symbol,
+  now included in both wide tables.
+- **Known risk — kernel panic/reboot.** This is a use-after-free chain and
+  the result is not 3/3-clean. Any run can panic or reboot. Do not retry in
+  the same boot; cold-reboot before retrying. The shipped runner drops the
+  campaign-only diagnostic modes; the production path is unchanged, but the
+  stripped runner was not re-tested on hardware.
+
+### X300 Ultra — FinaSU stock module
+
+- FinaSU now extracts `android16-6.12_kernelsu.ko` from the installed
+  manager APK instead of using Shark-en's self-built module. The custom
+  FinaSU module, its symbol tables and LKM build scripts are removed.
+- The loader uses `/proc/kallsyms` as a fallback for missing imports and the
+  wide tables now include `fsnotify_destroy_group`.
+- The V2562 runner was rebuilt from the combined 2.6.4 source and its
+  canonical pin updated. CI verifies the rebuilt runner byte-for-byte, but
+  this combined V2562 runner was not hardware-retested for the release. The
+  contributor's hardware validation used the FinaSU 2.0.4 stock-module path
+  on the X300 Ultra running 17.1.7.6.
+- The 2.6.3 CPH2841 securebits handshake and the restored CVE-2026-98260
+  credential path remain included. The CPH2841 / Find X9 Ultra intermittent
+  reboot is still an unresolved known issue; see the README warning.
+
 ## What's new in 2.6.3
 
 Shark-en 2.6.3 is the current stable release. It adds the fixed CPH2841
@@ -648,8 +685,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
-
 
 
 
