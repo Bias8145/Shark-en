@@ -1957,6 +1957,27 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Harness note: starting Shizuku with `nohup ... &` let shizuku_server die;
   a persistent adb shell running `/data/local/tmp/rootlab-shizuku-start.sh`
   kept it alive.  `20627-clean1.log` records that failed early tap with
-  "no backend"; it is a harness failure, not a 20627 failure.  After the
-  final passing test the phone is connected, booted with KernelSU active,
-  and still has 20627 installed.
+  "no backend"; it is a harness failure, not a 20627 failure.  That was
+  the state after the initial round; the follow-up and rollback are below.
+- Follow-up comparison and rollback (same day): with CPH2841 still connected,
+  a normal adb downgrade to 20625 was rejected with
+  `INSTALL_FAILED_VERSION_DOWNGRADE`.  A root `pm install -r -d` of 20625
+  succeeded and preserved data/Shizuku auth.  20625 then passed three more
+  clean boots (success 14:34:43, 14:36:16, 14:37:48; logs
+  `20625-baseline1.log`..`baseline3.log`).  20627 was reinstalled with
+  `adb install -r`; its first check needed a Shizuku restart (harness) and
+  then succeeded at 14:41:02 (`20627-recheck1b.log`), but the next clean
+  boot ended in a spontaneous reboot after `PLANT_PID` at 14:42:29
+  (`20627-recheck2.log`).  Totals: 20627 is now 6 successful / 3
+  spontaneous reboots in 9 exploit attempts; 20625 has passed 6/6 clean
+  boots across its two rounds.  The reboot cause is still unknown; the
+  code diff is only the retry limit and the failures do not coincide with
+  its retry writes.  Hold 20627.
+- Rollback/device state: after the last reboot the app was uninstalled
+  with `-k`, but Android kept the data version at 20627 and still blocked
+  20625.  A full `pm uninstall com.shark.kty` cleared the retained data;
+  20625 was then installed fresh, Shizuku was re-granted via the
+  `RequestPermissionActivity`, and one root succeeded at 14:47:22
+  (`20625-postrollback-root.log`).  Current state: CPH2841 connected,
+  versionCode 20625, KernelSU active, uid=0, Enforcing, Shizuku
+  authorized.  App data and Shizuku grants were reset during rollback.
