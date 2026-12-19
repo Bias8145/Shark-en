@@ -1838,10 +1838,11 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 ## CPH2841 root-securebits failure: preliminary cause analysis (2026-12-19)
 
 - The single KernelSU failure in the 20624 CPH2841 test ended at
-  `FAIL=root-securebits sb=47 errno=1`.  `0x47` is
-  `SECBIT_NOROOT | SECBIT_NOROOT_LOCKED | SECBIT_NO_SETUID_FIXUP |
-  SECBIT_NO_CAP_AMBIENT_RAISE`.  Because the locked bit is present, the
-  root agent's `PR_SET_SECUREBITS(0)` fallback cannot clear it (EPERM).
+  `FAIL=root-securebits sb=47 errno=1`.  The child prints the value in
+  decimal, so 47 decimal = 0x2f = `SECBIT_NOROOT | SECBIT_NOROOT_LOCKED |
+  SECBIT_NO_SETUID_FIXUP | SECBIT_NO_SETUID_FIXUP_LOCKED |
+  SECBIT_KEEP_CAPS_LOCKED`.  Because locked bits are present, the root
+  agent's `PR_SET_SECUREBITS(0)` fallback cannot clear it (EPERM).
 - Flow: `plant_run` forks the agent, which `exec`s and allocates a new cred.
   The parent then patches that cred through the UAF chain.  The fast-root
   path writes securebits 0 at `cred+0x28` (`CPH2841_plant.c:3433`), but its
@@ -1852,18 +1853,16 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - The observed value is consistent with the child cred retaining a nonzero
   securebits value inherited at exec while the parent's securebits UAF write
   silently missed and the cap writes succeeded.  The initial securebits of
-  that shell/Shizuku launch context has not yet been measured, so the exact
-  source of 0x47 is not independently confirmed.
+  that shell/Shizuku launch context was confirmed as 47 in the forced-retry
+  diagnostic below (the child reported 47 when the initial writes were
+  skipped).
 - This code predates PR #178: the CPH2841 chain and these checks came from
   commit 475ebba for 2.6.2, and PR #178 does not modify
   `CPH2841_plant.c`.  The one failure is therefore not a new k61269/PR #178
   code regression, but it remains a CPH2841 fast-root reliability issue.
-- Possible fix direction, not yet implemented or tested: verify the
-  child's securebits before releasing it (for example with a child-parent
-  handshake) and retry the securebits write, or force the full-capability
-  path when the launch context has nonzero securebits so the root
-  self-exec is not needed.  Validation requires reconnecting CPH2841 and
-  measuring the initial/child securebits over repeated clean boots.
+- Fix direction (implemented in the next section): verify the child's
+  securebits before releasing it with a child-parent handshake and retry
+  the securebits write.
 
 ## CPH2841 securebits handshake candidate (2026-12-19)
 
@@ -1897,6 +1896,18 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Live, exploit exit=0.  Results: **KernelSU 3/3**.  Logs are at
   `E:\rootsec_diag\20625-clean{1,2,3}.log`.
 - The initial UAF securebits write succeeded in all three runs, so the
-  `sb=47` -> retry path was not exercised.  KernelSU Next has not been
-  revalidated on 20625; keep the fix out of the stable/PR #178 release until
-  the remaining manager and release gates are checked.
+  `sb=47` -> retry path was not exercised.  The separate forced-retry test
+  below exercised it.  KernelSU Next has not been revalidated on 20625; keep
+  the fix out of the stable/PR #178 release until the remaining manager and
+  release gates are checked.
+- Forced-retry validation (diagnostic branch `test/cph2841-force-sb-retry`,
+  build 20626): a test marker made the initial securebits UAF writes skip
+  while the handshake retry remained.  One clean boot on CPH2841/KernelSU
+  3.3.2/Shizuku produced `PH_TEST_SKIP_SB=1`,
+  `ROOT_SECUREBITS attempt=0 sb=47`, `attempt=1 sb=47`, `attempt=2 sb=0`,
+  `ROOT_AGENT_META ... securebits=0`, uid=0, Enforcing, KernelSU Live,
+  exploit exit=0.  The retry path works and needed two retry writes; the
+  handshake allows three retries (four queries), leaving one retry of
+  margin.  The marker was removed after the test.  The test device still
+  has diagnostic 20626 installed; restore 20625 after the HDD imaging
+  finishes.  Log: `E:\rootsec_diag\20626-sbretry1.log`.
