@@ -38,7 +38,6 @@ securebits handshake and restores the v2.6.1 CVE-2026-98260 credential path.
 - Restores the v2.6.1 credential path for the CVE61269 g5fd/g242 profiles and
   isolates the frozen legacy Rust runner.
 - Keeps the existing pinned native profiles and managers.
-- The 2.6.2 test build is superseded by 2.6.3.
 
 ## What's new in 2.6.2 (Find X9 Ultra 17.0.2.300 test build)
 
@@ -649,7 +648,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
 
 

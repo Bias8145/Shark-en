@@ -2094,3 +2094,6 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   superseded.  Remaining PR #178 validation gaps (pre-.300 Find X9 Ultra /
   other g5fd, CVE61157, X300 Ultra) are still not completed and are not
   claimed by this release.
+- Post-release cleanup: removed the test-build recruitment text, the
+  experimental-build workflow link and the "2.6.2 test build" line from the
+  2.6.3 README/release-notes body; historical release documents are retained.

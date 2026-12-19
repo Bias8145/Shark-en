@@ -84,21 +84,15 @@ documented residual instability; read the warning at the top before using it.
 
 2.6.3 includes the CPH2841 securebits child-handshake fix and restores the
 v2.6.1 CVE-2026-98260 credential path for the g5fd/g242 CVE61269 profiles.
-The CPH2841 20625 KernelSU path completed six clean boots. The 2.6.2 test build
-is superseded by this release.
+The CPH2841 20625 KernelSU path completed six clean boots.
 
 Stable download:
 
 <https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.3>
 
-Experimental test builds are pre-release APK assets and Actions artifacts,
-never stable releases:
-
-<https://github.com/kpgc10kai/Shark-en/actions/workflows/experimental-build.yml>
-
-Experimental and not stable: Xiaomi Pad 8, POCO X8 Pro Max, and
-OnePlus Pad Go 2 (test build only). Do not reuse one device's runner or
-offsets for another kernel profile.
+Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
+OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
+kernel profile.
 
 ## Supported devices
 
@@ -608,7 +602,6 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
 
 
 
