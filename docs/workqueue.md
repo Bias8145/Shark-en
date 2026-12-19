@@ -1870,8 +1870,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   child-to-parent securebits report.  After the guard unload, the parent
   sends `S` over the existing pipe; the child returns
   `PR_GET_SECUREBITS` on a new pipe.  The
-  parent retries the EV_SYN UAF write at `cred+0x28` up to three times and
-  requires a final zero before writing uid/gid 0 and releasing `R`/`B`.
+  parent retries the EV_SYN UAF write at `cred+0x28` up to three times in
+  20625 (seven times in 20627) and requires a final zero before writing
+  uid/gid 0 and releasing `R`/`B`.
   This covers both the fast-root and full-capability paths.
 - The direct retry uses the existing `ph_chain_write` EV_SYN path.  The
   EV_ABS fuzz word is not touched, so the already verified cap writes stay
@@ -1909,5 +1910,20 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   exploit exit=0.  The retry path works and needed two retry writes; the
   handshake allows three retries (four queries), leaving one retry of
   margin.  The marker was removed after the test.  The test device still
-  has diagnostic 20626 installed; restore 20625 after the HDD imaging
-  finishes.  Log: `E:\rootsec_diag\20626-sbretry1.log`.
+  has diagnostic 20626 installed; the 20627 candidate is next after the HDD
+  imaging finishes.  Log: `E:\rootsec_diag\20626-sbretry1.log`.
+
+### Retry-limit increase (20627)
+
+- After the forced-retry test required two retries, the handshake was raised
+  from four queries / three retries to eight queries / seven retries.
+- Built with Rust 1.99.1 + NDK 28.2: `libcph2841.so` 473,152 bytes,
+  SHA-256 `57A05453DB5E5F96ECEFD456B07BA49AD418E3486B8389CB154E663D49C067F4`.
+  The CI workflow pin is updated for this branch.
+- Local test APK: `2.6.3-test` / versionCode 20627, 31,900,086 bytes,
+  SHA-256 `17950A0A0AAB1EB67358F84E92576CE21248555185BE7FF677A2A3D4C910CD78`.
+  Stored at `E:\rootsec_diag\Shark-en_2.6.3-test_20627.apk`; not published.
+- 20627 is not device-tested yet.  The CPH2841 test device still has
+  diagnostic 20626 installed, and the HDD imaging job must finish before
+  installing/rebooting it.  After that, run normal and forced-retry clean
+  boots of 20627.
