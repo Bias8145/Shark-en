@@ -29,8 +29,8 @@ android {
         minSdk = 33
         targetSdk = 37
         // CI stamps the release tag so the in-app updater can compare versions.
-        versionCode = System.getenv("SHARK_VERSION_CODE")?.toIntOrNull() ?: 20603
-        versionName = System.getenv("SHARK_VERSION_NAME") ?: "2.6.3"
+        versionCode = System.getenv("SHARK_VERSION_CODE")?.toIntOrNull() ?: 20604
+        versionName = System.getenv("SHARK_VERSION_NAME") ?: "2.6.4"
         buildConfigField(
             "boolean",
             "ALLOW_EXPERIMENTAL_PROFILES",
@@ -117,7 +117,6 @@ dependencies {
     implementation("org.bouncycastle:bcprov-jdk18on:1.80")
     implementation("org.bouncycastle:bcpkix-jdk18on:1.80")
 }
-
 
 
 
