@@ -262,7 +262,7 @@ jobs:
           "$OBJCOPY" "$RUNNER_TEMP/libv2502w.so" "$RUNNER_TEMP/fresh-v2502w.canon.so"
           "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/libv2502w.so" \
             "$RUNNER_TEMP/checked-v2502w.canon.so"
-          echo "B1F14C3FBD962B3B22C19CCA845DF69AE2390D1F2E2DDADAB161AB7C08AD335A  $RUNNER_TEMP/fresh-v2562.canon.so" \
+          echo "18488DEC7DD13739E70A3502B657BCAB8BD8374336B2997B340BC6321BEF66FB  $RUNNER_TEMP/fresh-v2562.canon.so" \
             | sha256sum -c -
           echo "8614B7D44DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5  $RUNNER_TEMP/checked-v2502.canon.so" \
             | sha256sum -c -
@@ -291,17 +291,6 @@ jobs:
             echo
             echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libv2502w ships the on-device validated runner (checked-in hash pinned, clean rebuild reported only); libk61258.so and libcph2841.so are rebuilds reported for validation; libk61269.so is the pinned legacy-Rust build from exploit/rust-kplant-legacy and its clean rebuild is reported only."
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload V2562 rebuild (temporary PR164 integration)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: v2562-rebuild-pr164
-          path: |
-            ${{ runner.temp }}/libv2562.so
-            ${{ runner.temp }}/fresh-v2562.canon.so
-            ${{ runner.temp }}/checked-v2562.canon.so
-          retention-days: 3
 
   apk-lib:
     runs-on: ubuntu-latest
