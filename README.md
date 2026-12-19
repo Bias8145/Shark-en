@@ -15,6 +15,18 @@
 >   - OnePlus 16
 >   - Find X9 Ultra
 
+> [!WARNING]
+> **Find X9 Ultra 17.0.2.300 test build — testers wanted**
+>
+> If you have Find X9 Ultra on ColorOS 17.0.2.300 with kernel
+> `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`, please test the
+> [Shark-en 2.6.2 test build](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.2).
+>
+> This is a test build for that firmware only, not a stable release. Do not use
+> it on other Find X9 Ultra kernels or other devices; use 2.6.1 stable instead.
+> The test build has versionCode 20602 (2.6.1 is 20601); uninstall it before
+> installing 2.6.1.
+
 <p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.1.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
@@ -92,16 +104,6 @@ never stable releases:
 Experimental and not stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2 (test build only). Do not reuse one device's runner or
 offsets for another kernel profile.
-
-### Find X9 Ultra 17.0.2.300 test build
-
-Find X9 Ultra on ColorOS 17.0.2.300 with kernel
-`6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` can use the
-[Shark-en 2.6.2 test build](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.2).
-This is a test build for that firmware only, not a stable release. Do not use
-it on other Find X9 Ultra kernels or other devices; use 2.6.1 stable instead.
-The test build has versionCode 20602 (2.6.1 is 20601); uninstall it before
-installing 2.6.1.
 
 ## Supported devices
 
