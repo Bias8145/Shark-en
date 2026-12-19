@@ -7,13 +7,17 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.6.3** — current stable (tag `Shark-en_2.6.3`, released 2026-12-19).
+**2.6.4** — current stable (tag `Shark-en_2.6.4`, released 2026-12-19).
 APK SHA-256
+`0E2733DDCE143A828638D0FDDAA4732F13B2542CF1B0472A0C66FCDD322EF62F`,
+versionCode 20604.  Adds the V2502W/CVE-2026-99491 chain for vivo X300 Pro
+OriginOS 17.1.13.12 (25/28 cold-boot runs; known wacom UAF race) and the
+FinaSU stock-module path on X300 Ultra; includes the 2.6.3 CPH2841 fix and
+CVE-2026-98260 restoration.  The CPH2841 intermittent reboot remains a
+known unresolved issue.
+Previously stable: 2.6.3 (tag `Shark-en_2.6.3`; APK SHA-256
 `EA00A1F5D85060E160494F5A46119323EAE124E0A64C0C7F106D3C42D8624842`,
-versionCode 20603.  Includes PR #178 and the CPH2841 three-retry
-securebits handshake (20625).  The CPH2841 / CVE-2026-99491 path has a
-documented intermittent-reboot residual instability.
-Previously stable: 2.6.1 (tag `v2.6.1`; APK SHA-256
+versionCode 20603); 2.6.1 (tag `v2.6.1`; APK SHA-256
 `E1CBCF06A3EBAF7316C8DE36127EB559E45B53FEAC6B185FC98D175B033E40A1`,
 versionCode 20601); 2.6.0 (OnePlus 16 (PYB110) .301 / CVE-2026-99491; APK
 SHA-256 `891F9D994A1D2462914DD68E7AE67A4A1CAAB46F1BE885714582F8424BDB7C20`,
@@ -2144,3 +2148,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   attempts before the settle procedure.  Advised against treating it as a
   supported same-kernel test; no support promise.  A model-mismatch
   warning/gate would be a separate product decision, not made here.
+
+## Shark-en 2.6.4 stable released (2026-12-19)
+
+- Owner instructed a 2.6.4 stable release from main after #157/#164.
+  PR #201 merged as `18f974c`; tag `Shark-en_2.6.4` points at that commit.
+  The first release workflow run 50460983057 failed only on a Maven Central
+  HTTP 429 downloading `parcelablelist-2.0.1-release.aar`; rerun attempt 2
+  succeeded (publish 2m37s).  Release is non-prerelease and GitHub Latest:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.4
+- APK: 32,801,930 bytes, SHA-256
+  `0E2733DDCE143A828638D0FDDAA4732F13B2542CF1B0472A0C66FCDD322EF62F`,
+  versionName 2.6.4 / versionCode 20604, signer SHA-256
+  `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`.
+  Embedded libv2502w.so is
+  `070CFD1648E289F54F8A20F493A3C1128913D6E4DC5672C1A9882B1E1CF4AFC4`;
+  libv2562.so is
+  `7D78B1E0A87F4A7E96B8078BC0616A1A322362700537E945C971BEAA807182E8`;
+  libcph2841.so is
+  `1FCFFDFFCD443A34E4A977057C40ACBEAADBAD0A48DAD29C30F85A1471D8A745`;
+  libk61269.so is
+  `C3CAAD9532B8E26FACA56FFC4161CE14962A16A35EA9E13DB470E2DA74FEC075`.
+- README, docs/release-notes.md, the 2.6.4 badge and default version were
+  updated.  Known limitations are stated in README and the release body:
+  V2502W 25/28 cold boots (one SukiSU Ultra panic), the combined V2562
+  binary is CI-verified but not hardware-retested, and the CPH2841
+  intermittent reboot remains unresolved.
