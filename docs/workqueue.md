@@ -1889,8 +1889,14 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   https://github.com/kpgc10kai/Shark-en/actions/runs/50418563463 on commit
   `38ec50f` completed successfully (`rust-runners` and `apk-lib` both
   success).
-- Not device-tested.  CPH2841 is disconnected.  On reconnect, install 20625
-  and run clean-boot KernelSU and KernelSU Next tests.  Expected new logs:
-  `ROOT_SECUREBITS attempt=0 sb=0` (normal) or `sb=47` followed by a retry
-  and `attempt=1 sb=0` (old failure context).  Keep the fix out of the
-  stable/PR #178 release until this validation passes.
+- Device validation of the exact 20625 APK on CPH2841/.300 (KernelSU 3.3.2,
+  uapi 7) on 2026-12-19: three separate clean boots with no KernelSU module
+  loaded before the run, Shizuku backend, one One-click Root each.  All
+  three succeeded: `ROOT_SECUREBITS attempt=0 sb=0`,
+  `ROOT_AGENT_META ... securebits=0`, uid=0, Enforcing, KernelSU module
+  Live, exploit exit=0.  Results: **KernelSU 3/3**.  Logs are at
+  `E:\rootsec_diag\20625-clean{1,2,3}.log`.
+- The initial UAF securebits write succeeded in all three runs, so the
+  `sb=47` -> retry path was not exercised.  KernelSU Next has not been
+  revalidated on 20625; keep the fix out of the stable/PR #178 release until
+  the remaining manager and release gates are checked.
