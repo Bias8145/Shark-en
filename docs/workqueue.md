@@ -1927,6 +1927,11 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   https://github.com/kpgc10kai/Shark-en/actions/runs/50421938395 on commit
   `94bb6b8` completed successfully (`apk-lib` and `rust-runners` both
   success).
+- Local artifact re-check on 2026-12-19: `aapt2` reports versionCode 20627;
+  the APK signer SHA-256 is
+  `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`
+  (same as 20625); and the embedded arm64 `libcph2841.so` SHA-256 is
+  `57A05453DB5E5F96ECEFD456B07BA49AD418E3486B8389CB154E663D49C067F4`.
 - 20627 is not device-tested yet.  The CPH2841 test device still has
   diagnostic 20626 installed, and the HDD imaging job must finish before
   installing/rebooting it.  After that, run normal clean boots of 20627;
