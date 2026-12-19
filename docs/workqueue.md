@@ -2186,3 +2186,31 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   English policy comment and was closed as not planned with no labels.
   Open Issues are back to 6.
 - No needs-info aging candidates and no other Issue/PR updates.
+
+## Skyward full OTA test, failures and B restore (2026-12-19 JST)
+
+- OP16 PYB110 slot A.  Flashed `op16-skyward-vendor_boot-actual51.img`
+  to `vendor_boot_a` (sha256 79BEABAD…), booted Skyward actual51, set
+  `skyward.ota.allow=1`, ran `/tmp/skyward cota b --clear` (B cow gone),
+  `cota b --apply` (only my_company_b / my_preload_b), then chose
+  `/sdcard/OP16_PYB110_17.0.2.301.zip` in the UI.
+- Attempt 1 with the old `/data/local/tmp/libcota_shim.so` failed:
+  `Group already exists: qti_dynamic_partitions_b` -> Error 60.
+  Old shim disabled.
+- Attempt 2 without the shim rebuilt the group but failed:
+  `my_company_b is not in super partition metadata` -> `Device file
+  .../my_company_b does not exist` -> Error 20.
+- Attempt 3 with a rebuilt shim that also accepted AddGroup failed:
+  `Attempting to create duplication partition with name: system_b` ->
+  Error 60.  No payload was written in any attempt (16 KiB / 10 GiB read).
+  The v2 shim was disabled; `skyward/tools/cota_shim.cpp` has the
+  uncommitted experiment.  Next would need re-adding module entries to
+  the builder after group rebuild, not blocking the group removal.
+- Restored B from `/data/local/tmp/meta-restore.bin` (same sha256
+  `B17F3AB5…` as `op16-updater/super-metadata-before.bin`), writing the
+  512 KiB super metadata prefix back.  Pre-restore metadata is saved at
+  `op16-updater/supermeta-current-20261219.bin` (sha256 `3E9D5498…`).
+  Slot A metadata was byte-identical before/after restore.  B is restored
+  to 17 payload partitions + 6 cow partitions; `_a bootable true`,
+  `_a` active; Android booted (`boot_completed=1`, 301, KernelSU root).
+  No further Skyward OTA attempts until a corrected hook is built.
