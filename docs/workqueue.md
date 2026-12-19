@@ -2020,3 +2020,36 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   device's post-success crashes were diagnosed as SELinux setcontext
   failures after the permissive write.  Check whether CPH2841's temporary
   permissive state is related to the plant-stage reboots; not established.
+
+## Upstream Shark v2.6.35 / realcred gb1d comparison (2026-12-19)
+
+- Downloaded upstream `Shark-v2.6.35.apk` (SHA-256
+  `78AB80D7…`) and cloned the public `Yunnijian/CVE-2026-99491` repo at
+  commit `568521e`.  Upstream source itself remains unavailable.
+- Upstream v2.6.35 has **no** `libcph2841.so`.  Its `libk61821r.so` and
+  `classes.dex` contain the exact CPH2841 kernel release
+  `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`; the public realcred
+  profile `pms110-gb1d12d48-cve99491-profile.json` matches that release
+  (`verified: 0`, manager me.weishu.kernelsu).
+- Compared upstream realcred (init_cred -> setcon -> manager ksud
+  late-load) with Shark-en's custom CPH2841 chain.  Upstream's default
+  W61821 chain has a SELinux policy-reload window and avoids full
+  uid/euid 0; those steps are not present in the upstream realcred gb1d
+  path.  Local CPH2841 writes at `selinux_state-7`, avoiding the
+  initialized/policycap clear that upstream's reload repairs, so porting
+  only that reload is not a like-for-like fix.
+- Ran the upstream realcred binary (SHA-256 `7F41E7D6…`) plus the exact
+  gb1d profile on CPH2841 from adb shell uid 2000: **2 clean-boot
+  successes, then 1 real reboot** (boot ID `2e14ab8d…` ->
+  `9e072a40-4dc3-4824-aada-7d8e24a82bcf`, uptime 8.65 s, boot reason
+  `reboot`).  Logs: `E:\rootsec_diag\upstream-realcred-gb1d-1..3.log`.
+  The same intermittent reboot occurs outside the custom CPH2841 chain.
+- Upstream realcred is a viable alternative engine but not a validated
+  stability fix.  Do not replace the CPH2841 chain/pins from this test or
+  promote Stable.  Candidate ideas to port after further control tests:
+  init_cred -> setcon credential normalization, and the default
+  W61821 guard/policy discipline.  Details:
+  `docs/upstream-realcred-gb1d-comparison.md`.
+- Current device after the failed upstream test: 20625 installed, Root
+  manager still KernelSU, booted with KernelSU not loaded (unrooted after
+  the reboot).  No app code changes made for this comparison.
