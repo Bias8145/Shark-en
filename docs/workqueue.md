@@ -1885,6 +1885,10 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   SHA-256 `F48F59A1D149FDF7CD57407E57894C5AA62D818F7DE4E112BCAE6EBBB0165A39`,
   signer SHA-256 `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`.
   Stored at `E:\rootsec_diag\Shark-en_2.6.3-test_20625.apk`; not published.
+- CI: `runner-build` run
+  https://github.com/kpgc10kai/Shark-en/actions/runs/50418563463 on commit
+  `38ec50f` completed successfully (`rust-runners` and `apk-lib` both
+  success).
 - Not device-tested.  CPH2841 is disconnected.  On reconnect, install 20625
   and run clean-boot KernelSU and KernelSU Next tests.  Expected new logs:
   `ROOT_SECUREBITS attempt=0 sb=0` (normal) or `sb=47` followed by a retry
