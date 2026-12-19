@@ -2128,3 +2128,19 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   features are on main for a future release.  Combined-source V2562 was
   verified by CI rebuild/hash only; no new hardware re-test was performed
   here.
+
+## POCO F6 (peridot) same-kernel query — no support claim (2026-12-19)
+
+- The owner relayed a user question: POCO F6 (peridot), HyperOS 3.0.307.0,
+  kernel `6.1.157-android14-11-g78a0a76cd7b7-ab15497637`, shows
+  `CVE-2026-98260-6.1.157-flourite308` and asks whether it is safe to run.
+- The exact uname does match and the app selects `CVE61157_FLOURITE_308`
+  by kernel string.  However, the port is verified 3/3 only on POCO M8 Pro
+  5G; `ports/flourite-308-61157/README.md` explicitly says the Redmi Note
+  15 Pro+ 5G with the same kernel string is not claimed.  POCO F6/peridot
+  is untested.
+- This is a kernel UAF chain; failure is not limited to "no root".  The
+  same port recorded two burst misses and one crash in its first three
+  attempts before the settle procedure.  Advised against treating it as a
+  supported same-kernel test; no support promise.  A model-mismatch
+  warning/gate would be a separate product decision, not made here.
