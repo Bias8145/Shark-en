@@ -7,9 +7,15 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.6.1** — current stable release (tag `v2.6.1`). APK SHA-256
-`E1CBCF06A3EBAF7316C8DE36127EB559E45B53FEAC6B185FC98D175B033E40A1`, versionCode 20601.
-Previously stable: 2.6.0 (OnePlus 16 (PYB110) .301 / CVE-2026-99491; APK
+**2.6.3** — current stable (tag `Shark-en_2.6.3`, released 2026-12-19).
+APK SHA-256
+`EA00A1F5D85060E160494F5A46119323EAE124E0A64C0C7F106D3C42D8624842`,
+versionCode 20603.  Includes PR #178 and the CPH2841 three-retry
+securebits handshake (20625).  The CPH2841 / CVE-2026-99491 path has a
+documented intermittent-reboot residual instability.
+Previously stable: 2.6.1 (tag `v2.6.1`; APK SHA-256
+`E1CBCF06A3EBAF7316C8DE36127EB559E45B53FEAC6B185FC98D175B033E40A1`,
+versionCode 20601); 2.6.0 (OnePlus 16 (PYB110) .301 / CVE-2026-99491; APK
 SHA-256 `891F9D994A1D2462914DD68E7AE67A4A1CAAB46F1BE885714582F8424BDB7C20`,
 versionCode 20600); 2.5.27 (Redmi K80 stable-gate fix); 2.5.26 (vivo X300 Ultra V2562); 2.5.25 (profile identity); 2.5.24 (Redmi Note 14 4G).
 
@@ -18,9 +24,6 @@ supported table (no new version/tag required; the profile is already in 2.5.24).
 
 ## Open PRs
 
-- **#178** (draft, mergeable) — restore legacy Rust runner and isolate CPH2841.
-  Pending validations noted in the PR: pre-.300 Find X9 Ultra, other g5fd,
-  CVE61157, X300 Ultra, and the release-version APK.
 - **#157** (open, mergeable) — vivo X300 Pro (V2502A) profile; CI green,
   maintainer review pending.
 - **#164** (open, conflicting) — FinaSU stock module; merge/rebase decision
@@ -2061,3 +2064,33 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Current device after the failed upstream test: 20625 installed, Root
   manager still KernelSU, booted with KernelSU not loaded (unrooted after
   the reboot).  No app code changes made for this comparison.
+
+## Shark-en 2.6.3 stable released (2026-12-19)
+
+- Owner decision: stop further stability investigation of CPH2841 /
+  CVE-2026-99491 and release with the residual intermittency documented.
+  The known issue and the validation counts are stated at the top of README
+  and in the 2.6.3 release notes.
+- The `release/2.6.3` branch included main, PR #178 and the CPH2841
+  three-retry handshake (20625); the unvalidated 7-retry 20627 experiment
+  was reverted.  PR #199 merged as `1474770`; PR #178 is now merged through
+  it.  Tag `Shark-en_2.6.3` points at the merge commit.
+- PR checks passed: `assemble-debug`, `rust-runners`, `apk-lib`.
+  Release workflow run 50453848507 succeeded (`publish`, 2m34s).
+- Release: https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.3
+  — non-prerelease and GitHub Latest.
+- Released APK: 31,899,674 bytes, SHA-256
+  `EA00A1F5D85060E160494F5A46119323EAE124E0A64C0C7F106D3C42D8624842`,
+  versionName 2.6.3 / versionCode 20603, signer SHA-256
+  `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`.
+  Embedded libcph2841.so is the 20625 three-retry binary
+  (`1FCFFDFFCD443A34E4A977057C40ACBEAADBAD0A48DAD29C30F85A1471D8A745`);
+  libk61269.so is `C3CAAD9532B8E26FACA56FFC4161CE14962A16A35EA9E13DB470E2DA74FEC075`;
+  libv2562.so is `29C6DF701222FC4B37FB459B9C9C7856CBDB0F9C9B4E63FAB93243C86B5945C0`.
+  The release APK itself was not separately device-tested; the 20625 test
+  APK built from the same native content was device-tested as recorded above.
+- README, docs/release-notes.md, the release-notes badge and the default
+  version settings were updated to 2.6.3.  The 2.6.2 pre-release is
+  superseded.  Remaining PR #178 validation gaps (pre-.300 Find X9 Ultra /
+  other g5fd, CVE61157, X300 Ultra) are still not completed and are not
+  claimed by this release.
