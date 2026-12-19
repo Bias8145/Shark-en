@@ -83,6 +83,8 @@
     <string name="vivo_chain_warning">Verified through Shark on OriginOS 17.1.6.41 and 17.1.7.6. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
     <string name="v2502_chain_warning_title">Verified on X300 Pro</string>
     <string name="v2502_chain_warning">Verified on-device through Shark, 3/3 cold boots. Loads the bundled KernelSU-Next LKM directly. One run per boot; if the plant fails, cold reboot before retrying. After root, open KernelSU Next, then soft reboot once to activate modules.</string>
+    <string name="v2502w_chain_warning_title">Verified on X300 Pro</string>
+    <string name="v2502w_chain_warning">Verified on OriginOS 17.1.13.12 with every supported root manager. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
     <string name="after_root_disable_popup">Disable security popups after rooting</string>
     <string name="after_root_soft_reboot">Soft reboot after rooting</string>
     <string name="after_root_unload_guard">Unload the kernel security guard after rooting</string>
