@@ -2014,3 +2014,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `20625-kernelsu-restore.log`: `MANAGER=kernelsu`, KSUD 3.3.2,
   `ROOT_SECUREBITS attempt=0 sb=0`, `DONE`, uid=0, Enforcing.  Device left
   on 20625 + KernelSU, rooted; no Stable promotion.
+- Follow-up lead (not confirmed): the Next2 failure log shows
+  `[i] enforce=0` at 15:00:15.196 followed by audit denials with
+  permissive=1 before the reboot.  In closed issue #35, a different
+  device's post-success crashes were diagnosed as SELinux setcontext
+  failures after the permissive write.  Check whether CPH2841's temporary
+  permissive state is related to the plant-stage reboots; not established.
