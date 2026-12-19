@@ -1981,3 +1981,30 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   (`20625-postrollback-root.log`).  Current state: CPH2841 connected,
   versionCode 20625, KernelSU active, uid=0, Enforcing, Shizuku
   authorized.  App data and Shizuku grants were reset during rollback.
+
+### KernelSU Next validation on 20625 (2026-12-19 afternoon)
+
+- After the rollback, Root manager was switched to KernelSU Next (manager
+  v3.4.2, versionCode 33355) while keeping 20625 (no 20627 retry increase).
+- Clean-boot attempt 1: the first tap saw "no backend" because Shizuku had
+  died (harness only, no exploit started).  After restarting Shizuku in the
+  same clean boot and retrying, root succeeded at 14:54:42:
+  `MANAGER=next`, `KSUD_VERSION=ksud 3.4.2 (uapi: 5)`,
+  `ROOT_SECUREBITS attempt=0 sb=0`, `DONE`, `exploit exit=0`, KernelSU
+  loaded, uid=0, Enforcing.  Logs: `20625-next-clean1.log` (no exploit
+  started) and `20625-next-clean1b.log` (pass).
+- Clean-boot attempt 2: at 15:00:14 the log showed `MANAGER=next` and
+  `KSUD_VERSION=ksud 3.4.2 (uapi: 5)`, then PLANT_PID and
+  `FAST_ROOT_GATE` at 15:00:16.153; the device then rebooted.  The boot ID
+  changed from `c44148df-a709-49b0-b129-c5c20c769b05` to
+  `51d74df0-3b49-44a1-9cff-3901961c455f`; sys.boot.reason changed to
+  `reboot`, boot_count became 195, uptime reset and KernelSU was unloaded.
+  This is a device-side reboot, not a USB reconnect.
+- **KernelSU Next validation FAILED** (1 pass after a harness retry, then
+  1 spontaneous reboot).  Do not proceed with the "Next passes => Stable"
+  plan.  The reboot also occurs with 20625 + KernelSU Next, so it is not
+  specific to the 20627 retry-limit change.  20625 + KernelSU has passed
+  6/6 clean boots, but the 20627 and Next failures leave an unresolved
+  plant-stage instability.  The device currently has 20625 installed,
+  Root manager still set to KernelSU Next, and is unrooted after the
+  reboot.  No Stable promotion.
