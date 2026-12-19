@@ -24,10 +24,7 @@ supported table (no new version/tag required; the profile is already in 2.5.24).
 
 ## Open PRs
 
-- **#157** (open, conflicting after 2.6.3) — vivo X300 Pro (V2502A) profile;
-  earlier CI green, maintainer review/rebase pending.
-- **#164** (open, conflicting after 2.6.3) — FinaSU stock module;
-  merge/rebase decision pending.
+None.
 
 ## Post-merge gates
 
@@ -2097,3 +2094,37 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Post-release cleanup: removed the test-build recruitment text, the
   experimental-build workflow link and the "2.6.2 test build" line from the
   2.6.3 README/release-notes body; historical release documents are retained.
+
+## PR #157 and #164 rebased and merged (2026-12-19)
+
+- PR #157 (`feat/v2502w-99491`, original head `e8b60f4`) was rebased onto
+  main `58ee2ba` as `ec7a6ba`.  The only conflict was one workflow summary
+  echo line; both the CPH2841/k61269 text and the new libv2502w text were
+  kept.  CI passed (runner-build 50455113663, android-build 50455113668) and
+  the PR merged as `7681166`.  It adds the vivo X300 Pro (V2502A)
+  OriginOS 17.1.13.12 kernel `6.12.81-android16-6-g653286294e02-…`
+  V2502W/CVE-2026-99491 chain and stock-manager LKM support.  The PR
+  reports 25/28 cold-boot successes (7 managers 22/23); one SukiSU Ultra
+  lost race and the result is not 3/3-clean.
+- PR #164 (`feat/finasu-stock-module`, original head `30548e3`) was rebased
+  onto main `7681166` as `7eecbc4`.  Conflicts were resolved in
+  `runner-build.yml` (kept V2502W checks, changed the V2562 canonical pin),
+  `rust-kplant/src/main.rs` (kept `not(feature = "cph2841")` on
+  `stage_v2562_payload`, took the PR's updated comment and FinaSU logic),
+  and `libv2562.so` (took the PR binary).  It removes the custom FinaSU
+  module/symbol tables/lkm build scripts and uses FinaSU's extracted stock
+  module.
+- The combined #157+#164 source did not reproduce PR #164's standalone
+  V2562 binary (`C1FF47AE…`).  A local Windows rebuild (`B1F14C3F…`) also
+  differed from the Linux CI build.  A temporary artifact-upload step was
+  added to PR #164 and then removed; the Linux CI rebuild (checked-in raw
+  `7D78B1E0A87F4A7E96B8078BC0616A1A322362700537E945C971BEAA807182E8`,
+  canonical `18488DEC7DD13739E70A3502B657BCAB8BD8374336B2997B340BC6321BEF66FB`)
+  was checked in and the workflow pin updated.  Final CI passed
+  (runner-build 50456168685, android-build 50456168693), and PR #164 merged
+  as `d14351a`.
+- No further open PRs.  Stable 2.6.3 tag/assets remain at `1474770`/the
+  released APK and are unchanged by these merges; the merged #157/#164
+  features are on main for a future release.  Combined-source V2562 was
+  verified by CI rebuild/hash only; no new hardware re-test was performed
+  here.
