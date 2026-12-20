@@ -2314,3 +2314,16 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   OP12 rebooted; no Stage B/root flag.  Details: UAR branch `port/op12`,
   `docs/op12-port.md`, logs in `E:\rootsec_diag\uar-op12-run{1,2,3}.log`.
   Do not call this a working port.
+- **2026-12-20 JST direction decision:** Owner deprioritised pushing the
+  OP12 UAR port further and wants to focus on preparedness for future
+  vulnerabilities on OP15/OP16.  Leave the OP12 WIP branch as a blocker
+  record; no further OP12 device tests without a new instruction.
+  Config checks show both OP15 (`6.12.69`) and OP16 (`6.18.21`) have
+  `# CONFIG_TLS is not set`, so DirtyWrap is not usable on either.
+  Future work: keep exact-build BTF/vmlinux artifacts for OP15/OP16, follow
+  security patches/OTA kernel changes, and for each new CVE check
+  unprivileged reachability from the uid-2000 shell under Enforcing
+  SELinux (including io_uring permission), CFI/kCFI and slab hardening.
+  When an OP15/OP16 device is connected, first run the read-only
+  io_uring_setup errno probe to see whether the OP12 EACCES block is also
+  present there.
