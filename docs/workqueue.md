@@ -2875,3 +2875,43 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   older OTA; supporting the new kernel would require fresh boot-image
   analysis/profile mapping and on-device validation.  No code/profile
   change was made in this check.
+
+### OP13 PJZ110 17.0.2.300 `ge10635625ae9` profile candidate (2026-12-20 18:33 JST own-side)
+
+- Re-ran the profile derivation with `shark-port` in a dedicated venv
+  (`E:\rootsec_diag\shark-port-venv`, capstone 5.0.9 / lz4 4.4.5).
+  `inspect`: engine `k66118`, release
+  `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k`,
+  image SHA-256 `0693D2B9FF61F95588507ABD1DEAB39A4B63A530175F582445C2CA6DE0E49FEF`.
+- Derived profile: `E:\rootsec_diag\op13-pjz110-300-profile.json`
+  (`derive`, rc=0).  Control: deriving the old 17.0.1.202 boot against
+  `k66118-gb1422.json` reports `profile matches baseline` (rc=0).
+  For the new boot, compared with `gb1422`, only these differ:
+  - `timer_site`: `0xffffffc0801a652c` -> **`0xffffffc0801a6548`**
+  - `timer_low21`: `0x1a652c` -> **`0x1a6548`**
+  - all other baseline fields equal; `copy_low21=0xacdb0`,
+    selinux/panic/root/init symbols match.
+  `shark-port pipeline` classification: **same-layout** ("BTF layout
+  matches; add a native profile entry with the new sites/data, then map it").
+- Added a native entry to `exploit/src/K66118_plant.c` immediately after
+  `gb1422` using the derived values.  **flags=0** and `off_task_cred`
+  left at its 0x820 default, matching the existing OnePlus 13 `gb1422`
+  entry.  The shark-port preview proposed `K66118_FLAG_RELIABILITY` /
+  explicit 0x820, but reliability mode was enabled only for some other
+  targets and the new OP13 kernel has no device test; do not adopt the
+  auto flag.  Added the release mapping in `MainActivity.kt` to
+  `ExploitKind.CVE66118`.  README row and Unreleased notes now list
+  `ge10635625ae9` as **profile available; 3/3 pending** (not in 2.6.4).
+  Source commit: `024548c` on `feat/op13-pjz110-300`.
+- Rebuilt the native library with Cargo
+  (`--target aarch64-linux-android --no-default-features --features k66118`,
+  NDK 28.2.13676358).  New `libk66118.so`: 451,584 bytes,
+  SHA-256 `C14A68F2F39EEBEA5612952D5EB14FEB53085BE36E0D93C7509BF0D0F85AD22F`;
+  previous library 451,232 bytes / `85CD1386...` saved at
+  `E:\rootsec_diag\libk66118-pre-op13-pjz110-300.so`.
+  New binary embeds both the new and old PJZ110 kernel strings.
+  `gradlew :app:assembleDebug` completed **BUILD SUCCESSFUL**.
+- **Not validated on device.** No PJZ110 17.0.2.300 hardware test was
+  performed; this is a static `same-layout` candidate with 3/3 pending.
+  Next required input: a clean-boot app-UI/3-run test on PJZ110 running
+  17.0.2.300 (or owner decision to leave it listed as pending only).
