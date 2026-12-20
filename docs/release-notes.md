@@ -15,6 +15,11 @@ one of the versions below **exactly**; anything else is rejected.
   CVE61157 Root manager choices.  Validated 3/3 clean-boot app-UI runs
   with BakaSU v1.0.0 (35341) on a 2.6.4-based test build; KernelSU and
   FinaSU remain available.  This option is not in the 2.6.4 release.
+- OnePlus 13 (PJZ110, CN) / ColorOS 17.0.2.300(CN01): add the
+  `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` profile
+  (`k66118`, same BTF layout as the older PJZ110 build; timer_site moved
+  to `0xffffffc0801a6548`).  Profile available; on-device 3/3 validation
+  and testing are still pending.  Not in the 2.6.4 release.
 
 ## What's new in 2.6.4
 
@@ -693,7 +698,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
 
 
