@@ -188,7 +188,7 @@ class ShellSupervisorService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_falcate)
             .setContentTitle(getString(R.string.shell_notification_title))
             .setContentText(text)
             .setOngoing(true)
