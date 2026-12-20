@@ -2429,3 +2429,20 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   and unverified purge.  Docs warn shell-context B/C misses can panic.
   Next choices: retry after clean boot with stronger decoy safety, or
   run in app context / with the external verifier before claiming success.
+
+### Second OP16 attempt (2026-12-20, same stock-boot conditions)
+
+- After the first reboot (Stock init_boot, no su, Enforcing), a second run
+  with the identical verified environment parameters reached Stage A
+  (`STAGEA_SUCCESS stage=0 slide=0x2dece00000`).
+- Stage B progressed through slot 0, 1, 2 and into slot 3.  The last log
+  was `=== STAGEB WRITE slot=3 ===` followed by
+  `PREDRAIN_TOPOUT spares=4096 total=16384`; the device then rebooted.
+  No `STAGEB_TRIGGERED`, no helper/marker/root proof.
+- Log: `E:\rootsec_diag\awesomehyper-op16-run2.log`.  After reboot the
+  device is again Stock init_boot, no su/kernelsu module, Enforcing.
+- Conclusion: the AwesomeHyper chain is only partially validated and the
+  current uid-2000 shell / unverified-purge environment is not safe enough
+  to keep retrying.  Do not claim success.  Next attempt should use app
+  context (reference uid10523/seccomp=1) and/or the root-side verifier;
+  or strengthen the shell-context safety layer before another run.
