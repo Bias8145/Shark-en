@@ -3087,12 +3087,23 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Devices explicitly known to be unsafe with every mapped profile.
-     * `kunzite` (Redmi Note 15 5G) shares a 6.6.118 release string with the
-     * CVE66118 family but is not a supported target; selecting that engine
-     * caused lag/reboots in #123.
+     * Redmi Note 15 5G (kunzite) shares a 6.6.118 release string with the
+     * CVE66118 family and caused lag/reboots in #123.
+     *
+     * POCO M8 5G is a different supported device on the same codename: it
+     * was promoted in 2.5.12 after 3/3 in #65, and #210 reports this gate
+     * is hiding it on the 4.0.9 build.  Keep unknown kunzite builds blocked
+     * and exempt only the validated POCO M8 product/brand pair.
      */
-    private fun isBlockedDevice(): Boolean =
-        "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase().contains("KUNZITE")
+    private fun isBlockedDevice(): Boolean {
+        val identity = "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase()
+        if (!identity.contains("KUNZITE"))
+            return false
+        val pocoM8Kunzite =
+            Build.PRODUCT.equals("kunzite_p_global", ignoreCase = true) &&
+                Build.BRAND.equals("POCO", ignoreCase = true)
+        return !pocoM8Kunzite
+    }
 
     /** The CVE61157 native runners currently take a fixed "ksu" argument. */
     private fun isCve61157Family(): Boolean = exploit.name.startsWith("CVE61157")
@@ -3212,6 +3223,5 @@ class MainActivity : ComponentActivity() {
         )
     }
 }
-
 
 
