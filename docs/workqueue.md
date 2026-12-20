@@ -2290,3 +2290,13 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Verdict: serious port is *possible to investigate* using the available
   BTF/kallsyms, but not a quick/drop-in port.  Await owner decision on
   whether to spend effort on CFI/anchor/structure adaptation.
+- **2026-12-20 JST, OP15/OP13/OP12 screen added** (UAR fork
+  `docs/op-family-screen.md`, `port/op16`): all four are candidate builds
+  and pass the shell prerequisites.  OP15 `6.12.69`, OP13 `6.6.118` and
+  OP16 `6.18.21` all lack `io_rsrc_put_work`; OP12 `6.1.157` has it plus
+  all other required symbols and lacks SLAB_BUCKETS.  None has the C-CFI
+  jump tables the template expects (`__cfi_*` absent; OP12 only has two
+  LZ4 assembly entries), so kCFI adaptation is still required.
+  **OP12 is the strongest candidate; ranking OP12 > OP13 > OP15 > OP16.**
+  OP15/OP12 are unrooted, but local vmlinux/BTF artifacts cover the
+  analysis.  No binaries built/run; all device checks were read-only.
