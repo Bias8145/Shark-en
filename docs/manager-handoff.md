@@ -66,3 +66,16 @@ certificate; if those cannot be established, decline the request. A manager
 APK runs with root and can silently replace the payload, so an unverifiable
 APK is not a test candidate.
 
+## CVE61157 OnePlus 12 validated manager options
+
+The base OnePlus 12 (CPH2573) 6.1.157 CVE-2026-98260 variant was validated
+with KernelSU, FinaSU, and BakaSU (formerly ReSukiSU).  For BakaSU the
+package is `com.resukisu.resukisu`; its own `libksud.so late-load` was run
+via `ksu_stage.sh` with the derived KMI `android14-6.1`.
+
+Validation used BakaSU v1.0.0 (35341) and a Shark-en 2.6.4 test build
+(20605): 3/3 separate clean-boot app-UI runs reached root, Enforcing,
+a live kernelsu module, and BakaSU Manager Working/LKM/Jailbreak mode.
+The option is in main for the next release; it is not part of the 2.6.4
+release.  Other 6.1.157 variants and older ReSukiSU-branded builds have
+not been validated with this option.

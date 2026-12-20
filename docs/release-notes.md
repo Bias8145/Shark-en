@@ -8,6 +8,14 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## Unreleased
+
+- OnePlus 12 (CPH2573) / kernel `6.1.157-android14-11-o-g3d5d51510424`:
+  add **BakaSU** (formerly ReSukiSU, `com.resukisu.resukisu`) to the
+  CVE61157 Root manager choices.  Validated 3/3 clean-boot app-UI runs
+  with BakaSU v1.0.0 (35341) on a 2.6.4-based test build; KernelSU and
+  FinaSU remain available.  This option is not in the 2.6.4 release.
+
 ## What's new in 2.6.4
 
 Shark-en 2.6.4 is the current stable release. It adds the vivo X300 Pro
@@ -685,7 +693,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
 
 
