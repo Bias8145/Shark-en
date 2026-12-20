@@ -3123,3 +3123,26 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - 23:00 patrol scope: open issues 8 -> 9 (new #210), open PR 0.  No new
   comments/reviews from others; new #210 had 0 comments.  After triage:
   open issues 9, total open-issue comments 40; no other changes.
+
+### 23:30 JST own-side: #210 scoped-gate candidate (unmerged)
+
+- #210 still had no reply/log at this slot.  Prepared a **candidate only**
+  branch `fix/kunzite-gate-poco-m8`, commit
+  **`ca3ebac`** (pushed to origin, NOT merged to main, not installed).
+- Candidate change in `MainActivity.kt` `isBlockedDevice()`:
+  - still returns true for any MODEL/DEVICE/PRODUCT containing `KUNZITE`;
+  - exempts only `Build.PRODUCT == kunzite_p_global` with
+    `Build.BRAND == POCO` (the POCO M8 5G product from #65/#210);
+  - all Redmi/unknown kunzite variants, including the #123 collision
+    targets, remain blocked.
+- Evidence basis: #65 recorded POCO M8 5G 3/3 success and README promoted
+  it in 2.5.12; #210 reports the same POCO product is blocked by the
+  current blanket `contains("KUNZITE")` gate.  #123's collision was the
+  Redmi Note 15 5G variants (e.g. `kunzite_id`).
+- Validation of candidate: `gradlew :app:compileDebugKotlin` —
+  BUILD SUCCESSFUL (only two pre-existing icon deprecation warnings).
+  No install or device test was done (device pause still active).
+- **Do not merge yet.** #210 is awaiting the clean-boot exported log and
+  exact build properties; the candidate would also allow the untested
+  OS4.0.9.0.XPQMIXM build (same kernel release), so a clean-boot 3/3
+  test or an explicit scoped decision is needed first.
