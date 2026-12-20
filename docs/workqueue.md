@@ -2818,3 +2818,27 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   screenshots `op12-2.6.4-bakasu-ui-working-run2.png` and `...run3.png`.
 - Rebooted after run3: uptime 38s, Enforcing, no su, no kernelsu module;
   the 20605 test APK and BakaSU manager remain installed.
+
+### BakaSU support formally merged to main (2026-12-20 18:09 JST)
+
+- Owner authorized formal integration.  Cherry-picked the verified test
+  commit `262d274` onto main as **`4e30ac5`** ("feat: add BakaSU option
+  for base OP12 CVE61157 chain"); docs committed as **`c62f57d`** and
+  pushed to `origin/main`.
+- Documentation updated:
+  - README OnePlus 12 (CPH2573) row now notes BakaSU manager option in
+    main (3/3 app-UI, not in the 2.6.4 release).
+  - `ports/op12-61157/README.md` records BakaSU === formerly ReSukiSU,
+    package `com.resukisu.resukisu`, v1.0.0/35341 APK hash, 3/3 UI
+    durations (6635/6845/7385 ms), and scope limits.
+  - `docs/manager-handoff.md` adds the validated CVE61157 OP12
+    KernelSU/FinaSU/BakaSU manager set.
+  - `docs/release-notes.md` adds an Unreleased entry; 2.6.4 itself is
+    unchanged and does not contain the BakaSU option.
+- Commented on issue #152 with the BakaSU v1.0.0 3/3 UI result and main
+  merge: https://github.com/kpgc10kai/Shark-en/issues/152#issuecomment-7883961889 .
+  Issue remains OPEN pending a release that actually includes the option;
+  other 6.1.157 variants and older ReSukiSU-branded builds are explicitly
+  not validated.
+- `test/op12-bakasu` branch remains for history.  No release/tag was
+  created in this step.
