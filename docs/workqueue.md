@@ -2533,3 +2533,26 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   su, no kernelsu module, Enforcing, no exploit process; FinaSU remains
   installed.  **This is the successful OP16 chain validation including
   KernelSU live via late-load.**
+
+### Issue patrol 02:00Z (2026-12-20)
+
+- Scope: previous patrol ~01:00Z through 02:06Z; initial open 9 issues /
+  0 open PRs.  Read all 9 issue bodies and all 37 comments.  Since the
+  previous patrol: 1 issue created/updated (#208), 0 PR changes.
+- **Closed #208** (`vivo V70 (V2538)`) as a new-device support request:
+  posted one short English notice ("New device support requests are
+  closed (see README). Closing as not planned; no support is promised.")
+  and set `not planned`.  No other close action.
+- After triage: open **8 issues / 0 PRs**; #208 has 3 comments and is
+  closed.  Since 01:00Z: 3 normal issue comments (2 from the #208
+  reporter + 1 closure notice), 0 review comments, 0 reviews; 1 close.
+- Remaining open: #206 (bug, needs-info; last comment 2026-12-19T22:28:07Z,
+  so the 48-hour cutoff is 2026-12-21T22:28:07Z), #204 (question, answered),
+  #186 (existing POCO X7 Pro profile, not separately verified), #185
+  (bug, details provided), #184 and #162 (success reports), #152
+  (feature request, no ETA), #148 (bug, details provided, no fix promise).
+  None closed this turn except #208.
+- Own-side queue: OP16 validation is complete (entry above); no further
+  code/device action is pending without owner input.  The only open
+  device-state choice is whether to restore the patched init_boot from
+  the saved backup.  Evidence hashes rechecked after the patrol.
