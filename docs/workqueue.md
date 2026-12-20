@@ -2670,3 +2670,16 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   and `...-run10-marker.txt` (trimmed marker
   `DBC4CD17118EC3ABDE2F54DFA393444E51FCC803CE6B50041FD3F71A658355F8`).
   Rebooted after saving; stock init_boot, no su/module, Enforcing.
+
+#### PR #4 envp-matrix selftest (2026-12-20 03:30Z own-side slot)
+
+- PR #4 still OPEN / MERGEABLE / no reviews or comments; upstream main
+  unchanged at c04bd96.
+- Extra selftests on the PR-candidate binary covered the remaining envp
+  construction branches:
+  - `UAR_UNLOAD_GUARD=1 KSU_PACKAGE=me.weishu.kernelsu` -> `SELFTEST OK`.
+  - `UAR_UNLOAD_GUARD=1` only (no KSU_PACKAGE) -> `SELFTEST OK`.
+  - invalid `KSU_PACKAGE=bad/name` -> `SELFTEST controlled_page rc=22`,
+    expected rejection; no code change needed.
+- No PR/file changes; waiting on upstream review.  No full-chain/device
+  state changes beyond selftests.
