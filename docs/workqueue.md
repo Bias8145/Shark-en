@@ -2384,3 +2384,18 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   device/version-specific (Honor, Samsung, vivo, MediaTek, etc.).
 - Existing non-fork owner repos `kpgc10kai/CVE-2026-98260` (old private
   copy) and `kpgc10kai/yuehong-privilege-assistant` were left untouched.
+
+## Research independence from Yunnijian (2026-12-20 JST)
+
+- Confirmed Yunnijian is the upstream Shark author; Shark-en is the
+  unofficial derivative.  The owner wants distance from Yunnijian and
+  does not want to merely follow other projects' implementations.
+- Remove Yunnijian-derived repositories from candidate priority and do
+  not use them as the research driver.  The existing fork
+  `kpgc10kai/CVE-2026-99491` is left in place only as historical
+  reference and is not a work target (owner can request archive/delete).
+- Going forward, public repos are feasibility references only.  Primary
+  work should be independent, device-specific measurement and design on
+  our own OP15/OP16 kernels (BTF/kallsyms, SELinux/io_uring constraints,
+  race/primitive experiments, and our own logs).  Do not just chase
+  newly published ports.
