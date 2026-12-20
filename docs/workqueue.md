@@ -2265,3 +2265,5 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   the device was not modified.  Port is blocked on the kernel feature (or a
   different primitive).  Notes and branch: DirtyWrap-Android `port/op16`,
   commit `98cb237` plus the blocker update.
+- **Owner stopped the DirtyWrap OP16 port.**  No further DirtyWrap work or
+  device tests unless explicitly restarted later.
