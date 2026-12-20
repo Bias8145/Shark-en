@@ -2792,3 +2792,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Device still has the test APK 20605 and BakaSU v1.0.0 installed.
   This is one successful app-UI test, not a 3/3 stable release claim;
   `test/op12-bakasu` is not merged to main or released.
+
+#### BakaSU UI clean-boot repetitions — 3/3 (2026-12-20 17:41–17:48 JST)
+
+- Continued from the first UI success.  Two more fresh boots were tested
+  with the same test APK 20605 (`2.6.4-bakasu-test`) and BakaSU v1.0.0.
+  On each boot, before the run: Enforcing, no su, no kernelsu module.
+  Shizuku had to be restarted via its `libshizuku.so` after every reboot;
+  the app's Shizuku authorization persisted and the Root manager prefs
+  remained BakaSU.
+  - run2 (boot_id before run `e5a84a55-a685-457f-b19a-a78af0da86ce`):
+    one click -> `RESULT=SUCCESS`, `EXIT=0`, `DURATION=6845ms`.
+    `su -c id` root `u:r:ksu:s0`; `kernelsu 307200 1 - Live`;
+    BakaSU Manager Working / LKM / Jailbreak mode / v1.0.0.
+  - run3 (boot_id after reboot `5cb0c332-b995-46cf-9956-d58ff9b56e06`):
+    one click -> `RESULT=SUCCESS`, `EXIT=0`, `DURATION=7385ms`.
+    `su -c id` root; `kernelsu 307200 0 - Live`; BakaSU manager Working.
+- Result: **3/3 consecutive clean-boot app-UI successes** (run1 6635ms,
+  run2 6845ms, run3 7385ms), all `MANAGER=BakaSU` with
+  `EXPLOIT=CVE-2026-98260-6.1.157`.  This is validation of the unmerged
+  test branch; it is not yet an official stable release claim.
+- Evidence: `E:\rootsec_diag\shark264-bakasu-ui-history-run2.log`
+  (SHA-256 `C86F76DE12A64B8235FEBB204D06F5DB65AB99696A3506BCB89E22539F4FDD3F`),
+  `...run3.log` (SHA-256 `CD069FBA358238CF9349C09F74EBC318527335AF5343DE1F5A715A29D08FD9ED`),
+  screenshots `op12-2.6.4-bakasu-ui-working-run2.png` and `...run3.png`.
+- Rebooted after run3: uptime 38s, Enforcing, no su, no kernelsu module;
+  the 20605 test APK and BakaSU manager remain installed.
