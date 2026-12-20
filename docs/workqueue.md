@@ -2258,3 +2258,10 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `tls`, vendor patch/backport status, module-signature setup and SELinux
   policy.  Then a controlled run on a spare device and 3/3-style
   validation before any integration.  No support promise yet.
+- **2026-12-20 JST, OP16 read-only result:** `/proc/config.gz` reports
+  `# CONFIG_TLS is not set`; `/proc/modules`, `/sys/module/*tls*` and the
+  module directories have no `tls`.  DirtyWrap's kTLS primitive is therefore
+  unavailable on the current OP16 firmware; no binary was pushed or run and
+  the device was not modified.  Port is blocked on the kernel feature (or a
+  different primitive).  Notes and branch: DirtyWrap-Android `port/op16`,
+  commit `98cb237` plus the blocker update.
