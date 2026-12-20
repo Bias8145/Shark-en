@@ -2643,3 +2643,30 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   and `...-run8-marker.txt` (trimmed marker
   `61776D77C7BC691007C58EA25CC402F8E3614AD9EF2308FCBDE4C3C5A1715AF9`).
   Rebooted after saving; stock init_boot, no su/module, Enforcing.
+
+#### Default FinaSU regression validation (2026-12-20 02:30Z own-side slot)
+
+- PR #4 had no comments or reviews at 02:30Z.  The only executable own-side
+  gap was that the PR-candidate binary had only been selftested on the
+  default FinaSU path.  A full default-path run was therefore attempted.
+- Two early attempts rebooted during Stage B (one started at uptime 105s,
+  one at 158s); neither reached a gate.  After waiting for a clean-boot
+  window, run10 (KSU_PACKAGE unset, same strict slab gate and timing
+  parameters) succeeded:
+  - `STAGEA_SUCCESS stage=0 slide=0x2015400000`; Stage B
+    `FINALMARK root slot=0`, `SLABGATE_RESULT slot=0 attempt=20 verdict=OK`;
+    Stage C `FINALMARK root slot=13`, `SLABGATE_RESULT slot=13 attempt=10
+    verdict=OK`, `STAGEC_TRIGGERED`.
+  - Helper default: `KSU_PACKAGE=me.yuki.fina`, FinaSU
+    `libksud.so` / `ksud 2.0.6 (uapi: 7)`, `LATE_LOAD_LIVE t=300ms`,
+    `RESULT=KSU_LIVE`, `UMH_HELPER_DONE=1 UMH_RESULT_LIVE=1`.
+  - `su -c id` root in `u:r:ksu:s0`; `kernelsu 282624 2 - Live`;
+    `ksud debug info` version 33434, `late_load: true`.
+- Added the run10 log and trimmed marker to PR #4 and updated the note and
+  PR body.  PR head is now `ae9a6a4`; GitHub had not yet recomputed
+  mergeability immediately after the push.
+- Evidence: `E:\rootsec_diag\awesomehyper-op16-run10-default.log`
+  (SHA-256 `9BF33BCE05A85C9BC0396B8811BE39764B76D52610E56BD367B64A766CF3BEB2`)
+  and `...-run10-marker.txt` (trimmed marker
+  `DBC4CD17118EC3ABDE2F54DFA393444E51FCC803CE6B50041FD3F71A658355F8`).
+  Rebooted after saving; stock init_boot, no su/module, Enforcing.
