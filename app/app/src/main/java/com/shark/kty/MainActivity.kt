@@ -169,38 +169,59 @@ import com.itos.coui.effect.couiButtonFeedback
 import com.itos.coui.effect.couiNavigationFeedback
 import com.itos.coui.icons.CouiIcons
 import com.itos.coui.layout.CouiPageDefaults
-import com.itos.coui.layout.Divider
 import com.itos.coui.layout.Group
 import com.itos.coui.layout.Item
-import com.itos.coui.layout.Scaffold
 import com.itos.coui.menu.CouiMenuDefaults
 import com.itos.coui.menu.CouiMenuItem
 import com.itos.coui.menu.Menu
 import com.itos.coui.menu.couiMenuAnchor
 import com.itos.coui.menu.rememberCouiMenuAnchor
 import com.itos.coui.navigation.CouiNavigationItem
-import com.itos.coui.navigation.NavigationBar
 import com.itos.coui.shape.CouiShape
-import com.itos.coui.switch.Switch
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.Text
 import com.itos.coui.text.rememberCouiTextStyle
 import com.itos.coui.theme.CouiTheme
 import com.itos.coui.theme.LocalCouiContentColor
-import com.itos.coui.topappbar.TopAppBar
-import com.itos.coui.topappbar.TopAppBarButton
 import android.content.Context
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold as M3Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch as M3Switch
+import androidx.compose.material3.Text as M3Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar as M3TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
+import com.shark.kty.ui.FalcateLogo
+import com.shark.kty.ui.theme.FalcateTheme
 
-private const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
+internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 
-private data class LicenseText(
+internal data class LicenseText(
     val name: String,
     val url: String?,
     val content: String? = null,
     val asset: String? = null,
 )
 
-private data class LicenseItem(
+internal data class LicenseItem(
     val name: String,
     val version: String? = null,
     val author: String? = null,
@@ -208,7 +229,7 @@ private data class LicenseItem(
     val licenses: List<LicenseText> = emptyList(),
 )
 
-private data class LocalLicense(
+internal data class LocalLicense(
     val title: String,
     val summary: String,
     val licenseName: String,
@@ -216,7 +237,7 @@ private data class LocalLicense(
     val url: String?,
 )
 
-private val localLicenses = listOf(
+internal val localLicenses = listOf(
     LocalLicense(
         "Shark-en (this project)",
         "Project's own code",
@@ -254,7 +275,7 @@ private val localLicenses = listOf(
     )
 )
 
-private fun Library.toLicenseItem(): LicenseItem = LicenseItem(
+internal fun Library.toLicenseItem(): LicenseItem = LicenseItem(
     name = name,
     version = artifactVersion,
     author = developers.joinToString(", ") { it.name.orEmpty() }
@@ -263,82 +284,135 @@ private fun Library.toLicenseItem(): LicenseItem = LicenseItem(
     licenses = licenses.map { LicenseText(it.name, it.url, it.licenseContent) },
 )
 
-private enum class AboutPage { HOME, LICENSES }
+internal enum class AboutPage { HOME, LICENSES }
+
+internal enum class AppTab(val labelRes: Int, val icon: ImageVector) {
+    HOME(R.string.tab_home, Icons.Filled.Home),
+    LOGS(R.string.tab_logs, Icons.Filled.Notes),
+    HISTORY(R.string.tab_history, Icons.Filled.History),
+    ABOUT(R.string.tab_about, Icons.Filled.Info)
+}
+
+internal enum class ExploitKind(val fullLabel: String) {
+    CVE61821("CVE-2026-98260-6.18"),
+    WACOM61821R("CVE-2026-99491-6.18 real_cred"),
+    CVE61269("CVE-2026-98260-6.12.69"),
+    CVE61269_NOTE15("CVE-2026-98260-6.12.69-Note15"),
+    CVE61238("CVE-2026-98260-6.12.38"),
+    CVE61258("CVE-2026-98260-6.12.58"),
+    CVE61258_X300PRO("CVE-2026-98260-6.12.58-vivoX300Pro"),
+    CVE66118("CVE-2026-98260-6.6.118"),
+    V2562("CVE-2026-99491-6.12.58 vivo"),
+    CPH2841("CVE-2026-99491-6.12.69 CPH2841"),
+    CVE99491_X300PRO("CVE-2026-99491-6.12.81-vivoX300Pro"),
+    CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
+    CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
+    CVE66118_F7("CVE-2026-98260-6.6.118-F7"),
+    CVE66118_PADMINI("CVE-2026-98260-6.6.118-PadMini"),
+    CVE66118_HYPEROS4("CVE-2026-98260-6.6.118-HyperOS4"),
+    CVE66118_ANNIBALE("CVE-2026-98260-6.6.118-Annibale"),
+    CVE61157("CVE-2026-98260-6.1.157"),
+    CVE61157_K80("CVE-2026-98260-6.1.157-K80"),
+    CVE61157_ACE5("CVE-2026-98260-6.1.157-Ace5/13R"),
+    CVE61157_FLOURITE("CVE-2026-98260-6.1.157-flourite"),
+    CVE61157_FLOURITE_308("CVE-2026-98260-6.1.157-flourite308"),
+    CVE61157_NOTE14PRO("CVE-2026-98260-6.1.157-Note14Pro"),
+    CVE61157_LAPIS("CVE-2026-98260-6.1.157-lapis"),
+    CVE61157_PADGO2("CVE-2026-98260-6.1.157-PadGo2"),
+    CVE61157_XIAOMI14TPRO("CVE-2026-98260-6.1.157-Xiaomi14TPro"),
+    CVE61157_OP12G00D("CVE-2026-98260-6.1.157-OP12-g00d"),
+    UNSUPPORTED("Unsupported device")
+}
+
+internal enum class ManagerKind(val fullLabel: String, val pkg: String, val manager: String) {
+    KERNELSU("KernelSU", "me.weishu.kernelsu", "kernelsu"),
+    FINASU("FinaSU", "me.yuki.fina", "finasu"),
+    NEXT("KernelSU Next", "com.rifsxd.ksunext", "next"),
+    BAKASU("BakaSU", "com.resukisu.resukisu", "bakasu"),
+    SUKISU("SukiSU Ultra", "com.sukisu.ultra", "sukisu"),
+    YUKISU("YukiSU", "org.rouyashiki.yukisu", "yukisu"),
+    NOVA("SukiSU Nova", "com.sukisu.nova", "nova"),
+    DYNAMIC("Dynamic Switching", "me.weishu.kernelsu", "kernelsu")
+}
+
 
 class MainActivity : ComponentActivity() {
-    private val logs = mutableStateListOf<String>()
-    private val timeFmt = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
-    private var busy by mutableStateOf(false)
-    private var authorized by mutableStateOf(false)
-    private var binderReady by mutableStateOf(false)
-    private var ksuActive by mutableStateOf(false)
-    private var exploit by mutableStateOf(ExploitKind.UNSUPPORTED)
-    private var manager by mutableStateOf(ManagerKind.KERNELSU)
-    private var kernelVersion by mutableStateOf("")
-    private var deviceModel by mutableStateOf("")
-    private var selinuxText by mutableStateOf("")
-    private var antiRootGuard by mutableStateOf(true)
-    private var softRebootAfter by mutableStateOf(false)
-    private var softRebootDelayMin by mutableStateOf(0)
-    private var softRebootJob: Job? = null
-    private var autoRootOnBoot by mutableStateOf(false)
-    private var autoRootRequested by mutableStateOf(false)
-    private val softRebootDelays = listOf(0, 1, 2, 3)
-    private var unloadGuard by mutableStateOf(true)
-    private var susfsSupport by mutableStateOf(false)
-    private var vfsSupport by mutableStateOf(false)
-    private var dynamicSwitching by mutableStateOf(false)
-    private var universalLoaded by mutableStateOf(false)
-    private var hotManager by mutableStateOf(ManagerKind.KERNELSU)
-    private var hotSwitchBusy by mutableStateOf(false)
-    private var hotSwitchError by mutableStateOf<String?>(null)
-    private var tab by mutableStateOf(AppTab.HOME)
-    private var showManual by mutableStateOf(false)
-    private var showExtras by mutableStateOf(false)
-    private var historyEntries by mutableStateOf(listOf<HistoryEntry>())
-    private var historyDetail by mutableStateOf<HistoryEntry?>(null)
-    private var historyDetailText by mutableStateOf("")
-    private var pendingUpdate by mutableStateOf<UpdateInfo?>(null)
-    private var updateDialogVisible by mutableStateOf(false)
-    private var updateDownloading by mutableStateOf(false)
-    private var updateProgress by mutableStateOf(0f)
-    private var updateError by mutableStateOf<String?>(null)
-    private var pendingApk by mutableStateOf<File?>(null)
-    private var updateCheckedThisForeground = false
-    private var droidspacesDialogVisible by mutableStateOf(false)
-    private var droidspacesLoading by mutableStateOf(false)
-    private var droidspacesRelease by mutableStateOf<DroidspacesRelease?>(null)
-    private var droidspacesDownloading by mutableStateOf(false)
-    private var droidspacesProgress by mutableStateOf(0f)
-    private var droidspacesError by mutableStateOf<String?>(null)
-    private var droidspacesSavedPath by mutableStateOf<String?>(null)
-    private var pairingHelperEnabled by mutableStateOf(false)
+    internal val logs = mutableStateListOf<String>()
+    internal val timeFmt = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
+    internal var busy by mutableStateOf(false)
+    internal var authorized by mutableStateOf(false)
+    internal var binderReady by mutableStateOf(false)
+    internal var ksuActive by mutableStateOf(false)
+    internal var exploit by mutableStateOf(ExploitKind.UNSUPPORTED)
+    internal var manager by mutableStateOf(ManagerKind.KERNELSU)
+    internal var kernelVersion by mutableStateOf("")
+    internal var deviceModel by mutableStateOf("")
+    internal var selinuxText by mutableStateOf("")
+    internal var antiRootGuard by mutableStateOf(true)
+    internal var softRebootAfter by mutableStateOf(false)
+    internal var softRebootDelayMin by mutableStateOf(0)
+    internal var softRebootJob: Job? = null
+    internal var autoRootOnBoot by mutableStateOf(false)
+    internal var autoRootRequested by mutableStateOf(false)
+    internal val softRebootDelays = listOf(0, 1, 2, 3)
+    internal var unloadGuard by mutableStateOf(true)
+    internal var susfsSupport by mutableStateOf(false)
+    internal var vfsSupport by mutableStateOf(false)
+    internal var dynamicSwitching by mutableStateOf(false)
+    internal var universalLoaded by mutableStateOf(false)
+    internal var hotManager by mutableStateOf(ManagerKind.KERNELSU)
+    internal var hotSwitchBusy by mutableStateOf(false)
+    internal var hotSwitchError by mutableStateOf<String?>(null)
+    internal var tab by mutableStateOf(AppTab.HOME)
+    internal var showManual by mutableStateOf(false)
+    internal var showExtras by mutableStateOf(false)
+    internal var historyEntries by mutableStateOf(listOf<HistoryEntry>())
+    internal var historyDetail by mutableStateOf<HistoryEntry?>(null)
+    internal var historyDetailText by mutableStateOf("")
+    internal var pendingUpdate by mutableStateOf<UpdateInfo?>(null)
+    internal var updateDialogVisible by mutableStateOf(false)
+    internal var updateDownloading by mutableStateOf(false)
+    internal var updateProgress by mutableStateOf(0f)
+    internal var updateError by mutableStateOf<String?>(null)
+    internal var pendingApk by mutableStateOf<File?>(null)
+    internal var updateCheckedThisForeground = false
+    internal var droidspacesDialogVisible by mutableStateOf(false)
+    internal var droidspacesLoading by mutableStateOf(false)
+    internal var droidspacesRelease by mutableStateOf<DroidspacesRelease?>(null)
+    internal var droidspacesDownloading by mutableStateOf(false)
+    internal var droidspacesProgress by mutableStateOf(0f)
+    internal var droidspacesError by mutableStateOf<String?>(null)
+    internal var droidspacesSavedPath by mutableStateOf<String?>(null)
+    internal var pairingHelperEnabled by mutableStateOf(false)
+    internal var monetEnabled by mutableStateOf(true)
+    internal var logoFollowsMonet by mutableStateOf(true)
+    internal var showPreflight by mutableStateOf(false)
 
     /* UI-only state hoisted for the COUI top bar / dialogs. */
-    private var aboutPage by mutableStateOf(AboutPage.HOME)
-    private var aboutLicense by mutableStateOf<LicenseItem?>(null)
+    internal var aboutPage by mutableStateOf(AboutPage.HOME)
+    internal var aboutLicense by mutableStateOf<LicenseItem?>(null)
     
 
-    private val permissionListener = Shizuku.OnRequestPermissionResultListener { code, result ->
+    internal val permissionListener = Shizuku.OnRequestPermissionResultListener { code, result ->
         if (code == REQ_SHIZUKU) onPermissionResult(result == PackageManager.PERMISSION_GRANTED)
     }
-    private val stellarPermissionListener = Stellar.OnRequestPermissionResultListener { code, allowed, _ ->
+    internal val stellarPermissionListener = Stellar.OnRequestPermissionResultListener { code, allowed, _ ->
         if (code == REQ_SHIZUKU) onPermissionResult(allowed)
     }
-    private val binderListener = Shizuku.OnBinderReceivedListener {
+    internal val binderListener = Shizuku.OnBinderReceivedListener {
         binderReady = PrivService.pick() != null
         refreshAuth()
         refreshKsuAsync()
         if (binderReady) ShellSupervisorService.start(this)
     }
-    private val stellarBinderListener = Stellar.OnBinderReceivedListener {
+    internal val stellarBinderListener = Stellar.OnBinderReceivedListener {
         binderReady = PrivService.pick() != null
         refreshAuth()
         refreshKsuAsync()
         if (binderReady) ShellSupervisorService.start(this)
     }
 
-    private fun onPermissionResult(ok: Boolean) {
+    internal fun onPermissionResult(ok: Boolean) {
         authorized = ok
         addLog(if (ok) "${PrivService.pick()?.label ?: "Backend"} authorized" else "permission denied")
         if (ok) refreshKsuAsync()
@@ -373,7 +447,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun checkForUpdatesManually() {
+    internal fun checkForUpdatesManually() {
         if (updateDownloading) return
         Toast.makeText(this, getString(R.string.checking_updates), Toast.LENGTH_SHORT).show()
         lifecycleScope.launch {
@@ -396,7 +470,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun openDroidspacesDialog() {
+    internal fun openDroidspacesDialog() {
         if (droidspacesDownloading) return
         droidspacesDialogVisible = true
         droidspacesRelease = null
@@ -405,7 +479,7 @@ class MainActivity : ComponentActivity() {
         loadDroidspacesRelease()
     }
 
-    private fun loadDroidspacesRelease() {
+    internal fun loadDroidspacesRelease() {
         droidspacesLoading = true
         droidspacesError = null
         lifecycleScope.launch {
@@ -418,7 +492,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun downloadDroidspacesModule() {
+    internal fun downloadDroidspacesModule() {
         val release = droidspacesRelease ?: return
         if (droidspacesDownloading) return
         droidspacesDownloading = true
@@ -438,7 +512,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun formatSize(bytes: Long): String = when {
+    internal fun formatSize(bytes: Long): String = when {
         bytes <= 0 -> getString(R.string.unknown_size)
         bytes >= 1024 * 1024 -> "%.2f MB".format(bytes / 1024.0 / 1024.0)
         else -> "%.0f KB".format(bytes / 1024.0)
@@ -498,6 +572,8 @@ class MainActivity : ComponentActivity() {
             }
         }
         unloadGuard = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("unload_guard", true)
+        monetEnabled = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("falcate_monet", true)
+        logoFollowsMonet = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("falcate_logo_monet", true)
         susfsSupport = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("susfs_support", false)
         vfsSupport = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("vfs_support", false)
         val savedManager = getSharedPreferences("pyb110", MODE_PRIVATE).getString("manager", null)
@@ -560,38 +636,28 @@ class MainActivity : ComponentActivity() {
         refreshKsuAsync()
         setContent {
             val dark = isSystemInDarkTheme()
-            val base = CouiTheme.colorSchemeFor(dark)
-            val warmScheme = if (dark) {
-                base.copy(
-                    accent = Color(0xFFE8C98F),
-                    onAccent = Color(0xFF30251B),
-                    surface = Color(0xFF211D18),
-                    container = Color(0xFF342B22),
-                    onSurface = Color(0xFFF5EBDD),
-                    onSurfaceVariant = Color(0xFFC8BDAE),
-                    outlineVariant = Color(0xFF514437),
-                    background = Color(0xFF211D18),
-                    card = Color(0xFF302820),
-                    menuSurface = Color(0xFF403326),
-                    menuCheckboxAccent = Color(0xFFFFD98F)
+            FalcateTheme(darkTheme = dark, monetEnabled = monetEnabled) {
+                // Remaining COUI screens read their colors from the Material 3
+                // scheme, so Monet and the Falcate palette apply app-wide
+                // while screens migrate to Material 3 components.
+                val m3 = MaterialTheme.colorScheme
+                val base = CouiTheme.colorSchemeFor(dark)
+                val mappedScheme = base.copy(
+                    accent = m3.primary,
+                    onAccent = m3.onPrimary,
+                    surface = m3.surface,
+                    container = m3.surfaceContainer,
+                    onSurface = m3.onSurface,
+                    onSurfaceVariant = m3.onSurfaceVariant,
+                    outlineVariant = m3.outlineVariant,
+                    background = m3.background,
+                    card = m3.surfaceContainer,
+                    menuSurface = m3.surfaceContainerHigh,
+                    menuCheckboxAccent = m3.primary
                 )
-            } else {
-                base.copy(
-                    accent = Color(0xFF80613F),
-                    onAccent = Color(0xFFFFFBF3),
-                    surface = Color(0xFFFFF9EF),
-                    container = Color(0xFFF5EBDD),
-                    onSurface = Color(0xFF34291F),
-                    onSurfaceVariant = Color(0xFF746555),
-                    outlineVariant = Color(0xFFE2D4C1),
-                    background = Color(0xFFFFF8EC),
-                    card = Color(0xFFF5EBDD),
-                    menuSurface = Color(0xFFFFF4DE),
-                    menuCheckboxAccent = Color(0xFF8A6238)
-                )
-            }
-            CouiTheme(darkTheme = dark, colorScheme = warmScheme) {
-                AppRoot()
+                CouiTheme(darkTheme = dark, colorScheme = mappedScheme) {
+                    AppRoot()
+                }
             }
         }
     }
@@ -599,7 +665,7 @@ class MainActivity : ComponentActivity() {
     /* ===== Root chrome ===== */
 
     @Composable
-    private fun AppRoot() {
+    internal fun AppRoot() {
         val dark = CouiTheme.isDark
         val overlayVisible = showManual || showExtras
         BackHandler(
@@ -613,11 +679,9 @@ class MainActivity : ComponentActivity() {
                 tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES -> aboutPage = AboutPage.HOME
             }
         }
-        Scaffold(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(CouiTheme.colorScheme.background),
-            containerColor = CouiTheme.colorScheme.background,
+        M3Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = MaterialTheme.colorScheme.background,
             topBar = {
                 when {
                     showExtras -> AppTopBar(stringResource(R.string.extras), onBack = { showExtras = false })
@@ -625,12 +689,12 @@ class MainActivity : ComponentActivity() {
                     tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES ->
                         AppTopBar(stringResource(R.string.licenses), onBack = { aboutPage = AboutPage.HOME })
                     else -> AppTopBar(
-                        title = if (tab == AppTab.HOME) "Shark-en" else stringResource(tab.labelRes),
+                        title = if (tab == AppTab.HOME) stringResource(R.string.app_name) else stringResource(tab.labelRes),
                         large = tab == AppTab.HOME,
                         actions = if (tab == AppTab.LOGS) {
                             {
                                 val label = stringResource(R.string.export_log)
-                                TopAppBarButton(onClick = { shareCurrentLog() }) {
+                                IconButton(onClick = { shareCurrentLog() }) {
                                     AppIcon(Icons.Filled.Share, label, Modifier.size(24.dp))
                                 }
                             }
@@ -649,7 +713,7 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(CouiTheme.colorScheme.background)
+                    .background(MaterialTheme.colorScheme.background)
             ) {
                 AnimatedContent(
                     targetState = tab,
@@ -676,7 +740,7 @@ class MainActivity : ComponentActivity() {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(CouiTheme.colorScheme.background)
+                            .background(MaterialTheme.colorScheme.background)
                             .pointerInput(Unit) { detectTapGestures { } }
                     ) {
                         ManualScreen(inner)
@@ -690,7 +754,7 @@ class MainActivity : ComponentActivity() {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(CouiTheme.colorScheme.background)
+                            .background(MaterialTheme.colorScheme.background)
                             .pointerInput(Unit) { detectTapGestures { } }
                     ) {
                         ExtrasScreen(inner)
@@ -698,179 +762,106 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        PreflightSheet()
         UpdateDialog()
         DroidspacesDialog()
         LicenseDetailDialog()
 
     }
 
+    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    private fun AppTopBar(
+    internal fun AppTopBar(
         title: String,
         onBack: (() -> Unit)? = null,
         large: Boolean = false,
         actions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)? = null,
     ) {
         if (large) {
-            val scheme = CouiTheme.colorScheme
-            val headerShape = RoundedCornerShape(26.dp)
-            val headerDark = CouiTheme.isDark
+            // Home header: logo glyph + wordmark, no container shape, no
+            // gradient or shadow — tonal surface separation only.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.statusBars)
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-                    .shadow(12.dp, headerShape, clip = false)
-                    .clip(headerShape)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf<Color>(
-                                if (headerDark) Color(0xEE30291F) else Color(0xEEF8EBD2),
-                                if (headerDark) Color(0xE6383025) else Color(0xE6EBD8B8)
-                            )
-                        )
-                    )
-                    .heightIn(min = 76.dp)
-                    .padding(horizontal = 18.dp, vertical = 12.dp),
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                if (onBack != null) {
-                    CouiBackButton(onBack)
-                    Spacer(modifier = Modifier.width(8.dp))
-                }
+                FalcateLogo(
+                    modifier = Modifier.size(48.dp),
+                    followMonet = logoFollowsMonet,
+                )
+                Spacer(modifier = Modifier.width(14.dp))
                 Column(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    BasicText(
+                    M3Text(
                         text = title,
-                        style = rememberCouiTextStyle(CouiTextKind.PageTitle).copy(
-                            fontSize = 32.sp,
-                            lineHeight = 36.sp,
-                            fontFamily = FontFamily.SansSerif,
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = (-0.8).sp,
-                            color = scheme.onSurface
-                        ),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    Text(
-                        text = "Android Kernel Exploit Tools",
-                        kind = CouiTextKind.GroupTitle,
-                        color = scheme.onSurfaceVariant,
+                    M3Text(
+                        text = stringResource(R.string.app_descriptor),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1
                     )
                 }
                 actions?.invoke(this)
             }
         } else {
-            TopAppBar(
+            M3TopAppBar(
                 title = {
-                    Text(
+                    M3Text(
                         text = title,
-                        kind = CouiTextKind.Toolbar,
+                        style = MaterialTheme.typography.titleLarge,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Start
+                        overflow = TextOverflow.Ellipsis
                     )
                 },
-                navigationIcon = { if (onBack != null) CouiBackButton(onBack) },
-                actions = actions ?: {}
+                navigationIcon = {
+                    if (onBack != null) {
+                        IconButton(onClick = onBack) {
+                            AppIcon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                stringResource(R.string.back),
+                                Modifier.size(24.dp)
+                            )
+                        }
+                    }
+                },
+                actions = actions ?: {},
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                )
             )
         }
     }
 
     @Composable
-    private fun CouiBackButton(onBack: () -> Unit) {
-        val backLabel = stringResource(R.string.back)
-        if (Build.VERSION.SDK_INT >= 34) {
-            TopAppBarButton(onClick = onBack) {
-                AppIcon(CouiIcons.Back, backLabel, Modifier.size(24.dp))
-            }
-        } else {
-            val dark = CouiTheme.isDark
-            val source = remember { MutableInteractionSource() }
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CouiShape(24.dp, 2f))
-                    .couiButtonFeedback(dark, source, true)
-                    .clickable(source, indication = null, role = Role.Button, onClick = onBack)
-                    .semantics { contentDescription = backLabel },
-                contentAlignment = Alignment.Center
-            ) {
-                AppIcon(CouiIcons.Back, null, Modifier.size(24.dp))
-            }
-        }
-    }
-
-    @Composable
-    private fun AppBottomBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
-        val scheme = CouiTheme.colorScheme
-        val dark = CouiTheme.isDark
-        val shape = RoundedCornerShape(30.dp)
-
-        // Floating, full-width expressive navigation with a clear gap from screen edges.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                .padding(start = 14.dp, top = 10.dp, end = 14.dp, bottom = 4.dp),
-            contentAlignment = Alignment.Center
+    internal fun AppBottomBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
+        NavigationBar(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .shadow(10.dp, shape, clip = false)
-                    .clip(shape)
-                    .background(scheme.container)
-                    .height(76.dp)
-                    .selectableGroup()
-                    .padding(horizontal = 8.dp, vertical = 5.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                AppTab.entries.forEach { entry ->
-                    val source = remember { MutableInteractionSource() }
-                    val isSelected = entry == selected
-                    val tint = if (isSelected) scheme.onAccent else scheme.onSurfaceVariant
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .clip(RoundedCornerShape(22.dp))
-                            .couiNavigationFeedback(dark, source)
-                            .selectable(
-                                selected = isSelected,
-                                interactionSource = source,
-                                indication = null,
-                                enabled = true,
-                                role = Role.Tab
-                            ) { onSelect(entry) }
-                            .background(if (isSelected) scheme.accent else Color.Transparent)
-                            .padding(horizontal = 3.dp, vertical = 1.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        AppIcon(
-                            entry.icon,
-                            null,
-                            Modifier.size(if (isSelected) 25.dp else 26.dp),
-                            tint = tint
-                        )
-                        Spacer(Modifier.height(2.dp))
-                        BasicText(
-                            text = stringResource(entry.labelRes),
-                            style = rememberCouiTextStyle(CouiTextKind.Category).copy(
-                                fontSize = 12.sp,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = if (isSelected) scheme.onAccent else scheme.onSurfaceVariant
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
+            AppTab.entries.forEach { entry ->
+                NavigationBarItem(
+                    selected = entry == selected,
+                    onClick = { onSelect(entry) },
+                    icon = { AppIcon(entry.icon, null, Modifier.size(24.dp)) },
+                    label = { M3Text(text = stringResource(entry.labelRes), maxLines = 1) },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                        indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                )
             }
         }
     }
@@ -878,7 +869,7 @@ class MainActivity : ComponentActivity() {
     /* ===== Shared pieces ===== */
 
     @Composable
-    private fun AppIcon(
+    internal fun AppIcon(
         icon: ImageVector,
         contentDescription: String?,
         modifier: Modifier = Modifier,
@@ -895,11 +886,11 @@ class MainActivity : ComponentActivity() {
         )
     }
 
-    private fun itemDividerIndent(): Dp =
+    internal fun itemDividerIndent(): Dp =
         CouiPageDefaults.rowPadding + CouiPageDefaults.iconSize + CouiPageDefaults.iconSpacing
 
     @Composable
-    private fun Chevron() {
+    internal fun Chevron() {
         val colors = CouiPageDefaults.themeColors()
         AppIcon(CouiIcons.Next, null, Modifier.padding(start = 4.dp).size(18.dp), tint = colors.summary)
     }
@@ -909,7 +900,7 @@ class MainActivity : ComponentActivity() {
      * Rows with a null onClick are read-only assemblies; the trailing control handles interaction.
      */
     @Composable
-    private fun SettingItem(
+    internal fun SettingItem(
         icon: ImageVector,
         title: String,
         summary: String? = null,
@@ -923,12 +914,11 @@ class MainActivity : ComponentActivity() {
         Item(
             modifier = modifier,
             icon = {
-                val accent = CouiTheme.colorScheme.accent
                 AppIcon(
                     icon,
                     null,
                     Modifier.size(44.dp),
-                    tint = if (enabled) accent else colors.disabled
+                    tint = if (enabled) MaterialTheme.colorScheme.primary else colors.disabled
                 )
             },
             summary = if (summary == null) null else {
@@ -956,28 +946,29 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun SettingSwitchItem(
+    internal fun SettingSwitchItem(
         icon: ImageVector,
         title: String,
         checked: Boolean,
+        summary: String? = null,
         onCheckedChange: (Boolean) -> Unit
     ) {
         SettingItem(
             icon = icon,
             title = title,
+            summary = summary,
             onClick = { onCheckedChange(!checked) },
             trailing = {
-                Switch(
+                M3Switch(
                     checked = checked,
-                    onCheckedChange = null,
-                    onDragCheckedChange = null
+                    onCheckedChange = null
                 )
             }
         )
     }
 
     @Composable
-    private fun CouiProgressBar(progress: Float) {
+    internal fun CouiProgressBar(progress: Float) {
         val scheme = CouiTheme.colorScheme
         Box(
             modifier = Modifier
@@ -997,7 +988,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun DialogBody(
+    internal fun DialogBody(
         text: String,
         monospace: Boolean = false,
         maxHeight: Dp = 260.dp
@@ -1025,7 +1016,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun DialogLink(text: String, onClick: () -> Unit) {
+    internal fun DialogLink(text: String, onClick: () -> Unit) {
         Text(
             text = text,
             kind = CouiTextKind.PreferenceTitle,
@@ -1042,142 +1033,7 @@ class MainActivity : ComponentActivity() {
 
     /* ===== Dialogs ===== */
 
-    @Composable
-    private fun DroidspacesDialog() {
-        val release = droidspacesRelease
-        val savedPath = droidspacesSavedPath
-        val scheme = CouiTheme.colorScheme
-        val accent = scheme.accent
-        val confirm = when {
-            droidspacesDownloading -> CouiDialogAction(
-                text = stringResource(R.string.droidspaces_downloading, (droidspacesProgress * 100).toInt()),
-                onClick = {},
-                enabled = false
-            )
-            droidspacesLoading -> CouiDialogAction(
-                text = stringResource(R.string.close),
-                onClick = { droidspacesDialogVisible = false }
-            )
-            release == null -> CouiDialogAction(
-                text = stringResource(R.string.retry),
-                onClick = { loadDroidspacesRelease() },
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
-            )
-            savedPath != null -> CouiDialogAction(
-                text = stringResource(R.string.open_kernelsu),
-                onClick = {
-                    droidspacesDialogVisible = false
-                    launchManager()
-                },
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
-            )
-            else -> CouiDialogAction(
-                text = stringResource(R.string.download),
-                onClick = { downloadDroidspacesModule() },
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
-            )
-        }
-        val dismiss = if (droidspacesDownloading || droidspacesLoading) null else {
-            CouiDialogAction(text = stringResource(R.string.close), onClick = { droidspacesDialogVisible = false })
-        }
-        Dialog(
-            onDismissRequest = { if (!droidspacesDownloading) droidspacesDialogVisible = false },
-            title = stringResource(R.string.droidspaces_module),
-            confirmAction = confirm,
-            dismissAction = dismiss,
-            visible = droidspacesDialogVisible
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = CouiDialogDefaults.contentPadding)
-            ) {
-                when {
-                    droidspacesLoading -> Text(
-                        text = stringResource(R.string.fetching_release),
-                        kind = CouiTextKind.Body,
-                        color = scheme.onSurfaceVariant,
-                        textAlign = TextAlign.Start
-                    )
-                    release == null -> Text(
-                        text = droidspacesError ?: stringResource(R.string.release_fetch_failed),
-                        kind = CouiTextKind.Body,
-                        color = scheme.onSurfaceVariant,
-                        textAlign = TextAlign.Start
-                    )
-                    else -> {
-                        Text(
-                            text = stringResource(R.string.latest_version, release.version),
-                            kind = CouiTextKind.PreferenceTitle,
-                            color = scheme.onSurface,
-                            textAlign = TextAlign.Start
-                        )
-                        Spacer(Modifier.height(2.dp))
-                        Text(
-                            text = "${release.assetName} · ${formatSize(release.assetSize)}",
-                            kind = CouiTextKind.PreferenceSummary,
-                            color = scheme.onSurfaceVariant,
-                            textAlign = TextAlign.Start
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        if (savedPath == null) {
-                            DialogBody(if (release.changelog.isBlank()) stringResource(R.string.no_changelog) else release.changelog)
-                        } else {
-                            Text(
-                                text = stringResource(R.string.saved_to),
-                                kind = CouiTextKind.PreferenceSummary,
-                                color = scheme.onSurfaceVariant,
-                                textAlign = TextAlign.Start
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            SelectionContainer {
-                                BasicText(
-                                    text = savedPath,
-                                    style = rememberCouiTextStyle(CouiTextKind.Body).copy(
-                                        fontFamily = FontFamily.Monospace,
-                                        fontSize = 12.sp,
-                                        color = scheme.onSurface
-                                    )
-                                )
-                            }
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                text = stringResource(R.string.droidspaces_flash_hint),
-                                kind = CouiTextKind.Body,
-                                color = scheme.onSurface,
-                                textAlign = TextAlign.Start
-                            )
-                        }
-                        droidspacesError?.let {
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                text = it,
-                                kind = CouiTextKind.Description,
-                                color = Color(0xFFD32F2F),
-                                textAlign = TextAlign.Start
-                            )
-                        }
-                        if (droidspacesDownloading) {
-                            Spacer(Modifier.height(12.dp))
-                            Text(
-                                text = stringResource(R.string.droidspaces_downloading, (droidspacesProgress * 100).toInt()),
-                                kind = CouiTextKind.Body,
-                                color = scheme.onSurface,
-                                textAlign = TextAlign.Start
-                            )
-                            Spacer(Modifier.height(6.dp))
-                            CouiProgressBar(droidspacesProgress)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private fun installApk(file: File): Boolean {
+    internal fun installApk(file: File): Boolean {
         if (!packageManager.canRequestPackageInstalls()) {
             Toast.makeText(this, getString(R.string.allow_unknown_sources), Toast.LENGTH_LONG).show()
             runCatching {
@@ -1205,194 +1061,16 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun UpdateDialog() {
-        val info = pendingUpdate ?: return
-        val scope = rememberCoroutineScope()
-        val context = LocalContext.current
-        val uriHandler = LocalUriHandler.current
-        val scheme = CouiTheme.colorScheme
-        val accent = scheme.accent
-        Dialog(
-            onDismissRequest = { if (!updateDownloading) updateDialogVisible = false },
-            title = stringResource(R.string.update_found, info.version),
-            confirmAction = CouiDialogAction(
-                text = when {
-                    updateDownloading -> stringResource(R.string.update_downloading, (updateProgress * 100).toInt())
-                    pendingApk != null -> stringResource(R.string.install)
-                    else -> stringResource(R.string.update_now)
-                },
-                onClick = {
-                    val ready = pendingApk
-                    if (ready != null) {
-                        if (installApk(ready)) updateDialogVisible = false
-                    } else {
-                        updateDownloading = true
-                        updateError = null
-                        updateProgress = 0f
-                        scope.launch {
-                            val result = runCatching {
-                                UpdateChecker.download(context, info) { p -> updateProgress = p }
-                            }
-                            updateDownloading = false
-                            result.onSuccess { file ->
-                                if (!UpdateChecker.verifySignature(context, file)) {
-                                    file.delete()
-                                    updateError = getString(R.string.signature_mismatch)
-                                } else {
-                                    pendingApk = file
-                                    if (installApk(file)) updateDialogVisible = false
-                                }
-                            }.onFailure {
-                                updateError = it.message ?: getString(R.string.download_failed)
-                            }
-                        }
-                    }
-                },
-                enabled = !updateDownloading,
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
-            ),
-            dismissAction = CouiDialogAction(
-                text = stringResource(R.string.later),
-                onClick = { updateDialogVisible = false },
-                enabled = !updateDownloading
-            ),
-            visible = updateDialogVisible
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = CouiDialogDefaults.contentPadding)
-            ) {
-                Text(
-                    text = stringResource(R.string.version_source, BuildConfig.VERSION_NAME, info.source),
-                    kind = CouiTextKind.PreferenceSummary,
-                    color = scheme.onSurfaceVariant,
-                    textAlign = TextAlign.Start
-                )
-                if (updateDownloading) {
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = stringResource(R.string.update_downloading, (updateProgress * 100).toInt()),
-                        kind = CouiTextKind.Body,
-                        color = scheme.onSurface,
-                        textAlign = TextAlign.Start
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    CouiProgressBar(updateProgress)
-                } else {
-                    Spacer(Modifier.height(12.dp))
-                    DialogBody(if (info.changelog.isBlank()) stringResource(R.string.no_changelog) else info.changelog)
-                    updateError?.let {
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            text = it,
-                            kind = CouiTextKind.Description,
-                            color = Color(0xFFD32F2F),
-                            textAlign = TextAlign.Start
-                        )
-                        DialogLink(stringResource(R.string.open_browser_download)) { uriHandler.openUri(info.pageUrl) }
-                    }
-                }
-            }
-        }
-    }
-
-    @Composable
-    private fun LicenseDetailDialog() {
-        val item = aboutLicense ?: return
-        val context = LocalContext.current
-        val uriHandler = LocalUriHandler.current
-        val scheme = CouiTheme.colorScheme
-        val accent = scheme.accent
-        val contents = remember(item) {
-            item.licenses.map { license ->
-                val body = license.content?.takeIf { it.isNotBlank() }
-                    ?: license.asset?.let { asset ->
-                        runCatching {
-                            context.assets.open(asset).bufferedReader().use { it.readText() }
-                        }.getOrNull()
-                    }
-                license to body
-            }
-        }
-        Dialog(
-            onDismissRequest = { aboutLicense = null },
-            title = item.name,
-            confirmAction = CouiDialogAction(
-                text = stringResource(R.string.close),
-                onClick = { aboutLicense = null },
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
-            ),
-            visible = true
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = CouiDialogDefaults.contentPadding)
-            ) {
-                if (item.licenses.isNotEmpty()) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        item.licenses.forEach { LicenseChip(it.name) }
-                    }
-                    Spacer(Modifier.height(12.dp))
-                }
-                SelectionContainer {
-                    Box(modifier = Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) {
-                        Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                            if (contents.isEmpty()) {
-                                Text(
-                                    text = stringResource(R.string.license_text_missing),
-                                    kind = CouiTextKind.Body,
-                                    color = scheme.onSurface,
-                                    textAlign = TextAlign.Start
-                                )
-                            }
-                            contents.forEach { (license, body) ->
-                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text(
-                                        text = license.name,
-                                        kind = CouiTextKind.PreferenceTitle,
-                                        color = accent,
-                                        textAlign = TextAlign.Start
-                                    )
-                                    BasicText(
-                                        text = body ?: stringResource(R.string.license_text_not_bundled),
-                                        style = rememberCouiTextStyle(CouiTextKind.Body).copy(
-                                            fontFamily = FontFamily.Monospace,
-                                            fontSize = 12.sp,
-                                            color = scheme.onSurface
-                                        )
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-                item.website?.let { url ->
-                    DialogLink(stringResource(R.string.visit_homepage)) { uriHandler.openUri(url) }
-                }
-            }
-        }
-    }
-
-    /* ===== Home ===== */
-
-    @Composable
-    private fun HomeScreen(inner: PaddingValues) {
+    internal fun HomeScreen(inner: PaddingValues) {
         LaunchedEffect(Unit) { refreshHistory() }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 12.dp,
-                start = 8.dp,
-                end = 8.dp,
-                bottom = inner.calculateBottomPadding() + 18.dp
+                start = 20.dp,
+                end = 20.dp,
+                bottom = inner.calculateBottomPadding() + 24.dp
             )
         ) {
             item {
@@ -1400,6 +1078,9 @@ class MainActivity : ComponentActivity() {
             }
             item {
                 PrimaryActionCard()
+            }
+            item {
+                ManagerCard()
             }
             item {
                 HomeEntriesCard()
@@ -1411,16 +1092,15 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun DeviceOverviewCard() {
+    internal fun DeviceOverviewCard() {
         val colors = CouiPageDefaults.themeColors()
         val wirelessReady = WirelessAdb.connected
         val backendReady = binderReady && authorized
         val androidSummary = "Android ${Build.VERSION.RELEASE} • API ${Build.VERSION.SDK_INT}"
         var expanded by remember { mutableStateOf(false) }
         HomeStackCard(
-            // Distinct warm bronze surface keeps the device panel visually separate.
-            cardColor = if (CouiTheme.isDark) Color(0xFF3A3327) else Color(0xFFF0E2C9),
-            stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE3D0AE)
+            cardColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            stackColor = MaterialTheme.colorScheme.surfaceContainerLow
         ) {
             Row(
                 modifier = Modifier
@@ -1456,7 +1136,7 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Smartphone, null, Modifier.size(21.dp), tint = CouiTheme.colorScheme.accent)
+                        AppIcon(Icons.Filled.Smartphone, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.primary)
                         Text(text = "DEVICE", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
@@ -1467,13 +1147,12 @@ class MainActivity : ComponentActivity() {
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                    Box(Modifier.width(1.dp).height(48.dp).background(colors.divider))
                     Column(
                         modifier = Modifier.weight(1f).padding(horizontal = 5.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Info, null, Modifier.size(21.dp), tint = CouiTheme.colorScheme.accent)
+                        AppIcon(Icons.Filled.Info, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.primary)
                         Text(text = "ANDROID", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = "Android ${Build.VERSION.RELEASE}",
@@ -1484,13 +1163,12 @@ class MainActivity : ComponentActivity() {
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                    Box(Modifier.width(1.dp).height(48.dp).background(colors.divider))
                     Column(
                         modifier = Modifier.weight(1f).padding(horizontal = 5.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Security, null, Modifier.size(21.dp), tint = CouiTheme.colorScheme.accent)
+                        AppIcon(Icons.Filled.Security, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.primary)
                         Text(text = "SELINUX", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = selinuxText.ifBlank { getString(R.string.unknown) },
@@ -1505,55 +1183,46 @@ class MainActivity : ComponentActivity() {
             }
             AnimatedVisibility(visible = expanded) {
                 Column {
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         Icons.Filled.Smartphone,
                         "Device Model",
                         summary = deviceModel.ifBlank { Build.MANUFACTURER }
                     )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         Icons.Filled.Info,
                         "Android Version",
                         summary = androidSummary
                     )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
                         "Device Codename",
                         summary = Build.DEVICE.ifBlank { getString(R.string.unknown) }
                     )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
                         "Build ID",
                         summary = Build.DISPLAY.ifBlank { Build.ID.ifBlank { getString(R.string.unknown) } }
                     )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
                         stringResource(R.string.kernel_version),
                         summary = kernelVersion
                     )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         Icons.Filled.BugReport,
                         stringResource(R.string.exploit_method),
                         summary = exploit.fullLabel
                     )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         Icons.Filled.Fingerprint,
                         stringResource(R.string.system_fingerprint),
                         summary = Build.FINGERPRINT
                     )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         Icons.Filled.Security,
                         stringResource(R.string.selinux_status),
                         summary = selinuxText.ifBlank { getString(R.string.unknown) }
                     )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
                         Icons.Rounded.CheckCircleOutline,
                         "System Diagnostics",
@@ -1569,8 +1238,8 @@ class MainActivity : ComponentActivity() {
         }
         if (exploit == ExploitKind.V2562) {
             HomeStackCard(
-                cardColor = if (CouiTheme.isDark) Color(0xFF45362B) else Color(0xFFF4E2CC),
-                stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFE2C8A8)
+                cardColor = MaterialTheme.colorScheme.tertiaryContainer,
+                stackColor = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -1581,8 +1250,8 @@ class MainActivity : ComponentActivity() {
         }
         if (exploit == ExploitKind.CVE61258_X300PRO) {
             HomeStackCard(
-                cardColor = if (CouiTheme.isDark) Color(0xFF45362B) else Color(0xFFF4E2CC),
-                stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFE2C8A8)
+                cardColor = MaterialTheme.colorScheme.tertiaryContainer,
+                stackColor = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -1594,26 +1263,24 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun SystemDiagnosticsCard() {
+    internal fun SystemDiagnosticsCard() {
         val colors = CouiPageDefaults.themeColors()
         val wirelessReady = WirelessAdb.connected
         val backendReady = binderReady && authorized
         HomeStackCard(
-            cardColor = if (CouiTheme.isDark) Color(0xFF352F29) else Color(0xFFE8DDCC),
-            stackColor = if (CouiTheme.isDark) Color(0xFF28231E) else Color(0xFFD5C2A7)
+            cardColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            stackColor = MaterialTheme.colorScheme.surfaceContainerLow
         ) {
             SettingItem(
                 Icons.Filled.Wifi,
                 "Wireless ADB",
                 summary = if (wirelessReady) "Connected" else "Not connected"
             )
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(
                 Icons.Filled.Security,
                 "Shizuku Authorization",
                 summary = if (authorized) "Authorized" else "Not authorized"
             )
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(
                 Icons.Rounded.CheckCircleOutline,
                 "Privileged Backend",
@@ -1624,7 +1291,7 @@ class MainActivity : ComponentActivity() {
 
     /** Bold circle + check, so the badge reads like the KernelSU one. */
     @Composable
-    private fun StatusBadge(tint: Color, modifier: Modifier = Modifier) {
+    internal fun StatusBadge(tint: Color, modifier: Modifier = Modifier) {
         Canvas(modifier) {
             val stroke = 12.dp.toPx()
             drawCircle(
@@ -1646,7 +1313,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun HomeStackCard(
+    internal fun HomeStackCard(
         cardColor: Color,
         stackColor: Color,
         content: @Composable () -> Unit
@@ -1658,170 +1325,331 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun StatusCard(granted: Boolean) {
-        val dark = CouiTheme.isDark
-        val colors = CouiPageDefaults.themeColors(dark)
+    internal fun StatusCard(granted: Boolean) {
+        val scheme = MaterialTheme.colorScheme
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
-        val green = if (dark) Color(0xFF304036) else Color(0xFFE4EBDD)
-        val greenTint = if (dark) Color(0xFFBBD2B7) else Color(0xFF617B5B)
-        val pending = if (dark) Color(0xFF403528) else Color(0xFFF5E8C9)
-        HomeStackCard(
-            cardColor = if (granted) green else pending,
-            stackColor = if (granted) {
-                if (dark) Color(0xFF35291F) else Color(0xFFE3CFB2)
-            } else {
-                if (dark) Color(0xFF35271E) else Color(0xFFE7CFB1)
-            }
+        val unsupported = exploit == ExploitKind.UNSUPPORTED
+        val container = when {
+            unsupported -> scheme.errorContainer
+            granted -> scheme.primaryContainer
+            else -> scheme.secondaryContainer
+        }
+        val content = when {
+            unsupported -> scheme.onErrorContainer
+            granted -> scheme.onPrimaryContainer
+            else -> scheme.onSecondaryContainer
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(28.dp),
+            color = container,
+            contentColor = content
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(126.dp)
-                    .clip(CouiShape(28.dp, 2f))
+            Column(
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        // reserve the bottom-right icon's width so long English
-                        // lines never run underneath it
-                        .padding(start = 18.dp, top = 14.dp, end = 82.dp, bottom = 12.dp),
-                    contentAlignment = Alignment.TopStart
-                ) {
-                    Column {
-                        Text(
-                            text = if (granted) stringResource(R.string.backend_authorized, backendName) else stringResource(R.string.backend_not_authorized, backendName),
-                            kind = CouiTextKind.PageTitle,
-                            color = colors.title,
-                            textAlign = TextAlign.Start
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = if (granted) stringResource(R.string.connected_ready, backendName)
-                            else stringResource(R.string.not_connected, backendName),
-                            kind = CouiTextKind.Body,
-                            color = colors.title,
-                            textAlign = TextAlign.Start
-                        )
-                    }
-                }
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .offset(x = 10.dp, y = 12.dp),
-                    contentAlignment = Alignment.BottomEnd
-                ) {
-                    StatusBadge(
-                        tint = if (granted) greenTint else Color(0xFF9AA0A6),
-                        modifier = Modifier.size(88.dp)
-                    )
-                }
+                M3Text(
+                    text = stringResource(
+                        when {
+                            unsupported -> R.string.home_unsupported
+                            granted -> R.string.home_ready
+                            else -> R.string.home_needs_backend
+                        }
+                    ),
+                    style = MaterialTheme.typography.headlineMedium
+                )
+                M3Text(
+                    text = if (granted) {
+                        stringResource(R.string.connected_ready, backendName)
+                    } else {
+                        stringResource(R.string.not_connected, backendName)
+                    },
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Spacer(Modifier.height(4.dp))
+                // Real, verifiable state only — no generic status chips.
+                M3Text(
+                    text = listOf(
+                        deviceModel.ifBlank { Build.MANUFACTURER },
+                        kernelVersion,
+                        exploit.fullLabel,
+                    ).filter { it.isNotBlank() }.joinToString("  ·  "),
+                    style = MaterialTheme.typography.bodyMedium
+                )
             }
         }
     }
 
     @Composable
-    private fun PrimaryActionCard() {
-        val colors = CouiPageDefaults.themeColors()
-        val scheme = CouiTheme.colorScheme
+    internal fun PrimaryActionCard() {
         val wirelessReady = WirelessAdb.connected
+        val rootReady = binderReady && authorized
         val label = when {
             busy -> stringResource(R.string.running)
             !binderReady -> stringResource(R.string.one_click_root)
             !authorized -> stringResource(R.string.grant_shizuku)
             ksuActive -> stringResource(R.string.verify_or_reroot)
-            else -> stringResource(R.string.one_click_root)
+            else -> stringResource(R.string.root_with_manager, manager.fullLabel)
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 0.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 56.dp)
-                    .clip(CouiShape(20.dp, 2f))
-                    .background(
-                        if (busy) colors.disabled
-                        else if (CouiTheme.isDark) Color(0xFF3B3328)
-                        else Color(0xFFF4E8D2)
-                    )
-                    .clickable(enabled = !busy, role = Role.Button) {
-                        startWirelessAdbPairing()
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(
+                onClick = {
+                    when {
+                        !binderReady -> startWirelessAdbPairing()
+                        !authorized -> PrivService.request(REQ_SHIZUKU)
+                        // Confirmation only: the confirmed action is the exact
+                        // same runFlow() as before, with no new validation.
+                        else -> showPreflight = true
                     }
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
+                },
+                enabled = !busy,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 64.dp),
+                shape = RoundedCornerShape(20.dp)
             ) {
-                AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFE8D5B4) else Color(0xFF80613F))
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = if (wirelessReady) stringResource(R.string.wireless_adb_connected_button)
-                    else stringResource(R.string.wireless_adb_button),
-                    kind = CouiTextKind.Body,
-                    color = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF0E6D5) else Color(0xFF66533E),
-                    textAlign = TextAlign.Center,
-                    maxLines = 2
+                if (busy) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(22.dp),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        strokeWidth = 3.dp
+                    )
+                    Spacer(Modifier.width(12.dp))
+                }
+                M3Text(
+                    text = label,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 2,
+                    textAlign = TextAlign.Center
                 )
             }
-            Row(
+            FilledTonalButton(
+                onClick = { startWirelessAdbPairing() },
+                enabled = !busy,
                 modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 56.dp)
-                    .clip(CouiShape(20.dp, 2f))
-                    .background(
-                        if (busy) colors.disabled
-                        else if (CouiTheme.isDark) Color(0xFF4A3928)
-                        else Color(0xFFEAD9B8)
-                    )
-                    .clickable(enabled = !busy, role = Role.Button) {
-                        when {
-                            !binderReady -> startWirelessAdbPairing()
-                            !authorized -> PrivService.request(REQ_SHIZUKU)
-                            else -> runFlow()
-                        }
-                    }
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp),
+                shape = RoundedCornerShape(20.dp)
             ) {
-                AppIcon(Icons.Rounded.CheckCircleOutline, null, Modifier.size(20.dp), tint = if (busy) Color.White else if (CouiTheme.isDark) Color(0xFFF1DDBD) else Color(0xFF765A3C))
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = label,
-                    kind = CouiTextKind.Body,
-                    color = if (busy) Color.White
-                    else if (CouiTheme.isDark) Color(0xFFF1DDBD)
-                    else Color(0xFF765A3C),
-                    textAlign = TextAlign.Center,
-                    maxLines = 2
+                AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp))
+                Spacer(Modifier.width(10.dp))
+                M3Text(
+                    text = if (wirelessReady) {
+                        stringResource(R.string.wireless_adb_connected_button)
+                    } else {
+                        stringResource(R.string.wireless_adb_button)
+                    },
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+            if (!rootReady && !busy) {
+                M3Text(
+                    text = stringResource(
+                        R.string.not_connected,
+                        PrivService.pick()?.label ?: "Wireless ADB"
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 4.dp)
                 )
             }
         }
     }
 
+    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    private fun HomeEntriesCard() {
-        HomeStackCard(
-            cardColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFF5EBDD),
-            stackColor = if (CouiTheme.isDark) Color(0xFF302820) else Color(0xFFE8DCCB)
+    internal fun ManagerCard() {
+        val scheme = MaterialTheme.colorScheme
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(28.dp),
+            color = scheme.surfaceContainer,
+            contentColor = scheme.onSurface
         ) {
-            DropdownItem(
-                icon = Icons.Filled.Tag,
-                title = stringResource(R.string.root_manager),
-                values = managerChoices(),
-                selected = manager,
-                label = { it.fullLabel }
-            ) { selectManager(it) }
-            Divider(startIndent = itemDividerIndent())
+            Column(
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                M3Text(
+                    text = stringResource(R.string.root_manager),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                // Connected button group (official M3 pattern), without
+                // outlines: tonal container separation only.
+                managerChoices().chunked(3).forEach { rowChoices ->
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        rowChoices.forEachIndexed { index, choice ->
+                            SegmentedButton(
+                                selected = choice == manager,
+                                onClick = { selectManager(choice) },
+                                shape = SegmentedButtonDefaults.itemShape(index, rowChoices.size),
+                                modifier = Modifier.weight(1f),
+                                border = null,
+                                colors = SegmentedButtonDefaults.colors(
+                                    activeContainerColor = scheme.secondaryContainer,
+                                    activeContentColor = scheme.onSecondaryContainer,
+                                    inactiveContainerColor = scheme.surfaceContainerHigh,
+                                    inactiveContentColor = scheme.onSurfaceVariant
+                                ),
+                                icon = {}
+                            ) {
+                                M3Text(
+                                    text = when (choice) {
+                                        ManagerKind.NEXT -> "Next"
+                                        ManagerKind.SUKISU -> "SukiSU"
+                                        ManagerKind.NOVA -> "Nova"
+                                        ManagerKind.DYNAMIC -> "Dynamic"
+                                        else -> choice.fullLabel
+                                    },
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Composable
+    internal fun PreflightSheet() {
+        if (!showPreflight) return
+        val scheme = MaterialTheme.colorScheme
+        val backendName = PrivService.pick()?.label ?: "Wireless ADB"
+        val activeExtras = buildList {
+            if (antiRootGuard) add(getString(R.string.after_root_disable_popup))
+            if (softRebootAfter) add(getString(R.string.after_root_soft_reboot))
+            if (autoRootOnBoot) add(getString(R.string.auto_root_on_boot))
+            if (unloadGuard) add(getString(R.string.after_root_unload_guard))
+            if (susfsSupport) add(getString(R.string.susfs_support))
+            if (vfsSupport) add(getString(R.string.vfs_support))
+        }
+        ModalBottomSheet(
+            onDismissRequest = { showPreflight = false },
+            sheetState = rememberModalBottomSheetState(),
+            containerColor = scheme.surfaceContainerHigh,
+            contentColor = scheme.onSurface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp)
+                    .padding(bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                M3Text(
+                    text = stringResource(R.string.preflight_title),
+                    style = MaterialTheme.typography.headlineMedium
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    PreflightRow(R.string.preflight_device, deviceModel.ifBlank { Build.MANUFACTURER })
+                    PreflightRow(R.string.preflight_kernel, kernelVersion)
+                    PreflightRow(R.string.preflight_profile, exploit.fullLabel)
+                    PreflightRow(R.string.preflight_manager, manager.fullLabel)
+                    PreflightRow(
+                        R.string.preflight_backend,
+                        if (authorized) {
+                            stringResource(R.string.backend_authorized, backendName)
+                        } else {
+                            stringResource(R.string.backend_not_authorized, backendName)
+                        }
+                    )
+                    PreflightRow(
+                        R.string.preflight_extras,
+                        if (activeExtras.isEmpty()) {
+                            stringResource(R.string.preflight_none)
+                        } else {
+                            activeExtras.joinToString(", ")
+                        }
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = scheme.tertiaryContainer,
+                    contentColor = scheme.onTertiaryContainer
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AppIcon(Icons.Filled.Warning, null, Modifier.size(24.dp))
+                        M3Text(
+                            text = stringResource(R.string.preflight_warning),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextButton(
+                        onClick = { showPreflight = false },
+                        modifier = Modifier.heightIn(min = 56.dp)
+                    ) {
+                        M3Text(text = stringResource(R.string.preflight_cancel))
+                    }
+                    Button(
+                        onClick = {
+                            showPreflight = false
+                            runFlow()
+                        },
+                        enabled = !busy,
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 56.dp),
+                        shape = RoundedCornerShape(20.dp)
+                    ) {
+                        M3Text(
+                            text = stringResource(R.string.preflight_confirm),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    internal fun PreflightRow(labelRes: Int, value: String) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            M3Text(
+                text = stringResource(labelRes),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.width(120.dp)
+            )
+            M3Text(
+                text = value,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+
+    @Composable
+    internal fun HomeEntriesCard() {
+        HomeStackCard(
+            cardColor = MaterialTheme.colorScheme.surfaceContainer,
+            stackColor = MaterialTheme.colorScheme.surfaceContainer
+        ) {
             SettingItem(
                 icon = Icons.Filled.Tune,
                 title = stringResource(R.string.extras),
+                summary = stringResource(R.string.extras_summary),
                 onClick = { showExtras = true },
                 trailing = { Chevron() }
             )
-            Divider(startIndent = itemDividerIndent())
             SettingItem(
                 icon = Icons.Filled.MenuBook,
                 title = stringResource(R.string.manual),
@@ -1833,7 +1661,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun <T> DropdownItem(
+    internal fun <T> DropdownItem(
         icon: ImageVector,
         title: String,
         values: List<T>,
@@ -1884,7 +1712,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun InfoCard(
+    internal fun InfoCard(
         kernelVersion: String,
         exploitLabel: String,
         deviceModel: String,
@@ -1893,23 +1721,19 @@ class MainActivity : ComponentActivity() {
     ) {
         val colors = CouiPageDefaults.themeColors()
         HomeStackCard(
-            cardColor = if (CouiTheme.isDark) Color(0xFF352F29) else Color(0xFFE8DDCC),
-            stackColor = if (CouiTheme.isDark) Color(0xFF28231E) else Color(0xFFD5C2A7)
+            cardColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            stackColor = MaterialTheme.colorScheme.surfaceContainerLow
         ) {
             SettingItem(Icons.Filled.DeveloperBoard, stringResource(R.string.kernel_version), summary = kernelVersion)
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.BugReport, stringResource(R.string.exploit_method), summary = exploitLabel)
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.Smartphone, stringResource(R.string.device_model), summary = deviceModel)
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.Fingerprint, stringResource(R.string.system_fingerprint), summary = fingerprint)
-            Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.Security, stringResource(R.string.selinux_status), summary = selinux)
         }
         if (exploit == ExploitKind.V2562) {
             HomeStackCard(
-                cardColor = if (CouiTheme.isDark) Color(0xFF45362B) else Color(0xFFF4E2CC),
-                stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFE2C8A8)
+                cardColor = MaterialTheme.colorScheme.tertiaryContainer,
+                stackColor = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -1929,8 +1753,8 @@ class MainActivity : ComponentActivity() {
         }
         if (exploit == ExploitKind.CVE61258_X300PRO) {
             HomeStackCard(
-                cardColor = if (CouiTheme.isDark) Color(0xFF45362B) else Color(0xFFF4E2CC),
-                stackColor = if (CouiTheme.isDark) Color(0xFF30251F) else Color(0xFFE2C8A8)
+                cardColor = MaterialTheme.colorScheme.tertiaryContainer,
+                stackColor = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -1943,955 +1767,7 @@ class MainActivity : ComponentActivity() {
 
     /* ===== Extras ===== */
 
-    @Composable
-    private fun ExtrasScreen(inner: PaddingValues) {
-        val colors = CouiPageDefaults.themeColors()
-        LaunchedEffect(exploit) {
-            if (!supportsUniversal()) {
-                universalLoaded = false
-                return@LaunchedEffect
-            }
-            val (rc, text) = withContext(Dispatchers.IO) {
-                runRootCommand("cat /proc/kernelsu_manager", 20)
-            }
-            universalLoaded = rc == 0 && text.isNotEmpty()
-            if (!universalLoaded) {
-                addLog("Universal KO check failed: rc=$rc ${text.take(80)}")
-            }
-        }
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 14.dp,
-                start = 10.dp,
-                end = 10.dp,
-                bottom = inner.calculateBottomPadding() + 18.dp
-            )
-        ) {
-            item {
-                val scheme = CouiTheme.colorScheme
-                Group(
-                    colors = colors.copy(
-                        card = if (CouiTheme.isDark) Color(0xFF3B322A) else Color(0xFFE9DECE)
-                    )
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 18.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.extras),
-                            kind = CouiTextKind.PageTitle,
-                            color = scheme.onSurface,
-                            textAlign = TextAlign.Start
-                        )
-                        Text(
-                            text = stringResource(R.string.extras_summary),
-                            kind = CouiTextKind.Description,
-                            color = scheme.onSurfaceVariant,
-                            textAlign = TextAlign.Start
-                        )
-                    }
-                }
-            }
-            item {
-                Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF3B322A) else Color(0xFFE9DECE))) {
-                    if (exploit != ExploitKind.UNSUPPORTED) {
-                        if (!hidesOplusOnlyOptions()) {
-                            SettingSwitchItem(
-                                icon = Icons.Filled.NotificationsOff,
-                                title = stringResource(R.string.after_root_disable_popup),
-                                checked = antiRootGuard,
-                                onCheckedChange = { updateAntiRootGuard(it) }
-                            )
-                            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                        }
-                        SettingSwitchItem(
-                            icon = Icons.Filled.RestartAlt,
-                            title = stringResource(R.string.after_root_soft_reboot),
-                            checked = softRebootAfter,
-                            onCheckedChange = { updateSoftRebootAfter(it) }
-                        )
-                        if (softRebootAfter) {
-                            val softRebootCtx = LocalContext.current
-                            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                            DropdownItem(
-                                icon = Icons.Filled.Schedule,
-                                title = stringResource(R.string.soft_reboot_time),
-                                values = softRebootDelays,
-                                selected = softRebootDelayMin,
-                                label = { softRebootDelayLabel(softRebootCtx, it) },
-                                onSelect = { updateSoftRebootDelay(it) }
-                            )
-                        }
-                        SettingSwitchItem(
-                            icon = Icons.Filled.PowerSettingsNew,
-                            title = stringResource(R.string.auto_root_on_boot),
-                            checked = autoRootOnBoot,
-                            onCheckedChange = { updateAutoRootOnBoot(it) }
-                        )
-                        Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                        SettingItem(
-                            icon = Icons.Filled.Wifi,
-                            title = stringResource(R.string.wireless_adb_pairing),
-                            summary = stringResource(R.string.wireless_adb_pairing_summary),
-                            onClick = { startWirelessAdbPairing() }
-                        )
-                        Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                        SettingItem(
-                            icon = Icons.Filled.Security,
-                            title = stringResource(R.string.pairing_helper_title),
-                            summary = stringResource(
-                                if (pairingHelperEnabled) R.string.pairing_helper_enabled
-                                else R.string.pairing_helper_disabled
-                            ),
-                            onClick = {
-                                runCatching {
-                                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                                }
-                            }
-                        )
-                        Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                        if (!hidesOplusOnlyOptions()) {
-                            Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                            SettingSwitchItem(
-                                icon = Icons.Filled.RemoveModerator,
-                                title = stringResource(R.string.after_root_unload_guard),
-                                checked = unloadGuard,
-                                onCheckedChange = { updateUnloadGuard(it) }
-                            )
-                        }
-                        Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                    }
-                    if (supportsSusfs()) {
-                        SettingSwitchItem(
-                            icon = Icons.Filled.Extension,
-                            title = stringResource(R.string.susfs_support),
-                            checked = susfsSupport,
-                            onCheckedChange = { updateSusfsSupport(it) }
-                        )
-                    }
-                    if (exploit == ExploitKind.CVE61821) {
-                        Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                        SettingSwitchItem(
-                            icon = Icons.Filled.AccountTree,
-                            title = stringResource(R.string.vfs_support),
-                            checked = vfsSupport,
-                            onCheckedChange = { updateVfsSupport(it) }
-                        )
-                    }
-                    if (supportsUniversal() && universalLoaded) {
-                        Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                        DropdownItem(
-                            icon = Icons.Filled.SwapHoriz,
-                            title = stringResource(R.string.manager_hot_switch),
-                            values = hotManagerChoices(),
-                            selected = hotManager,
-                            label = { it.fullLabel }
-                        ) { target ->
-                            hotManager = target
-                            switchHotManager(target)
-                        }
-                    }
-                }
-            }
-            item {
-                hotSwitchError?.let {
-                    Text(
-                        text = it,
-                        kind = CouiTextKind.Description,
-                        color = Color(0xFFD32F2F),
-                        textAlign = TextAlign.Start,
-                        modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 6.dp)
-                    )
-                }
-            }
-            if (exploit == ExploitKind.CVE61821) {
-                item {
-                    Group {
-                        SettingItem(
-                            icon = Icons.Filled.Extension,
-                            title = stringResource(R.string.droidspaces_support),
-                            summary = stringResource(R.string.droidspaces_summary)
-                        )
-                        Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                        SettingItem(
-                            icon = Icons.Filled.Download,
-                            title = stringResource(R.string.download_module),
-                            onClick = { openDroidspacesDialog() },
-                            trailing = { Chevron() }
-                        )
-                    }
-                }
-            }
-        }
-    }
-
-    /* ===== Manual ===== */
-
-    @Composable
-    private fun ManualScreen(inner: PaddingValues) {
-        val context = LocalContext.current
-        val markdown = remember {
-            runCatching {
-                context.assets.open("manual.md").bufferedReader().use { it.readText() }
-            }.getOrElse { "# Manual\n\nThe manual could not be loaded." }
-        }
-        val blocks = remember(markdown) { parseManualMarkdown(markdown) }
-        val codeBackground = if (CouiTheme.isDark) Color(0xFF3A3027) else Color(0xFFEFE1CC)
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 16.dp,
-                start = 18.dp,
-                end = 18.dp,
-                bottom = inner.calculateBottomPadding() + 24.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            item {
-                val scheme = CouiTheme.colorScheme
-                Group(
-                    colors = CouiPageDefaults.themeColors().copy(
-                        card = if (CouiTheme.isDark) Color(0xFF3A3027) else Color(0xFFEFE1CC)
-                    )
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 18.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.manual),
-                            kind = CouiTextKind.PageTitle,
-                            color = scheme.onSurface,
-                            textAlign = TextAlign.Start
-                        )
-                        Text(
-                            text = stringResource(R.string.manual_summary),
-                            kind = CouiTextKind.Description,
-                            color = scheme.onSurfaceVariant,
-                            textAlign = TextAlign.Start
-                        )
-                    }
-                }
-            }
-            itemsIndexed(blocks) { _, block ->
-                MdBlockView(block, codeBackground)
-            }
-        }
-    }
-
-    /* ===== Logs ===== */
-
-    @Composable
-    private fun LogScreen(inner: PaddingValues) {
-        val scheme = CouiTheme.colorScheme
-        val state = logs.toList()
-        if (state.isEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxSize().padding(28.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth()
-                        .clip(RoundedCornerShape(28.dp))
-                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
-                        .padding(horizontal = 24.dp, vertical = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Box(
-                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(20.dp))
-                            .background(scheme.accent.copy(alpha = 0.12f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        AppIcon(Icons.Filled.Notes, null, Modifier.size(27.dp), tint = scheme.accent)
-                    }
-                    Text(text = stringResource(R.string.no_logs), kind = CouiTextKind.SectionTitle,
-                        color = scheme.onSurface, textAlign = TextAlign.Center)
-                }
-            }
-            return
-        }
-        val listState = rememberLazyListState()
-        LaunchedEffect(state.size) {
-            listState.scrollToItem(state.lastIndex)
-        }
-        val logStyle = rememberCouiTextStyle(CouiTextKind.Description).copy(
-            fontFamily = FontFamily.Monospace,
-            fontSize = 12.sp,
-            lineHeight = 15.sp,
-            letterSpacing = 0.sp,
-            color = scheme.onSurface
-        )
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
-                bottom = inner.calculateBottomPadding() + 14.dp,
-                start = 14.dp,
-                end = 14.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(5.dp)
-        ) {
-            items(state) { line ->
-                BasicText(
-                    text = line,
-                    style = logStyle,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.06f))
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
-                )
-            }
-        }
-    }
-
-    /* ===== History ===== */
-
-    @Composable
-    private fun HistoryScreen(inner: PaddingValues) {
-        LaunchedEffect(Unit) { refreshHistory() }
-        val entries = historyEntries
-        val scheme = CouiTheme.colorScheme
-        if (entries.isEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxSize().padding(28.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth()
-                        .clip(RoundedCornerShape(28.dp))
-                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
-                        .padding(horizontal = 24.dp, vertical = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Box(
-                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(20.dp))
-                            .background(scheme.accent.copy(alpha = 0.12f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        AppIcon(Icons.Filled.History, null, Modifier.size(27.dp), tint = scheme.accent)
-                    }
-                    Text(text = stringResource(R.string.no_history), kind = CouiTextKind.SectionTitle,
-                        color = scheme.onSurface, textAlign = TextAlign.Center)
-                }
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                contentPadding = PaddingValues(
-                    top = inner.calculateTopPadding() + 12.dp,
-                    start = 8.dp,
-                    end = 8.dp,
-                    bottom = inner.calculateBottomPadding() + 18.dp
-                )
-            ) {
-                items(entries) { e ->
-                    HistoryEntryCard(
-                        entry = e,
-                        onClick = {
-                            val name = e.fileName
-                            lifecycleScope.launch(Dispatchers.IO) {
-                                val text = HistoryStore.read(applicationContext, name)
-                                withContext(Dispatchers.Main) {
-                                    historyDetailText = text
-                                    historyDetail = e
-                                }
-                            }
-                        },
-                        onExport = { shareHistory(e) }
-                    )
-                }
-            }
-        }
-        HistoryDetailDialog(
-            entry = historyDetail,
-            text = historyDetailText,
-            onDismiss = { historyDetail = null },
-            onDelete = {
-                val name = historyDetail?.fileName
-                if (name != null) {
-                    lifecycleScope.launch(Dispatchers.IO) {
-                        HistoryStore.delete(applicationContext, name)
-                        withContext(Dispatchers.Main) {
-                            historyDetail = null
-                            refreshHistory()
-                        }
-                    }
-                }
-            }
-        )
-    }
-
-    /* The export action slides out on the right; the card itself uses COUI card colors and list press feedback. */
-    @Composable
-    private fun HistoryEntryCard(entry: HistoryEntry, onClick: () -> Unit, onExport: () -> Unit) {
-        val scheme = CouiTheme.colorScheme
-        val colors = CouiPageDefaults.themeColors()
-        val dark = CouiTheme.isDark
-        val historySurface = if (dark) Color(0xFF332A22) else Color(0xFFE8DDCC)
-        val scope = rememberCoroutineScope()
-        val offset = remember { Animatable(0f) }
-        val density = LocalDensity.current
-        val actionWidth = with(density) { 88.dp.toPx() }
-        val source = remember { MutableInteractionSource() }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp)
-                .padding(top = 2.dp)
-        ) {
-            val reveal = (-offset.value).coerceIn(0f, actionWidth)
-            Box(
-                modifier = Modifier.matchParentSize(),
-                contentAlignment = Alignment.CenterEnd
-            ) {
-                Box(
-                    modifier = Modifier
-                        .width(with(density) { reveal.toDp() })
-                        .fillMaxHeight()
-                        .clipToBounds()
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.CenterEnd)
-                            .width(88.dp)
-                            .fillMaxHeight()
-                            .clip(CouiPageDefaults.shape)
-                            .background(scheme.accent)
-                            .clickable {
-                                scope.launch { offset.animateTo(0f, tween(200)) }
-                                onExport()
-                            },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(text = stringResource(R.string.export), kind = CouiTextKind.PreferenceTitle, color = scheme.onAccent)
-                    }
-                }
-            }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .graphicsLayer { translationX = offset.value }
-                    .clip(CouiShape(24.dp, 2f))
-                    .background(historySurface)
-                    .couiButtonFeedback(dark, source, list = true)
-                    .clickable {
-                        if (offset.value < -1f) {
-                            scope.launch { offset.animateTo(0f, tween(200)) }
-                        } else {
-                            onClick()
-                        }
-                    }
-                    .pointerInput(entry.fileName) {
-                        detectHorizontalDragGestures(
-                            onDragEnd = {
-                                val target = if (offset.value < -actionWidth / 2f) -actionWidth else 0f
-                                scope.launch { offset.animateTo(target, tween(200)) }
-                            },
-                            onDragCancel = {
-                                scope.launch { offset.animateTo(0f, tween(200)) }
-                            },
-                            onHorizontalDrag = { _, delta ->
-                                scope.launch {
-                                    offset.snapTo((offset.value + delta).coerceIn(-actionWidth, 0f))
-                                }
-                            }
-                        )
-                    }
-                    .padding(18.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = entry.manager,
-                            kind = CouiTextKind.PreferenceTitle,
-                            color = colors.title,
-                            maxLines = 1,
-                            overflow = TextOverflow.Clip,
-                            textAlign = TextAlign.Start,
-                            modifier = Modifier.basicMarquee()
-                        )
-                        Text(
-                            text = entry.exploit,
-                            kind = CouiTextKind.PreferenceSummary,
-                            color = colors.summary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            textAlign = TextAlign.Start
-                        )
-                        Text(
-                            text = entry.startTime,
-                            kind = CouiTextKind.PreferenceSummary,
-                            color = colors.summary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Clip,
-                            textAlign = TextAlign.Start,
-                            modifier = Modifier.basicMarquee()
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            val tagColors = listOf(
-                                scheme.accent to scheme.onAccent,
-                                scheme.accent.copy(alpha = 0.14f) to scheme.accent,
-                                scheme.onSurface.copy(alpha = 0.08f) to scheme.onSurfaceVariant
-                            )
-                            historyTags(entry).forEachIndexed { index, tag ->
-                                val (bg, fg) = tagColors.getOrElse(index) { tagColors.last() }
-                                CouiStatusTag(label = tag, backgroundColor = bg, contentColor = fg)
-                            }
-                        }
-                    }
-                    Text(
-                        text = historyValue(LocalContext.current, entry),
-                        kind = CouiTextKind.PreferenceSummary,
-                        color = colors.summary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Clip,
-                        textAlign = TextAlign.End,
-                        modifier = Modifier.padding(start = 12.dp)
-                    )
-                    AppIcon(
-                        CouiIcons.Next,
-                        null,
-                        Modifier.padding(start = 4.dp).size(18.dp),
-                        tint = colors.summary
-                    )
-                }
-            }
-        }
-    }
-
-    @Composable
-    private fun CouiStatusTag(label: String, backgroundColor: Color, contentColor: Color) {
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(9.dp))
-                .background(backgroundColor)
-                .padding(horizontal = 8.dp, vertical = 4.dp)
-        ) {
-            Text(
-                text = label,
-                kind = CouiTextKind.Category,
-                color = contentColor,
-                maxLines = 1,
-                overflow = TextOverflow.Clip
-            )
-        }
-    }
-
-    @Composable
-    private fun HistoryDetailDialog(
-        entry: HistoryEntry?,
-        text: String,
-        onDismiss: () -> Unit,
-        onDelete: () -> Unit
-    ) {
-        val scheme = CouiTheme.colorScheme
-        var lastEntry by remember { mutableStateOf(entry) }
-        if (entry != null) lastEntry = entry
-        val displayEntry = lastEntry ?: return
-        Dialog(
-            onDismissRequest = onDismiss,
-            title = "${displayEntry.startTime}  ${displayEntry.manager}",
-            confirmAction = CouiDialogAction(
-                text = stringResource(R.string.ok),
-                onClick = onDismiss,
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(scheme.accent)
-            ),
-            dismissAction = CouiDialogAction(text = stringResource(R.string.delete), onClick = onDelete),
-            visible = entry != null
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = CouiDialogDefaults.contentPadding)
-            ) {
-                DialogBody(
-                    text = if (text.isEmpty()) stringResource(R.string.no_logs) else text,
-                    monospace = true,
-                    maxHeight = 340.dp
-                )
-            }
-        }
-    }
-
-    private fun historyTags(e: HistoryEntry): List<String> = listOfNotNull(
-        e.model.takeIf { it.isNotBlank() },
-        e.kernel.takeIf { it.isNotBlank() }?.substringBefore('-')
-    )
-
-    /* Right-swipe export: copy the run log to cache/export and open the
-     * system share sheet through FileProvider. */
-    private fun shareHistory(entry: HistoryEntry) {
-        lifecycleScope.launch(Dispatchers.IO) {
-            val text = HistoryStore.read(applicationContext, entry.fileName)
-            val dir = File(cacheDir, "export").apply { mkdirs() }
-            val out = File(dir, entry.fileName)
-            out.writeText(text)
-            val uri = runCatching {
-                FileProvider.getUriForFile(
-                    applicationContext,
-                    "$packageName.fileprovider",
-                    out
-                )
-            }.getOrNull()
-            withContext(Dispatchers.Main) {
-                if (uri == null) {
-                    addLog("Failed to prepare log for sharing")
-                    return@withContext
-                }
-                val send = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Shark-en log ${entry.startTime}")
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
-                runCatching {
-                    startActivity(Intent.createChooser(send, getString(R.string.export_log)))
-                }.onFailure { addLog("Failed to open share sheet: $it") }
-            }
-        }
-    }
-
-    /** Share the live Logs tab contents; the tester-facing path until a dedicated report screen exists. */
-    private fun shareCurrentLog() {
-        val text = logs.joinToString("\n")
-        if (text.isBlank()) {
-            addLog("No log lines to export")
-            return
-        }
-        lifecycleScope.launch(Dispatchers.IO) {
-            val dir = File(cacheDir, "export").apply { mkdirs() }
-            val out = File(dir, "shark-en-live-log-${System.currentTimeMillis()}.txt")
-            out.writeText(text)
-            val uri = runCatching {
-                FileProvider.getUriForFile(
-                    applicationContext,
-                    "$packageName.fileprovider",
-                    out
-                )
-            }.getOrNull()
-            withContext(Dispatchers.Main) {
-                if (uri == null) {
-                    addLog("Failed to prepare log for sharing")
-                    return@withContext
-                }
-                val send = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Shark-en live log")
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
-                runCatching {
-                    startActivity(Intent.createChooser(send, getString(R.string.export_log)))
-                }.onFailure { addLog("Failed to open share sheet: $it") }
-            }
-        }
-    }
-
-    private fun historyValue(ctx: Context, e: HistoryEntry): String {
-        val dur = e.durationMs?.let { String.format(java.util.Locale.US, "%.1fs", it / 1000.0) }
-        return when {
-            e.result == "SUCCESS" && dur != null -> ctx.getString(R.string.success_duration, dur)
-            e.result == "SUCCESS" -> ctx.getString(R.string.success)
-            e.result == "FAIL" && dur != null -> ctx.getString(R.string.failure_duration, dur)
-            e.result == "FAIL" -> ctx.getString(R.string.failure)
-            else -> ctx.getString(R.string.in_progress)
-        }
-    }
-
-    /* ===== About ===== */
-
-    @Composable
-    private fun AboutScreen(inner: PaddingValues) {
-        AnimatedContent(
-            targetState = aboutPage,
-            transitionSpec = {
-                if (targetState == AboutPage.LICENSES) {
-                    (slideInHorizontally(tween(240)) { it } + fadeIn(tween(240))) togetherWith
-                        (slideOutHorizontally(tween(240)) { -it / 4 } + fadeOut(tween(240)))
-                } else {
-                    (slideInHorizontally(tween(240)) { -it / 4 } + fadeIn(tween(240))) togetherWith
-                        (slideOutHorizontally(tween(240)) { it } + fadeOut(tween(240)))
-                }
-            },
-            label = "aboutPage"
-        ) { current ->
-            if (current == AboutPage.HOME) {
-                AboutHomeScreen(inner)
-            } else {
-                LicenseListScreen(inner)
-            }
-        }
-    }
-
-    @Composable
-    private fun AboutHomeScreen(inner: PaddingValues) {
-        val uriHandler = LocalUriHandler.current
-        val colors = CouiPageDefaults.themeColors()
-        val scheme = CouiTheme.colorScheme
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 12.dp,
-                start = 12.dp,
-                end = 12.dp,
-                bottom = inner.calculateBottomPadding() + 16.dp
-            )
-        ) {
-            item {
-                Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF332A22) else Color(0xFFEFE3D2))) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 24.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(18.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(76.dp)
-                                .clip(RoundedCornerShape(26.dp))
-                                .background(Color.White),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Image(
-                                painter = painterResource(R.mipmap.ic_launcher_foreground),
-                                contentDescription = "Shark-en",
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(6.dp)
-                            )
-                        }
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(5.dp)
-                        ) {
-                            Text(
-                                text = "Shark-en",
-                                kind = CouiTextKind.PageTitle,
-                                color = colors.title
-                            )
-                            Text(
-                                text = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                                kind = CouiTextKind.PreferenceSummary,
-                                color = colors.summary
-                            )
-                        }
-                    }
-                }
-            }
-            item {
-                Group {
-                    Item(
-                        icon = {
-                            AppIcon(Icons.Filled.Info, null, Modifier.size(20.dp), tint = scheme.accent)
-                        },
-                        onClick = { aboutPage = AboutPage.LICENSES }
-                    ) {
-                        Text(
-                            text = stringResource(R.string.about_credit_note),
-                            kind = CouiTextKind.PreferenceSummary,
-                            color = colors.title,
-                            textAlign = TextAlign.Start
-                        )
-                    }
-                }
-            }
-            item {
-                Group {
-                    SettingItem(
-                        icon = Icons.Filled.Code,
-                        title = stringResource(R.string.view_source),
-                        summary = stringResource(R.string.view_source_summary),
-                        onClick = { uriHandler.openUri(PROJECT_URL) },
-                        trailing = { Chevron() }
-                    )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                    SettingItem(
-                        icon = Icons.Filled.BugReport,
-                        title = stringResource(R.string.feedback),
-                        summary = stringResource(R.string.feedback_summary),
-                        onClick = { uriHandler.openUri(PROJECT_URL) },
-                        trailing = { Chevron() }
-                    )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                    SettingItem(
-                        icon = Icons.Filled.Refresh,
-                        title = stringResource(R.string.check_updates),
-                        summary = stringResource(R.string.current_version, BuildConfig.VERSION_NAME),
-                        onClick = { checkForUpdatesManually() },
-                        trailing = { Chevron() }
-                    )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                    SettingItem(
-                        icon = Icons.Filled.Copyright,
-                        title = stringResource(R.string.licenses),
-                        summary = stringResource(R.string.licenses_summary),
-                        onClick = { aboutPage = AboutPage.LICENSES },
-                        trailing = { Chevron() }
-                    )
-                }
-            }
-        }
-    }
-
-    @Composable
-    private fun LicenseListScreen(inner: PaddingValues) {
-        val context = LocalContext.current
-        val libs by produceState(initialValue = Libs(emptyList(), emptySet()), context) {
-            value = withContext(Dispatchers.IO) {
-                runCatching {
-                    val json = context.resources
-                        .openRawResource(R.raw.aboutlibraries)
-                        .bufferedReader()
-                        .use { it.readText() }
-                    Libs.Builder().withJson(json).build()
-                }.getOrElse { Libs(emptyList(), emptySet()) }
-            }
-        }
-        val localItems = remember {
-            localLicenses.map { entry ->
-                LicenseItem(
-                    name = entry.title,
-                    author = entry.summary,
-                    website = entry.url,
-                    licenses = listOf(
-                        LicenseText(entry.licenseName, entry.url, asset = entry.asset)
-                    )
-                )
-            }
-        }
-        val libraryItems = remember(libs) { libs.libraries.map { it.toLicenseItem() } }
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
-                start = 10.dp,
-                end = 10.dp,
-                bottom = inner.calculateBottomPadding() + 18.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            item { SectionLabel(stringResource(R.string.section_this_app)) }
-            items(localItems) { item ->
-                LicenseCard(item) { aboutLicense = item }
-            }
-            item {
-                SectionLabel(
-                    if (libraryItems.isEmpty()) stringResource(R.string.third_party_deps)
-                    else stringResource(R.string.third_party_deps_count, libraryItems.size)
-                )
-            }
-            items(libraryItems) { item ->
-                LicenseCard(item) { aboutLicense = item }
-            }
-        }
-    }
-
-    @Composable
-    private fun SectionLabel(text: String) {
-        val colors = CouiPageDefaults.themeColors()
-        val accent = CouiTheme.colorScheme.accent
-        Row(
-            modifier = Modifier
-                .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(accent.copy(alpha = if (CouiTheme.isDark) 0.18f else 0.11f))
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(width = 8.dp, height = 8.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(accent)
-            )
-            Spacer(Modifier.width(9.dp))
-            Text(
-                text = text,
-                kind = CouiTextKind.GroupTitle,
-                color = if (CouiTheme.isDark) accent.copy(alpha = 0.95f) else colors.title,
-                textAlign = TextAlign.Start
-            )
-        }
-    }
-
-    @Composable
-    private fun LicenseChip(text: String) {
-        val scheme = CouiTheme.colorScheme
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(12.dp))
-                .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.20f else 0.13f))
-                .padding(horizontal = 11.dp, vertical = 6.dp)
-        ) {
-            Text(text = text, kind = CouiTextKind.Category, color = scheme.accent)
-        }
-    }
-
-    @Composable
-    private fun LicenseCard(item: LicenseItem, onClick: () -> Unit) {
-        val colors = CouiPageDefaults.themeColors()
-        val hasSummary = !item.author.isNullOrBlank() || item.licenses.isNotEmpty()
-        Group(colors = colors.copy(card = if (CouiTheme.isDark) Color(0xFF403329) else Color(0xFFEFE1CC))) {
-            Item(
-                onClick = onClick,
-                summary = if (!hasSummary) null else {
-                    {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            item.author?.takeIf { it.isNotBlank() }?.let { author ->
-                                Text(
-                                    text = author,
-                                    kind = CouiTextKind.PreferenceSummary,
-                                    color = colors.summary,
-                                    textAlign = TextAlign.Start
-                                )
-                            }
-                            if (item.licenses.isNotEmpty()) {
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    item.licenses.take(3).forEach { LicenseChip(it.name) }
-                                }
-                            }
-                        }
-                    }
-                },
-                trailing = {
-                    item.version?.takeIf { it.isNotBlank() }?.let { version ->
-                        Text(
-                            text = version,
-                            kind = CouiTextKind.PreferenceSummary,
-                            color = colors.summary,
-                            maxLines = 1
-                        )
-                    }
-                }
-            ) {
-                Text(
-                    text = item.name,
-                    kind = CouiTextKind.PreferenceTitle,
-                    color = colors.title,
-                    textAlign = TextAlign.Start
-                )
-            }
-        }
-    }
-    private fun addLog(line: String) {
+    internal fun addLog(line: String) {
         Log.i("PYB110", line)
         val stamped = "${timeFmt.format(java.util.Date())}  $line"
         HistoryStore.append(stamped)
@@ -2901,19 +1777,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun refreshHistory() {
+    internal fun refreshHistory() {
         lifecycleScope.launch(Dispatchers.IO) {
             val entries = HistoryStore.list(applicationContext)
             withContext(Dispatchers.Main) { historyEntries = entries }
         }
     }
 
-    private fun refreshAuth() {
+    internal fun refreshAuth() {
         authorized = PrivService.granted()
         maybeStartAutoRoot()
     }
 
-    private fun maybeStartAutoRoot() {
+    internal fun maybeStartAutoRoot() {
         if (!autoRootRequested) return
         if (busy) return
         if (!binderReady || !authorized) return
@@ -2922,7 +1798,7 @@ class MainActivity : ComponentActivity() {
         runFlow()
     }
 
-    private fun refreshKsuAsync() {
+    internal fun refreshKsuAsync() {
         if (PrivService.pick() == null) return
         lifecycleScope.launch(Dispatchers.IO) {
             try {
@@ -2937,7 +1813,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun readDeviceState(): Pair<Boolean, String> {
+    internal fun readDeviceState(): Pair<Boolean, String> {
         val p = PrivService.newProcess(
             arrayOf("sh", "-c", "if grep -qE '^kernels[uv] .* Live ' /proc/modules; then echo YES; elif timeout 3 su -c id 2>/dev/null | grep -q uid=0; then echo YES; else echo NO; fi; getenforce"),
             shizukuEnv(), "/"
@@ -2950,13 +1826,25 @@ class MainActivity : ComponentActivity() {
         return active to se
     }
 
-    private fun updateAntiRootGuard(value: Boolean) {
+    internal fun updateMonetEnabled(value: Boolean) {
+        monetEnabled = value
+        getSharedPreferences("pyb110", MODE_PRIVATE).edit()
+            .putBoolean("falcate_monet", value).apply()
+    }
+
+    internal fun updateLogoFollowsMonet(value: Boolean) {
+        logoFollowsMonet = value
+        getSharedPreferences("pyb110", MODE_PRIVATE).edit()
+            .putBoolean("falcate_logo_monet", value).apply()
+    }
+
+    internal fun updateAntiRootGuard(value: Boolean) {
         antiRootGuard = value
         getSharedPreferences("pyb110", MODE_PRIVATE).edit().putBoolean("antiroot_guard", value).apply()
         addLog("Anti-root guard: ${if (value) "on (stop riskdetect HAL; restored on reboot)" else "off"}")
     }
 
-    private fun requestShellBinder() {
+    internal fun requestShellBinder() {
         lifecycleScope.launch(Dispatchers.IO) {
             val dir = getExternalFilesDir(null) ?: filesDir
             val result = runCatching {
@@ -2971,7 +1859,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun startWirelessAdbPairing() {
+    internal fun startWirelessAdbPairing() {
         StellarSettings.init(this)
         val wanted = mutableListOf<String>()
         if (Build.VERSION.SDK_INT >= 33) {
@@ -3039,7 +1927,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun isPairingAccessibilityEnabled(): Boolean {
+    internal fun isPairingAccessibilityEnabled(): Boolean {
         val enabled = runCatching {
             Settings.Secure.getString(
                 contentResolver,
@@ -3050,7 +1938,7 @@ class MainActivity : ComponentActivity() {
         return enabled.split(':').any { it.equals(target, ignoreCase = true) }
     }
 
-    private fun updateAutoRootOnBoot(value: Boolean) {
+    internal fun updateAutoRootOnBoot(value: Boolean) {
         autoRootOnBoot = value
         getSharedPreferences("pyb110", MODE_PRIVATE).edit()
             .putBoolean(AutoRootBootReceiver.KEY_ENABLED, value).apply()
@@ -3072,7 +1960,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun updateSoftRebootAfter(value: Boolean) {
+    internal fun updateSoftRebootAfter(value: Boolean) {
         softRebootAfter = value
         getSharedPreferences("pyb110", MODE_PRIVATE).edit().putBoolean("soft_reboot_after", value).apply()
         if (!value) {
@@ -3082,36 +1970,36 @@ class MainActivity : ComponentActivity() {
         addLog("Soft reboot after jailbreak: ${if (value) "on" else "off"}")
     }
 
-    private fun updateSoftRebootDelay(minutes: Int) {
+    internal fun updateSoftRebootDelay(minutes: Int) {
         softRebootDelayMin = minutes
         getSharedPreferences("pyb110", MODE_PRIVATE).edit().putInt("soft_reboot_delay_min", minutes).apply()
         addLog("Soft reboot time: ${softRebootDelayLabel(this, minutes)}")
     }
 
-    private fun softRebootDelayLabel(ctx: Context, minutes: Int): String = when (minutes) {
+    internal fun softRebootDelayLabel(ctx: Context, minutes: Int): String = when (minutes) {
         0 -> ctx.getString(R.string.soft_reboot_now)
         else -> ctx.getString(R.string.soft_reboot_in_min, minutes)
     }
 
-    private fun updateUnloadGuard(value: Boolean) {
+    internal fun updateUnloadGuard(value: Boolean) {
         unloadGuard = value
         getSharedPreferences("pyb110", MODE_PRIVATE).edit().putBoolean("unload_guard", value).apply()
         addLog("Unload kernel security guard after jailbreak: ${if (value) "on" else "off"}")
     }
 
-    private fun updateSusfsSupport(value: Boolean) {
+    internal fun updateSusfsSupport(value: Boolean) {
         susfsSupport = value
         getSharedPreferences("pyb110", MODE_PRIVATE).edit().putBoolean("susfs_support", value).apply()
         addLog("SUSFS support: ${if (value) "on (load ko after jailbreak)" else "off"}")
     }
 
-    private fun updateVfsSupport(value: Boolean) {
+    internal fun updateVfsSupport(value: Boolean) {
         vfsSupport = value
         getSharedPreferences("pyb110", MODE_PRIVATE).edit().putBoolean("vfs_support", value).apply()
         addLog("VFS support: ${if (value) "on (load hybridmount ko after jailbreak)" else "off"}")
     }
 
-    private fun selectManager(kind: ManagerKind) {
+    internal fun selectManager(kind: ManagerKind) {
         manager = kind
         dynamicSwitching = kind == ManagerKind.DYNAMIC
         if (dynamicSwitching) {
@@ -3132,7 +2020,7 @@ class MainActivity : ComponentActivity() {
      * The hot-switch card must not disappear just because the privileged
      * backend is not running while the App itself already has root.
      */
-    private fun runRootCommand(script: String, timeoutSeconds: Long = 8): Pair<Int, String> {
+    internal fun runRootCommand(script: String, timeoutSeconds: Long = 8): Pair<Int, String> {
         var directFailure: Pair<Int, String>? = null
         runCatching {
             val p = ProcessBuilder("/system/bin/su", "-c", script).redirectErrorStream(true).start()
@@ -3154,7 +2042,7 @@ class MainActivity : ComponentActivity() {
         return if (fallback.first == 0) fallback else (directFailure ?: fallback)
     }
 
-    private fun switchHotManager(kind: ManagerKind) {
+    internal fun switchHotManager(kind: ManagerKind) {
         if (hotSwitchBusy || kind == ManagerKind.DYNAMIC) return
         hotSwitchBusy = true
         lifecycleScope.launch(Dispatchers.IO) {
@@ -3197,7 +2085,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun resolveDeviceName(): String {
+    internal fun resolveDeviceName(): String {
         val marketName = when (Build.MANUFACTURER.orEmpty().lowercase()) {
             "xiaomi" -> getSystemProperty("ro.product.marketname")
             "oppo", "oneplus", "realme", "oplus" -> getSystemProperty("ro.vendor.oplus.market.name")
@@ -3215,21 +2103,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun getSystemProperty(key: String): String = try {
+    internal fun getSystemProperty(key: String): String = try {
         val props = Class.forName("android.os.SystemProperties")
         props.getMethod("get", String::class.java).invoke(null, key) as? String ?: ""
     } catch (t: Throwable) {
         ""
     }
 
-    private fun refreshStaticStateAsync() {
+    internal fun refreshStaticStateAsync() {
         lifecycleScope.launch(Dispatchers.IO) {
             val raw = getSELinuxStatusRaw()
             withContext(Dispatchers.Main) { selinuxText = mapSelinux(this@MainActivity, raw) }
         }
     }
 
-    private fun getSELinuxStatusRaw(): String = try {
+    internal fun getSELinuxStatusRaw(): String = try {
         val process = ProcessBuilder("getenforce").start()
         val stdout = process.inputStream.bufferedReader().readText().trim()
         val stderr = process.errorStream.bufferedReader().readText().trim()
@@ -3248,19 +2136,19 @@ class MainActivity : ComponentActivity() {
         "Unknown"
     }
 
-    private fun mapSelinux(ctx: Context, raw: String): String = when (raw) {
+    internal fun mapSelinux(ctx: Context, raw: String): String = when (raw) {
         "Enforcing" -> ctx.getString(R.string.selinux_enforcing)
         "Permissive" -> ctx.getString(R.string.selinux_permissive)
         "Disabled" -> ctx.getString(R.string.selinux_disabled)
         else -> ctx.getString(R.string.unknown)
     }
 
-    private fun shizukuEnv(): Array<String> = arrayOf(
+    internal fun shizukuEnv(): Array<String> = arrayOf(
         "PATH=/system/bin:/system/xbin:/data/adb/ksu/bin",
         "HOME=/"
     )
 
-    private fun launchManager() {
+    internal fun launchManager() {
         val intent = packageManager.getLaunchIntentForPackage(manager.pkg)
         if (intent == null) {
             addLog("Manager launch entry not found: ${manager.pkg}")
@@ -3271,7 +2159,7 @@ class MainActivity : ComponentActivity() {
             .onFailure { addLog("Failed to open manager: $it") }
     }
 
-    private fun runFlow() {
+    internal fun runFlow() {
         busy = true
         val softReboot = softRebootAfter
         val startedAt = System.currentTimeMillis()
@@ -3440,7 +2328,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun runStreaming(cmd: Array<String>, dir: String): Int {
+    internal fun runStreaming(cmd: Array<String>, dir: String): Int {
         val susfsKo = if (exploit == ExploitKind.CVE61821) {
             "${applicationInfo.nativeLibraryDir}/libsusfs_guard_lkm.so"
         } else {
@@ -3512,56 +2400,7 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
-    private enum class AppTab(val labelRes: Int, val icon: ImageVector) {
-        HOME(R.string.tab_home, Icons.Filled.Home),
-        LOGS(R.string.tab_logs, Icons.Filled.Notes),
-        HISTORY(R.string.tab_history, Icons.Filled.History),
-        ABOUT(R.string.tab_about, Icons.Filled.Info)
-    }
-
-    private enum class ExploitKind(val fullLabel: String) {
-        CVE61821("CVE-2026-98260-6.18"),
-        WACOM61821R("CVE-2026-99491-6.18 real_cred"),
-        CVE61269("CVE-2026-98260-6.12.69"),
-        CVE61269_NOTE15("CVE-2026-98260-6.12.69-Note15"),
-        CVE61238("CVE-2026-98260-6.12.38"),
-        CVE61258("CVE-2026-98260-6.12.58"),
-        CVE61258_X300PRO("CVE-2026-98260-6.12.58-vivoX300Pro"),
-        CVE66118("CVE-2026-98260-6.6.118"),
-        V2562("CVE-2026-99491-6.12.58 vivo"),
-        CPH2841("CVE-2026-99491-6.12.69 CPH2841"),
-        CVE99491_X300PRO("CVE-2026-99491-6.12.81-vivoX300Pro"),
-        CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
-        CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
-        CVE66118_F7("CVE-2026-98260-6.6.118-F7"),
-        CVE66118_PADMINI("CVE-2026-98260-6.6.118-PadMini"),
-        CVE66118_HYPEROS4("CVE-2026-98260-6.6.118-HyperOS4"),
-        CVE66118_ANNIBALE("CVE-2026-98260-6.6.118-Annibale"),
-        CVE61157("CVE-2026-98260-6.1.157"),
-        CVE61157_K80("CVE-2026-98260-6.1.157-K80"),
-        CVE61157_ACE5("CVE-2026-98260-6.1.157-Ace5/13R"),
-        CVE61157_FLOURITE("CVE-2026-98260-6.1.157-flourite"),
-        CVE61157_FLOURITE_308("CVE-2026-98260-6.1.157-flourite308"),
-        CVE61157_NOTE14PRO("CVE-2026-98260-6.1.157-Note14Pro"),
-        CVE61157_LAPIS("CVE-2026-98260-6.1.157-lapis"),
-        CVE61157_PADGO2("CVE-2026-98260-6.1.157-PadGo2"),
-        CVE61157_XIAOMI14TPRO("CVE-2026-98260-6.1.157-Xiaomi14TPro"),
-        CVE61157_OP12G00D("CVE-2026-98260-6.1.157-OP12-g00d"),
-        UNSUPPORTED("Unsupported device")
-    }
-
-    private enum class ManagerKind(val fullLabel: String, val pkg: String, val manager: String) {
-        KERNELSU("KernelSU", "me.weishu.kernelsu", "kernelsu"),
-        FINASU("FinaSU", "me.yuki.fina", "finasu"),
-        NEXT("KernelSU Next", "com.rifsxd.ksunext", "next"),
-        BAKASU("BakaSU", "com.resukisu.resukisu", "bakasu"),
-        SUKISU("SukiSU Ultra", "com.sukisu.ultra", "sukisu"),
-        YUKISU("YukiSU", "org.rouyashiki.yukisu", "yukisu"),
-        NOVA("SukiSU Nova", "com.sukisu.nova", "nova"),
-        DYNAMIC("Dynamic Switching", "me.weishu.kernelsu", "kernelsu")
-    }
-
-    private fun resolveOnePlus13Variant(): ExploitKind {
+    internal fun resolveOnePlus13Variant(): ExploitKind {
         val identity = "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase()
         return if (identity.contains("X8") || identity.contains("X8PRO")) {
             ExploitKind.CVE66118_X8PROMAX
@@ -3570,7 +2409,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun resolveHyperOs4Variant(): ExploitKind {
+    internal fun resolveHyperOs4Variant(): ExploitKind {
         val identity = "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase()
         return when {
             identity.contains("ANNIBALE") -> ExploitKind.CVE66118_ANNIBALE
@@ -3587,7 +2426,7 @@ class MainActivity : ComponentActivity() {
      * V2514 shares the same kernel release string but has a different timer /
      * cred layout; using the V2562 engine there ends in a timerqueue panic.
      */
-    private fun isV2562Device(): Boolean =
+    internal fun isV2562Device(): Boolean =
         "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase().contains("V2562")
 
     /**
@@ -3596,32 +2435,32 @@ class MainActivity : ComponentActivity() {
      * CVE66118 family but is not a supported target; selecting that engine
      * caused lag/reboots in #123.
      */
-    private fun isBlockedDevice(): Boolean =
+    internal fun isBlockedDevice(): Boolean =
         "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase().contains("KUNZITE")
 
     /** The CVE61157 native runners currently take a fixed "ksu" argument. */
-    private fun isCve61157Family(): Boolean = exploit.name.startsWith("CVE61157")
+    internal fun isCve61157Family(): Boolean = exploit.name.startsWith("CVE61157")
 
     /** The OPPO anti-root actions are meaningless on the Xiaomi-port kernels. */
-    private fun isXiaomiPortKernel(): Boolean =
+    internal fun isXiaomiPortKernel(): Boolean =
         kernelVersion == "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k" ||
             kernelVersion == "6.18.21-android17-5-g284297031c53-abogki555938958-4k"
 
-    private fun hidesOplusOnlyOptions(): Boolean =
+    internal fun hidesOplusOnlyOptions(): Boolean =
         isXiaomiPortKernel() || exploit == ExploitKind.V2562 ||
             exploit == ExploitKind.CVE99491_X300PRO ||
             exploit == ExploitKind.CVE61258_X300PRO
 
     /** No gate kernels remain. */
-    private fun isGateKernel(): Boolean = false
+    internal fun isGateKernel(): Boolean = false
 
-    private fun supportsUniversal(): Boolean =
+    internal fun supportsUniversal(): Boolean =
         exploit == ExploitKind.CVE61821 ||
             exploit == ExploitKind.CVE61269 ||
             exploit == ExploitKind.CVE61238 ||
             exploit == ExploitKind.CVE61258
 
-    private fun supportsSusfs(): Boolean =
+    internal fun supportsSusfs(): Boolean =
         !isGateKernel() && exploit != ExploitKind.CVE66118 &&
             exploit != ExploitKind.V2562 &&
             exploit != ExploitKind.CPH2841 &&
@@ -3629,7 +2468,7 @@ class MainActivity : ComponentActivity() {
             exploit != ExploitKind.CVE61258_X300PRO &&
             exploit != ExploitKind.UNSUPPORTED
 
-    private fun managerChoices(): List<ManagerKind> =
+    internal fun managerChoices(): List<ManagerKind> =
         when {
             // CPH2841 uses the selected manager's own late-load with
             // allow_shell. KernelSU is the default; Next is offered for
@@ -3657,7 +2496,7 @@ class MainActivity : ComponentActivity() {
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         }
 
-    private fun hotManagerChoices(): List<ManagerKind> =
+    internal fun hotManagerChoices(): List<ManagerKind> =
         if (isCve61157Family())
             if (exploit == ExploitKind.CVE61157)
                 listOf(ManagerKind.KERNELSU, ManagerKind.FINASU,
@@ -3666,8 +2505,8 @@ class MainActivity : ComponentActivity() {
         else ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
 
     companion object {
-        private const val REQ_SHIZUKU = 1001
-        private val PROFILE_BY_RELEASE: Map<String, ExploitKind> = mapOf(
+        internal const val REQ_SHIZUKU = 1001
+        internal val PROFILE_BY_RELEASE: Map<String, ExploitKind> = mapOf(
             "6.18.21-android17-5-gf957accaf563-ab15926176-4k" to ExploitKind.CVE61821,
             "6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k" to ExploitKind.CVE61821,
             "6.18.21-android17-5-g5489049a8442-ab16881216-4k" to ExploitKind.WACOM61821R,
