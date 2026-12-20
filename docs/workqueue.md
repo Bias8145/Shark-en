@@ -3237,3 +3237,18 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - 03:00 patrol: open issues 8, open PR 0; one updated issue (#210) with
   two author comments and one admin reply; no reviews/new/closed.  After
   actions: open comments total 40, open issues with `needs-info`: none.
+
+### 04:00 JST (Dec 21) patrol: #210 author acknowledges, waits for release
+
+- #210 author LK7U commented at 2026-12-20T18:47:25Z: "Thank you for
+  investigating and fixing the issue! I'll wait for an official release
+  and compatibility confirmation."  (Issue remains OPEN, label `bug`,
+  5 comments; no needs-info.)
+- No reply or code action was needed.  The scoped gate fix (`762080d`) is
+  main-only; it has not yet been released or confirmed on the OS4.0.9
+  POCO M8 build.  Keep #210 open until a release includes the fix and
+  compatibility can be confirmed.
+- 04:00 patrol: open issues 8, open PR 0; updated issue #210 only; one
+  new author comment (plus this slot's earlier admin reply); no new
+  issues, reviews or closures.  All open issues re-read; total open
+  comments 41.  Device pause still active; no device access.
