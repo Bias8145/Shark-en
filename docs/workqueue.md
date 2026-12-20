@@ -2683,3 +2683,32 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
     expected rejection; no code change needed.
 - No PR/file changes; waiting on upstream review.  No full-chain/device
   state changes beyond selftests.
+
+#### PR #4 second official-KernelSU clean-boot validation (2026-12-20 13:30 JST slot)
+
+- PR #4 had no reviews/comments at the start of this slot; head was
+  `ae9a6a4`, OPEN/MERGEABLE.
+- A second full run with `KSU_PACKAGE=me.weishu.kernelsu` on a long-idle
+  Stock init_boot (uptime 6249s, no su, Enforcing) succeeded (run11):
+  - Stage A: `STAGEA_SUCCESS stage=0 slide=0x1c55200000
+    page=0xfffffffee3aacb40 P=0xffffff88eab2d000`.
+  - Stage B: `FINALMARK root slot=0` gate OK, then `FINALMARK root slot=2`
+    gate OK (`SLABGATE_RESULT ... verdict=OK`), then
+    `STAGEB_TRIGGERED ... enforce=0`.  (slot0 did not trigger.)
+  - Stage C: `FINALMARK root slot=11` gate OK, `STAGEC_SAFE_MISS slot=11`,
+    then `FINALMARK root slot=13` gate OK and `STAGEC_TRIGGERED`.
+  - Helper: `KSU_PACKAGE=me.weishu.kernelsu`; official `libksud.so`;
+    `KSUD_VERSION_OUT=ksud 3.3.2 (uapi: 7)`; `LATE_LOAD_LIVE t=300ms`;
+    `RESULT=KSU_LIVE`; `UMH_HELPER_DONE=1 UMH_RESULT_LIVE=1 UMH_INFERRED=0
+    ENFORCE_AFTER=1`.
+  - `su -c id` root in `u:r:ksu:s0`; `kernelsu 212992 1 - Live`;
+    `ksud debug info` version 32767, `late_load: true`.
+- Updated the PR note/body with run11 and added raw evidence; PR head became
+  `25da858`, still OPEN/MERGEABLE with 0 comments/reviews.
+  Total validation: two official-manager clean-boot successes (run8,
+  run11) plus one default-FinaSU regression success (run10); not 3/3.
+- Evidence: `E:\rootsec_diag\awesomehyper-op16-run11-official.log`
+  (SHA-256 `776CC19F96A2B96A304B78CC76C898F7131757F7F3ADBC81F716A59B19361D42`)
+  and `...-run11-marker.txt` (trimmed marker
+  `8EC977B40E2926AB41B2CD8B23AF4D7134D18936F5B97585CEAFBA178A147CA1`).
+- Rebooted after saving; Stock init_boot, no su/module, Enforcing.
