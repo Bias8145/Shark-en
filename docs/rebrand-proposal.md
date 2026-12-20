@@ -45,6 +45,21 @@ Pencarian awal pada 2026-12-20 tidak menemukan aplikasi Android bernama Falcate.
 - README, screenshot, dan dokumentasi.
 - Kredit asal-usul tetap dicantumkan di About dan lisensi: berbasis Shark-en dan proyek hulunya, sesuai lisensi masing-masing.
 
+## About dan kredit
+
+Halaman About mempertahankan Shark-en sebagai asal-usul, dan menambahkan Khaliq sebagai developer mod/rebrand:
+
+> **Falcate** 3.0.0
+> Kernel root, precisely.
+>
+> Dikembangkan oleh **Khaliq** — mod dan rebrand dari **Shark-en**.
+> Falcate adalah redesign dan rebrand UI/UX dari Shark-en. Fungsi root, payload, dan profil kernel berasal dari proyek Shark-en dan kontributornya, sesuai lisensi masing-masing.
+>
+> Ikon: Material Design Icons (Pictogrammers), Apache 2.0.
+
+- Nama Shark-en hanya muncul di About, lisensi, dan kredit — bukan di label aplikasi, instalasi, header, atau splash.
+- Kredit Khaliq ditulis sebagai developer mod/rebrand, bukan sebagai penulis asli fungsi root.
+
 ## Yang sengaja tidak diubah
 
 - **applicationId/package name dan signing key dipertahankan.** Menggantinya membuat Android menganggapnya aplikasi baru: pengguna tidak bisa update di tempat, data dan pengaturan hilang, dan dua aplikasi bisa terpasang bersamaan. Rebrand visual tidak membutuhkan itu.
