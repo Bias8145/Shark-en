@@ -3172,3 +3172,22 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Re-added `needs-info` (labels now `bug, needs-info`); 48h deadline from
   this comment is **2026-12-23 00:30:54 JST**.  No root-cause conclusion
   and no fix promise.  No device operation was done.
+
+### 00:37 JST (Dec 21): #206 closed as not planned for Shark-en
+
+- Owner: "if it is not related to Shark-en, close it."  Follow-up log
+  analysis shows GameSpace receives the exit path correctly and waits
+  inside its own feature-scope shutdown (`GameStateMachine: Waiting for
+  feature scope to fully stop (no timeout)`, after an in-flight feature
+  initialization with child tasks=1).  No Shark-en-side failure was
+  identified.
+- Commented and closed #206 as **NOT_PLANNED**; removed `needs-info`,
+  leaving label `bug`.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/206#issuecomment-7889505461
+  The comment states that if the same overlay hang is reproducible on an
+  unrooted clean boot without running Shark-en (or on another stock
+  build), the issue can be reopened with that before/after comparison;
+  no fix is promised.
+- After closure: open issues 8 (#210, #204, #186, #185, #184, #162, #152,
+  #148), open PR 0.  #210 remains bug/needs-info awaiting its clean-boot
+  export log.  No device operation was performed.
