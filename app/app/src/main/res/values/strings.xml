@@ -6,7 +6,7 @@
     <string name="about_third_party">Third-party sources, attribution and notices</string>
     <string name="about_kernel_modules">Kernel modules shipped with the app</string>
     <string name="about_mit_reference">MIT-licensed reference implementation</string>
-    <string name="about_credit_note">The app icon is drawn by this project; third-party components remain the property of their respective authors - see open-source licenses for the full texts.</string>
+    <string name="about_credit_note">Falcate is a UI/UX redesign and rebrand of Shark-en by Khaliq. Root function, payloads and kernel profiles come from the Shark-en project and its contributors, under their respective licenses.</string>
 
     <!-- Common -->
     <string name="unknown">Unknown</string>
@@ -81,9 +81,9 @@
     <string name="system_fingerprint">System fingerprint</string>
     <string name="selinux_status">SELinux status</string>
     <string name="vivo_chain_warning_title">Verified on X300 Ultra</string>
-    <string name="vivo_chain_warning">Verified through Shark on OriginOS 17.1.6.41 and 17.1.7.6. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
+    <string name="vivo_chain_warning">Verified through Shark-en on OriginOS 17.1.6.41 and 17.1.7.6. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
     <string name="v2502_chain_warning_title">Verified on X300 Pro</string>
-    <string name="v2502_chain_warning">Verified on-device through Shark, 3/3 cold boots. Loads the bundled KernelSU-Next LKM directly. One run per boot; if the plant fails, cold reboot before retrying. After root, open KernelSU Next, then soft reboot once to activate modules.</string>
+    <string name="v2502_chain_warning">Verified on-device through Shark-en, 3/3 cold boots. Loads the bundled KernelSU-Next LKM directly. One run per boot; if the plant fails, cold reboot before retrying. After root, open KernelSU Next, then soft reboot once to activate modules.</string>
     <string name="v2502w_chain_warning_title">Verified on X300 Pro</string>
     <string name="v2502w_chain_warning">Verified on OriginOS 17.1.13.12 with every supported root manager. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
     <string name="after_root_disable_popup">Disable security popups after rooting</string>
@@ -145,7 +145,7 @@
     <string name="pairing_failed_retrying">Pairing failed, retrying</string>
     <string name="please_wait_auto_return">Please wait, returning automatically…</string>
     <string name="connect_service_not_found">ADB connect service not found</string>
-    <string name="please_open_app_manually">Open Shark-en and try again</string>
+    <string name="please_open_app_manually">Open Falcate and try again</string>
     <string name="stop_search">Stop</string>
     <string name="adb_retry">Retry</string>
     <string name="cannot_find_pairing">Cannot find the pairing service</string>
@@ -160,7 +160,7 @@
     <!-- Shell supervisor -->
     <string name="shell_channel_name">Shell service</string>
     <string name="shell_channel_desc">Keeps the privileged shell running</string>
-    <string name="shell_notification_title">Shark-en Shell</string>
+    <string name="shell_notification_title">Falcate Shell</string>
     <string name="shell_notification_connecting">Connecting to the privileged shell…</string>
     <string name="shell_notification_running">Privileged shell is running</string>    <!-- In-app pairing code -->
     <string name="pairing_code_dialog_title">Enter pairing code</string>
@@ -168,12 +168,46 @@
     <string name="pairing_code_hint">6-digit code</string>
     <string name="pairing_code_pair">Pair</string>
     <string name="pairing_code_cancel">Cancel</string>    <!-- Accessibility pairing helper -->
-    <string name="accessibility_service_label">Shark-en pairing helper</string>
+    <string name="accessibility_service_label">Falcate pairing helper</string>
     <string name="accessibility_service_description">Reads the six-digit pairing code from the Android wireless debugging dialog so you do not have to type it. Only the Settings app is observed.</string>
     <string name="accessibility_prompt_title">Enable automatic pairing?</string>
-    <string name="accessibility_prompt_message">Shark-en can read the pairing code from Settings automatically. Enable the Shark-en pairing helper under Accessibility to skip typing the code.</string>
+    <string name="accessibility_prompt_message">Falcate can read the pairing code from Settings automatically. Enable the Falcate pairing helper under Accessibility to skip typing the code.</string>
     <string name="accessibility_prompt_open">Open settings</string>
     <string name="accessibility_prompt_skip">Not now</string>
     <string name="pairing_notification_required_title">Notifications are off</string>
-    <string name="pairing_notification_required_message">Shark-en shows the pairing-code field in a notification. Enable notifications for Shark-en, then tap Wireless ADB again.</string>
-    <string name="pairing_notification_settings">Open notification settings</string></resources>
+    <string name="pairing_notification_required_message">Falcate shows the pairing-code field in a notification. Enable notifications for Falcate, then tap Wireless ADB again.</string>
+    <string name="pairing_notification_settings">Open notification settings</string>    <!-- Falcate identity / appearance -->
+    <string name="app_name">Falcate</string>
+    <string name="app_descriptor">Kernel root, precisely.</string>
+    <string name="about_developer">Khaliq</string>
+    <string name="about_developer_role">Developer · mod &amp; rebrand</string>
+    <string name="about_origin">Falcate is a redesign and rebrand of Shark-en. Root function, payloads and kernel profiles come from the Shark-en project and its contributors, under their respective licenses.</string>
+    <string name="about_icon_credit">Icon: Fluent Emoji Flat shark, Microsoft, MIT.</string>
+    <string name="about_design_credit">Design: Material 3 Expressive.</string>
+    <string name="appearance">Appearance</string>
+    <string name="monet_theme">Monet theme</string>
+    <string name="monet_theme_summary">Colors follow your wallpaper (Android 12+)</string>
+    <string name="monet_logo">Logo follows Monet</string>
+    <string name="monet_logo_summary">The in-app shark uses the dynamic primary and tertiary colors</string>
+    <string name="home_ready">Ready to root</string>
+    <string name="home_needs_backend">Backend authorization needed</string>
+    <string name="home_unsupported">Unsupported device or kernel</string>
+    <string name="root_with_manager">Root with %1$s</string>
+    <string name="preflight_title">Review before rooting</string>
+    <string name="preflight_device">Device</string>
+    <string name="preflight_kernel">Kernel</string>
+    <string name="preflight_profile">Profile</string>
+    <string name="preflight_manager">Root manager</string>
+    <string name="preflight_backend">Backend</string>
+    <string name="preflight_extras">Active extras</string>
+    <string name="preflight_none">None</string>
+    <string name="preflight_warning">One attempt per boot. This can panic or reboot the kernel; after a failed attempt, cold reboot before retrying.</string>
+    <string name="preflight_cancel">Cancel</string>
+    <string name="preflight_confirm">Root now</string>
+    <string name="extras_risk_antiroot">Hides security popups after rooting; only enable if you understand what they warn about.</string>
+    <string name="extras_risk_soft_reboot">Restarts the Android framework after rooting so modules can activate.</string>
+    <string name="extras_risk_auto_root">Runs the root flow automatically on every boot.</string>
+    <string name="extras_risk_unload_guard">Unloads a kernel security guard after rooting; reduces kernel protection.</string>
+    <string name="extras_risk_susfs">Enables SUSFS support in the loaded manager.</string>
+    <string name="extras_risk_vfs">Enables VFS support in the loaded manager.</string>
+</resources>
