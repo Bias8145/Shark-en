@@ -2336,3 +2336,51 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   So the same io_uring entry blocker as OP12 is present on OP16.  No
   exploit run or device change; the probe binary was only read/executed
   from `/data/local/tmp/uar-op16`.
+
+## OP15/OP16 CVE scan and forks (2026-12-20 JST)
+
+- Owner asked for a broad GitHub scan of candidate CVEs with existing
+  Android research, then to fork the promising ones.  No exploit was run
+  on OP15/OP16 in this scan.
+- **Top OP16 candidates:**
+  - `AwesomeHyper/CVE-2026-143204` (fork `kpgc10kai/CVE-2026-143204`) has
+    an adaptation specifically for OnePlus 16 PYB110
+    `6.18.21-android17-5-g5489049a8442-ab16881216-4k`, app context
+    `untrusted_app_34`, seccomp=1.  It replaces io_uring with vmsplice,
+    sendmsg ctl_buf, sock_rmem_free/sock_wfree, aio_poll_wake and UMH;
+    README/evidence claim on-device verification 2026-12-17
+    (`evidence/umh-61821-verify60-success.log`, `run20-success.log`).
+    This is the strongest existing lead because it directly targets the
+    OP16 build and bypasses the OP12-style io_uring restriction.
+  - `Yunnijian/CVE-2026-99491` already forked at
+    `kpgc10kai/CVE-2026-99491`: its notes/pyb110-g5489049-99491-check.md
+    says the 6.18.21 g5489049 kernel lacks the Wacom UAF fix and has a
+    validated real_cred profile; README lists PYB110 g7fcbff and g5489049.
+    The same note says g5489049 already carries the CVE-2026-98260 exec
+    ordering fix, so 98260 is less promising on OP16.
+- **OP15 / cross-device candidates:**
+  - `touchscale/Oplus-Multi-Root` (fork `kpgc10kai/Oplus-Multi-Root`) is an
+    OPPO/OnePlus temporary-root APK for CVE-2026-99491 and CVE-2026-98260.
+    README lists 99491 support for 6.12.69 g5fd/g242/gb1d and 6.18.21
+    g7fcbff/g5489049a8442; 98260 has Shark-en/Timer profiles including
+    6.12.69 and 6.18.21 variants.
+  - `aapplle/uhidroot` (fork `kpgc10kai/uhidroot`) is the CVE-2026-99491 /
+    98499 Wacom/uhidroot framework; `Yunnijian/CVE-2026-99491` already
+    has OP16 profiles.
+  - `YuKongA/CVE-2026-98260` (fork `CVE-2026-98260-YuKongA`; name suffix
+    because the owner has an older private copy `CVE-2026-98260`).
+    POSIX CPU timer UAF; kbuild headers include OP15 6.12.69 g5fd and
+    g242, so it is a strong OP15 candidate.
+  - `Ki123e/143204` (fork `kpgc10kai/143204`) is a UAR 6.12.81 port that
+    avoids io_uring via IPv6 txoptions/binder/tracefs; README says static
+    BTF/symbol validation only, profile `verified=0`.  Relevant to OP15
+    (6.12.69) as an adaptation reference, not an OP15-validated exploit.
+  - `ChaYeWuu/XRING-CVE-2026-143204` (fork
+    `kpgc10kai/XRING-CVE-2026-143204`) is another 6.18.21 UAR chain
+    (Xiaomi XRING devices); useful 6.18.21 reference, not OP16-specific.
+- **Watch only / ruled out:** CVE-2026-145930 (DirtyWrap) unavailable on
+  OP15/OP16 because CONFIG_TLS is not set; CVE-2026-98432 (IPv4 TCP UAF)
+  has Linux PoCs/tools but no Android port found.  Other hits were
+  device/version-specific (Honor, Samsung, vivo, MediaTek, etc.).
+- Existing non-fork owner repos `kpgc10kai/CVE-2026-98260` (old private
+  copy) and `kpgc10kai/yuehong-privilege-assistant` were left untouched.
