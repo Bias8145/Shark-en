@@ -2491,3 +2491,45 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `...-run3-marker.txt`.  The paused main process was cleared by reboot.
   Device is again Stock init_boot, unrooted, Enforcing, guard module
   reloaded, no exploit process.  Do not claim the optional KSU finish.
+
+### OP16 full validation including KernelSU late-load (2026-12-20 JST)
+
+- Re-read current upstream `docs/ADAPT-6.18.21.md` (HEAD c04bd96).  Its
+  Stage D explicitly calls **FinaSU** manager (`me.yuki.fina`)'s
+  `libksud.so late-load`.  The previous `KSU_NOT_LIVE` was because only
+  official KernelSU (`me.weishu.kernelsu`) was installed and the helper
+  passed `--package-name me.yuki.fina`.
+- After installing FinaSU v2.0.6 (versionCode 33434, APK SHA-256
+  `7BDB0440D9B8CB01B915ADC225C6EEE0CF3F6D14545F090AC804BD2B4A2C8DAD`)
+  alongside official KernelSU, the verified-timing + strict slab-gate
+  run succeeded end to end:
+  - Stage A `STAGEA_SUCCESS stage=0 slide=0x1931e00000
+    page=0xfffffffeed51a0c0 P=0xffffff8b54683000`.
+  - Stage B `FINALMARK root slot=4`, `SLABGATE_RESULT slot=4 attempt=2
+    stage=0 verdict=OK`, then `STAGEB_TRIGGERED ... enforce=0`.
+  - Stage C `FINALMARK root slot=12`, `SLABGATE_RESULT slot=12 attempt=13
+    stage=1 verdict=OK`, `STAGEC_TRIGGERED`.
+  - Helper `KSUD_PATH=.../me.yuki.fina-.../lib/arm64/libksud.so`,
+    `KSUD_VERSION_OUT=ksud 2.0.6 (uapi: 7)`,
+    `LATE_LOAD_LIVE t=300ms source=ksu_reboot_probe proc_readable=0 probe=1`,
+    `MODULE_LIVE_FINAL=1`, `RESULT=KSU_LIVE`, and
+    `UMH_HELPER_DONE=1 UMH_RESULT_LIVE=1 UMH_INFERRED=0 ENFORCE_AFTER=1`.
+- Independent post-helper checks:
+  - `/system/bin/su` exists; `su -c id` returned
+    `uid=0(root) ... context=u:r:ksu:s0`; Enforcing remained on.
+  - `su -c 'grep kernelsu /proc/modules'` returned
+    `kernelsu 282624 2 - Live 0x0000000000000000 (O)`.
+  - `ksud debug info`: version 33434, full_version v2.0.6-2021267c@HEAD,
+    `lkm: true`, `late_load: true`, `runtime_mode: late-load`;
+    `ksud feature get su_compat` showed value 1 / enabled.
+  - Note: after late-load Enforcing blocked `/proc/modules` for uid 2000,
+    so the helper used `ksu_reboot_probe` for its immediate live check;
+    the later `su` check confirmed the module/root directly.
+- Evidence: `E:\rootsec_diag\awesomehyper-op16-run4-finasu.log`
+  (SHA-256 `B05D06B569517D678FDCEF6C834A5B0A9AF6B99E44257A2C05C3F1AF1F041E76`)
+  and `...-run4-marker.txt`
+  (SHA-256 `905698028061BC6F71121EE057D43702C2CF501FBF5082FA8EFF5A3C079E277E`).
+- Rebooted clean after saving evidence.  Device is Stock init_boot, no
+  su, no kernelsu module, Enforcing, no exploit process; FinaSU remains
+  installed.  **This is the successful OP16 chain validation including
+  KernelSU live via late-load.**
