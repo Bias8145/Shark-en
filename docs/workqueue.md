@@ -3093,3 +3093,33 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   plus one default-FinaSU regression, not a 3/3 claim.
 - Remaining own-side OP13 work is still paused by the owner; issue #204
   was answered, #206 is a bug awaiting triage, #152 awaits a release.
+
+### 23:00 JST patrol: new #210 POCO M8 5G kunzite regression report
+
+- New issue **#210** by LK7U: POCO M8 5G (`kunzite_p_global` / `kunzite`,
+  model code 25118PC98G) is listed as verified 3/3 stable in README, but
+  Shark-en 2.6.4 / 20604 shows `Exploit: Unsupported device` on HyperOS
+  `OS4.0.9.0.XPQMIXM`, same kernel release
+  `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`.  On 2.5.12 the same
+  device/fingerprint classified as CVE-2026-98260-6.6.118.  KernelSU
+  3.3.2, Wireless ADB backend, Enforcing, One-click NOT run.
+- Report provides full device/kernel/app/manager/backend details but no
+  clean-boot log (author offered to supply).  I added `bug` and
+  `needs-info` and commented asking for the Shark-en exported log from a
+  clean boot (Logs -> Export) showing the Unsupported result, without
+  running One-click or flashing.  No fix promised.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7888027317
+  Updated 2026-12-20T14:00:50Z.  needs-info 48h deadline for this last
+  comment is 2026-12-22 23:00:49 JST.
+- Source check (not a fix): `MainActivity.kt` `isBlockedDevice()` returns
+  true when `"${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}"` contains
+  `KUNZITE`, added by 8b5f572 for the Redmi Note 15 5G #123 collision.
+  This is consistent with the report that the gate also blocks POCO M8
+  5G (product `kunzite_p_global`).  README line 159 still says POCO M8 5G
+  verified 3/3 stable; #65 recorded its 3/3.  No code change was made:
+  the required clean-boot log is missing and the gate narrowing must not
+  accidentally re-enable Redmi Note 15 5G (#123).  Need narrow the gate
+  to the Redmi variants only after evidence review.
+- 23:00 patrol scope: open issues 8 -> 9 (new #210), open PR 0.  No new
+  comments/reviews from others; new #210 had 0 comments.  After triage:
+  open issues 9, total open-issue comments 40; no other changes.
