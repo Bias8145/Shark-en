@@ -2327,3 +2327,12 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   When an OP15/OP16 device is connected, first run the read-only
   io_uring_setup errno probe to see whether the OP12 EACCES block is also
   present there.
+- **2026-12-20 10:14 JST, OP16 probe:** OP16 connected (`PYB110`,
+  `6.18.21-android17-5-g5489049a8442-ab16881216-4k`, security patch
+  2026-12-01, slot `_a`, Enforcing).  From the uid-2000 `u:r:shell:s0`
+  shell with `Seccomp: 0`, `io_uring_setup` returned `-1`, errno 13
+  (EACCES) for flags none, SQPOLL, SQPOLL|SQ_AFF and CLAMP.  SELinux has
+  the `io_uring` class with `allowed`, `cmd`, `override_creds`, `sqpoll`.
+  So the same io_uring entry blocker as OP12 is present on OP16.  No
+  exploit run or device change; the probe binary was only read/executed
+  from `/data/local/tmp/uar-op16`.
