@@ -386,3 +386,33 @@ fake_uid trace) is committed; the app runner is variant E.
 
 This satisfies the working target: 20+ cold boots at >=90% and 10
 consecutive KSU successes on valid runs.
+
+## BakaSU (formerly ReSukiSU) manager support
+
+The base CVE61157 OP12 variant now offers **BakaSU** in Root manager,
+in addition to KernelSU and FinaSU.  BakaSU is the current name of
+ReSukiSU; its package remains `com.resukisu.resukisu`.
+
+Validated on 2026-12-20 with BakaSU v1.0.0 (versionCode 35341,
+official release, APK SHA-256
+`5C6BCDA2F965BDEFBDBB80ED4E9EBE0999C8619985BEEF4AEE1C37BC4932A8DA`)
+and a release-signed Shark-en 2.6.4 test build (20605, `2.6.4-bakasu-test`).
+Three separate clean boots, each with no su and no kernelsu module before
+the run, all succeeded from the app UI (`Root manager: BakaSU` ->
+`One-click root`):
+
+| run | duration | result |
+|---|---:|---|
+| 1 | 6635 ms | SUCCESS |
+| 2 | 6845 ms | SUCCESS |
+| 3 | 7385 ms | SUCCESS |
+
+All three: `MANAGER=BakaSU`, `RESULT=SUCCESS`, `EXIT=0`; `su -c id` returned
+root in `u:r:ksu:s0`; Enforcing; `kernelsu ... Live`; BakaSU Manager showed
+`Working / LKM / Jailbreak mode` and `ksud 1.0.0 (uapi: 7)`.
+
+The in-app Shizuku backend was restarted via its `libshizuku.so` after each
+reboot (Shizuku 13.6.0).  This validates the base CVE61157 manager handoff
+only; other 6.1.157 variants still offer KernelSU only, and older
+ReSukiSU-branded builds / other BakaSU versions were not tested.
+The option is on main for the next release; it is not in the 2.6.4 release.
