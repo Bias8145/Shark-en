@@ -1,9 +1,9 @@
-# Shark-en — Prinsip Desain: 0% AI Slop
+# Falcate — Prinsip Desain: Material 3 Expressive resmi, 0% AI Slop
 
 Tanggal: 2026-12-20
 Branch: `test`
 
-Tujuan dokumen ini sederhana: UI Shark-en harus terasa dirancang untuk satu aplikasi spesifik — alat root kernel untuk perangkat tertentu — bukan template generik yang bisa ditempel ke aplikasi apa pun.
+Tujuan dokumen ini sederhana: UI Falcate harus terasa dirancang untuk satu aplikasi spesifik — alat root kernel untuk perangkat tertentu — bukan template generik yang bisa ditempel ke aplikasi apa pun.
 
 ## Aturan anti-slop
 
@@ -16,7 +16,7 @@ Tujuan dokumen ini sederhana: UI Shark-en harus terasa dirancang untuk satu apli
 7. **Ikon satu keluarga:** Material Symbols Rounded, ukuran dan bobot konsisten. Tidak ada emoji sebagai ikon UI.
 8. **Gerak hanya untuk perubahan keadaan.** Misalnya bentuk sirip berubah menjadi tanda selesai saat proses berhasil, atau container transform dari tombol root ke panel proses. Tidak ada animasi hias yang berputar tanpa makna.
 9. **Tanpa borderline.** Pemisahan visual memakai perbedaan tonal surface dan jarak, sesuai arah Material 3 Expressive tanpa outline.
-10. **Logo dari konstruksi geometris, bukan ilustrasi generik.** Satu bentuk sirip yang dipotong dari grid lingkaran dengan garis air sebagai negative space. Harus tetap terbaca pada 24dp dan bekerja sebagai monochrome themed icon.
+10. **Logo hiu utuh multiwarna, tanpa shape.** Memakai Fluent Emoji Flat shark (Microsoft, MIT) yang diwarnai ulang mengikuti peran warna Material 3: badan primary, perut terang, insang tertiary. Di dalam aplikasi warnanya mengikuti Monet bila aktif; versi monochrome hanya untuk themed icon dan notifikasi karena sistem yang mewarnainya.
 
 ## Palet Material 3 Expressive (dark scheme)
 
@@ -54,14 +54,59 @@ Sebelum perubahan UI diterima, jawab tiga pertanyaan:
 2. Apakah ada elemen yang hanya ada karena "terlihat modern"? Jika ya, hapus.
 3. Apakah setiap status bisa ditelusuri ke data nyata di perangkat? Jika tidak, tampilkan datanya atau jangan klaim statusnya.
 
+## Kunci referensi: Google Material 3 Expressive
+
+Keputusan pengguna pada 2026-12-20: usahakan memakai referensi Material 3 Expressive milik Google agar hasilnya ciamik. Artinya, sumber kebenaran desain adalah dokumentasi resmi Google — Material Design 3 (m3.material.io), Android Developers, Material Theme Builder, dan Material 3 Design Kit resmi di Figma — bukan blog, template komunitas, atau tebakan visual.
+
+Aturan penerapannya:
+
+- **Komponen resmi dulu.** Jika Material 3 Expressive punya komponen untuk kebutuhan itu, pakai komponen itu sebelum membuat komponen kustom. Kustom hanya untuk isi spesifik Falcate, bukan untuk meniru ulang tombol, sheet, switch, progress, atau navigasi.
+- **Token, bukan hex acak.** Warna, tipografi, bentuk, dan gerak berasal dari token Material 3. Hex hanya hidup di definisi tema fallback dan aset statis seperti ikon launcher; layar tidak meng-hardcode warna.
+- **Monet adalah dynamic color resmi.** Di Android 12+, tema memakai `dynamicDarkColorScheme` / `dynamicLightColorScheme`; di bawah itu atau saat Monet dimatikan, fallback ke skema Falcate hasil Material Theme Builder. Peran warna tetap sama walau seed wallpaper berubah.
+- **Ekspresif secukupnya.** M3 Expressive memberi warna vibrant, emphasized typography, motion physics, dan shape morph; Falcate memakainya untuk hierarki dan keadaan nyata, bukan dekorasi. Aturan 0% AI slop tetap berlaku di atasnya.
+- **Tanpa borderline adalah pilihan Falcate.** Pemisahan memakai tonal surface, container, bentuk, dan jarak. Komponen resmi yang default-nya ber-outline diganti varian filled/tonal bila tersedia.
+
+### Pemetaan komponen resmi ke layar Falcate
+
+| Kebutuhan | Komponen / pola resmi | Pemakaian di Falcate |
+| --- | --- | --- |
+| Tema | `MaterialExpressiveTheme` + motion scheme Expressive | Satu tema di root aplikasi; color scheme dari Monet atau fallback |
+| Aksi utama | Filled button ukuran medium/large, shape morph saat ditekan | “Root dengan KernelSU”, “Root sekarang” |
+| Pilihan root manager | Connected button group | KernelSU / APatch / Magisk / BakaSU sebagai satu grup terhubung |
+| Aksi sekunder | Tonal button / text button | Wireless ADB, Manual, Batal |
+| Status kesiapan | Container `primaryContainer` + emphasized headline | Hero Home “Siap untuk root” dengan data perangkat nyata |
+| Risiko | Container `tertiaryContainer` | Peringatan panic/reboot di preflight dan Extras berisiko |
+| Kegagalan | Container `errorContainer` | Layar gagal dan cold reboot |
+| Proses singkat | Loading indicator | Pemeriksaan backend/manager di bawah lima detik |
+| Proses root | Wavy progress indicator + langkah jujur | Proses di atas lima detik; tidak mengarang persen |
+| Konfirmasi | Modal bottom sheet | Preflight sebelum aksi root yang sudah ada |
+| Pengaturan | List item + switch resmi | Tema Monet, logo mengikuti Monet, mode gelap, Extras |
+| Navigasi utama | Navigation bar | Home, Activity, Manual, Settings |
+| Aksi kontekstual | Floating toolbar | Hanya bila ada aksi kontekstual; tidak tampil bersama navigation bar |
+| Tipografi | Type scale baseline + emphasized | Emphasized hanya headline status, aksi utama, dan item terpilih |
+| Gerak | Motion physics / spring Expressive | Shape morph dan transisi keadaan; bukan animasi hias |
+| Ikon UI | Material Symbols Rounded | Satu keluarga ikon; logo hiu adalah satu-satunya pengecualian identitas |
+
+### Checklist sebelum implementasi diterima
+
+1. Setiap layar bisa ditunjuk komponen resminya di m3.material.io atau Android Developers.
+2. Tidak ada warna hex di kode layar; semua lewat `MaterialTheme.colorScheme`.
+3. Monet diuji dengan beberapa seed wallpaper (ungu, biru, hijau, oranye) di light dan dark; teks tetap terbaca dan warna risiko/kegagalan tetap terbedakan.
+4. Tidak ada border, outline, atau divider line; pemisahan murni tonal surface dan jarak.
+5. Emphasized typography tidak dipakai di semua teks; hanya titik hierarki tertinggi.
+6. Shape morph dan motion hanya menandai interaksi atau perubahan keadaan.
+7. Mockup Figma, bila dibuat, memakai Material 3 Design Kit resmi Google dan Material Theme Builder untuk pratinjau dynamic color.
+
 ## Referensi valid (resmi)
 
-Dicek 2026-12-20. Hanya sumber resmi Google/Figma yang dipakai sebagai acuan; blog pihak ketiga tidak dijadikan dasar keputusan.
+Dicek ulang 2026-12-20. Hanya sumber resmi Google/Figma yang dipakai sebagai acuan; blog pihak ketiga tidak dijadikan dasar keputusan.
 
 ### Desain — Material Design (Google)
 
 - Material Design 3: https://m3.material.io/ — halaman utama menyatakan M3 Expressive menambahkan vibrant colors, intuitive motion, adaptive components, flexible typography, dan contrasting shapes, serta menautkan Figma M3 Design Kit yang diperbarui dengan komponen dan gaya Expressive terbaru.
 - Get started: https://m3.material.io/get-started — M3 Expressive adalah ekspansi Material 3: komponen ekspresif, emphasized typography, motion physics berbasis spring, dan shape library berisi 35 bentuk dengan shape morphing.
+- Dynamic color: https://m3.material.io/styles/color/dynamic/user-generated-source — warna dinamis dibuat dari satu source color wallpaper menjadi skema aksesibel dengan peran warna Material.
+- Choosing a color scheme: https://m3.material.io/styles/color/choosing-a-scheme — desain awal memakai baseline scheme agar pemetaan peran warna benar, lalu diuji dengan Material Theme Builder pada berbagai source color.
 - Typography: https://m3.material.io/styles/typography/type-scale-tokens — type scale berisi 15 gaya baseline dan 15 gaya emphasized; emphasized dipakai untuk seleksi, aksi, headline, dan penekanan editorial.
 - Shape morph: https://m3.material.io/styles/shape/shape-morph — shape morph dipakai komponen resmi seperti standard button group dan loading indicator untuk menunjukkan interaksi/progres.
 - Button groups: https://m3.material.io/components/button-groups — varian standard dan connected, shape morph saat ditekan/dipilih, ukuran XS–XL; connected menggantikan segmented button.
@@ -91,6 +136,7 @@ Dicek 2026-12-20. Hanya sumber resmi Google/Figma yang dipakai sebagai acuan; bl
 - Emphasized typography hanya untuk headline status dan aksi utama.
 - Navigasi utama tetap navigation bar; floating toolbar hanya jika ada aksi kontekstual dan tidak tampil bersamaan dengan navigation bar.
 - Mockup di Figma memakai Material 3 Design Kit resmi, bukan kit komunitas.
+- Logo hiu utuh di dalam aplikasi diwarnai dari peran `primary`/`tertiary` tema aktif sehingga mengikuti Monet; ikon launcher statis memakai palet bawaan Falcate.
 
 ## Batas ruang lingkup: UI/UX saja
 
