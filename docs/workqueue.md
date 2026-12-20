@@ -2915,3 +2915,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   performed; this is a static `same-layout` candidate with 3/3 pending.
   Next required input: a clean-boot app-UI/3-run test on PJZ110 running
   17.0.2.300 (or owner decision to leave it listed as pending only).
+
+### OP13 PJZ110 conversion wait + validation APK (2026-12-20 19:01 JST)
+
+- User plans to convert the OP13 PJZ110 to CN `17.0.1.202` first, validate
+  that profile, then update to `17.0.2.300` and validate the new profile.
+  At the 19:00 JST check: `adb devices` was empty and `fastboot devices`
+  showed `7ce26aee fastboot` (OP13; PID D00D bootloader interface).
+  Per the user's "I will contact you after conversion", no adb/fastboot
+  writes, flashing, reboot or device test was issued while it was in
+  fastboot.  Wait for the user to say conversion is complete and the
+  device is in booted ADB.
+- Prepared a signed validation APK from main at `495ce8f` with
+  `SHARK_VERSION_CODE=20606`, `SHARK_VERSION_NAME=2.6.4-op13-test`:
+  `E:\rootsec_diag\op13-pjz110-test\Shark-en_2.6.4-op13-test.apk`
+  (32,802,578 bytes, SHA-256
+  `9E1C0A9EEEAF4A25061BEE7522484A50BC40680DCE0DA61628EF517387851F07`).
+  It contains BakaSU support plus both PJZ110 k66118 profiles.  Verified
+  embedded `libk66118.so` SHA-256
+  `C14A68F2F39EEBEA5612952D5EB14FEB53085BE36E0D93C7509BF0D0F85AD22F`
+  and both new/old PJZ110 kernel strings; signer SHA-256
+  `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`.
+  `gradlew :app:assembleRelease` — BUILD SUCCESSFUL.
+- Resume on next input: confirm booted-device identity/build/kernel/BL
+  state, install the test APK, then 3 clean-boot validations on
+  17.0.1.202 (gb1422), update to 17.0.2.300, and 3 clean-boot validations
+  on ge10635625ae9.
