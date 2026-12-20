@@ -24,6 +24,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
@@ -1485,7 +1486,7 @@ class MainActivity : ComponentActivity() {
                                 onClick = { selectManager(choice) },
                                 shape = SegmentedButtonDefaults.itemShape(index, rowChoices.size),
                                 modifier = Modifier.weight(1f),
-                                border = null,
+                                border = BorderStroke(0.dp, Color.Transparent),
                                 colors = SegmentedButtonDefaults.colors(
                                     activeContainerColor = scheme.secondaryContainer,
                                     activeContentColor = scheme.onSecondaryContainer,
