@@ -29,7 +29,7 @@ Pencarian awal pada 2026-12-20 tidak menemukan aplikasi Android bernama Falcate.
 
 ## Logo: glyph saja, tanpa shape
 
-- Logo adalah glyph `mdi:shark-fin` (Material Design Icons, Pictogrammers, Apache 2.0) **tanpa wadah**: tanpa rounded square, tanpa lingkaran, tanpa tile, tanpa latar container.
+- Logo adalah glyph `game-icons:shark-fin` (Game Icons, CC BY 3.0) **tanpa wadah**: tanpa rounded square, tanpa lingkaran, tanpa tile, tanpa latar container.
 - Di header, splash, About, dan dialog instalasi, glyph tampil polos di atas surface dengan warna `primary`.
 - Wordmark "Falcate" di samping atau di bawah glyph, tanpa dekorasi.
 - Themed icon Android memakai glyph yang sama sebagai lapisan monochrome, sehingga sistem mewarnainya mengikuti wallpaper.
@@ -55,7 +55,7 @@ Halaman About mempertahankan Shark-en sebagai asal-usul, dan menambahkan Khaliq 
 > Dikembangkan oleh **Khaliq** — mod dan rebrand dari **Shark-en**.
 > Falcate adalah redesign dan rebrand UI/UX dari Shark-en. Fungsi root, payload, dan profil kernel berasal dari proyek Shark-en dan kontributornya, sesuai lisensi masing-masing.
 >
-> Ikon: Material Design Icons (Pictogrammers), Apache 2.0.
+> Ikon: Shark fin icon from Game Icons by GameIcons, CC BY 3.0.
 
 - Nama Shark-en hanya muncul di About, lisensi, dan kredit — bukan di label aplikasi, instalasi, header, atau splash.
 - Kredit Khaliq ditulis sebagai developer mod/rebrand, bukan sebagai penulis asli fungsi root.
