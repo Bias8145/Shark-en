@@ -20,6 +20,10 @@ one of the versions below **exactly**; anything else is rejected.
   (`k66118`, same BTF layout as the older PJZ110 build; timer_site moved
   to `0xffffffc0801a6548`).  Profile available; on-device 3/3 validation
   and testing are still pending.  Not in the 2.6.4 release.
+- OnePlus 13 (PJZ110, CN) / 17.0.1.202: the `gb1422e39c313` profile passed
+  3/3 clean-boot app-UI validation with the official Shark-en 2.6.4
+  (KernelSU 3.3.1, Shizuku 13.6.0; 2026-12-20).  The 17.0.2.300 profile
+  above remains pending.
 
 ## What's new in 2.6.4
 
@@ -698,7 +702,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
 
 

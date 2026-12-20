@@ -2941,3 +2941,66 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   state, install the test APK, then 3 clean-boot validations on
   17.0.1.202 (gb1422), update to 17.0.2.300, and 3 clean-boot validations
   on ge10635625ae9.
+
+### OP13 PJZ110 validation: official 2.6.4 3/3 on .202, .300 update paused (2026-12-20 19:22–20:00 JST)
+
+- User reported conversion complete.  Booted device: serial `7ce26aee`,
+  product `PJZ110` / `OP5D0DL1`, build `PJZ110_17.0.1.202(CN01)`, kernel
+  `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k`, slot A,
+  Bootloader unlocked, Enforcing, no su / kernelsu.  Installed KernelSU
+  3.3.1 (32680-5) and Shizuku 13.6.0.
+- ColorOS blocked Shizuku with "the permission of adb is limited"; the
+  owner disabled permission monitoring in Developer options.  Permission
+  then granted.  After restarting `libshizuku.so`, Shark-en needed a
+  force-stop/relaunch to rebind (`PYB110 pick: ... shizuku=true`).
+  Also, unlock swipes while Shark-en was foreground scrolled its form;
+  use UI bounds, not a fixed coordinate.
+- First tested the 20606 `2.6.4-op13-test` build (BakaSU + new ge106
+  profile) on .202: 4 attempts, **1 success / 3 failures** —
+  attempt 1 boot `8fee3e21...` → kernel_panic,oops;
+  attempt 2 boot `4abd6445...` → SUCCESS 3097ms;
+  attempt 3 boot `d35ee019...` → auto reboot;
+  attempt 4 boot `2c10ea9f...` → auto reboot.
+  This test-build result is not the official validation.
+- Switched to the exact **official Shark-en 2.6.4 / 20604** (uninstalled
+  20606, installed the official APK, then KernelSU 3.3.1 + Shizuku).
+  Official 2.6.4 contains gb1422 but not ge10635625ae9.  Three separate
+  clean boots with the official build all succeeded via app UI
+  (`Root manager: KernelSU` → One-click root):
+    - run1: boot `6a3df421-06ee-42c6-947f-5dcbddaaa0a2`, UPTIME ~46s,
+      `RESULT=SUCCESS`, `EXIT=0`, `DURATION=2884ms`
+    - run2: boot `d646edf2-7cce-46fe-96b5-01efb883276f`, `DURATION=2984ms`
+    - run3: boot `4d502e37-4d11-4b12-a0ff-5dd4469e0fd4`, `DURATION=3267ms`
+  All: `MANAGER=KernelSU`, uid=0 in `u:r:ksu:s0`, Enforcing,
+  `kernelsu 180224 1 - Live`, KernelSU Manager v3.3.1 (32680-5)
+  Working [Jailbreak mode].  Logs:
+  `E:\rootsec_diag\op13-official-202-run1.log`
+  (`EFF334746FB943A1DEE828394928771B158541B1C84AC7950444FF9047E462AA`),
+  `...run2.log`
+  (`E4421E5BE3923EDA5082E510A98AEB002A67F0F289B17FB13023F97B3EC26B56`),
+  `...run3.log`
+  (`0A646514AD282D3A58FF69AF1E091B5482AF4B2E182C485FB912BAC2EC783AA9`);
+  matching `...success.png` screenshots.
+- **17.0.1.202 / gb1422: 3/3 app-UI clean-boot validated with the
+  official 2.6.4 build, KernelSU 3.3.1, Shizuku 13.6.0 (2026-12-20).**
+  README and Unreleased notes updated to this status; ge106 / 17.0.2.300
+  remains profile-available / 3/3 pending.
+- After the 3/3, rebooted (boot `b8a5edbb...`, unrooted) and navigated
+  to Settings > About device > software update.  Oplus OTA UI shows
+  "No network connection"; direct EntryActivity from adb is denied
+  (`OPLUS_COMPONENT_SAFE`).  Did not find a local-update menu yet and
+  did not push or apply the 9.35GB OTA.  User then said to pause
+  ("一旦止めよう").  Device remains on 17.0.1.202 with official 2.6.4,
+  no su/module, Software update screen open; 17.0.2.300 was not applied.
+  Resume requires Wi-Fi or a local-OTA procedure (user noted Wi-Fi is
+  not configured).  Screen timeout was set to 1800000ms and
+  `svc power stayon usb` enabled for testing; reset those on resume if
+  wanted (original timeout not recorded).
+- 20:00 JST patrol actions: newly opened #209 (new Redmi 15C 5.15.194
+  kernel request) got the standard short refusal and was closed as
+  NOT_PLANNED.  #206 owner supplied a 5.4MB all-buffer logcat containing
+  exact kernel, device/model/fingerprint, Shark-en 2.6.4/20604,
+  KernelSU manager + Shizuku backend, and boot→root→reproduction; the
+  needs-info label was removed and a no-fix-promised acknowledgement
+  posted.  After actions: open issues 8, open PR 0, comments on open
+  issues 38; upstream PR #4 still open/mergeable with 0 reviews.
