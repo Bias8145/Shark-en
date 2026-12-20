@@ -16,19 +16,29 @@
 >   - Find X9 Ultra
 
 > [!WARNING]
-> **Find X9 Ultra 17.0.2.300 test build — testers wanted**
+> **Known instability — Find X9 Ultra 17.0.2.300 / CPH2841**
 >
-> If you have Find X9 Ultra on ColorOS 17.0.2.300 with kernel
-> `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`, please test the
-> [Shark-en 2.6.2 test build](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.2).
+> Shark-en 2.6.4 includes the CPH2841 profile for kernel
+> `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` and is released as Stable,
+> but the CVE-2026-99491 path still has an intermittent, unexplained
+> full-device reboot. It reproduced with KernelSU Next, with a later 7-retry
+> experiment, and with the upstream realcred reference. The 20625 KernelSU path
+> completed 6/6 clean boots, but stability is not guaranteed. Do not retry in
+> the same boot after a failed attempt; cold-reboot first. Use only on hardware
+> you own and can lose.
+
+> [!WARNING]
+> **Known instability — vivo X300 Pro OriginOS 17.1.13.12 / V2502W**
 >
-> This is a test build for that firmware only, not a stable release. Do not use
-> it on other Find X9 Ultra kernels or other devices; use 2.6.1 stable instead.
-> The test build has versionCode 20602 (2.6.1 is 20601); uninstall it before
-> installing 2.6.1.
+> Shark-en 2.6.4 adds the V2502W chain for the vivo X300 Pro on kernel
+> `6.12.81-android16-6-g653286294e02-abogki584972954-4k` (OriginOS
+> 17.1.13.12.W10). Validation completed 25/28 cold-boot runs overall, not
+> 3/3-clean; one SukiSU Ultra attempt panicked in the wacom write race. Any
+> run can panic or reboot. Do not retry in the same boot; cold-reboot first.
+> Use only on hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.1.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.4.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -75,35 +85,26 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.1)
+## Current stable (2.6.4)
 
-`Shark-en_2.6.1` is the current stable release. Verified devices and exact
-kernel strings are in [Supported devices](#supported-devices); only
-3/3-verified profiles are stable.
+`Shark-en_2.6.4` is the current stable release. Verified devices and exact
+kernel strings are in [Supported devices](#supported-devices); profiles marked
+3/3-verified are stable. This release also includes the CPH2841 and V2502W
+profiles with the documented residual instability; read the warnings at the
+top before using them.
 
-2.6.1 brings the X300 Ultra OriginOS 17.1.7.6 chain (CVE-2026-99491)<br>and keeps OnePlus 16 (PYB110) on ColorOS 17.0.2.301:
-
-```text
-6.18.21-android17-5-g5489049a8442-ab16881216-4k
-```
-
-It uses the upstream `libk61821r.so` engine for
-`CVE-2026-99491-6.18 real_cred`. Three consecutive cold boots reached
-`uid=0(root)` with `context=u:r:ksu:s0`; `late-load rc=0` and the KernelSU
-module loaded, with SELinux restored to Enforcing afterwards.
+2.6.4 adds the V2502W CVE-2026-99491 chain for vivo X300 Pro OriginOS
+17.1.13.12 and switches FinaSU on the X300 Ultra to the manager's stock
+module. The release also keeps the 2.6.3 CPH2841 securebits fix and
+CVE-2026-98260 restoration.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/v2.6.1>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.4>
 
-Experimental test builds are pre-release APK assets and Actions artifacts,
-never stable releases:
-
-<https://github.com/kpgc10kai/Shark-en/actions/workflows/experimental-build.yml>
-
-Experimental and not stable: Xiaomi Pad 8, POCO X8 Pro Max, and
-OnePlus Pad Go 2 (test build only). Do not reuse one device's runner or
-offsets for another kernel profile.
+Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
+OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
+kernel profile.
 
 ## Supported devices
 
@@ -137,6 +138,7 @@ offsets for another kernel profile.
 | OPPO | OPPO Find X9 (PLJ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO Find X9 Pro (PLG110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO Find X9 Ultra (PMA110, CPH2841 IN/MY) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` — profile available; 3/3 pending |
+| OPPO | OPPO Find X9 Ultra (CPH2841, 17.0.2.300) | ColorOS 17 | `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` — **released in 2.6.3; CVE-2026-99491 with known intermittent reboot** |
 | OPPO | OPPO Find X9s Pro (PME110EX) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO K13 Turbo Pro (PLE110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | OPPO | OPPO K15 Pro+ (PMG110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
@@ -150,6 +152,7 @@ offsets for another kernel profile.
 | Realme | Realme Neo8 (RMX8899) | ColorOS 16/17 | `6.12.38-android16-5-g844001fb8721-ab14552068-4k`<br>`6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | HONOR | HONOR 600 (VKJ-NX9) | MagicOS 11 / Android 17 | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` |
 | vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 7 / Android 17 | `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` — **verified 3/3, stable** on the merged runner (canonical `8614b7d4…`; PD2502_A_17.1.13.6.W10) ([notes](ports/v2502/README.md)) |
+| vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 17.1.13.12 / Android 16 | `6.12.81-android16-6-g653286294e02-abogki584972954-4k` — **new in 2.6.4; 25/28 cold-boot runs**, known wacom UAF race; not 3/3-clean ([notes](docs/v2502w-17.1.13.12-manager-coldboot.md)) |
 | vivo | vivo X300 Ultra (V2562) | OriginOS 16 / 17 | `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` (17.1.6.41) — **CVE-2026-99491 chain, verified 3/3 cold boots**<br>`6.12.58-android16-6-ga0924fec0959-ab16880834-4k` (17.1.7.6) — same chain, **verified 7/7 app-driven cold boots** ([notes](ports/v2562/README.md)) |
 | POCO | POCO F7 (onyx) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string as X7 Pro, **separate device; verified 3/3, stable** |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
@@ -253,15 +256,17 @@ uploads and re-uploaded APKs are not accepted. See
 
 - **One-click root**: After opening the app, no manual exploit selection is
   needed; it uses `uname -r` to automatically match a supported chain: 6.18.21 /
-  6.12.69 / 6.12.38 / 6.12.58 / 6.6.118. Two vivo 6.12.58 builds have their
-  own chains: the X300 Pro (PD2502) `v2502` chain, verified on its exact
-  release, and the X300 Ultra (V2562) `v2562` chain, which runs CVE-2026-99491
+  6.12.69 / 6.12.38 / 6.12.58 / 6.6.118, plus the vivo 6.12.81 build. Three
+  vivo builds have their own chains: the X300 Pro (PD2502) `v2502` chain on
+  6.12.58, the X300 Pro `v2502w` chain on 6.12.81 (OriginOS 17.1.13.12), and
+  the X300 Ultra (V2562) `v2562` chain on 6.12.58, which runs CVE-2026-99491
   because the 17.1.7.6 OTA patched the 98260 timer chain and the vendor blocks
-  `ksud late-load`. The Pro loads its bundled KernelSU-Next LKM; the Ultra
-  loads the LKM extracted from the selected manager, except FinaSU, whose
-  stock module cannot read its grant store on this device and ships as a
-  self-built image instead. All seven managers were verified on the Ultra
-  running 17.1.7.6.
+  `ksud late-load`. The 6.12.58 Pro path loads its bundled KernelSU-Next LKM;
+  the Ultra loads the LKM extracted from the selected manager, including
+  FinaSU, while KernelSU-Next and YukiSU use pinned bundled images. The
+  6.12.81 `v2502w` chain loads the selected manager's stock LKM. All seven
+  managers were verified on the Ultra running 17.1.7.6 and on the Pro
+  running 17.1.13.12 (25/28 cold-boot runs).
   Tap **One-click root** to complete privilege escalation, module installation,
   and manager launch. Temporary root disappears after a reboot; just run it again
   on the next boot.
@@ -413,6 +418,7 @@ Shark-en/
 │   │   ├── libk61238.so         6.12.38 runner
 │   │   ├── libk61258.so         6.12.58 runner
 │   │   ├── libv2502.so          vivo X300 Pro 6.12.58 runner (embedded LKM payload)
+│   │   ├── libv2502w.so         vivo X300 Pro 6.12.81 runner
 │   │   ├── libv2562.so          vivo X300 Ultra 6.12.58 runner (embedded LKM payload)
 │   │   ├── libk66118.so         6.6.118 runner
 │   │   ├── libksud_universal.so Dual-KMI universal loader
@@ -424,6 +430,7 @@ Shark-en/
 ├── exploit/
 │   ├── rust-k61821/             6.18.21 Rust runner
 │   ├── rust-kplant/             6.12 / 6.6 Rust runner (feature selects the K source file)
+│   ├── rust-kplant-legacy/      frozen v2.6.1 Rust wrapper for k61269
 │   ├── payload/                 vivo bundled LKM + symbol table
 │   └── src/                     plant_core.inc + K<version>_plant.c (one per kernel)
 ├── lkm/
@@ -482,7 +489,9 @@ cargo build --release --target aarch64-linux-android \
     --no-default-features --features k66118
 ```
 
-Available features: `k61269`, `k61238`, `k61258`, `k66118`;
+The shared crate declares features `k61238`, `k61258`, `k66118` and
+`k61269` (the last is kept for comparison only). The shipped k61269 runner
+is built from the frozen v2.6.1 wrapper in `exploit/rust-kplant-legacy`.
 6.18.21 is built separately by `rust-k61821`.
 
 The universal KO and dual-KMI loader are built in
@@ -609,10 +618,6 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
-
-
-
 
 
 

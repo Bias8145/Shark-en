@@ -8,6 +8,74 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.4
+
+Shark-en 2.6.4 is the current stable release. It adds the vivo X300 Pro
+OriginOS 17.1.13.12 chain and updates FinaSU on the X300 Ultra to the
+manager's own stock module.
+
+### vivo X300 Pro OriginOS 17.1.13.12 — V2502W
+
+- Adds the V2502W CVE-2026-99491 chain for vivo X300 Pro (PD2502 / V2502A)
+  on kernel `6.12.81-android16-6-g653286294e02-abogki584972954-4k`
+  (OriginOS 17.1.13.12.W10), loading each selected manager's LKM.
+- Validation: 25/28 cold-boot runs overall; all seven managers reached a
+  working root. One SukiSU Ultra attempt panicked in the wacom write race;
+  one KernelSU failure came from a missing `fsnotify_destroy_group` symbol,
+  now included in both wide tables.
+- **Known risk — kernel panic/reboot.** This is a use-after-free chain and
+  the result is not 3/3-clean. Any run can panic or reboot. Do not retry in
+  the same boot; cold-reboot before retrying. The shipped runner drops the
+  campaign-only diagnostic modes; the production path is unchanged, but the
+  stripped runner was not re-tested on hardware.
+
+### X300 Ultra — FinaSU stock module
+
+- FinaSU now extracts `android16-6.12_kernelsu.ko` from the installed
+  manager APK instead of using Shark-en's self-built module. The custom
+  FinaSU module, its symbol tables and LKM build scripts are removed.
+- The loader uses `/proc/kallsyms` as a fallback for missing imports and the
+  wide tables now include `fsnotify_destroy_group`.
+- The V2562 runner was rebuilt from the combined 2.6.4 source and its
+  canonical pin updated. CI verifies the rebuilt runner byte-for-byte, but
+  this combined V2562 runner was not hardware-retested for the release. The
+  contributor's hardware validation used the FinaSU 2.0.4 stock-module path
+  on the X300 Ultra running 17.1.7.6.
+- The 2.6.3 CPH2841 securebits handshake and the restored CVE-2026-98260
+  credential path remain included. The CPH2841 / Find X9 Ultra intermittent
+  reboot is still an unresolved known issue; see the README warning.
+
+## What's new in 2.6.3
+
+Shark-en 2.6.3 is the current stable release. It adds the fixed CPH2841
+securebits handshake and restores the v2.6.1 CVE-2026-98260 credential path.
+
+### Find X9 Ultra 17.0.2.300 / CPH2841 — CVE-2026-99491
+
+- Adds the child-handshake fix for the securebits state on CPH2841
+  (up to three retries). The 20625 build with KernelSU 3.3.2 completed six
+  clean-boot roots over two validation rounds.
+- **Known issue — intermittent device reboot.** In extended validation, a
+  minority of CVE-2026-99491 root attempts on this kernel ended in a full,
+  unexplained device reboot. The 20625 KernelSU path completed 6/6 clean
+  boots, but the issue reproduced with KernelSU Next (1 success, then 1
+  reboot), with a 7-retry experiment build (3 spontaneous reboots in 9
+  attempts), and with the upstream realcred reference chain (1 reboot in 3
+  attempts). The cause has not been fully identified. This profile is
+  therefore released with residual instability.
+- Use only on hardware you own and can lose. Use one One-click attempt per
+  clean boot; after a failure or reboot, cold-reboot before retrying.
+  KernelSU 3.3.2 is the tested default. KernelSU Next is selectable but did
+  not complete 3/3 validation.
+- The 7-retry experiment build is not part of 2.6.3; 2.6.3 carries the
+  three-retry 20625 engine.
+
+### CVE-2026-98260 and other changes
+
+- Restores the v2.6.1 credential path for the CVE61269 g5fd/g242 profiles and
+  isolates the frozen legacy Rust runner.
+- Keeps the existing pinned native profiles and managers.
+
 ## What's new in 2.6.2 (Find X9 Ultra 17.0.2.300 test build)
 
 > [!WARNING]
@@ -617,10 +685,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
-
-
-
 
 
 

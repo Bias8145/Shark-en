@@ -544,6 +544,9 @@ class MainActivity : ComponentActivity() {
         if (exploit == ExploitKind.CPH2841 && savedManager == null) {
             manager = ManagerKind.KERNELSU
         }
+        if (exploit == ExploitKind.CVE99491_X300PRO && savedManager == null) {
+            manager = ManagerKind.NEXT
+        }
         if (exploit == ExploitKind.CVE61258_X300PRO) {
             manager = ManagerKind.NEXT
         }
@@ -1912,6 +1915,15 @@ class MainActivity : ComponentActivity() {
                     Icons.Filled.Warning,
                     stringResource(R.string.vivo_chain_warning_title),
                     summary = stringResource(R.string.vivo_chain_warning)
+                )
+            }
+        }
+        if (exploit == ExploitKind.CVE99491_X300PRO) {
+            Group {
+                SettingItem(
+                    Icons.Filled.Warning,
+                    stringResource(R.string.v2502w_chain_warning_title),
+                    summary = stringResource(R.string.v2502w_chain_warning)
                 )
             }
         }
@@ -3319,6 +3331,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE61258 -> arrayOf("$nativeDir/libk61258.so", "run")
                     ExploitKind.V2562 -> arrayOf("$nativeDir/libv2562.so", "run")
                     ExploitKind.CPH2841 -> arrayOf("$nativeDir/libcph2841.so", "run")
+                    ExploitKind.CVE99491_X300PRO -> arrayOf("$nativeDir/libv2502w.so", "run")
                     ExploitKind.CVE61258_X300PRO -> arrayOf("$nativeDir/libv2502.so", "run")
                     ExploitKind.CVE66118 -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_X8PROMAX -> arrayOf("$nativeDir/libk66118.so", "run")
@@ -3517,6 +3530,7 @@ class MainActivity : ComponentActivity() {
         CVE66118("CVE-2026-98260-6.6.118"),
         V2562("CVE-2026-99491-6.12.58 vivo"),
         CPH2841("CVE-2026-99491-6.12.69 CPH2841"),
+        CVE99491_X300PRO("CVE-2026-99491-6.12.81-vivoX300Pro"),
         CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
         CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
         CVE66118_F7("CVE-2026-98260-6.6.118-F7"),
@@ -3594,7 +3608,9 @@ class MainActivity : ComponentActivity() {
             kernelVersion == "6.18.21-android17-5-g284297031c53-abogki555938958-4k"
 
     private fun hidesOplusOnlyOptions(): Boolean =
-        isXiaomiPortKernel() || exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO
+        isXiaomiPortKernel() || exploit == ExploitKind.V2562 ||
+            exploit == ExploitKind.CVE99491_X300PRO ||
+            exploit == ExploitKind.CVE61258_X300PRO
 
     /** No gate kernels remain. */
     private fun isGateKernel(): Boolean = false
@@ -3609,6 +3625,7 @@ class MainActivity : ComponentActivity() {
         !isGateKernel() && exploit != ExploitKind.CVE66118 &&
             exploit != ExploitKind.V2562 &&
             exploit != ExploitKind.CPH2841 &&
+            exploit != ExploitKind.CVE99491_X300PRO &&
             exploit != ExploitKind.CVE61258_X300PRO &&
             exploit != ExploitKind.UNSUPPORTED
 
@@ -3622,7 +3639,7 @@ class MainActivity : ComponentActivity() {
             // The X300 Ultra chain loads each manager's own LKM, so all of
             // them are offered.  Dynamic switching is the universal-LKM
             // feature and does not apply here.
-            exploit == ExploitKind.V2562 ->
+            exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE99491_X300PRO ->
                 ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
             // The X300 Pro chain still pairs its bundled Next image only.
             exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
@@ -3669,6 +3686,7 @@ class MainActivity : ComponentActivity() {
             "6.12.58-android16-6-g09eda8c8505a-ab15950084-4k" to ExploitKind.V2562,
             "6.12.58-android16-6-ga0924fec0959-ab16880834-4k" to ExploitKind.V2562,
             "6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k" to ExploitKind.CVE61258_X300PRO,
+            "6.12.81-android16-6-g653286294e02-abogki584972954-4k" to ExploitKind.CVE99491_X300PRO,
             "6.12.58-android16-6-g925a103d123c-ab15898589-4k" to ExploitKind.CVE61258,
             "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k" to ExploitKind.CVE66118,
             "6.6.118-android15-8-gf72a02f47f4b-abogki551678766-4k" to ExploitKind.CVE66118,
