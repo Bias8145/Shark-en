@@ -3201,3 +3201,39 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   after the 4.0.9 report.  No code/gate change was made; candidate
   `ca3ebac` remains unmerged pending #210's log.
 - Device pause still active; no device access in this slot.
+
+### 03:00 JST (Dec 21) patrol + #210: over-broad gate confirmed and fixed on main
+
+- #210 author LK7U replied twice (17:44:36Z and 17:57:27Z): the exported
+  Shark-en log contained only `Requested shell binder`; the Home screen
+  shows Unsupported device but that classification is not written to the
+  export.  They asked how to provide the required log without One-click,
+  attached two screenshots, and confirmed the export was from a clean
+  boot before any root attempt.
+- Verified the screenshots: device POCO M8 5G, kernel
+  `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`, System fingerprint
+  `POCO/kunzite_p_global/kunzite:17/CP2A.260605.016/OS4.0.9.0.XPQMIXM:user/release-keys`,
+  Exploit = Unsupported device, SELinux Enforcing; Logs screen showed
+  only `Requested shell binder`.  Our earlier request for an app-export
+  log was unsuitable because that UI does not log classification state;
+  this was corrected in the reply.
+- Confirmed the cause in code: `isBlockedDevice()` matches any
+  MODEL/DEVICE/PRODUCT containing `KUNZITE`, blocking the POCO M8 5G
+  alongside the #123 Redmi Note 15 targets.  The issue is an
+  existing-device regression, not a new-device request.
+- Merged a scoped fix to main by cherry-picking the candidate:
+  **`762080d`** "fix: scope kunzite gate to allow validated POCO M8 5G".
+  Rule: kunzite devices stay blocked unless
+  `Build.PRODUCT == kunzite_p_global` and `Build.BRAND == POCO`.
+  Redmi Note 15 5G and unknown kunzite variants remain blocked.
+  Candidate branch `fix/kunzite-gate-poco-m8` (`ca3ebac`) is the same
+  code.  README/release notes updated in `9695cf3`: OS4.0.8 is the
+  3/3-validated stable build; OS4.0.9 classification is restored in main
+  but **3/3 validation is pending**.  Not in 2.6.4; no device test/install.
+- Replied on #210 and removed `needs-info` (labels now `bug`):
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7891725804
+  Stated the fix is main-only, not in 2.6.4, no ETA or stability promise,
+  and thanked them for not running One-click on the blocked build.
+- 03:00 patrol: open issues 8, open PR 0; one updated issue (#210) with
+  two author comments and one admin reply; no reviews/new/closed.  After
+  actions: open comments total 40, open issues with `needs-info`: none.
