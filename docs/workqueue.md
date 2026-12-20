@@ -2233,3 +2233,28 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `cargo check` was blocked before code checking by MSVC cl/c1.dll D8050;
   rustfmt is not installed for toolchain 1.100.0.  No new Skyward image was
   built or flashed, and the restored OP16 remains on Android slot A.
+
+## CVE-2026-145930 DirtyWrap — read-only triage (2026-12-20)
+
+- The owner shared https://github.com/HoneyWhiteCloud/DirtyWrap-Android
+  and said the investigation should continue.  This is a different CVE
+  from #203 (CVE-2026-143204); #203 stays closed unless explicitly reopened.
+- No device execution or app code change yet.  Public Android reference
+  chain: HoneyWhiteCloud/DirtyWrap-Android, tested only on OnePlus 13
+  CPH2653 / `6.6.144-android15-8-g93e223c276e7-abogki500782043-4k`.
+  Other KMI builds (including 6.1, 6.12, 6.18) are compiled but untested.
+- CVE-2026-145930 is a kTLS `sk_msg_clone()` cursor-wrap page-cache write.
+  Upstream fixed versions are 6.1.195 / 6.6.165 / 6.12.122 / 6.18.68 /
+  7.3.9 / 7.4-rc6.  Shark-en supported kernel strings include 6.1.157,
+  6.6.118, 6.12.30/38/58/69/81 and 6.18.21, all older than the matching
+  upstream fixes — candidates only.  OEM backports are not ruled out, so
+  patch state and config must be checked per target.
+- The chain needs a uid-2000 `adb shell`, kTLS (`tls`) loaded, log buffer
+  not Off, SELinux crash_dump/vendor_modprobe policy, and module signature
+  enforcement not forced.  It sets SELinux Permissive and loads an LKM
+  (in-memory, reset by reboot), which is more intrusive than existing
+  Shark-en profile chains.
+- Next read-only checks when a device is available: `/proc/modules` for
+  `tls`, vendor patch/backport status, module-signature setup and SELinux
+  policy.  Then a controlled run on a spare device and 3/3-style
+  validation before any integration.  No support promise yet.
