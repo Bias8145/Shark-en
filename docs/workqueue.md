@@ -3252,3 +3252,25 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   new author comment (plus this slot's earlier admin reply); no new
   issues, reviews or closures.  All open issues re-read; total open
   comments 41.  Device pause still active; no device access.
+
+### 08:00 JST (Dec 21) patrol: new-device request #211 closed
+
+- New issue **#211** by h9render (created 2026-12-20T22:54:07Z) asks to
+  allow `MODEL=REDMI Turbo 5` / `klee` / `2511fpc34g` on
+  `OS4.0.2.0.XPJINXM` (HyperOS 4, Android 17), kernel
+  `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`, to use the existing
+  CVE66118 engine.  It cites third-party EEA/Global results for `klee`
+  and notes that the same kernel string is 3/3 stable on POCO X7 Pro and
+  POCO F7.
+- This is a **new-device support request**: `klee` / Redmi Turbo 5 is not
+  in the README supported table; a shared kernel string or third-party
+  results do not change the no-new-device policy.  #211 had no labels.
+- Posted the standard short refusal and closed as NOT_PLANNED:
+  https://github.com/kpgc10kai/Shark-en/issues/211#issuecomment-7896274860
+  "New device support requests are closed (see README). A shared kernel
+  string or third-party results do not make klee a supported device.
+  Closing as not planned; no support is promised."
+- 08:00 patrol: open issues 9 -> 8, open PR 0.  One new issue (#211), zero
+  user comments/reviews, one admin comment, one closure.  After actions:
+  open issues 8 (#210, #204, #186, #185, #184, #162, #152, #148), total
+  open comments 41.  No device access.
