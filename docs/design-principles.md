@@ -53,3 +53,41 @@ Sebelum perubahan UI diterima, jawab tiga pertanyaan:
 1. Apakah layar ini masih masuk akal jika nama aplikasinya diganti aplikasi lain? Jika ya, desainnya terlalu generik.
 2. Apakah ada elemen yang hanya ada karena "terlihat modern"? Jika ya, hapus.
 3. Apakah setiap status bisa ditelusuri ke data nyata di perangkat? Jika tidak, tampilkan datanya atau jangan klaim statusnya.
+
+## Referensi valid (resmi)
+
+Dicek 2026-12-20. Hanya sumber resmi Google/Figma yang dipakai sebagai acuan; blog pihak ketiga tidak dijadikan dasar keputusan.
+
+### Desain — Material Design (Google)
+
+- Material Design 3: https://m3.material.io/ — halaman utama menyatakan M3 Expressive menambahkan vibrant colors, intuitive motion, adaptive components, flexible typography, dan contrasting shapes, serta menautkan Figma M3 Design Kit yang diperbarui dengan komponen dan gaya Expressive terbaru.
+- Get started: https://m3.material.io/get-started — M3 Expressive adalah ekspansi Material 3: komponen ekspresif, emphasized typography, motion physics berbasis spring, dan shape library berisi 35 bentuk dengan shape morphing.
+- Typography: https://m3.material.io/styles/typography/type-scale-tokens — type scale berisi 15 gaya baseline dan 15 gaya emphasized; emphasized dipakai untuk seleksi, aksi, headline, dan penekanan editorial.
+- Shape morph: https://m3.material.io/styles/shape/shape-morph — shape morph dipakai komponen resmi seperti standard button group dan loading indicator untuk menunjukkan interaksi/progres.
+- Button groups: https://m3.material.io/components/button-groups — varian standard dan connected, shape morph saat ditekan/dipilih, ukuran XS–XL; connected menggantikan segmented button.
+- Toolbars: https://m3.material.io/components/toolbars — docked toolbar menggantikan bottom app bar; floating toolbar untuk aksi kontekstual. Toolbar tidak ditampilkan bersamaan dengan navigation bar.
+- Loading indicator: https://m3.material.io/components/loading-indicator — untuk proses singkat di bawah lima detik, menggantikan sebagian besar indeterminate circular progress.
+- Progress indicators: https://m3.material.io/components/progress-indicators/guidelines — proses di atas lima detik memakai progress indicator; bentuk wavy untuk gaya yang lebih ekspresif.
+- Motion physics: https://m3.material.io/blog/m3-expressive-motion-theming — skema Expressive (overshoot/bounce) dan Standard, dengan spec spatial dan effect.
+
+### Figma — kit resmi Google
+
+- Material 3 Design Kit: https://www.figma.com/community/file/1035203688168086460 — ditautkan langsung dari m3.material.io sebagai kit yang diperbarui dengan komponen dan gaya Material 3 Expressive terbaru; bekerja dengan plugin Material Theme Builder untuk memvisualkan dynamic color.
+
+### Implementasi — Android Developers (Google)
+
+- Material Design 3 in Compose: https://developer.android.com/develop/ui/compose/designsystems/material3 — Jetpack Compose mengimplementasikan Material You dan Material 3 Expressive, termasuk dynamic color; tema terdiri dari color scheme, typography, dan shapes.
+- MaterialExpressiveTheme API: https://developer.android.com/reference/kotlin/androidx/compose/material3/MaterialExpressiveTheme.composable — menerima colorScheme, motionScheme, shapes, dan typography.
+- Compose Material 3 releases: https://developer.android.com/jetpack/androidx/releases/compose-material3 — versi stabil 1.5.0 (16 Desember 2026); API Expressive sudah stabil di rilis ini.
+- Jetcaster case study: https://developer.android.com/design/ui/gallery/media/jetcaster — contoh resmi penerapan M3 Expressive: vibrant color schemes, morphing shapes, motion physics, floating toolbar, dan button group.
+
+## Pemetaan referensi ke Shark-en
+
+- Tema memakai `MaterialExpressiveTheme` dengan motion scheme Expressive, bukan tema kustom buatan sendiri.
+- Warna dihasilkan dari seed color melalui Material Theme Builder dan mendukung dynamic color Android 12+; palet baseline violet hanya fallback, bukan identitas dekoratif.
+- Pemilihan root manager memakai connected button group resmi.
+- Proses root singkat memakai loading indicator; proses panjang memakai wavy progress indicator dengan langkah yang jujur.
+- Shape morph hanya untuk perubahan keadaan nyata (ditekan, dipilih, progres, selesai), sesuai penggunaan resmi pada button group dan loading indicator.
+- Emphasized typography hanya untuk headline status dan aksi utama.
+- Navigasi utama tetap navigation bar; floating toolbar hanya jika ada aksi kontekstual dan tidak tampil bersamaan dengan navigation bar.
+- Mockup di Figma memakai Material 3 Design Kit resmi, bukan kit komunitas.
