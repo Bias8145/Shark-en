@@ -3052,3 +3052,27 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   button is visible at [912,138]-[1032,258].  The menu itself was not
   opened before the user paused.  Resume requires only user permission
   to touch the device; Wi-Fi may not be required for Local install.
+
+### 22:00 JST patrol + PR #4 static review/nit follow-up
+
+- Shark-en: no issue/PR activity since 21:00 (open issues 8, open PR 0,
+  all 39 open-issue comments re-read).  No new-device or needs-info
+  action was required.  Device pause still active; no device access.
+- Upstream PR #4 received a static review comment from Yunnijian at
+  2026-12-20T12:56:11Z: no blocking issues, LGTM modulo non-blocking
+  nits.  It flagged README.zh-CN.md being out of sync, the non-default
+  manager `/data/adb/ksud` fallback, the uncounted reboot caveat, PR
+  volume, and late invalid-KSU_PACKAGE rejection.
+- Pushed **`b99d9e0`** to fork `pr/official-ksu-manager`:
+  synced README.zh-CN.md; made `find_ksud()` use the `/data/adb/ksud`
+  fallback only for the default FinaSU package and log
+  `KSUD_PATH_FALLBACK` / `KSUD_FALLBACK_SKIPPED`; added
+  `valid_ksu_package_env()` at entry before profile load/Stage A/B;
+  documented the uncounted reboot caveat in the run note.  Left the
+  pre-existing shared `/data/adb/ksud` post-load operations unchanged.
+  Both binaries recompiled warning-free with NDK clang 28.2
+  (`aarch64-linux-android33-clang`).
+- Replied on PR #4:
+  https://github.com/AwesomeHyper/CVE-2026-143204/pull/4#issuecomment-7887168527
+  After push: head `b99d9e0`, OPEN, MERGEABLE, 2 comments, 0 reviews.
+  No new device run; the PR validation evidence is unchanged.
