@@ -2712,3 +2712,48 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   and `...-run11-marker.txt` (trimmed marker
   `8EC977B40E2926AB41B2CD8B23AF4D7134D18936F5B97585CEAFBA178A147CA1`).
 - Rebooted after saving; Stock init_boot, no su/module, Enforcing.
+
+### #152 OP12 BakaSU manager feasibility test (2026-12-20 JST)
+
+- Owner asked to test #152 on OP12.  Device: CPH2573, build
+  CPH2573_17.0.0.100(EX01), kernel
+  6.1.157-android14-11-o-g3d5d51510424, slot A, Enforcing, unrooted.
+  Shark-en was 2.6.3-test (20624); no su/kernelsu.
+- Installed BakaSU v1.0.0 (versionCode 35341, package
+  `com.resukisu.resukisu`; APK SHA-256
+  `5C6BCDA2F965BDEFBDBB80ED4E9EBE0999C8619985BEEF4AEE1C37BC4932A8DA`)
+  from the official release.  Its libksud reported ksud 1.0.0 (uapi:7).
+  (The older CI artifact linked in #152 is a `.pr455` build with the
+  nonstandard package `com.resukisu.resukisu.pr455`, so it is not a
+  drop-in for the app's BAKASU package constant.)
+- A direct CVE61157 runner test with Shark-en 2.6.3-test (20624) and
+  `PYB110_MANAGER_PKG=com.resukisu.resukisu` succeeded first: BakaSU
+  manager Working/LKM/Jailbreak, su root, kernelsu live.  The owner
+  correctly objected to testing on the old test build.
+- Replaced 2.6.3-test with the official **Shark-en 2.6.4 / versionCode
+  20604** (APK SHA-256
+  `0E2733DDCE143A828638D0FDDAA4732F13B2542CF1B0472A0C66FCDD322EF62F`).
+  A direct `install -r -d` was rejected (VERSION_DOWNGRADE; -d is
+  debuggable-only); `pm uninstall -k` also kept the downgrade record, so
+  a full uninstall of the old test app/data was required before 2.6.4.
+- Re-ran the same direct CVE61157 runner on 2.6.4 with
+  `PYB110_MANAGER=bakasu`,
+  `PYB110_MANAGER_PKG=com.resukisu.resukisu`,
+  `PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh com.resukisu.resukisu`.
+  Result: `[ksu] late-load kmi=android14-6.1`, `late-load rc=0`,
+  `KSU_LOADED`; `su -c id` = `uid=0(root) ... context=u:r:ksu:s0`;
+  Enforcing; `kernelsu 307200 1 - Live`; `/data/adb/ksud --version` =
+  `ksud 1.0.0 (uapi: 7)`; BakaSU manager UI showed Working, LKM,
+  Jailbreak mode, v1.0.0 (35341/7).  One transient `__INIT_FAILED__` in
+  the script was followed by the payload's verified-init success and the
+  manager launch; final state is healthy.
+- **Remaining product gap:** 2.6.4's Shark-en manager choices for
+  CVE61157 are still only KernelSU and FinaSU; BakaSU is defined as a
+  ManagerKind but not offered.  This test bypassed the UI by launching
+  the same native runner/env directly.  To ship #152 as a selectable
+  manager, add BAKASU to the CVE61157 managerChoices/hotManagerChoices
+  and validate from the app UI.
+- Direct 2.6.4 evidence: `E:\rootsec_diag\op12-61157-bakasu-2.6.4-direct.log`
+  (SHA-256 `5495301B5DDAB7D4D6469A883639A1B803CE61CF8BBE84B9234A8718CEDF3658`)
+  and screenshot `E:\rootsec_diag\op12-bakasu-working-2.6.4.png`.
+  Rebooted after capture: no su, no kernelsu module, Enforcing.
