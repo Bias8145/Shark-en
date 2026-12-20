@@ -2300,3 +2300,17 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   **OP12 is the strongest candidate; ranking OP12 > OP13 > OP15 > OP16.**
   OP15/OP12 are unrooted, but local vmlinux/BTF artifacts cover the
   analysis.  No binaries built/run; all device checks were read-only.
+- **2026-12-20 JST, OP12 port attempt:** Filled `kernel_params.h` from the
+  exact OP12 `vmlinux.elf`/BTF and adapted the kCFI entries plus the
+  fallback-work check.  Added HAN-Root-style CPU/delay/timing scan options.
+  Run1/run2 (32/256 attempts) did not reach the race gate.  After a clean
+  reboot, run3 with `REBIRTH_SCAN=1 REBIRTH_TIMING=1` reached
+  `RACEPOST ... root=1` and `STEP_ROOT attempt=53 delay=96 stage=1` at CPU
+  combo `old=0,morph=5,v=6,q=4`, lead=2000/qlag=0.  Stage A then failed at
+  `cred io_uring primary setup failed`.  A shell probe showed every
+  `io_uring_setup` flag returns EACCES (errno 13); uid 2000, Seccomp 0,
+  Enforcing, sysctl file absent.  This is consistent with SELinux/LSM
+  blocking io_uring and is the current hard blocker.  Process killed,
+  OP12 rebooted; no Stage B/root flag.  Details: UAR branch `port/op12`,
+  `docs/op12-port.md`, logs in `E:\rootsec_diag\uar-op12-run{1,2,3}.log`.
+  Do not call this a working port.
