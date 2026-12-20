@@ -91,3 +91,31 @@ Dicek 2026-12-20. Hanya sumber resmi Google/Figma yang dipakai sebagai acuan; bl
 - Emphasized typography hanya untuk headline status dan aksi utama.
 - Navigasi utama tetap navigation bar; floating toolbar hanya jika ada aksi kontekstual dan tidak tampil bersamaan dengan navigation bar.
 - Mockup di Figma memakai Material 3 Design Kit resmi, bukan kit komunitas.
+
+## Batas ruang lingkup: UI/UX saja
+
+Redesign ini tidak mengubah fungsi Shark-en.
+
+### Yang disentuh
+
+- Lapisan presentasi: tema Material 3 Expressive, warna, tipografi, bentuk, ikon, logo/ikon aplikasi.
+- Susunan layar, navigasi, hierarki status, dan copy.
+- Cara status yang sudah ada ditampilkan (perangkat, kernel, profil, manager, backend, konfigurasi).
+- Sheet konfirmasi preflight sebelum aksi root yang sudah ada dijalankan; aksi yang dijalankan setelah konfirmasi adalah aksi yang sama seperti sebelumnya.
+- Indikator proses dan hasil yang menampilkan keadaan proses yang sudah berjalan.
+- String resource dan lokalisasi.
+- Konfigurasi build untuk dependensi UI dan CI, tanpa mengubah logika aplikasi.
+
+### Yang tidak disentuh
+
+- Urutan dan mekanisme root/exploit.
+- Payload native dan profil kernel.
+- Logika backend Shizuku dan Wireless ADB.
+- Logika integrasi root manager (KernelSU, APatch, Magisk, BakaSU, dan lainnya).
+- Perilaku Extras, auto-root, soft reboot, SUSFS, dan pengaturan lain.
+- History, logs, dan mekanisme update beserta verifikasinya.
+- Aturan satu percobaan per boot dan penanganan kegagalan.
+
+### Pengecualian yang butuh persetujuan terpisah
+
+Menambah logika validasi baru yang memblokir aksi root (misalnya compatibility checker yang menonaktifkan tombol) adalah perubahan perilaku, bukan sekadar UI. Itu tidak dilakukan kecuali disetujui secara eksplisit sebagai perubahan fungsi. Menampilkan status kompatibilitas dari data yang sudah ada tetap termasuk UI/UX.
