@@ -2267,3 +2267,26 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   commit `98cb237` plus the blocker update.
 - **Owner stopped the DirtyWrap OP16 port.**  No further DirtyWrap work or
   device tests unless explicitly restarted later.
+
+## CVE-2026-143204 UAR — OP16 feasibility screen (2026-12-20 JST)
+
+- Owner asked to check whether the Android UAR fork
+  https://github.com/kpgc10kai/CVE-2026-143204-UAR-Android can be ported
+  to OP16.  Fork was identical to upstream template at `8ed1873`; started
+  branch `port/op16` with `docs/op16-feasibility.md`.  No exploit was built,
+  pushed, or run; device was only read.
+- OP16 6.18.21 is older than the upstream 6.18.66 fix (candidate only).
+  Shell prerequisites pass: uid 2000, Seccomp 0, log group and slabinfo
+  accessible, IO_URING/NETFILTER/BPF configs present.
+- Exact build kallsyms and BTF are available.  Required symbols mostly
+  present (sock_rfree, __sock_wfree, anon_pipe_buf_ops, selinux_state,
+  fair_sched_class, ...), and BTF contains task_struct/sk_buff/sock/proto/
+  io_ring_ctx/cred/etc.
+- Main gaps: OP16 uses CFI (`CONFIG_CFI=y`, no `__cfi_*` symbols in
+  kallsyms) while the template uses CFI jump-table slots for its fake
+  destructors and KASLR anchor; `io_rsrc_put_work` is absent.  Additional
+  hardening (`SLAB_BUCKETS`, init-on-alloc, SCS, BTI/PAC) and 5.10→6.18
+  structure/tuning changes mean this is not a fill-in-values-only port.
+- Verdict: serious port is *possible to investigate* using the available
+  BTF/kallsyms, but not a quick/drop-in port.  Await owner decision on
+  whether to spend effort on CFI/anchor/structure adaptation.
