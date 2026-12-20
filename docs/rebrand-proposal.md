@@ -35,6 +35,11 @@ Pencarian awal pada 2026-12-20 tidak menemukan aplikasi Android bernama Falcate.
 - Themed icon Android memakai glyph yang sama sebagai lapisan monochrome, sehingga sistem mewarnainya mengikuti wallpaper.
 - Catatan teknis: launcher Android selalu menerapkan mask shape pada adaptive icon; itu keputusan sistem, bukan bagian logo. Untuk meminimalkan kesan shape, lapisan background adaptive icon dibuat polos satu warna surface dan glyph dibuat dominan, sementara semua permukaan di dalam aplikasi benar-benar tanpa shape.
 
+## Acuan desain
+
+- Redesign memakai referensi resmi Google Material 3 Expressive: m3.material.io, Android Developers, Material Theme Builder, dan Material 3 Design Kit resmi di Figma.
+- Pemetaan komponen resmi ke layar Falcate dan checklist penerimaannya ada di `docs/design-principles.md`.
+
 ## Tema Monet
 
 - Fitur tema Monet (dynamic color Android 12+): warna aplikasi mengikuti wallpaper melalui `dynamicDarkColorScheme`/`dynamicLightColorScheme` Material 3.
