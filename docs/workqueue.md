@@ -2605,3 +2605,339 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Enforcing, no exploit process.  FinaSU and official KernelSU managers
   remain installed.  **This is the successful OP16 validation with the
   official KernelSU manager via its libksud late-load.**
+
+### Official-KernelSU PR-ready implementation and upstream PR #4 (2026-12-20 JST)
+
+- Reworked the official-manager support from the earlier compile-time
+  experiment into a runtime selector: optional `KSU_PACKAGE` env var is
+  forwarded by `uar61821` to the UMH helper envp.  Default (unset) remains
+  FinaSU; a non-default package uses its installed `libksud.so` and leaves
+  KMI auto-detection to ksud.  The controlled-page env area grew by moving
+  `FAKE_ARG1_OFF` from 0x4c0 to 0x500; envp count/pointers were generalized.
+- PR branch `pr/official-ksu-manager` at commit `278dff7` (fork
+  `kpgc10kai/CVE-2026-143204`) includes the helper, controlled-page env
+  forwarding, README/ADAPT docs, a validation note, and raw run8 evidence.
+  PR opened: https://github.com/AwesomeHyper/CVE-2026-143204/pull/4
+  (OPEN, not draft, mergeable at time of opening; 7 files).
+- Validation on Stock init_boot / uid-2000 shell / Enforcing /
+  `REQUIRE_VERIFY=1 SHELL_SLAB_GATE=1 STRICT_SLAB_GATE=1`:
+  - `--check` passed; `--selftest` passed with `KSU_PACKAGE` set and
+    separately with the default FinaSU setting.
+  - run8: Stage A `STAGEA_SUCCESS stage=1 slide=0x1635000000`;
+    Stage B `FINALMARK root slot=2`, `SLABGATE_RESULT slot=2 attempt=28
+    verdict=OK`, `STAGEB_TRIGGERED ... enforce=0`; Stage C
+    `FINALMARK root slot=12`, `SLABGATE_RESULT slot=12 attempt=6 verdict=OK`,
+    `STAGEC_TRIGGERED`.
+  - Helper marker: `KSU_PACKAGE=me.weishu.kernelsu`, official
+    `.../me.weishu.kernelsu-.../lib/arm64/libksud.so`, `KSUD_VERSION_OUT=ksud
+    3.3.2 (uapi: 7)`, `LATE_LOAD_LIVE t=300ms`, `RESULT=KSU_LIVE`,
+    `UMH_HELPER_DONE=1 UMH_RESULT_LIVE=1 UMH_INFERRED=0 ENFORCE_AFTER=1`.
+  - `su -c id` returned root `u:r:ksu:s0`; `kernelsu 212992 1 - Live`;
+    `ksud debug info` version 32767, late_load true, runtime_mode late-load.
+- Two earlier runs of the PR-candidate binary were not counted: one rebooted
+  in Stage B, one hit the known `STAGEC_SAFE_MISS` and rebooted before the
+  marker.  The claim is one clean-boot success, not 3/3.  Validation used the
+  shell strict slab gate, not the reference app-context/root-verifier path.
+- Evidence: `E:\rootsec_diag\awesomehyper-op16-run8-pr.log`
+  (SHA-256 `DDD81D06E28FD0F8A89B09AF4E0FA7ED48C590FEA7DBB30BAFF2B70C98A93C4E`)
+  and `...-run8-marker.txt` (trimmed marker
+  `61776D77C7BC691007C58EA25CC402F8E3614AD9EF2308FCBDE4C3C5A1715AF9`).
+  Rebooted after saving; stock init_boot, no su/module, Enforcing.
+
+#### Default FinaSU regression validation (2026-12-20 02:30Z own-side slot)
+
+- PR #4 had no comments or reviews at 02:30Z.  The only executable own-side
+  gap was that the PR-candidate binary had only been selftested on the
+  default FinaSU path.  A full default-path run was therefore attempted.
+- Two early attempts rebooted during Stage B (one started at uptime 105s,
+  one at 158s); neither reached a gate.  After waiting for a clean-boot
+  window, run10 (KSU_PACKAGE unset, same strict slab gate and timing
+  parameters) succeeded:
+  - `STAGEA_SUCCESS stage=0 slide=0x2015400000`; Stage B
+    `FINALMARK root slot=0`, `SLABGATE_RESULT slot=0 attempt=20 verdict=OK`;
+    Stage C `FINALMARK root slot=13`, `SLABGATE_RESULT slot=13 attempt=10
+    verdict=OK`, `STAGEC_TRIGGERED`.
+  - Helper default: `KSU_PACKAGE=me.yuki.fina`, FinaSU
+    `libksud.so` / `ksud 2.0.6 (uapi: 7)`, `LATE_LOAD_LIVE t=300ms`,
+    `RESULT=KSU_LIVE`, `UMH_HELPER_DONE=1 UMH_RESULT_LIVE=1`.
+  - `su -c id` root in `u:r:ksu:s0`; `kernelsu 282624 2 - Live`;
+    `ksud debug info` version 33434, `late_load: true`.
+- Added the run10 log and trimmed marker to PR #4 and updated the note and
+  PR body.  PR head is now `ae9a6a4`; GitHub had not yet recomputed
+  mergeability immediately after the push.
+- Evidence: `E:\rootsec_diag\awesomehyper-op16-run10-default.log`
+  (SHA-256 `9BF33BCE05A85C9BC0396B8811BE39764B76D52610E56BD367B64A766CF3BEB2`)
+  and `...-run10-marker.txt` (trimmed marker
+  `DBC4CD17118EC3ABDE2F54DFA393444E51FCC803CE6B50041FD3F71A658355F8`).
+  Rebooted after saving; stock init_boot, no su/module, Enforcing.
+
+#### PR #4 envp-matrix selftest (2026-12-20 03:30Z own-side slot)
+
+- PR #4 still OPEN / MERGEABLE / no reviews or comments; upstream main
+  unchanged at c04bd96.
+- Extra selftests on the PR-candidate binary covered the remaining envp
+  construction branches:
+  - `UAR_UNLOAD_GUARD=1 KSU_PACKAGE=me.weishu.kernelsu` -> `SELFTEST OK`.
+  - `UAR_UNLOAD_GUARD=1` only (no KSU_PACKAGE) -> `SELFTEST OK`.
+  - invalid `KSU_PACKAGE=bad/name` -> `SELFTEST controlled_page rc=22`,
+    expected rejection; no code change needed.
+- No PR/file changes; waiting on upstream review.  No full-chain/device
+  state changes beyond selftests.
+
+#### PR #4 second official-KernelSU clean-boot validation (2026-12-20 13:30 JST slot)
+
+- PR #4 had no reviews/comments at the start of this slot; head was
+  `ae9a6a4`, OPEN/MERGEABLE.
+- A second full run with `KSU_PACKAGE=me.weishu.kernelsu` on a long-idle
+  Stock init_boot (uptime 6249s, no su, Enforcing) succeeded (run11):
+  - Stage A: `STAGEA_SUCCESS stage=0 slide=0x1c55200000
+    page=0xfffffffee3aacb40 P=0xffffff88eab2d000`.
+  - Stage B: `FINALMARK root slot=0` gate OK, then `FINALMARK root slot=2`
+    gate OK (`SLABGATE_RESULT ... verdict=OK`), then
+    `STAGEB_TRIGGERED ... enforce=0`.  (slot0 did not trigger.)
+  - Stage C: `FINALMARK root slot=11` gate OK, `STAGEC_SAFE_MISS slot=11`,
+    then `FINALMARK root slot=13` gate OK and `STAGEC_TRIGGERED`.
+  - Helper: `KSU_PACKAGE=me.weishu.kernelsu`; official `libksud.so`;
+    `KSUD_VERSION_OUT=ksud 3.3.2 (uapi: 7)`; `LATE_LOAD_LIVE t=300ms`;
+    `RESULT=KSU_LIVE`; `UMH_HELPER_DONE=1 UMH_RESULT_LIVE=1 UMH_INFERRED=0
+    ENFORCE_AFTER=1`.
+  - `su -c id` root in `u:r:ksu:s0`; `kernelsu 212992 1 - Live`;
+    `ksud debug info` version 32767, `late_load: true`.
+- Updated the PR note/body with run11 and added raw evidence; PR head became
+  `25da858`, still OPEN/MERGEABLE with 0 comments/reviews.
+  Total validation: two official-manager clean-boot successes (run8,
+  run11) plus one default-FinaSU regression success (run10); not 3/3.
+- Evidence: `E:\rootsec_diag\awesomehyper-op16-run11-official.log`
+  (SHA-256 `776CC19F96A2B96A304B78CC76C898F7131757F7F3ADBC81F716A59B19361D42`)
+  and `...-run11-marker.txt` (trimmed marker
+  `8EC977B40E2926AB41B2CD8B23AF4D7134D18936F5B97585CEAFBA178A147CA1`).
+- Rebooted after saving; Stock init_boot, no su/module, Enforcing.
+
+### #152 OP12 BakaSU manager feasibility test (2026-12-20 JST)
+
+- Owner asked to test #152 on OP12.  Device: CPH2573, build
+  CPH2573_17.0.0.100(EX01), kernel
+  6.1.157-android14-11-o-g3d5d51510424, slot A, Enforcing, unrooted.
+  Shark-en was 2.6.3-test (20624); no su/kernelsu.
+- Installed BakaSU v1.0.0 (versionCode 35341, package
+  `com.resukisu.resukisu`; APK SHA-256
+  `5C6BCDA2F965BDEFBDBB80ED4E9EBE0999C8619985BEEF4AEE1C37BC4932A8DA`)
+  from the official release.  Its libksud reported ksud 1.0.0 (uapi:7).
+  (The older CI artifact linked in #152 is a `.pr455` build with the
+  nonstandard package `com.resukisu.resukisu.pr455`, so it is not a
+  drop-in for the app's BAKASU package constant.)
+- A direct CVE61157 runner test with Shark-en 2.6.3-test (20624) and
+  `PYB110_MANAGER_PKG=com.resukisu.resukisu` succeeded first: BakaSU
+  manager Working/LKM/Jailbreak, su root, kernelsu live.  The owner
+  correctly objected to testing on the old test build.
+- Replaced 2.6.3-test with the official **Shark-en 2.6.4 / versionCode
+  20604** (APK SHA-256
+  `0E2733DDCE143A828638D0FDDAA4732F13B2542CF1B0472A0C66FCDD322EF62F`).
+  A direct `install -r -d` was rejected (VERSION_DOWNGRADE; -d is
+  debuggable-only); `pm uninstall -k` also kept the downgrade record, so
+  a full uninstall of the old test app/data was required before 2.6.4.
+- Re-ran the same direct CVE61157 runner on 2.6.4 with
+  `PYB110_MANAGER=bakasu`,
+  `PYB110_MANAGER_PKG=com.resukisu.resukisu`,
+  `PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh com.resukisu.resukisu`.
+  Result: `[ksu] late-load kmi=android14-6.1`, `late-load rc=0`,
+  `KSU_LOADED`; `su -c id` = `uid=0(root) ... context=u:r:ksu:s0`;
+  Enforcing; `kernelsu 307200 1 - Live`; `/data/adb/ksud --version` =
+  `ksud 1.0.0 (uapi: 7)`; BakaSU manager UI showed Working, LKM,
+  Jailbreak mode, v1.0.0 (35341/7).  One transient `__INIT_FAILED__` in
+  the script was followed by the payload's verified-init success and the
+  manager launch; final state is healthy.
+- **Remaining product gap:** 2.6.4's Shark-en manager choices for
+  CVE61157 are still only KernelSU and FinaSU; BakaSU is defined as a
+  ManagerKind but not offered.  This test bypassed the UI by launching
+  the same native runner/env directly.  To ship #152 as a selectable
+  manager, add BAKASU to the CVE61157 managerChoices/hotManagerChoices
+  and validate from the app UI.
+- Direct 2.6.4 evidence: `E:\rootsec_diag\op12-61157-bakasu-2.6.4-direct.log`
+  (SHA-256 `5495301B5DDAB7D4D6469A883639A1B803CE61CF8BBE84B9234A8718CEDF3658`)
+  and screenshot `E:\rootsec_diag\op12-bakasu-working-2.6.4.png`.
+  Rebooted after capture: no su, no kernelsu module, Enforcing.
+
+### #152 OP12 BakaSU app-UI test (2026-12-20 17:30 JST own-side slot)
+
+- Added `ManagerKind.BAKASU` to the base CVE61157 `managerChoices()` and
+  `hotManagerChoices()` in Shark-en (branch `test/op12-bakasu`, commit
+  `262d274`, pushed to origin).  Diff: 6 added/3 removed lines in
+  `MainActivity.kt`.
+- Built a release-signed test APK from that branch with
+  `SHARK_VERSION_CODE=20605` and
+  `SHARK_VERSION_NAME=2.6.4-bakasu-test` (same signer SHA-256
+  `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`
+  as official 2.6.4).  Installed it over the clean 2.6.4 on OP12.
+- Data had been cleared during the 2.6.4 reinstall, so Shizuku was started
+  from ADB with Shizuku 13.6.0's
+  `/data/app/.../moe.shizuku.privileged.api-.../lib/arm64/libshizuku.so`,
+  then Shark-en was granted Shizuku access from the UI.
+- In the Shark-en UI: Root manager -> **BakaSU**, then One-click root.
+  The app completed in 6.635 s (`RESULT=SUCCESS`, `EXIT=0`,
+  `MANAGER=BakaSU`, `EXPLOIT=CVE-2026-98260-6.1.157`).
+  Post-run shell: `su -c id` = root `u:r:ksu:s0`, Enforcing,
+  `kernelsu 307200 1 - Live`, `ksud 1.0.0 (uapi:7)`.
+  BakaSU Manager UI: **Working / LKM / Jailbreak mode / v1.0.0 (35341/7)**.
+  Shark-en UI then showed `Verify / root again` and Root manager BakaSU.
+- (The history log has the same transient `__INIT_FAILED__` diagnostic
+  seen in the direct run, followed by verified-init success and
+  `RESULT=SUCCESS`.)
+- Evidence: `E:\rootsec_diag\shark264-bakasu-ui-history.log`
+  (SHA-256 `149FDC244ED4AA1E0A582445202F1B2853FE6D5E5AD53A55823CE7BEFCD4646E`),
+  screenshot `E:\rootsec_diag\op12-2.6.4-bakasu-ui-working.png`
+  (SHA-256 `9973F7EE312778B32740449B5A88E4C56BC78243C0ABE39B59FA0939D204EE27`),
+  and `E:\rootsec_diag\op12-2.6.4-bakasu-main.png`.
+- Rebooted after capture: Enforcing, no su, no kernelsu module.
+  Device still has the test APK 20605 and BakaSU v1.0.0 installed.
+  This is one successful app-UI test, not a 3/3 stable release claim;
+  `test/op12-bakasu` is not merged to main or released.
+
+#### BakaSU UI clean-boot repetitions — 3/3 (2026-12-20 17:41–17:48 JST)
+
+- Continued from the first UI success.  Two more fresh boots were tested
+  with the same test APK 20605 (`2.6.4-bakasu-test`) and BakaSU v1.0.0.
+  On each boot, before the run: Enforcing, no su, no kernelsu module.
+  Shizuku had to be restarted via its `libshizuku.so` after every reboot;
+  the app's Shizuku authorization persisted and the Root manager prefs
+  remained BakaSU.
+  - run2 (boot_id before run `e5a84a55-a685-457f-b19a-a78af0da86ce`):
+    one click -> `RESULT=SUCCESS`, `EXIT=0`, `DURATION=6845ms`.
+    `su -c id` root `u:r:ksu:s0`; `kernelsu 307200 1 - Live`;
+    BakaSU Manager Working / LKM / Jailbreak mode / v1.0.0.
+  - run3 (boot_id after reboot `5cb0c332-b995-46cf-9956-d58ff9b56e06`):
+    one click -> `RESULT=SUCCESS`, `EXIT=0`, `DURATION=7385ms`.
+    `su -c id` root; `kernelsu 307200 0 - Live`; BakaSU manager Working.
+- Result: **3/3 consecutive clean-boot app-UI successes** (run1 6635ms,
+  run2 6845ms, run3 7385ms), all `MANAGER=BakaSU` with
+  `EXPLOIT=CVE-2026-98260-6.1.157`.  This is validation of the unmerged
+  test branch; it is not yet an official stable release claim.
+- Evidence: `E:\rootsec_diag\shark264-bakasu-ui-history-run2.log`
+  (SHA-256 `C86F76DE12A64B8235FEBB204D06F5DB65AB99696A3506BCB89E22539F4FDD3F`),
+  `...run3.log` (SHA-256 `CD069FBA358238CF9349C09F74EBC318527335AF5343DE1F5A715A29D08FD9ED`),
+  screenshots `op12-2.6.4-bakasu-ui-working-run2.png` and `...run3.png`.
+- Rebooted after run3: uptime 38s, Enforcing, no su, no kernelsu module;
+  the 20605 test APK and BakaSU manager remain installed.
+
+### BakaSU support formally merged to main (2026-12-20 18:09 JST)
+
+- Owner authorized formal integration.  Cherry-picked the verified test
+  commit `262d274` onto main as **`4e30ac5`** ("feat: add BakaSU option
+  for base OP12 CVE61157 chain"); docs committed as **`c62f57d`** and
+  pushed to `origin/main`.
+- Documentation updated:
+  - README OnePlus 12 (CPH2573) row now notes BakaSU manager option in
+    main (3/3 app-UI, not in the 2.6.4 release).
+  - `ports/op12-61157/README.md` records BakaSU === formerly ReSukiSU,
+    package `com.resukisu.resukisu`, v1.0.0/35341 APK hash, 3/3 UI
+    durations (6635/6845/7385 ms), and scope limits.
+  - `docs/manager-handoff.md` adds the validated CVE61157 OP12
+    KernelSU/FinaSU/BakaSU manager set.
+  - `docs/release-notes.md` adds an Unreleased entry; 2.6.4 itself is
+    unchanged and does not contain the BakaSU option.
+- Commented on issue #152 with the BakaSU v1.0.0 3/3 UI result and main
+  merge: https://github.com/kpgc10kai/Shark-en/issues/152#issuecomment-7883961889 .
+  Issue remains OPEN pending a release that actually includes the option;
+  other 6.1.157 variants and older ReSukiSU-branded builds are explicitly
+  not validated.
+- `test/op12-bakasu` branch remains for history.  No release/tag was
+  created in this step.
+
+### OP13 PJZ110 latest full OTA kernel identity check (2026-12-20 18:30 JST)
+
+- User provided `D:\Users\jntm1-2\Downloads\42a80b58081045df98c7bef3cb149169.zip`
+  (9,353,656,488 bytes; SHA-256
+  `2E59A80A785E16CD1D7D0D53C1005C4C96FE2E4DE3B7265004D7663F2BE074BE`).
+  OTA metadata: `PJZ110_17.0.2.300(CN01)`, ota-id
+  `PJZ110_11.F.11_2110_202612081718`, pre-device `OP5D0DL1`,
+  post-build `OnePlus/PJZ110/OP5D0DL1:17/CP2A.260605.016/V.5111b2a-299a98e-299a6d3:user/release-keys`,
+  security patch level 2026-12-01.
+- `payload-dumper-go` read the ZIP directly.  Selected partitions extracted
+  to `E:\rootsec_diag\op13-pjz110-ota-300\`:
+  `boot.img` (SHA-256
+  `3C76867D8207800228993CCD374D47CA8111146DF901508CB1D379232F9D02AA`),
+  `init_boot.img` (`C8E816860EC1897B6C13BF3ACC7536DA157B2E37683A07A02E59C48807A4C945`),
+  `vendor_boot.img` (`76E0829A7A3472F5335007E16D3D6E4E6A1949B2E4BB034AF0D70A585EA3BA88`).
+- The boot image's Linux version is
+  **`6.6.118-android15-8-ge10635625ae9-abogki577807702-4k`**
+  (`#1 SMP PREEMPT Fri Oct 23 14:59:05 UTC 2026`).
+  This does **not** match the pending OP13 PJZ110 kernel
+  `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k`.  No reference to
+  `ge10635625ae9` exists in the repo; it is an unmapped kernel.
+- For comparison, the earlier full OTA `pjz110-ota.zip` in the workspace is
+  `PJZ110_17.0.1.202(CN01)` (security patch 2026-11-01).  Its extracted
+  boot at `E:\rootsec_diag\op13-pjz110-ota-202\boot.img` (SHA-256
+  `18EE822EDEC1D76EE40CEC8C54906C40C64F5925A14A426A3FB4B1DC26ABE8F9`)
+  contains `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k`,
+  matching `Shark-en-port/port/baselines/k66118-gb1422.json`.
+- Conclusion: the latest `17.0.2.300` full OTA is **not** the pending
+  `17.0.1.202` kernel profile.  The pending mapping/3/3 target is for the
+  older OTA; supporting the new kernel would require fresh boot-image
+  analysis/profile mapping and on-device validation.  No code/profile
+  change was made in this check.
+
+### OP13 PJZ110 17.0.2.300 `ge10635625ae9` profile candidate (2026-12-20 18:33 JST own-side)
+
+- Re-ran the profile derivation with `shark-port` in a dedicated venv
+  (`E:\rootsec_diag\shark-port-venv`, capstone 5.0.9 / lz4 4.4.5).
+  `inspect`: engine `k66118`, release
+  `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k`,
+  image SHA-256 `0693D2B9FF61F95588507ABD1DEAB39A4B63A530175F582445C2CA6DE0E49FEF`.
+- Derived profile: `E:\rootsec_diag\op13-pjz110-300-profile.json`
+  (`derive`, rc=0).  Control: deriving the old 17.0.1.202 boot against
+  `k66118-gb1422.json` reports `profile matches baseline` (rc=0).
+  For the new boot, compared with `gb1422`, only these differ:
+  - `timer_site`: `0xffffffc0801a652c` -> **`0xffffffc0801a6548`**
+  - `timer_low21`: `0x1a652c` -> **`0x1a6548`**
+  - all other baseline fields equal; `copy_low21=0xacdb0`,
+    selinux/panic/root/init symbols match.
+  `shark-port pipeline` classification: **same-layout** ("BTF layout
+  matches; add a native profile entry with the new sites/data, then map it").
+- Added a native entry to `exploit/src/K66118_plant.c` immediately after
+  `gb1422` using the derived values.  **flags=0** and `off_task_cred`
+  left at its 0x820 default, matching the existing OnePlus 13 `gb1422`
+  entry.  The shark-port preview proposed `K66118_FLAG_RELIABILITY` /
+  explicit 0x820, but reliability mode was enabled only for some other
+  targets and the new OP13 kernel has no device test; do not adopt the
+  auto flag.  Added the release mapping in `MainActivity.kt` to
+  `ExploitKind.CVE66118`.  README row and Unreleased notes now list
+  `ge10635625ae9` as **profile available; 3/3 pending** (not in 2.6.4).
+  Source commit: `024548c` on `feat/op13-pjz110-300`.
+- Rebuilt the native library with Cargo
+  (`--target aarch64-linux-android --no-default-features --features k66118`,
+  NDK 28.2.13676358).  New `libk66118.so`: 451,584 bytes,
+  SHA-256 `C14A68F2F39EEBEA5612952D5EB14FEB53085BE36E0D93C7509BF0D0F85AD22F`;
+  previous library 451,232 bytes / `85CD1386...` saved at
+  `E:\rootsec_diag\libk66118-pre-op13-pjz110-300.so`.
+  New binary embeds both the new and old PJZ110 kernel strings.
+  `gradlew :app:assembleDebug` completed **BUILD SUCCESSFUL**.
+- **Not validated on device.** No PJZ110 17.0.2.300 hardware test was
+  performed; this is a static `same-layout` candidate with 3/3 pending.
+  Next required input: a clean-boot app-UI/3-run test on PJZ110 running
+  17.0.2.300 (or owner decision to leave it listed as pending only).
+
+### OP13 PJZ110 conversion wait + validation APK (2026-12-20 19:01 JST)
+
+- User plans to convert the OP13 PJZ110 to CN `17.0.1.202` first, validate
+  that profile, then update to `17.0.2.300` and validate the new profile.
+  At the 19:00 JST check: `adb devices` was empty and `fastboot devices`
+  showed `7ce26aee fastboot` (OP13; PID D00D bootloader interface).
+  Per the user's "I will contact you after conversion", no adb/fastboot
+  writes, flashing, reboot or device test was issued while it was in
+  fastboot.  Wait for the user to say conversion is complete and the
+  device is in booted ADB.
+- Prepared a signed validation APK from main at `495ce8f` with
+  `SHARK_VERSION_CODE=20606`, `SHARK_VERSION_NAME=2.6.4-op13-test`:
+  `E:\rootsec_diag\op13-pjz110-test\Shark-en_2.6.4-op13-test.apk`
+  (32,802,578 bytes, SHA-256
+  `9E1C0A9EEEAF4A25061BEE7522484A50BC40680DCE0DA61628EF517387851F07`).
+  It contains BakaSU support plus both PJZ110 k66118 profiles.  Verified
+  embedded `libk66118.so` SHA-256
+  `C14A68F2F39EEBEA5612952D5EB14FEB53085BE36E0D93C7509BF0D0F85AD22F`
+  and both new/old PJZ110 kernel strings; signer SHA-256
+  `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`.
+  `gradlew :app:assembleRelease` — BUILD SUCCESSFUL.
+- Resume on next input: confirm booted-device identity/build/kernel/BL
+  state, install the test APK, then 3 clean-boot validations on
+  17.0.1.202 (gb1422), update to 17.0.2.300, and 3 clean-boot validations
+  on ge10635625ae9.

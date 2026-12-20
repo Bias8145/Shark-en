@@ -3646,9 +3646,12 @@ class MainActivity : ComponentActivity() {
             // The 6.1.157 runner can stage KernelSU, and the base OP12
             // variant can also stage FinaSU. Other 6.1.157 variants use
             // their own native libraries, which still hardcode KernelSU.
+            // BakaSU is exposed on the base OP12 variant to validate the
+            // generic ksu_stage.sh package handoff.
             isCve61157Family() ->
                 if (exploit == ExploitKind.CVE61157)
-                    listOf(ManagerKind.KERNELSU, ManagerKind.FINASU)
+                    listOf(ManagerKind.KERNELSU, ManagerKind.FINASU,
+                           ManagerKind.BAKASU)
                 else listOf(ManagerKind.KERNELSU)
             supportsUniversal() -> ManagerKind.entries
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
@@ -3657,7 +3660,8 @@ class MainActivity : ComponentActivity() {
     private fun hotManagerChoices(): List<ManagerKind> =
         if (isCve61157Family())
             if (exploit == ExploitKind.CVE61157)
-                listOf(ManagerKind.KERNELSU, ManagerKind.FINASU)
+                listOf(ManagerKind.KERNELSU, ManagerKind.FINASU,
+                       ManagerKind.BAKASU)
             else listOf(ManagerKind.KERNELSU)
         else ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
 
@@ -3694,6 +3698,7 @@ class MainActivity : ComponentActivity() {
             "6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k" to ExploitKind.CVE66118,
             "6.6.118-android15-8-g0908354dac1b-ab16143355-4k" to ExploitKind.CVE66118_HYPEROS4,
             "6.6.118-android15-8-gb1422e39c313-abogki552867473-4k" to ExploitKind.CVE66118,
+            "6.6.118-android15-8-ge10635625ae9-abogki577807702-4k" to ExploitKind.CVE66118,
             "6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k" to ExploitKind.CVE66118,
             "6.6.118-android15-8-gc901ea41aa32-ab15981388-4k" to ExploitKind.CVE66118,
             "6.6.127-android15-8-abA566BXXSFDZK1-4k" to ExploitKind.CVE66118,
@@ -3712,8 +3717,6 @@ class MainActivity : ComponentActivity() {
         )
     }
 }
-
-
 
 
 
