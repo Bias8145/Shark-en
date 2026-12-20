@@ -3019,3 +3019,36 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - No device operations were performed in this slot (user's pause still
   applies).  Remaining own-side actions are blocked until the user
   resumes the OP13 update/validation or decides on the next release.
+
+### 21:30 JST own-side: local-OTA route researched (offline only; no device access)
+
+- User's pause still applies; no adb/fastboot command was run in this
+  slot.  Offline research found the likely Wi-Fi-free update route:
+  1. Copy the already-verified `42a80b58081045df98c7bef3cb149169.zip`
+     (PJZ110_17.0.2.300, SHA-256
+     `2E59A80A785E16CD1D7D0D53C1005C4C96FE2E4DE3B7265004D7663F2BE074BE`)
+     to the phone's internal storage (e.g. `/sdcard/Download/`; the phone
+     had 450GB free).
+  2. Open Settings -> System & update -> Software update (or About
+     device -> version -> Software update).  The three-dot menu at the
+     top right should contain **Local install**.  Developer options were
+     already enabled on the OP13.  Reports say Airplane mode and/or
+     clearing the System Update app cache can make this menu visible.
+  3. Pick the full OTA ZIP and install; the OTA UI of Oplus handles
+     normal full-OTA COW partitions.  Reboot when prompted, then confirm
+     build `PJZ110_17.0.2.300(CN01)` and kernel
+     `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` before any
+     root test.
+- Sources checked: XDA thread "Unlocked Bootloader / Root - Updating OOS
+  16 to COS 17 (CN Version)" (mentions the 3-dot Local install after
+  Airplane mode / clearing updater cache) and OnePlus Community step-by-
+  step for local full-package installation.  These are user reports,
+  not guaranteed for this build.
+- Local Skyward notes confirm OPPO's own local updater is the normal
+  full-OTA path on these devices (it handles COW snapshots and OPPO
+  extra partitions); do not substitute a custom update_engine run.
+- The OP13 is at Settings > About device > Software update screen; it
+  shows "No network connection", and the three-dot **More options**
+  button is visible at [912,138]-[1032,258].  The menu itself was not
+  opened before the user paused.  Resume requires only user permission
+  to touch the device; Wi-Fi may not be required for Local install.
