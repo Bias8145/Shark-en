@@ -29,11 +29,19 @@ Pencarian awal pada 2026-12-20 tidak menemukan aplikasi Android bernama Falcate.
 
 ## Logo: glyph saja, tanpa shape
 
-- Logo adalah glyph `game-icons:shark-fin` (Game Icons, CC BY 3.0) **tanpa wadah**: tanpa rounded square, tanpa lingkaran, tanpa tile, tanpa latar container.
+- Logo adalah hiu utuh Fluent Emoji Flat (Microsoft, MIT) yang diwarnai ulang palet Material 3: badan primary pekat, perut terang, insang tertiary **tanpa wadah**: tanpa rounded square, tanpa lingkaran, tanpa tile, tanpa latar container.
 - Di header, splash, About, dan dialog instalasi, glyph tampil polos di atas surface dengan warna `primary`.
 - Wordmark "Falcate" di samping atau di bawah glyph, tanpa dekorasi.
 - Themed icon Android memakai glyph yang sama sebagai lapisan monochrome, sehingga sistem mewarnainya mengikuti wallpaper.
 - Catatan teknis: launcher Android selalu menerapkan mask shape pada adaptive icon; itu keputusan sistem, bukan bagian logo. Untuk meminimalkan kesan shape, lapisan background adaptive icon dibuat polos satu warna surface dan glyph dibuat dominan, sementara semua permukaan di dalam aplikasi benar-benar tanpa shape.
+
+## Tema Monet
+
+- Fitur tema Monet (dynamic color Android 12+): warna aplikasi mengikuti wallpaper melalui `dynamicDarkColorScheme`/`dynamicLightColorScheme` Material 3.
+- Toggle di Settings: Tema Monet, Logo mengikuti Monet, dan mode gelap.
+- Logo di dalam aplikasi mengikuti primary/tertiary dinamis; ikon launcher memakai warna bawaan Falcate karena ikon statis.
+- Di bawah Android 12 atau saat Monet dimatikan, aplikasi memakai palet bawaan Falcate.
+- Warna semantik risiko (tertiary) dan kegagalan (error) tetap dibedakan dari warna dinamis.
 
 ## Permukaan yang direbrand
 
@@ -55,7 +63,7 @@ Halaman About mempertahankan Shark-en sebagai asal-usul, dan menambahkan Khaliq 
 > Dikembangkan oleh **Khaliq** — mod dan rebrand dari **Shark-en**.
 > Falcate adalah redesign dan rebrand UI/UX dari Shark-en. Fungsi root, payload, dan profil kernel berasal dari proyek Shark-en dan kontributornya, sesuai lisensi masing-masing.
 >
-> Ikon: Shark fin icon from Game Icons by GameIcons, CC BY 3.0.
+> Ikon: Fluent Emoji Flat shark, Microsoft, MIT.
 
 - Nama Shark-en hanya muncul di About, lisensi, dan kredit — bukan di label aplikasi, instalasi, header, atau splash.
 - Kredit Khaliq ditulis sebagai developer mod/rebrand, bukan sebagai penulis asli fungsi root.
