@@ -2842,3 +2842,36 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   not validated.
 - `test/op12-bakasu` branch remains for history.  No release/tag was
   created in this step.
+
+### OP13 PJZ110 latest full OTA kernel identity check (2026-12-20 18:30 JST)
+
+- User provided `D:\Users\jntm1-2\Downloads\42a80b58081045df98c7bef3cb149169.zip`
+  (9,353,656,488 bytes; SHA-256
+  `2E59A80A785E16CD1D7D0D53C1005C4C96FE2E4DE3B7265004D7663F2BE074BE`).
+  OTA metadata: `PJZ110_17.0.2.300(CN01)`, ota-id
+  `PJZ110_11.F.11_2110_202612081718`, pre-device `OP5D0DL1`,
+  post-build `OnePlus/PJZ110/OP5D0DL1:17/CP2A.260605.016/V.5111b2a-299a98e-299a6d3:user/release-keys`,
+  security patch level 2026-12-01.
+- `payload-dumper-go` read the ZIP directly.  Selected partitions extracted
+  to `E:\rootsec_diag\op13-pjz110-ota-300\`:
+  `boot.img` (SHA-256
+  `3C76867D8207800228993CCD374D47CA8111146DF901508CB1D379232F9D02AA`),
+  `init_boot.img` (`C8E816860EC1897B6C13BF3ACC7536DA157B2E37683A07A02E59C48807A4C945`),
+  `vendor_boot.img` (`76E0829A7A3472F5335007E16D3D6E4E6A1949B2E4BB034AF0D70A585EA3BA88`).
+- The boot image's Linux version is
+  **`6.6.118-android15-8-ge10635625ae9-abogki577807702-4k`**
+  (`#1 SMP PREEMPT Fri Oct 23 14:59:05 UTC 2026`).
+  This does **not** match the pending OP13 PJZ110 kernel
+  `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k`.  No reference to
+  `ge10635625ae9` exists in the repo; it is an unmapped kernel.
+- For comparison, the earlier full OTA `pjz110-ota.zip` in the workspace is
+  `PJZ110_17.0.1.202(CN01)` (security patch 2026-11-01).  Its extracted
+  boot at `E:\rootsec_diag\op13-pjz110-ota-202\boot.img` (SHA-256
+  `18EE822EDEC1D76EE40CEC8C54906C40C64F5925A14A426A3FB4B1DC26ABE8F9`)
+  contains `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k`,
+  matching `Shark-en-port/port/baselines/k66118-gb1422.json`.
+- Conclusion: the latest `17.0.2.300` full OTA is **not** the pending
+  `17.0.1.202` kernel profile.  The pending mapping/3/3 target is for the
+  older OTA; supporting the new kernel would require fresh boot-image
+  analysis/profile mapping and on-device validation.  No code/profile
+  change was made in this check.
