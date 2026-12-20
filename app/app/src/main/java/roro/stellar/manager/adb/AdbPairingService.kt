@@ -150,7 +150,7 @@ class AdbPairingService : Service() {
     private fun showPairingAlert(port: Int) {
         if (!pairingActive) return
         val alertNotification = Notification.Builder(this, alertNotificationChannel)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_falcate)
             .setContentTitle(getString(R.string.pairing_service_found))
             .setContentText(getString(R.string.enter_pairing_code))
             .setContentIntent(contentIntent)
@@ -455,7 +455,7 @@ class AdbPairingService : Service() {
                 stopSearch()
 
                 val successNotification = Notification.Builder(this, notificationChannel)
-                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setSmallIcon(R.drawable.ic_stat_falcate)
                     .setContentTitle(getString(R.string.pairing_success))
                     .setContentText(getString(R.string.searching_connect_service))
                     .setOngoing(true)
@@ -480,7 +480,7 @@ class AdbPairingService : Service() {
                 Log.i(tag, "pairing failed; retrying")
 
                 val failureNotification = Notification.Builder(this, notificationChannel)
-                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setSmallIcon(R.drawable.ic_stat_falcate)
                     .setContentTitle(title)
                     .setContentText(text)
                     .setOngoing(true)
@@ -629,7 +629,7 @@ class AdbPairingService : Service() {
                 grantSecureSettingsPermission(systemPort)
             } else {
                 val notification = Notification.Builder(this, notificationChannel)
-                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setSmallIcon(R.drawable.ic_stat_falcate)
                     .setContentTitle(getString(R.string.connect_service_not_found))
                     .setContentText(getString(R.string.please_open_app_manually))
                     .setAutoCancel(true)
@@ -743,7 +743,7 @@ class AdbPairingService : Service() {
 
     private val searchingNotification by lazy {
         Notification.Builder(this, notificationChannel)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_falcate)
             .setContentTitle(getString(R.string.searching_pairing_service))
             .setContentIntent(contentIntent)
             .addAction(replyNotificationAction(-1))
@@ -756,13 +756,13 @@ class AdbPairingService : Service() {
         Notification.Builder(this, notificationChannel)
             .setContentTitle(getString(R.string.pairing_service_found))
             .setContentIntent(contentIntent)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_falcate)
             .addAction(replyNotificationAction(port))
             .build()
 
     private fun createMaxRefreshNotification(): Notification =
         Notification.Builder(this, notificationChannel)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_falcate)
             .setContentTitle(getString(R.string.pairing_service_not_found))
             .setContentIntent(contentIntent)
             .setContentText(getString(R.string.ensure_wireless_debugging_open))
@@ -772,13 +772,13 @@ class AdbPairingService : Service() {
     private val workingNotification by lazy {
         Notification.Builder(this, notificationChannel)
             .setContentTitle(getString(R.string.pairing_in_progress))
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_falcate)
             .build()
     }
 
     private fun createManualInputNotification(port: Int): Notification =
         Notification.Builder(this, notificationChannel)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_falcate)
             .setContentTitle(getString(R.string.search_stopped))
             .setContentIntent(contentIntent)
             .setContentText(if (port > 0) getString(R.string.enter_pairing_code) else getString(R.string.pairing_service_not_found_retry))
