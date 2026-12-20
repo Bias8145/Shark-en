@@ -3146,3 +3146,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   exact build properties; the candidate would also allow the untested
   OS4.0.9.0.XPQMIXM build (same kernel release), so a clean-boot 3/3
   test or an explicit scoped decision is needed first.
+
+### 00:30 JST (Dec 21) own-side: #206 log re-analysis finds a different failure point
+
+- Re-read the 5.4MB logcat already attached to #206 after the preliminary
+  needs-info removal.  The log **does not support "the exit callback is
+  not delivered"**: at 11:52:43.459 OplusAppSwitchListener detects
+  `com.jundroo.SimplePlanes` background / launcher foreground; at
+  43.511 GameArchitectureFacade logs `processGameEvent ... GAME_STOP`,
+  and GameEventRouter routes a UnifiedGameEvent(GAME_END) / GameExit into
+  GameSpaceUI.GameStateMachine.  It starts game exit at 43.520.
+- The last state-machine lines are `Exit process: cancelling feature scope
+  and waiting for in-flight initialization, child tasks=1` and
+  `Waiting for feature scope to fully stop (no timeout)` (line 30562-30563
+  of the log).  No exit-completion line follows; the log ends at
+  11:52:51.199, only ~7.7s after the game went to background.
+  The OplusAppSwitch observer registrations in this log are only for
+  `com.oplus.athena` and `com.android.systemui`, not `com.oplus.games`.
+- This points at the GameStateMachine's feature-scope shutdown wait rather
+  than a missing Observer callback, but the capture is too short to prove
+  indefinite persistence or whether exit later completes.  Posted the
+  finding to #206 and requested a longer clean-boot log covering >=60s
+  after game background, noting whether an exit completion appears:
+  https://github.com/kpgc10kai/Shark-en/issues/206#issuecomment-7889407548
+  Re-added `needs-info` (labels now `bug, needs-info`); 48h deadline from
+  this comment is **2026-12-23 00:30:54 JST**.  No root-cause conclusion
+  and no fix promise.  No device operation was done.
