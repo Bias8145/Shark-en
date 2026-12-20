@@ -3,114 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shark-en — Mockup Material 3 Expressive</title>
+<title>Shark-en — Mockup Home dan Preflight</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;font-family:Inter,Roboto,system-ui,sans-serif;background:#141218;color:#E6E0E9}
-  .wrap{max-width:980px;margin:auto;padding:28px 18px 42px}
-  h1{font-size:30px;letter-spacing:-.03em;margin:0 0 6px}
-  .sub{color:#CAC4D0;margin:0 0 24px;line-height:1.55}
-  .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,380px));gap:24px;justify-content:center}
-  .phone{background:#1D1B20;border-radius:44px;padding:20px 16px 16px;box-shadow:0 28px 70px #0009;min-height:780px;position:relative;overflow:hidden}
-  .phone:before{content:"";position:absolute;width:280px;height:280px;border-radius:58% 42% 64% 36%/48% 58% 42% 52%;background:#4F378B;right:-130px;top:-120px;opacity:.75}
-  .phone>*{position:relative}
-  .label{text-align:center;color:#D0BCFF;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:16px}
-  .top{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 16px}
-  .brand{font-size:34px;font-weight:900;letter-spacing:-.045em}
-  .ver{font-size:12px;font-weight:800;color:#EADDFF;background:#4F378B;padding:8px 12px;border-radius:999px}
-  .hero{background:linear-gradient(140deg,#EADDFF,#FFD8E4 55%,#C2E7FF);color:#21005D;border-radius:38px 38px 38px 14px;padding:22px;margin-bottom:14px}
-  .hero h2{margin:0 0 7px;font-size:31px;line-height:1.05;letter-spacing:-.035em}
-  .hero p{margin:0;color:#4A4458;line-height:1.45;font-weight:600}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .chip{font-size:12px;font-weight:850;padding:8px 11px;border-radius:999px;background:#ffffff99;color:#381E72}
-  .chip.strong{background:#381E72;color:#EADDFF}
-  .cta{display:block;width:100%;border:0;border-radius:999px;padding:19px;background:#D0BCFF;color:#381E72;font-size:18px;font-weight:900;margin:16px 0 10px;box-shadow:0 12px 28px #6750A455}
-  .secondary{display:grid;grid-template-columns:1.25fr .75fr;gap:10px}
-  .secondary button{border:0;background:#4A4458;color:#E8DEF8;border-radius:999px;padding:15px 8px;font-weight:800}
-  .secondary button:last-child{background:#633B48;color:#FFD8E4}
-  .card{background:#211F26;border-radius:32px;padding:18px;margin-top:14px}
-  .card.alt{background:#2B2930;border-radius:32px 32px 14px 32px}
-  .card h3{margin:0 0 10px;font-size:18px}
-  .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0}
-  .muted{color:#CAC4D0;font-size:13px;line-height:1.45}
-  .value{font-weight:850;text-align:right}
-  .pill{display:inline-block;background:#4F378B;color:#EADDFF;border-radius:999px;padding:7px 11px;font-weight:850}
-  .nav{position:absolute;left:14px;right:14px;bottom:14px;background:#2B2930;border-radius:999px;display:grid;grid-template-columns:repeat(4,1fr);padding:7px;text-align:center;font-size:12px;color:#CAC4D0;box-shadow:0 16px 36px #0007}
-  .nav b{display:block;color:#E8DEF8;background:#4A4458;border-radius:999px;padding:11px 2px}
-  .nav span{display:block;padding:11px 2px}
-  .dim{opacity:.42;filter:saturate(.65)}
-  .sheet{background:#211F26;border-radius:40px 40px 28px 28px;padding:14px 18px 18px;margin-top:42px;box-shadow:0 -22px 55px #0009}
-  .handle{width:48px;height:6px;border-radius:99px;background:#938F99;margin:0 auto 18px}
-  .sheet h2{margin:0 0 7px;font-size:28px;letter-spacing:-.03em}
-  .check{display:flex;gap:12px;padding:11px 0}
-  .tick{width:27px;height:27px;flex:0 0 27px;border-radius:42% 58% 55% 45%/52% 44% 56% 48%;background:#D0BCFF;color:#381E72;display:grid;place-items:center;font-weight:950}
-  .banner{background:#633B48;color:#FFD8E4;border-radius:26px 26px 26px 10px;padding:16px;line-height:1.5;margin-top:14px}
-  .actions{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;margin-top:16px}
-  .cancel{border:0;background:#36343B;color:#E6E0E9;border-radius:999px;padding:16px;font-weight:850}
-  .confirm{border:0;background:#EFB8C8;color:#633B48;border-radius:999px;padding:16px;font-weight:950}
-  .notes{max-width:760px;margin:30px auto 0;color:#CAC4D0;line-height:1.65}
-  .notes li{margin:7px 0}
+  body{margin:0;font-family:Roboto,system-ui,sans-serif;background:#141218;color:#E6E0E9}
+  .wrap{max-width:900px;margin:auto;padding:32px 20px 48px}
+  h1{font-size:28px;font-weight:500;letter-spacing:-.01em;margin:0 0 8px}
+  .sub{color:#CAC4D0;line-height:1.6;margin:0 0 28px;max-width:640px}
+  .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,360px));gap:24px;justify-content:center}
+  .phone{background:#141218;border-radius:36px;padding:20px;min-height:720px;position:relative;background:#1D1B20}
+  .label{color:#CAC4D0;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+  .mark{width:40px;height:40px;border-radius:12px;background:#4F378B;display:grid;place-items:center;flex:0 0 40px}
+  .brand{font-size:22px;font-weight:500}
+  .ver{margin-left:auto;color:#CAC4D0;font-size:13px}
+  .hero{background:#4F378B;color:#EADDFF;border-radius:28px;padding:24px;margin-bottom:16px}
+  .hero h2{margin:0 0 8px;font-size:32px;line-height:40px;font-weight:500;letter-spacing:-.01em}
+  .hero p{margin:0;line-height:1.55;color:#EADDFF}
+  .facts{margin-top:20px;display:grid;gap:10px;font-size:14px}
+  .facts div{display:flex;justify-content:space-between;gap:16px}
+  .facts span{color:#D0BCFF}
+  .facts b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+  .cta{display:block;width:100%;border:0;border-radius:999px;padding:18px;background:#D0BCFF;color:#381E72;font-size:16px;font-weight:500;margin-bottom:12px}
+  .secondary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .secondary button{border:0;background:#4A4458;color:#E8DEF8;border-radius:999px;padding:14px 8px;font-size:14px;font-weight:500}
+  .card{background:#211F26;border-radius:28px;padding:20px;margin-bottom:12px}
+  .card h3{margin:0 0 14px;font-size:16px;font-weight:500}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-size:14px}
+  .row span{color:#CAC4D0}
+  .row b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+  .nav{position:absolute;left:20px;right:20px;bottom:20px;background:#2B2930;border-radius:999px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;text-align:center;font-size:12px;color:#CAC4D0}
+  .nav b{color:#E8DEF8;background:#4A4458;border-radius:999px;padding:10px 2px;font-weight:500}
+  .nav span{padding:10px 2px}
+  .dim{opacity:.38}
+  .sheet{background:#2B2930;border-radius:28px;padding:12px 20px 20px;margin-top:28px}
+  .handle{width:32px;height:4px;border-radius:99px;background:#938F99;margin:0 auto 20px}
+  .sheet h2{margin:0 0 8px;font-size:24px;line-height:32px;font-weight:500}
+  .muted{color:#CAC4D0;font-size:14px;line-height:1.55}
+  .check{display:flex;gap:14px;padding:12px 0}
+  .tick{width:24px;height:24px;flex:0 0 24px;border-radius:999px;background:#D0BCFF;color:#381E72;display:grid;place-items:center;font-size:14px;font-weight:700}
+  .check b{font-weight:500;font-size:15px}
+  .banner{background:#633B48;color:#FFD8E4;border-radius:20px;padding:16px;line-height:1.55;font-size:14px;margin-top:12px}
+  .actions{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:16px}
+  .cancel{border:0;background:#36343B;color:#E6E0E9;border-radius:999px;padding:16px;font-weight:500;font-size:15px}
+  .confirm{border:0;background:#EFB8C8;color:#633B48;border-radius:999px;padding:16px;font-weight:500;font-size:15px}
+  .notes{max-width:680px;margin:32px auto 0;color:#CAC4D0;line-height:1.65}
+  .notes li{margin:6px 0}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <h1>Shark-en — Material 3 Expressive</h1>
-  <p class="sub">Mockup Home dan Preflight tanpa borderline atau outline, dengan palet khas Material 3 Expressive: primary violet, secondary lavender, tertiary pink, serta tonal surface. Pemisahan visual memakai warna container, bentuk organik, radius besar, dan bayangan lembut.</p>
+  <h1>Shark-en — Home dan Preflight</h1>
+  <p class="sub">Material 3 Expressive tanpa borderline, dengan aturan 0% AI slop: tanpa gradasi, tanpa blob dekoratif, tanpa radius acak, tanpa chip soup. Warna solid sesuai peran semantiknya, dan setiap status ditampilkan sebagai data yang dapat diverifikasi.</p>
   <section class="phones">
-    <article class="phone" aria-label="Mockup Home Material 3 Expressive">
+    <article class="phone" aria-label="Mockup Home">
       <div class="label">Home</div>
-      <div class="top"><div class="brand">Shark-en</div><div class="ver">v2.6.4</div></div>
+      <div class="top">
+        <div class="mark"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 36c10-2 16-8 20-18 3-7 8-12 14-15-1 8 1 15 6 21-6 8-16 13-28 13-4 0-8 0-12-1Z" fill="#EADDFF"/><path d="M6 40c8 3 17 5 26 5 7 0 13-1 18-4-4 5-11 7-20 7-9 0-18-3-24-8Z" fill="#EFB8C8"/></svg></div>
+        <div class="brand">Shark-en</div>
+        <div class="ver">2.6.4</div>
+      </div>
       <section class="hero">
         <h2>Siap untuk root</h2>
-        <p>OnePlus 12 terdeteksi dan profil kernel cocok persis.</p>
-        <div class="chips">
-          <span class="chip strong">✓ Stabil · 3/3</span>
-          <span class="chip">✓ Shizuku siap</span>
-          <span class="chip">✓ KernelSU terpasang</span>
-          <span class="chip">○ Root belum aktif</span>
+        <p>Profil kernel untuk perangkat ini cocok persis. Belum ada percobaan root pada boot ini.</p>
+        <div class="facts">
+          <div><span>Perangkat</span><b>OnePlus 12</b></div>
+          <div><span>Kernel</span><b>6.1.157…10424</b></div>
+          <div><span>Profil</span><b>OP12 · stabil 3/3</b></div>
+          <div><span>Percobaan boot ini</span><b>0 dari 1</b></div>
         </div>
       </section>
       <button class="cta">Root dengan KernelSU</button>
-      <div class="secondary"><button>Wireless ADB · Terhubung</button><button>Manual</button></div>
+      <div class="secondary"><button>Wireless ADB</button><button>Manual</button></div>
       <section class="card">
         <h3>Root manager</h3>
-        <div class="row"><div><b>KernelSU</b><div class="muted">Terpasang dan siap digunakan</div></div><span class="pill">Ganti</span></div>
+        <div class="row"><span>KernelSU</span><b>Terpasang</b></div>
+        <div class="row"><span>Backend</span><b>Shizuku terotorisasi</b></div>
+        <div class="row"><span>Root saat ini</span><b>Belum aktif</b></div>
       </section>
-      <section class="card alt">
-        <h3>Perangkat &amp; sistem</h3>
-        <div class="row"><span class="muted">Perangkat</span><span class="value">OnePlus 12</span></div>
-        <div class="row"><span class="muted">Kernel</span><span class="value">6.1.157…10424</span></div>
-        <div class="row"><span class="muted">SELinux</span><span class="value">Enforcing</span></div>
-        <div class="row"><span class="muted">Profil</span><span class="value">OP12 · Stabil</span></div>
+      <section class="card">
+        <h3>Sistem</h3>
+        <div class="row"><span>SELinux</span><b>Enforcing</b></div>
+        <div class="row"><span>Auto-root</span><b>Mati</b></div>
+        <div class="row"><span>Soft reboot</span><b>Mati</b></div>
       </section>
       <nav class="nav"><b>Home</b><span>Activity</span><span>Manual</span><span>Settings</span></nav>
     </article>
 
-    <article class="phone" aria-label="Mockup Preflight Material 3 Expressive">
+    <article class="phone" aria-label="Mockup Preflight">
       <div class="label">Preflight</div>
       <div class="dim">
-        <div class="top"><div class="brand">Shark-en</div><div class="ver">v2.6.4</div></div>
-        <section class="hero"><h2>Siap untuk root</h2><p>OnePlus 12 · profil stabil</p></section>
+        <div class="top"><div class="brand">Shark-en</div><div class="ver">2.6.4</div></div>
+        <section class="hero"><h2>Siap untuk root</h2><p>OnePlus 12 · profil stabil 3/3</p></section>
       </div>
       <section class="sheet">
         <div class="handle"></div>
         <h2>Tinjau sebelum root</h2>
-        <p class="muted">Periksa konfigurasi berikut. Proses hanya boleh dicoba satu kali dalam boot ini.</p>
+        <p class="muted">Proses ini hanya boleh dicoba satu kali dalam boot ini.</p>
         <div class="check"><span class="tick">✓</span><div><b>Perangkat dan kernel cocok</b><div class="muted">OnePlus 12 · 6.1.157…10424 · profil stabil 3/3</div></div></div>
         <div class="check"><span class="tick">✓</span><div><b>Manager siap</b><div class="muted">KernelSU terpasang</div></div></div>
         <div class="check"><span class="tick">✓</span><div><b>Backend siap</b><div class="muted">Shizuku terotorisasi · Wireless ADB terhubung</div></div></div>
         <div class="check"><span class="tick">✓</span><div><b>Konfigurasi aman</b><div class="muted">Auto-root mati · Soft reboot mati · SUSFS mati</div></div></div>
-        <div class="banner"><b>Perhatian:</b> proses dapat menyebabkan panic atau reboot. Jika gagal, jangan ulangi pada boot yang sama; lakukan cold reboot terlebih dahulu.</div>
+        <div class="banner">Proses dapat menyebabkan panic atau reboot. Jika gagal, jangan ulangi pada boot yang sama; lakukan cold reboot terlebih dahulu.</div>
         <div class="actions"><button class="cancel">Batal</button><button class="confirm">Root sekarang</button></div>
       </section>
     </article>
   </section>
   <ul class="notes">
-    <li>Palet khas Material 3 Expressive: primary <code>#D0BCFF</code>, primary container <code>#4F378B</code>, secondary container <code>#4A4458</code>, tertiary container <code>#633B48</code>, dan surface <code>#141218</code>.</li>
-    <li>Tanpa border, outline, divider line, atau garis pemisah.</li>
-    <li>Hierarki dibentuk oleh tonal container, warna ekspresif, spacing, dan bentuk.</li>
-    <li>Radius asimetris dan bentuk organik dipakai secukupnya pada hero, banner, dan indikator status.</li>
-    <li>Status tetap disertai ikon dan teks, bukan hanya warna.</li>
+    <li>Tanpa gradasi, blob, glassmorphism, atau bayangan dekoratif.</li>
+    <li>Radius hanya dari skala 12 / 20 / 28 / full.</li>
+    <li>Tertiary hanya muncul untuk risiko; primary hanya untuk aksi utama.</li>
+    <li>Status berupa data persis, bukan label generik.</li>
   </ul>
 </main>
 </body>
