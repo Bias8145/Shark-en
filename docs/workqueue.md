@@ -2757,3 +2757,38 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   (SHA-256 `5495301B5DDAB7D4D6469A883639A1B803CE61CF8BBE84B9234A8718CEDF3658`)
   and screenshot `E:\rootsec_diag\op12-bakasu-working-2.6.4.png`.
   Rebooted after capture: no su, no kernelsu module, Enforcing.
+
+### #152 OP12 BakaSU app-UI test (2026-12-20 17:30 JST own-side slot)
+
+- Added `ManagerKind.BAKASU` to the base CVE61157 `managerChoices()` and
+  `hotManagerChoices()` in Shark-en (branch `test/op12-bakasu`, commit
+  `262d274`, pushed to origin).  Diff: 6 added/3 removed lines in
+  `MainActivity.kt`.
+- Built a release-signed test APK from that branch with
+  `SHARK_VERSION_CODE=20605` and
+  `SHARK_VERSION_NAME=2.6.4-bakasu-test` (same signer SHA-256
+  `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`
+  as official 2.6.4).  Installed it over the clean 2.6.4 on OP12.
+- Data had been cleared during the 2.6.4 reinstall, so Shizuku was started
+  from ADB with Shizuku 13.6.0's
+  `/data/app/.../moe.shizuku.privileged.api-.../lib/arm64/libshizuku.so`,
+  then Shark-en was granted Shizuku access from the UI.
+- In the Shark-en UI: Root manager -> **BakaSU**, then One-click root.
+  The app completed in 6.635 s (`RESULT=SUCCESS`, `EXIT=0`,
+  `MANAGER=BakaSU`, `EXPLOIT=CVE-2026-98260-6.1.157`).
+  Post-run shell: `su -c id` = root `u:r:ksu:s0`, Enforcing,
+  `kernelsu 307200 1 - Live`, `ksud 1.0.0 (uapi:7)`.
+  BakaSU Manager UI: **Working / LKM / Jailbreak mode / v1.0.0 (35341/7)**.
+  Shark-en UI then showed `Verify / root again` and Root manager BakaSU.
+- (The history log has the same transient `__INIT_FAILED__` diagnostic
+  seen in the direct run, followed by verified-init success and
+  `RESULT=SUCCESS`.)
+- Evidence: `E:\rootsec_diag\shark264-bakasu-ui-history.log`
+  (SHA-256 `149FDC244ED4AA1E0A582445202F1B2853FE6D5E5AD53A55823CE7BEFCD4646E`),
+  screenshot `E:\rootsec_diag\op12-2.6.4-bakasu-ui-working.png`
+  (SHA-256 `9973F7EE312778B32740449B5A88E4C56BC78243C0ABE39B59FA0939D204EE27`),
+  and `E:\rootsec_diag\op12-2.6.4-bakasu-main.png`.
+- Rebooted after capture: Enforcing, no su, no kernelsu module.
+  Device still has the test APK 20605 and BakaSU v1.0.0 installed.
+  This is one successful app-UI test, not a 3/3 stable release claim;
+  `test/op12-bakasu` is not merged to main or released.
