@@ -1,0 +1,1011 @@
+package com.shark.kty
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.util.Log
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountTree
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.Copyright
+import androidx.compose.material.icons.filled.DeveloperBoard
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.RemoveModerator
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.material.icons.filled.PowerSettingsNew
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Tag
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.rounded.CheckCircleOutline
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.core.content.FileProvider
+import java.io.File
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.withContext
+import com.mikepenz.aboutlibraries.Libs
+import com.mikepenz.aboutlibraries.entity.Library
+import rikka.shizuku.Shizuku
+import roro.stellar.Stellar
+import roro.stellar.manager.StellarSettings
+import roro.stellar.manager.adb.AdbPairingService
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.Notes
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import com.itos.coui.dialog.CouiDialogAction
+import com.itos.coui.dialog.CouiDialogActionStyle
+import com.itos.coui.dialog.CouiDialogDefaults
+import com.itos.coui.dialog.Dialog
+import com.itos.coui.effect.CouiFloatingRenderer
+import com.itos.coui.effect.couiButtonFeedback
+import com.itos.coui.effect.couiNavigationFeedback
+import com.itos.coui.icons.CouiIcons
+import com.itos.coui.layout.CouiPageDefaults
+import com.itos.coui.layout.Group
+import com.itos.coui.layout.Item
+import com.itos.coui.menu.CouiMenuDefaults
+import com.itos.coui.menu.CouiMenuItem
+import com.itos.coui.menu.Menu
+import com.itos.coui.menu.couiMenuAnchor
+import com.itos.coui.menu.rememberCouiMenuAnchor
+import com.itos.coui.navigation.CouiNavigationItem
+import com.itos.coui.shape.CouiShape
+import com.itos.coui.text.CouiTextKind
+import com.itos.coui.text.Text
+import com.itos.coui.text.rememberCouiTextStyle
+import com.itos.coui.theme.CouiTheme
+import com.itos.coui.theme.LocalCouiContentColor
+import android.content.Context
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold as M3Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch as M3Switch
+import androidx.compose.material3.Text as M3Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar as M3TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
+import com.shark.kty.ui.FalcateLogo
+import com.shark.kty.ui.theme.FalcateTheme
+
+// Split from MainActivity.kt for maintainability; UI only, same behavior.
+
+    @Composable
+    internal fun MainActivity.DroidspacesDialog() {
+        val release = droidspacesRelease
+        val savedPath = droidspacesSavedPath
+        val scheme = CouiTheme.colorScheme
+        val accent = scheme.accent
+        val confirm = when {
+            droidspacesDownloading -> CouiDialogAction(
+                text = stringResource(R.string.droidspaces_downloading, (droidspacesProgress * 100).toInt()),
+                onClick = {},
+                enabled = false
+            )
+            droidspacesLoading -> CouiDialogAction(
+                text = stringResource(R.string.close),
+                onClick = { droidspacesDialogVisible = false }
+            )
+            release == null -> CouiDialogAction(
+                text = stringResource(R.string.retry),
+                onClick = { loadDroidspacesRelease() },
+                style = CouiDialogActionStyle.Primary,
+                colors = CouiDialogDefaults.primaryActionColors(accent)
+            )
+            savedPath != null -> CouiDialogAction(
+                text = stringResource(R.string.open_kernelsu),
+                onClick = {
+                    droidspacesDialogVisible = false
+                    launchManager()
+                },
+                style = CouiDialogActionStyle.Primary,
+                colors = CouiDialogDefaults.primaryActionColors(accent)
+            )
+            else -> CouiDialogAction(
+                text = stringResource(R.string.download),
+                onClick = { downloadDroidspacesModule() },
+                style = CouiDialogActionStyle.Primary,
+                colors = CouiDialogDefaults.primaryActionColors(accent)
+            )
+        }
+        val dismiss = if (droidspacesDownloading || droidspacesLoading) null else {
+            CouiDialogAction(text = stringResource(R.string.close), onClick = { droidspacesDialogVisible = false })
+        }
+        Dialog(
+            onDismissRequest = { if (!droidspacesDownloading) droidspacesDialogVisible = false },
+            title = stringResource(R.string.droidspaces_module),
+            confirmAction = confirm,
+            dismissAction = dismiss,
+            visible = droidspacesDialogVisible
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = CouiDialogDefaults.contentPadding)
+            ) {
+                when {
+                    droidspacesLoading -> Text(
+                        text = stringResource(R.string.fetching_release),
+                        kind = CouiTextKind.Body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Start
+                    )
+                    release == null -> Text(
+                        text = droidspacesError ?: stringResource(R.string.release_fetch_failed),
+                        kind = CouiTextKind.Body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Start
+                    )
+                    else -> {
+                        Text(
+                            text = stringResource(R.string.latest_version, release.version),
+                            kind = CouiTextKind.PreferenceTitle,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Start
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = "${release.assetName} · ${formatSize(release.assetSize)}",
+                            kind = CouiTextKind.PreferenceSummary,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Start
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        if (savedPath == null) {
+                            DialogBody(if (release.changelog.isBlank()) stringResource(R.string.no_changelog) else release.changelog)
+                        } else {
+                            Text(
+                                text = stringResource(R.string.saved_to),
+                                kind = CouiTextKind.PreferenceSummary,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Start
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            SelectionContainer {
+                                BasicText(
+                                    text = savedPath,
+                                    style = rememberCouiTextStyle(CouiTextKind.Body).copy(
+                                        fontFamily = FontFamily.Monospace,
+                                        fontSize = 12.sp,
+                                        color = scheme.onSurface
+                                    )
+                                )
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = stringResource(R.string.droidspaces_flash_hint),
+                                kind = CouiTextKind.Body,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Start
+                            )
+                        }
+                        droidspacesError?.let {
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = it,
+                                kind = CouiTextKind.Description,
+                                color = MaterialTheme.colorScheme.error,
+                                textAlign = TextAlign.Start
+                            )
+                        }
+                        if (droidspacesDownloading) {
+                            Spacer(Modifier.height(12.dp))
+                            Text(
+                                text = stringResource(R.string.droidspaces_downloading, (droidspacesProgress * 100).toInt()),
+                                kind = CouiTextKind.Body,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Start
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            CouiProgressBar(droidspacesProgress)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    internal fun MainActivity.UpdateDialog() {
+        val info = pendingUpdate ?: return
+        val scope = rememberCoroutineScope()
+        val context = LocalContext.current
+        val uriHandler = LocalUriHandler.current
+        val scheme = CouiTheme.colorScheme
+        val accent = scheme.accent
+        Dialog(
+            onDismissRequest = { if (!updateDownloading) updateDialogVisible = false },
+            title = stringResource(R.string.update_found, info.version),
+            confirmAction = CouiDialogAction(
+                text = when {
+                    updateDownloading -> stringResource(R.string.update_downloading, (updateProgress * 100).toInt())
+                    pendingApk != null -> stringResource(R.string.install)
+                    else -> stringResource(R.string.update_now)
+                },
+                onClick = {
+                    val ready = pendingApk
+                    if (ready != null) {
+                        if (installApk(ready)) updateDialogVisible = false
+                    } else {
+                        updateDownloading = true
+                        updateError = null
+                        updateProgress = 0f
+                        scope.launch {
+                            val result = runCatching {
+                                UpdateChecker.download(context, info) { p -> updateProgress = p }
+                            }
+                            updateDownloading = false
+                            result.onSuccess { file ->
+                                if (!UpdateChecker.verifySignature(context, file)) {
+                                    file.delete()
+                                    updateError = getString(R.string.signature_mismatch)
+                                } else {
+                                    pendingApk = file
+                                    if (installApk(file)) updateDialogVisible = false
+                                }
+                            }.onFailure {
+                                updateError = it.message ?: getString(R.string.download_failed)
+                            }
+                        }
+                    }
+                },
+                enabled = !updateDownloading,
+                style = CouiDialogActionStyle.Primary,
+                colors = CouiDialogDefaults.primaryActionColors(accent)
+            ),
+            dismissAction = CouiDialogAction(
+                text = stringResource(R.string.later),
+                onClick = { updateDialogVisible = false },
+                enabled = !updateDownloading
+            ),
+            visible = updateDialogVisible
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = CouiDialogDefaults.contentPadding)
+            ) {
+                Text(
+                    text = stringResource(R.string.version_source, BuildConfig.VERSION_NAME, info.source),
+                    kind = CouiTextKind.PreferenceSummary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Start
+                )
+                if (updateDownloading) {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = stringResource(R.string.update_downloading, (updateProgress * 100).toInt()),
+                        kind = CouiTextKind.Body,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Start
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    CouiProgressBar(updateProgress)
+                } else {
+                    Spacer(Modifier.height(12.dp))
+                    DialogBody(if (info.changelog.isBlank()) stringResource(R.string.no_changelog) else info.changelog)
+                    updateError?.let {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = it,
+                            kind = CouiTextKind.Description,
+                            color = MaterialTheme.colorScheme.error,
+                            textAlign = TextAlign.Start
+                        )
+                        DialogLink(stringResource(R.string.open_browser_download)) { uriHandler.openUri(info.pageUrl) }
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    internal fun MainActivity.LicenseDetailDialog() {
+        val item = aboutLicense ?: return
+        val context = LocalContext.current
+        val uriHandler = LocalUriHandler.current
+        val scheme = CouiTheme.colorScheme
+        val accent = scheme.accent
+        val contents = remember(item) {
+            item.licenses.map { license ->
+                val body = license.content?.takeIf { it.isNotBlank() }
+                    ?: license.asset?.let { asset ->
+                        runCatching {
+                            context.assets.open(asset).bufferedReader().use { it.readText() }
+                        }.getOrNull()
+                    }
+                license to body
+            }
+        }
+        Dialog(
+            onDismissRequest = { aboutLicense = null },
+            title = item.name,
+            confirmAction = CouiDialogAction(
+                text = stringResource(R.string.close),
+                onClick = { aboutLicense = null },
+                style = CouiDialogActionStyle.Primary,
+                colors = CouiDialogDefaults.primaryActionColors(accent)
+            ),
+            visible = true
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = CouiDialogDefaults.contentPadding)
+            ) {
+                if (item.licenses.isNotEmpty()) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        item.licenses.forEach { LicenseChip(it.name) }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                }
+                SelectionContainer {
+                    Box(modifier = Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) {
+                        Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                            if (contents.isEmpty()) {
+                                Text(
+                                    text = stringResource(R.string.license_text_missing),
+                                    kind = CouiTextKind.Body,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    textAlign = TextAlign.Start
+                                )
+                            }
+                            contents.forEach { (license, body) ->
+                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text(
+                                        text = license.name,
+                                        kind = CouiTextKind.PreferenceTitle,
+                                        color = accent,
+                                        textAlign = TextAlign.Start
+                                    )
+                                    BasicText(
+                                        text = body ?: stringResource(R.string.license_text_not_bundled),
+                                        style = rememberCouiTextStyle(CouiTextKind.Body).copy(
+                                            fontFamily = FontFamily.Monospace,
+                                            fontSize = 12.sp,
+                                            color = scheme.onSurface
+                                        )
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                item.website?.let { url ->
+                    DialogLink(stringResource(R.string.visit_homepage)) { uriHandler.openUri(url) }
+                }
+            }
+        }
+    }
+
+    /* ===== Home ===== */
+
+    @Composable
+    internal fun MainActivity.ManualScreen(inner: PaddingValues) {
+        val context = LocalContext.current
+        val markdown = remember {
+            runCatching {
+                context.assets.open("manual.md").bufferedReader().use { it.readText() }
+            }.getOrElse { "# Manual\n\nThe manual could not be loaded." }
+        }
+        val blocks = remember(markdown) { parseManualMarkdown(markdown) }
+        val codeBackground = MaterialTheme.colorScheme.surfaceContainerHigh
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                top = inner.calculateTopPadding() + 16.dp,
+                start = 18.dp,
+                end = 18.dp,
+                bottom = inner.calculateBottomPadding() + 24.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            item {
+                Group(
+                    colors = CouiPageDefaults.themeColors().copy(
+                        card = MaterialTheme.colorScheme.surfaceContainerLow
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp, vertical = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.manual),
+                            kind = CouiTextKind.PageTitle,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Start
+                        )
+                        Text(
+                            text = stringResource(R.string.manual_summary),
+                            kind = CouiTextKind.Description,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Start
+                        )
+                    }
+                }
+            }
+            itemsIndexed(blocks) { _, block ->
+                MdBlockView(block, codeBackground)
+            }
+        }
+    }
+
+    /* ===== Logs ===== */
+
+    @Composable
+    internal fun MainActivity.LogScreen(inner: PaddingValues) {
+        val scheme = CouiTheme.colorScheme
+        val state = logs.toList()
+        if (state.isEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxSize().padding(28.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
+                        .padding(horizontal = 24.dp, vertical = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(20.dp))
+                            .background(scheme.accent.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        AppIcon(Icons.Filled.Notes, null, Modifier.size(27.dp), tint = scheme.accent)
+                    }
+                    Text(text = stringResource(R.string.no_logs), kind = CouiTextKind.SectionTitle,
+                        color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                }
+            }
+            return
+        }
+        val listState = rememberLazyListState()
+        LaunchedEffect(state.size) {
+            listState.scrollToItem(state.lastIndex)
+        }
+        val logStyle = rememberCouiTextStyle(CouiTextKind.Description).copy(
+            fontFamily = FontFamily.Monospace,
+            fontSize = 12.sp,
+            lineHeight = 15.sp,
+            letterSpacing = 0.sp,
+            color = scheme.onSurface
+        )
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                top = inner.calculateTopPadding() + 10.dp,
+                bottom = inner.calculateBottomPadding() + 14.dp,
+                start = 14.dp,
+                end = 14.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            items(state) { line ->
+                BasicText(
+                    text = line,
+                    style = logStyle,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.06f))
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                )
+            }
+        }
+    }
+
+    /* ===== History ===== */
+
+    @Composable
+    internal fun MainActivity.HistoryScreen(inner: PaddingValues) {
+        LaunchedEffect(Unit) { refreshHistory() }
+        val entries = historyEntries
+        val scheme = CouiTheme.colorScheme
+        if (entries.isEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxSize().padding(28.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
+                        .padding(horizontal = 24.dp, vertical = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(20.dp))
+                            .background(scheme.accent.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        AppIcon(Icons.Filled.History, null, Modifier.size(27.dp), tint = scheme.accent)
+                    }
+                    Text(text = stringResource(R.string.no_history), kind = CouiTextKind.SectionTitle,
+                        color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                }
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(
+                    top = inner.calculateTopPadding() + 12.dp,
+                    start = 8.dp,
+                    end = 8.dp,
+                    bottom = inner.calculateBottomPadding() + 18.dp
+                )
+            ) {
+                items(entries) { e ->
+                    HistoryEntryCard(
+                        entry = e,
+                        onClick = {
+                            val name = e.fileName
+                            lifecycleScope.launch(Dispatchers.IO) {
+                                val text = HistoryStore.read(applicationContext, name)
+                                withContext(Dispatchers.Main) {
+                                    historyDetailText = text
+                                    historyDetail = e
+                                }
+                            }
+                        },
+                        onExport = { shareHistory(e) }
+                    )
+                }
+            }
+        }
+        HistoryDetailDialog(
+            entry = historyDetail,
+            text = historyDetailText,
+            onDismiss = { historyDetail = null },
+            onDelete = {
+                val name = historyDetail?.fileName
+                if (name != null) {
+                    lifecycleScope.launch(Dispatchers.IO) {
+                        HistoryStore.delete(applicationContext, name)
+                        withContext(Dispatchers.Main) {
+                            historyDetail = null
+                            refreshHistory()
+                        }
+                    }
+                }
+            }
+        )
+    }
+
+    /* The export action slides out on the right; the card itself uses COUI card colors and list press feedback. */
+    @Composable
+    internal fun MainActivity.HistoryEntryCard(entry: HistoryEntry, onClick: () -> Unit, onExport: () -> Unit) {
+        val scheme = CouiTheme.colorScheme
+        val colors = CouiPageDefaults.themeColors()
+        val dark = CouiTheme.isDark
+        val historySurface = MaterialTheme.colorScheme.surfaceContainerLow
+        val scope = rememberCoroutineScope()
+        val offset = remember { Animatable(0f) }
+        val density = LocalDensity.current
+        val actionWidth = with(density) { 88.dp.toPx() }
+        val source = remember { MutableInteractionSource() }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp)
+                .padding(top = 2.dp)
+        ) {
+            val reveal = (-offset.value).coerceIn(0f, actionWidth)
+            Box(
+                modifier = Modifier.matchParentSize(),
+                contentAlignment = Alignment.CenterEnd
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(with(density) { reveal.toDp() })
+                        .fillMaxHeight()
+                        .clipToBounds()
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .width(88.dp)
+                            .fillMaxHeight()
+                            .clip(CouiPageDefaults.shape)
+                            .background(scheme.accent)
+                            .clickable {
+                                scope.launch { offset.animateTo(0f, tween(200)) }
+                                onExport()
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(text = stringResource(R.string.export), kind = CouiTextKind.PreferenceTitle, color = scheme.onAccent)
+                    }
+                }
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .graphicsLayer { translationX = offset.value }
+                    .clip(CouiShape(24.dp, 2f))
+                    .background(historySurface)
+                    .couiButtonFeedback(dark, source, list = true)
+                    .clickable {
+                        if (offset.value < -1f) {
+                            scope.launch { offset.animateTo(0f, tween(200)) }
+                        } else {
+                            onClick()
+                        }
+                    }
+                    .pointerInput(entry.fileName) {
+                        detectHorizontalDragGestures(
+                            onDragEnd = {
+                                val target = if (offset.value < -actionWidth / 2f) -actionWidth else 0f
+                                scope.launch { offset.animateTo(target, tween(200)) }
+                            },
+                            onDragCancel = {
+                                scope.launch { offset.animateTo(0f, tween(200)) }
+                            },
+                            onHorizontalDrag = { _, delta ->
+                                scope.launch {
+                                    offset.snapTo((offset.value + delta).coerceIn(-actionWidth, 0f))
+                                }
+                            }
+                        )
+                    }
+                    .padding(18.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = entry.manager,
+                            kind = CouiTextKind.PreferenceTitle,
+                            color = colors.title,
+                            maxLines = 1,
+                            overflow = TextOverflow.Clip,
+                            textAlign = TextAlign.Start,
+                            modifier = Modifier.basicMarquee()
+                        )
+                        Text(
+                            text = entry.exploit,
+                            kind = CouiTextKind.PreferenceSummary,
+                            color = colors.summary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Start
+                        )
+                        Text(
+                            text = entry.startTime,
+                            kind = CouiTextKind.PreferenceSummary,
+                            color = colors.summary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Clip,
+                            textAlign = TextAlign.Start,
+                            modifier = Modifier.basicMarquee()
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            val tagColors = listOf(
+                                scheme.accent to scheme.onAccent,
+                                scheme.accent.copy(alpha = 0.14f) to scheme.accent,
+                                scheme.onSurface.copy(alpha = 0.08f) to scheme.onSurfaceVariant
+                            )
+                            historyTags(entry).forEachIndexed { index, tag ->
+                                val (bg, fg) = tagColors.getOrElse(index) { tagColors.last() }
+                                CouiStatusTag(label = tag, backgroundColor = bg, contentColor = fg)
+                            }
+                        }
+                    }
+                    Text(
+                        text = historyValue(LocalContext.current, entry),
+                        kind = CouiTextKind.PreferenceSummary,
+                        color = colors.summary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Clip,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.padding(start = 12.dp)
+                    )
+                    AppIcon(
+                        CouiIcons.Next,
+                        null,
+                        Modifier.padding(start = 4.dp).size(18.dp),
+                        tint = colors.summary
+                    )
+                }
+            }
+        }
+    }
+
+    @Composable
+    internal fun MainActivity.CouiStatusTag(label: String, backgroundColor: Color, contentColor: Color) {
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(9.dp))
+                .background(backgroundColor)
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+        ) {
+            Text(
+                text = label,
+                kind = CouiTextKind.Category,
+                color = contentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Clip
+            )
+        }
+    }
+
+    @Composable
+    internal fun MainActivity.HistoryDetailDialog(
+        entry: HistoryEntry?,
+        text: String,
+        onDismiss: () -> Unit,
+        onDelete: () -> Unit
+    ) {
+        val scheme = CouiTheme.colorScheme
+        var lastEntry by remember { mutableStateOf(entry) }
+        if (entry != null) lastEntry = entry
+        val displayEntry = lastEntry ?: return
+        Dialog(
+            onDismissRequest = onDismiss,
+            title = "${displayEntry.startTime}  ${displayEntry.manager}",
+            confirmAction = CouiDialogAction(
+                text = stringResource(R.string.ok),
+                onClick = onDismiss,
+                style = CouiDialogActionStyle.Primary,
+                colors = CouiDialogDefaults.primaryActionColors(scheme.accent)
+            ),
+            dismissAction = CouiDialogAction(text = stringResource(R.string.delete), onClick = onDelete),
+            visible = entry != null
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = CouiDialogDefaults.contentPadding)
+            ) {
+                DialogBody(
+                    text = if (text.isEmpty()) stringResource(R.string.no_logs) else text,
+                    monospace = true,
+                    maxHeight = 340.dp
+                )
+            }
+        }
+    }
+
+    internal fun MainActivity.historyTags(e: HistoryEntry): List<String> = listOfNotNull(
+        e.model.takeIf { it.isNotBlank() },
+        e.kernel.takeIf { it.isNotBlank() }?.substringBefore('-')
+    )
+
+    /* Right-swipe export: copy the run log to cache/export and open the
+     * system share sheet through FileProvider. */
+    internal fun MainActivity.shareHistory(entry: HistoryEntry) {
+        lifecycleScope.launch(Dispatchers.IO) {
+            val text = HistoryStore.read(applicationContext, entry.fileName)
+            val dir = File(cacheDir, "export").apply { mkdirs() }
+            val out = File(dir, entry.fileName)
+            out.writeText(text)
+            val uri = runCatching {
+                FileProvider.getUriForFile(
+                    applicationContext,
+                    "$packageName.fileprovider",
+                    out
+                )
+            }.getOrNull()
+            withContext(Dispatchers.Main) {
+                if (uri == null) {
+                    addLog("Failed to prepare log for sharing")
+                    return@withContext
+                }
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    putExtra(Intent.EXTRA_SUBJECT, "Falcate log ${entry.startTime}")
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                runCatching {
+                    startActivity(Intent.createChooser(send, getString(R.string.export_log)))
+                }.onFailure { addLog("Failed to open share sheet: $it") }
+            }
+        }
+    }
+
+    /** Share the live Logs tab contents; the tester-facing path until a dedicated report screen exists. */
+    internal fun MainActivity.shareCurrentLog() {
+        val text = logs.joinToString("\n")
+        if (text.isBlank()) {
+            addLog("No log lines to export")
+            return
+        }
+        lifecycleScope.launch(Dispatchers.IO) {
+            val dir = File(cacheDir, "export").apply { mkdirs() }
+            val out = File(dir, "shark-en-live-log-${System.currentTimeMillis()}.txt")
+            out.writeText(text)
+            val uri = runCatching {
+                FileProvider.getUriForFile(
+                    applicationContext,
+                    "$packageName.fileprovider",
+                    out
+                )
+            }.getOrNull()
+            withContext(Dispatchers.Main) {
+                if (uri == null) {
+                    addLog("Failed to prepare log for sharing")
+                    return@withContext
+                }
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    putExtra(Intent.EXTRA_SUBJECT, "Falcate live log")
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                runCatching {
+                    startActivity(Intent.createChooser(send, getString(R.string.export_log)))
+                }.onFailure { addLog("Failed to open share sheet: $it") }
+            }
+        }
+    }
+
+    internal fun MainActivity.historyValue(ctx: Context, e: HistoryEntry): String {
+        val dur = e.durationMs?.let { String.format(java.util.Locale.US, "%.1fs", it / 1000.0) }
+        return when {
+            e.result == "SUCCESS" && dur != null -> ctx.getString(R.string.success_duration, dur)
+            e.result == "SUCCESS" -> ctx.getString(R.string.success)
+            e.result == "FAIL" && dur != null -> ctx.getString(R.string.failure_duration, dur)
+            e.result == "FAIL" -> ctx.getString(R.string.failure)
+            else -> ctx.getString(R.string.in_progress)
+        }
+    }
+
+    /* ===== About ===== */
