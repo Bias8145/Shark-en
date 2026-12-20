@@ -2562,3 +2562,46 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   code/device action is pending without owner input.  The only open
   device-state choice is whether to restore the patched init_boot from
   the saved backup.  Evidence hashes rechecked after the patrol.
+
+### OP16 official KernelSU manager validation (2026-12-20 JST)
+
+- After clarifying that the previous success used FinaSU, the owner asked
+  to configure and validate **official KernelSU manager** (`me.weishu.kernelsu`)
+  as the manager.  Official `libksud.so late-load --help` reports default
+  package `me.weishu.kernelsu`, and its module name is
+  `android17-6.18_kernelsu.ko` (no FinaSU `-kg5` suffix).
+- Fork helper changes (local source `src/umh_ksu_helper.c`, 8 added lines):
+  `DEFAULT_PACKAGE` is now overridable with `#ifndef`; an
+  `OFFICIAL_KERNELSU` build skips FinaSU's `derive_kmi` and leaves
+  KMI auto-detection to official ksud.  Compiled with a two-line header
+  defining `DEFAULT_PACKAGE "me.weishu.kernelsu"` and
+  `OFFICIAL_KERNELSU 1`; built helper is 24,000 bytes.  The patch was
+  saved at `E:\rootsec_diag\awesomehyper-op16-official-ksu-helper.patch`.
+- Ran from Stock init_boot, unrooted, Enforcing, with the same verified
+  timing parameters and `REQUIRE_VERIFY=1 SHELL_SLAB_GATE=1
+  STRICT_SLAB_GATE=1`:
+  - Stage A: `STAGEA_SUCCESS stage=0 slide=0x2296400000
+    page=0xfffffffeea987840 P=0xffffff8aa61e1000`.
+  - Stage B: `FINALMARK root slot=1`, `SLABGATE_RESULT slot=1 attempt=9
+    stage=0 verdict=OK`, `STAGEB_TRIGGERED ... enforce=0`.
+  - Stage C: `FINALMARK root slot=11`, `SLABGATE_RESULT slot=11 attempt=4
+    stage=1 verdict=OK`, `STAGEC_TRIGGERED`.
+  - Helper `KSUD_PATH=/data/app/.../me.weishu.kernelsu-.../lib/arm64/libksud.so`,
+    `KSUD_VERSION_OUT=ksud 3.3.2 (uapi: 7)`,
+    `LATE_LOAD_LIVE t=300ms source=ksu_reboot_probe proc_readable=0 probe=1`,
+    `MODULE_LIVE_FINAL=1`, `RESULT=KSU_LIVE`,
+    `UMH_HELPER_DONE=1 UMH_RESULT_LIVE=1 UMH_INFERRED=0 ENFORCE_AFTER=1`.
+- Post-helper checks confirmed the **official KernelSU manager**:
+  `su -c id` returned `uid=0(root) ... context=u:r:ksu:s0`; Enforcing;
+  `kernelsu 212992 1 - Live 0x0000000000000000 (O)`;
+  `/data/adb/ksud --version` = `ksud 3.3.2 (uapi: 7)`;
+  `ksud debug info` = version 32767, flags 0x5, uapi 7, features 0x7,
+  lkm true, bundled false, late_load true, runtime_mode late-load.
+- Evidence: `E:\rootsec_diag\awesomehyper-op16-run5-official.log`
+  (SHA-256 `136CBF3B2B5A834DAF0EADC5230F9441CD3DDA210BBC2D334E311F7E9D9DD7FF`)
+  and `...-run5-marker.txt`
+  (SHA-256 `7111AE78B730EB81B72540FD0D9609947EB899D8DCA5125F3E86726AA5C91118`).
+- Rebooted clean.  OP16 is Stock init_boot, no su, no kernelsu module,
+  Enforcing, no exploit process.  FinaSU and official KernelSU managers
+  remain installed.  **This is the successful OP16 validation with the
+  official KernelSU manager via its libksud late-load.**
