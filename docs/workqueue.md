@@ -2399,3 +2399,33 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   our own OP15/OP16 kernels (BTF/kallsyms, SELinux/io_uring constraints,
   race/primitive experiments, and our own logs).  Do not just chase
   newly published ports.
+
+## AwesomeHyper OP16 UMH chain — first validation run (2026-12-20 JST)
+
+- Owner asked to validate the AwesomeHyper 6.18.21 / PYB110 chain on OP16.
+  Built `uar61821` and `umh_ksu_helper` from the fork with NDK 28.2.
+  `--check` printed `CHECK_OK` and `--selftest` printed `SELFTEST OK`.
+- Before the real run, patched init_boot was backed up locally at
+  `E:\rootsec_diag\op16-init_boot-a-patched-backup-20261220.img`
+  (sha256 `1653A548EE8CE34B95DA2FEA65D89E924305956EE36A3D4FF45DFDEB7B49E3D0`).
+  Stock `op16-ota-301/extracted/init_boot.img`
+  (`47289F1E9914A0F96C915A4AD9D5C657C8B3384CC0AED596C0B5E7F4C03D40C6`)
+  was written to init_boot_a via root `dd`, hash read back matched, then
+  rebooted.  After boot: no su, no kernelsu module, SELinux Enforcing.
+- One full run from uid-2000 adb shell (not app context) with
+  `LEAK_ATTEMPTS=32 GATE_ATTEMPTS=32 STORM_TIMERS=6000 STORM_LEAD_US=15000
+  STORM_SEND_BEFORE_US=80 STAGEC_DIAG=1 NO_ROT=1 DELAY_US=50 PORT_SHIFT=9000
+  STAGE_BANDS=1`, no VERIFY_DIR:
+  - Stage A: `STAGEA_SUCCESS stage=0 slide=0x29d9800000 page=0xfffffffee91e9100 P=0xffffff8a47a44000`
+  - Stage B: `STAGEB_TRIGGERED ... enforce=0` (SELinux became Permissive)
+  - Stage C: reached `RACEPOST ... root=1` and `FINALMARK root slot=1`,
+    then `DECOY_ARM_L stage=BC slot=1 sent=6144`; after that the device
+    rebooted before `STAGEC_TRIGGERED` / helper marker.  No helper or
+    marker was produced, and no root proof.
+- Log: `E:\rootsec_diag\awesomehyper-op16-run1.log`.  The device came
+  back on Stock init_boot, unrooted, Enforcing, no kernelsu module.
+  This is partial validation only.  The reference success was in app
+  context uid10523/seccomp=1 with root verifier; ours was shell context
+  and unverified purge.  Docs warn shell-context B/C misses can panic.
+  Next choices: retry after clean boot with stronger decoy safety, or
+  run in app context / with the external verifier before claiming success.
