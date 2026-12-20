@@ -3141,9 +3141,12 @@ class MainActivity : ComponentActivity() {
             // The 6.1.157 runner can stage KernelSU, and the base OP12
             // variant can also stage FinaSU. Other 6.1.157 variants use
             // their own native libraries, which still hardcode KernelSU.
+            // BakaSU is exposed on the base OP12 variant to validate the
+            // generic ksu_stage.sh package handoff.
             isCve61157Family() ->
                 if (exploit == ExploitKind.CVE61157)
-                    listOf(ManagerKind.KERNELSU, ManagerKind.FINASU)
+                    listOf(ManagerKind.KERNELSU, ManagerKind.FINASU,
+                           ManagerKind.BAKASU)
                 else listOf(ManagerKind.KERNELSU)
             supportsUniversal() -> ManagerKind.entries
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
@@ -3152,7 +3155,8 @@ class MainActivity : ComponentActivity() {
     private fun hotManagerChoices(): List<ManagerKind> =
         if (isCve61157Family())
             if (exploit == ExploitKind.CVE61157)
-                listOf(ManagerKind.KERNELSU, ManagerKind.FINASU)
+                listOf(ManagerKind.KERNELSU, ManagerKind.FINASU,
+                       ManagerKind.BAKASU)
             else listOf(ManagerKind.KERNELSU)
         else ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
 
@@ -3207,7 +3211,6 @@ class MainActivity : ComponentActivity() {
         )
     }
 }
-
 
 
 
