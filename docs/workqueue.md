@@ -2446,3 +2446,18 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   to keep retrying.  Do not claim success.  Next attempt should use app
   context (reference uid10523/seccomp=1) and/or the root-side verifier;
   or strengthen the shell-context safety layer before another run.
+
+### Process correction: prerequisite warning was not followed
+
+- The repository explicitly warned that shell context (uid-2000) with no
+  verifier may panic after Stage B/C miss, and its successful end-to-end
+  evidence used app context (uid10523 / seccomp=1) with the root-side
+  verifier.  I had read that warning but proceeded anyway on the theory
+  that the verified timing parameters were enough.  That was a judgment
+  error; `--check` and `--selftest` do not validate the hazardous purge.
+- Therefore run1 and run2 are **not successful validations** and are
+  diagnostic-risk runs only.  Do not run the full chain from shell without
+  the verifier or without meeting the reference app-context condition.
+  Future testing requires either a faithful app-context environment plus
+  the verifier, or explicit user acceptance of reboot risk for another
+  unverified run.  Do not repeat automatically.
