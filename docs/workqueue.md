@@ -2605,3 +2605,41 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Enforcing, no exploit process.  FinaSU and official KernelSU managers
   remain installed.  **This is the successful OP16 validation with the
   official KernelSU manager via its libksud late-load.**
+
+### Official-KernelSU PR-ready implementation and upstream PR #4 (2026-12-20 JST)
+
+- Reworked the official-manager support from the earlier compile-time
+  experiment into a runtime selector: optional `KSU_PACKAGE` env var is
+  forwarded by `uar61821` to the UMH helper envp.  Default (unset) remains
+  FinaSU; a non-default package uses its installed `libksud.so` and leaves
+  KMI auto-detection to ksud.  The controlled-page env area grew by moving
+  `FAKE_ARG1_OFF` from 0x4c0 to 0x500; envp count/pointers were generalized.
+- PR branch `pr/official-ksu-manager` at commit `278dff7` (fork
+  `kpgc10kai/CVE-2026-143204`) includes the helper, controlled-page env
+  forwarding, README/ADAPT docs, a validation note, and raw run8 evidence.
+  PR opened: https://github.com/AwesomeHyper/CVE-2026-143204/pull/4
+  (OPEN, not draft, mergeable at time of opening; 7 files).
+- Validation on Stock init_boot / uid-2000 shell / Enforcing /
+  `REQUIRE_VERIFY=1 SHELL_SLAB_GATE=1 STRICT_SLAB_GATE=1`:
+  - `--check` passed; `--selftest` passed with `KSU_PACKAGE` set and
+    separately with the default FinaSU setting.
+  - run8: Stage A `STAGEA_SUCCESS stage=1 slide=0x1635000000`;
+    Stage B `FINALMARK root slot=2`, `SLABGATE_RESULT slot=2 attempt=28
+    verdict=OK`, `STAGEB_TRIGGERED ... enforce=0`; Stage C
+    `FINALMARK root slot=12`, `SLABGATE_RESULT slot=12 attempt=6 verdict=OK`,
+    `STAGEC_TRIGGERED`.
+  - Helper marker: `KSU_PACKAGE=me.weishu.kernelsu`, official
+    `.../me.weishu.kernelsu-.../lib/arm64/libksud.so`, `KSUD_VERSION_OUT=ksud
+    3.3.2 (uapi: 7)`, `LATE_LOAD_LIVE t=300ms`, `RESULT=KSU_LIVE`,
+    `UMH_HELPER_DONE=1 UMH_RESULT_LIVE=1 UMH_INFERRED=0 ENFORCE_AFTER=1`.
+  - `su -c id` returned root `u:r:ksu:s0`; `kernelsu 212992 1 - Live`;
+    `ksud debug info` version 32767, late_load true, runtime_mode late-load.
+- Two earlier runs of the PR-candidate binary were not counted: one rebooted
+  in Stage B, one hit the known `STAGEC_SAFE_MISS` and rebooted before the
+  marker.  The claim is one clean-boot success, not 3/3.  Validation used the
+  shell strict slab gate, not the reference app-context/root-verifier path.
+- Evidence: `E:\rootsec_diag\awesomehyper-op16-run8-pr.log`
+  (SHA-256 `DDD81D06E28FD0F8A89B09AF4E0FA7ED48C590FEA7DBB30BAFF2B70C98A93C4E`)
+  and `...-run8-marker.txt` (trimmed marker
+  `61776D77C7BC691007C58EA25CC402F8E3614AD9EF2308FCBDE4C3C5A1715AF9`).
+  Rebooted after saving; stock init_boot, no su/module, Enforcing.
