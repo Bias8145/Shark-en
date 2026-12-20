@@ -3076,3 +3076,20 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   https://github.com/AwesomeHyper/CVE-2026-143204/pull/4#issuecomment-7887168527
   After push: head `b99d9e0`, OPEN, MERGEABLE, 2 comments, 0 reviews.
   No new device run; the PR validation evidence is unchanged.
+
+### 22:30 JST own-side: upstream PR #4 merged
+
+- **PR #4 is MERGED** by Yunnijian at 2026-12-20T13:07:16Z.
+  Merge commit **`b0ea2d5c93dfca916b07f98b9b57f77439cd0dfd`** has parents
+  `c04bd96c15` (upstream main) and **`b99d9e0`** (our nit-fix commit);
+  upstream main history now contains `b99d9e0`.  Compare API:
+  `b99d9e0...main` ahead_by=1, behind_by=0.
+- Reviewer follow-up at 13:05:11Z clarified that items 1, 3 and 5 were
+  required before merge: zh-CN README sync (1), reboot explanation (3),
+  and entry-time KSU_PACKAGE validation (5).  All three were already
+  in `b99d9e0`; items 2 and 4 were optional.
+- PR is no longer open/pending.  No new device run was done; the merged
+  validation evidence remains two official-manager clean-boot successes
+  plus one default-FinaSU regression, not a 3/3 claim.
+- Remaining own-side OP13 work is still paused by the owner; issue #204
+  was answered, #206 is a bug awaiting triage, #152 awaits a release.
