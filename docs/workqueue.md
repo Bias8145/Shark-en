@@ -3191,3 +3191,13 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - After closure: open issues 8 (#210, #204, #186, #185, #184, #162, #152,
   #148), open PR 0.  #210 remains bug/needs-info awaiting its clean-boot
   export log.  No device operation was performed.
+
+### 01:30 JST (Dec 21) own-side: README clarifies POCO M8 5G build status
+
+- README's POCO M8 5G row now reads `verified 3/3, stable on
+  OS4.0.8.0.XPQMIXM`, with `OS4.0.9.0.XPQMIXM` noted as currently showing
+  Unsupported device via the kunzite gate and linked to issue #210.
+  The prior unconditional "verified 3/3, stable" wording was misleading
+  after the 4.0.9 report.  No code/gate change was made; candidate
+  `ca3ebac` remains unmerged pending #210's log.
+- Device pause still active; no device access in this slot.
