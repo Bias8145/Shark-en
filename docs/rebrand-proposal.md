@@ -1,25 +1,37 @@
-# Usulan Rebrand: Sirip
+# Usulan Rebrand: Selach
 
 Tanggal: 2026-12-20
-Status: usulan, menunggu persetujuan nama
+Status: usulan revisi, menunggu persetujuan nama
+Menggantikan usulan "Sirip" sebelumnya atas permintaan nama berbahasa Inggris dan ikon tanpa shape.
 
 ## Rekomendasi
 
-**Nama: Sirip**
+**Nama: Selach**
 
-- Bahasa Indonesia untuk fin; satu kata, mudah diucapkan, mudah dicari, dan langsung terhubung ke logo sirip hiu.
-- Tidak memakai kata "root" pada nama, sehingga tidak terdengar seperti aplikasi one-tap root generik dan tidak membatasi fungsi di masa depan.
-- Deskriptor: **Sirip — root kernel, tanpa drama.**
-- Logo: `mdi:shark-fin` dari Material Design Icons (Pictogrammers), lisensi Apache 2.0, di atas `primaryContainer` Material 3 Expressive. Versi monochrome untuk themed icon Android.
-- Rilis rebrand: **3.0.0**, berkas `Sirip-3.0.0.apk`.
+- Dari **Selachimorpha**, ordo hiu. Bahasa Inggris/internasional, satu kata, khas, dan tidak generik.
+- Diucapkan kurang lebih "seh-LAK".
+- Tidak memakai kata "root" atau "shark" pada nama, sehingga tidak terdengar seperti aplikasi one-tap root generik dan tidak membatasi fungsi di masa depan.
+- Deskriptor: **Selach — kernel root, precisely.**
+- Rilis rebrand: **3.0.0**, berkas `Selach-3.0.0.apk`.
 
-Alternatif yang dipertimbangkan:
+Alternatif:
 
-- **Dorsal** — teknis dan global, tetapi generik dan kurang khas Indonesia.
-- **Selach** — dari Selachimorpha (ordo hiu), khas tetapi sulit diucapkan dan dieja.
-- **Finroot** — ditolak; nama ini sudah dipakai produk keuangan dan terdengar generik.
+- **Isurus** — genus hiu mako. Tajam dan ilmiah.
+- **Lamna** — genus hiu porbeagle. Pendek dan lembut.
+- **Dorsal** — ditolak; sudah ada aplikasi Dorsal Shark Reports di Google Play dengan 210 ribu instalasi, di ruang hiu yang sama.
+- **Mako** — ditolak; sudah ada MakoSU, manajer root kernel, sehingga terlalu dekat.
+- **Finroot** — ditolak; sudah dipakai produk keuangan dan terdengar generik.
+- **Sirip** — ditolak pengguna; nama harus berbahasa Inggris.
 
-Pencarian awal pada 2026-12-20 tidak menemukan aplikasi root Android bernama Sirip. Ini bukan jaminan ketersediaan merek; pemeriksaan merek dan nama paket tetap diperlukan sebelum rilis publik.
+Pencarian awal pada 2026-12-20 tidak menemukan aplikasi atau perangkat lunak bernama Selach. Ini bukan jaminan ketersediaan merek; pemeriksaan merek tetap diperlukan sebelum rilis publik.
+
+## Logo: glyph saja, tanpa shape
+
+- Logo adalah glyph `mdi:shark-fin` (Material Design Icons, Pictogrammers, Apache 2.0) **tanpa wadah**: tanpa rounded square, tanpa lingkaran, tanpa tile, tanpa latar container.
+- Di header, splash, About, dan dialog instalasi, glyph tampil polos di atas surface dengan warna `primary`.
+- Wordmark "Selach" di samping atau di bawah glyph, tanpa dekorasi.
+- Themed icon Android memakai glyph yang sama sebagai lapisan monochrome, sehingga sistem mewarnainya mengikuti wallpaper.
+- Catatan teknis: launcher Android selalu menerapkan mask shape pada adaptive icon; itu keputusan sistem, bukan bagian logo. Untuk meminimalkan kesan shape, lapisan background adaptive icon dibuat polos satu warna surface dan glyph dibuat dominan, sementara semua permukaan di dalam aplikasi benar-benar tanpa shape.
 
 ## Permukaan yang direbrand
 
@@ -41,7 +53,7 @@ Pencarian awal pada 2026-12-20 tidak menemukan aplikasi root Android bernama Sir
 
 Jika pemeriksa update saat ini menunjuk rilis Shark-en hulu, rebrand harus memutuskan salah satu:
 
-1. Arahkan update ke rilis Sirip sendiri, atau
-2. Matikan pemeriksa update sampai kanal Sirip siap.
+1. Arahkan update ke rilis Selach sendiri, atau
+2. Matikan pemeriksa update sampai kanal Selach siap.
 
-Menampilkan nama Sirip tetapi mengunduh update bernama Shark-en akan membingungkan dan merusak kepercayaan. Keputusan ini adalah perubahan perilaku kecil yang perlu persetujuan eksplisit, terpisah dari rebrand visual.
+Menampilkan nama Selach tetapi mengunduh update bernama Shark-en akan membingungkan dan merusak kepercayaan. Keputusan ini adalah perubahan perilaku kecil yang perlu persetujuan eksplisit, terpisah dari rebrand visual.
