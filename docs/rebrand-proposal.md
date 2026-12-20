@@ -1,21 +1,23 @@
-# Usulan Rebrand: Selach
+# Rebrand: Falcate
 
 Tanggal: 2026-12-20
-Status: usulan revisi, menunggu persetujuan nama
-Menggantikan usulan "Sirip" sebelumnya atas permintaan nama berbahasa Inggris dan ikon tanpa shape.
+Status: nama dipilih pengguna pada 2026-12-20
+Menggantikan usulan "Sirip" dan "Selach" sebelumnya atas permintaan nama berbahasa Inggris dan ikon tanpa shape.
 
 ## Rekomendasi
 
-**Nama: Selach**
+**Nama: Falcate**
 
-- Dari **Selachimorpha**, ordo hiu. Bahasa Inggris/internasional, satu kata, khas, dan tidak generik.
-- Diucapkan kurang lebih "seh-LAK".
+- Istilah biologi untuk bentuk melengkung seperti sabit, dipakai untuk mendeskripsikan sirip punggung hiu. Nama mendeskripsikan bentuk logo glyph sirip, sehingga nama dan logo saling menjelaskan.
+- Bahasa Inggris, satu kata, khas, dan tidak generik.
+- Diucapkan kurang lebih "FAL-kayt".
 - Tidak memakai kata "root" atau "shark" pada nama, sehingga tidak terdengar seperti aplikasi one-tap root generik dan tidak membatasi fungsi di masa depan.
-- Deskriptor: **Selach — kernel root, precisely.**
-- Rilis rebrand: **3.0.0**, berkas `Selach-3.0.0.apk`.
+- Deskriptor: **Falcate — kernel root, precisely.**
+- Rilis rebrand: **3.0.0**, berkas `Falcate-3.0.0.apk`.
 
-Alternatif:
+Alternatif yang dipertimbangkan:
 
+- **Selach** — dari Selachimorpha, ordo hiu.
 - **Isurus** — genus hiu mako. Tajam dan ilmiah.
 - **Lamna** — genus hiu porbeagle. Pendek dan lembut.
 - **Dorsal** — ditolak; sudah ada aplikasi Dorsal Shark Reports di Google Play dengan 210 ribu instalasi, di ruang hiu yang sama.
@@ -23,13 +25,13 @@ Alternatif:
 - **Finroot** — ditolak; sudah dipakai produk keuangan dan terdengar generik.
 - **Sirip** — ditolak pengguna; nama harus berbahasa Inggris.
 
-Pencarian awal pada 2026-12-20 tidak menemukan aplikasi atau perangkat lunak bernama Selach. Ini bukan jaminan ketersediaan merek; pemeriksaan merek tetap diperlukan sebelum rilis publik.
+Pencarian awal pada 2026-12-20 tidak menemukan aplikasi Android bernama Falcate. Ini bukan jaminan ketersediaan merek; pemeriksaan merek tetap diperlukan sebelum rilis publik.
 
 ## Logo: glyph saja, tanpa shape
 
 - Logo adalah glyph `mdi:shark-fin` (Material Design Icons, Pictogrammers, Apache 2.0) **tanpa wadah**: tanpa rounded square, tanpa lingkaran, tanpa tile, tanpa latar container.
 - Di header, splash, About, dan dialog instalasi, glyph tampil polos di atas surface dengan warna `primary`.
-- Wordmark "Selach" di samping atau di bawah glyph, tanpa dekorasi.
+- Wordmark "Falcate" di samping atau di bawah glyph, tanpa dekorasi.
 - Themed icon Android memakai glyph yang sama sebagai lapisan monochrome, sehingga sistem mewarnainya mengikuti wallpaper.
 - Catatan teknis: launcher Android selalu menerapkan mask shape pada adaptive icon; itu keputusan sistem, bukan bagian logo. Untuk meminimalkan kesan shape, lapisan background adaptive icon dibuat polos satu warna surface dan glyph dibuat dominan, sementara semua permukaan di dalam aplikasi benar-benar tanpa shape.
 
@@ -53,7 +55,7 @@ Pencarian awal pada 2026-12-20 tidak menemukan aplikasi atau perangkat lunak ber
 
 Jika pemeriksa update saat ini menunjuk rilis Shark-en hulu, rebrand harus memutuskan salah satu:
 
-1. Arahkan update ke rilis Selach sendiri, atau
-2. Matikan pemeriksa update sampai kanal Selach siap.
+1. Arahkan update ke rilis Falcate sendiri, atau
+2. Matikan pemeriksa update sampai kanal Falcate siap.
 
-Menampilkan nama Selach tetapi mengunduh update bernama Shark-en akan membingungkan dan merusak kepercayaan. Keputusan ini adalah perubahan perilaku kecil yang perlu persetujuan eksplisit, terpisah dari rebrand visual.
+Menampilkan nama Falcate tetapi mengunduh update bernama Shark-en akan membingungkan dan merusak kepercayaan. Keputusan ini adalah perubahan perilaku kecil yang perlu persetujuan eksplisit, terpisah dari rebrand visual.
