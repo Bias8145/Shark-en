@@ -2461,3 +2461,33 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Future testing requires either a faithful app-context environment plus
   the verifier, or explicit user acceptance of reboot risk for another
   unverified run.  Do not repeat automatically.
+
+### OP16 validation with documented shell slab gate (2026-12-20 JST)
+
+- Owner asked to retry with the recommended safety settings.  From the
+  Stock init_boot / unrooted / Enforcing state, ran the OP16 chain with
+  the verified timing parameters plus `REQUIRE_VERIFY=1 SHELL_SLAB_GATE=1
+  STRICT_SLAB_GATE=1` (count-level gate; not the root address verifier).
+- **Core chain succeeded:**
+  - Stage A: `STAGEA_SUCCESS stage=0 slide=0x1b8e000000
+    page=0xfffffffee7f74300 P=0xffffff89fdd0c000`.
+  - Stage B: `FINALMARK root slot=2`, slab gate
+    `SLABGATE_RESULT ... stage=0 verdict=OK`, then
+    `STAGEB_TRIGGERED ... enforce=0`.
+  - Stage C: `FINALMARK root slot=11 attempt=15`, slab gate
+    `SLABGATE_RESULT ... stage=1 verdict=OK`, then `STAGEC_TRIGGERED`.
+  - UMH helper PID 15412 started as uid/euid 0 with `PPid: 2`,
+    `CapEff=000001ffffffffff`, `Seccomp: 0`, context `u:r:kernel:s0`.
+    Marker file is 16,384 bytes and ends with `KSU_HELPER_DONE`.
+- **Optional KernelSU late-load did not complete:** marker shows
+  `LATE_LOAD_BEGIN`, `LATE_LOAD_STILL_RUNNING`,
+  `MODULE_LIVE_AFTER_LATE_LOAD=0`, `MODULE_LIVE_FINAL=0`,
+  `SYSTEM_SU_MISSING`, `SU_KSUBIN_ID_OUT=uid=0 ... context=u:r:kernel:s0`
+  (executed by the already-root helper), `UNLOAD_GUARD=ok`,
+  `ENFORCE_AFTER=1`, `RESULT=KSU_NOT_LIVE`.  The main log says
+  `UMH_HELPER_DONE=1 UMH_RESULT_LIVE=0 UMH_INFERRED=0 ENFORCE_AFTER=1`
+  and `PAUSE_RETAIN umh_done`.  No system `su`/KernelSU module was live.
+- Evidence: `E:\rootsec_diag\awesomehyper-op16-run3-slabgate.log` and
+  `...-run3-marker.txt`.  The paused main process was cleared by reboot.
+  Device is again Stock init_boot, unrooted, Enforcing, guard module
+  reloaded, no exploit process.  Do not claim the optional KSU finish.
