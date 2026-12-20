@@ -2492,7 +2492,7 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Device is again Stock init_boot, unrooted, Enforcing, guard module
   reloaded, no exploit process.  Do not claim the optional KSU finish.
 
-### OP16 full validation including KernelSU late-load (2026-12-20 JST)
+### OP16 full validation including KernelSU-module late-load with FinaSU manager (2026-12-20 JST)
 
 - Re-read current upstream `docs/ADAPT-6.18.21.md` (HEAD c04bd96).  Its
   Stage D explicitly calls **FinaSU** manager (`me.yuki.fina`)'s
@@ -2532,7 +2532,13 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Rebooted clean after saving evidence.  Device is Stock init_boot, no
   su, no kernelsu module, Enforcing, no exploit process; FinaSU remains
   installed.  **This is the successful OP16 chain validation including
-  KernelSU live via late-load.**
+  the KernelSU-module live via FinaSU's late-load.**
+- **Manager scope correction:** the successful manager was FinaSU v2.0.6
+  (`me.yuki.fina`), not the official KernelSU manager
+  (`me.weishu.kernelsu`, v3.3.2).  The earlier official-manager-only run
+  reached the helper as root but ended with `KSU_NOT_LIVE`; the helper
+  hard-codes FinaSU's `libksud.so` / `--package-name me.yuki.fina`.
+  Official KernelSU manager late-load remains untested for this chain.
 
 ### Issue patrol 02:00Z (2026-12-20)
 
