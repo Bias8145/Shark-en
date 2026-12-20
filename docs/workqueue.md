@@ -3004,3 +3004,18 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   needs-info label was removed and a no-fix-promised acknowledgement
   posted.  After actions: open issues 8, open PR 0, comments on open
   issues 38; upstream PR #4 still open/mergeable with 0 reviews.
+
+### 20:30 JST own-side: #204 validation result posted
+
+- Posted the completed OP13 PJZ110 validation result to issue #204
+  (https://github.com/kpgc10kai/Shark-en/issues/204#issuecomment-7885857495):
+  official Shark-en 2.6.4 (20604) + KernelSU 3.3.1 + Shizuku 13.6.0,
+  3/3 clean-boot app-UI successes on 17.0.1.202 / gb1422; README updated;
+  the newer 17.0.2.300 / ge106 profile is separate and still 3/3 pending;
+  no general stability promise.
+- #204 remains OPEN with `question`; no labels changed.  No open issue
+  currently carries `needs-info` (#206's was removed at 20:00 after its
+  logcat supplied the requested fields).
+- No device operations were performed in this slot (user's pause still
+  applies).  Remaining own-side actions are blocked until the user
+  resumes the OP13 update/validation or decides on the next release.
