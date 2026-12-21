@@ -33,7 +33,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -214,6 +213,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateSpacing
+import com.shark.kty.ui.theme.PixelSteppedShape
 import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.SearchBar
@@ -615,7 +615,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                 Column(
                     modifier = Modifier.fillMaxWidth()
                         .pixelFrame()
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge)
+                        .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
@@ -644,7 +644,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             fontSize = 12.sp,
             lineHeight = 15.sp,
             letterSpacing = 0.sp,
-            color = scheme.onSurface
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.88f)
         )
         LazyColumn(
             state = listState,
@@ -715,9 +715,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                     style = logStyle,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.medium)
-                        .border(3.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                        .padding(horizontal = 4.dp, vertical = 3.dp)
                 )
             }
         }
@@ -739,7 +737,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                 Column(
                     modifier = Modifier.fillMaxWidth()
                         .pixelFrame()
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge)
+                        .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
@@ -875,7 +873,8 @@ import com.shark.kty.ui.theme.FalcateTheme
                 modifier = Modifier
                     .fillMaxWidth()
                     .graphicsLayer { translationX = offset.value }
-                    .clip(CouiShape(24.dp, 2f))
+                    .pixelFrame()
+                    .clip(PixelSteppedShape(6.dp))
                     .background(historySurface)
                     .couiButtonFeedback(dark, source, list = true)
                     .clickable {

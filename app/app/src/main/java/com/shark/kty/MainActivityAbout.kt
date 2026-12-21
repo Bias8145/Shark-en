@@ -33,7 +33,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import com.shark.kty.ui.theme.PixelSteppedShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -425,7 +425,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             Box(
                 modifier = Modifier
                     .size(width = 8.dp, height = 8.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(PixelSteppedShape(3.dp))
                     .background(accent)
             )
             Spacer(Modifier.width(9.dp))

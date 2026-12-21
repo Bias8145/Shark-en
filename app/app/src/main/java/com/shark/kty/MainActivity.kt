@@ -36,7 +36,6 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -233,6 +232,10 @@ import android.content.ClipboardManager
 import com.shark.kty.ui.theme.falcateHeroColors
 import com.shark.kty.ui.theme.falcateVivid
 import com.shark.kty.ui.theme.FalcateTheme
+import com.shark.kty.ui.theme.PixelSteppedShape
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.unit.LayoutDirection
 import com.shark.kty.ui.FALCATE_PREFS
 import com.shark.kty.ui.FalcateBlurStyle
 import com.shark.kty.ui.FalcateDensity
@@ -272,27 +275,55 @@ internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 /** Discrete 4-step easing: motion jumps like a 2-bit sprite, never glides. */
 internal val PixelSteps = androidx.compose.animation.core.Easing { fraction -> (fraction * 4f).toInt() / 4f }
 
-internal val FalcatePillShape = RoundedCornerShape(0.dp)
-internal val FalcateChipShape = RoundedCornerShape(0.dp)
+internal val FalcatePillShape = PixelSteppedShape(6.dp)
+internal val FalcateChipShape = PixelSteppedShape(4.dp)
 internal val FalcatePillShadow = 0.dp
 internal val FalcatePillTonalElevation = 0.dp
 
-/** Hard offset shadow + border: the physical game-button edge. */
-internal fun Modifier.pixelFrame(border: Color, shadow: Color, shape: RoundedCornerShape = FalcatePillShape): Modifier =
+/**
+ * Codédex card frame: thin grey-blue border on a stepped-corner card,
+ * with a second offset edge below it (the double bottom border of the
+ * signup card / Google-GitHub buttons), not a soft shadow.
+ */
+internal fun Modifier.pixelFrame(border: Color, shadow: Color, shape: Shape = FalcatePillShape): Modifier =
     this
         .drawBehind {
-            drawRect(
-                color = shadow,
-                topLeft = Offset(6.dp.toPx(), 6.dp.toPx()),
-                size = size,
-            )
+            val outline = shape.createOutline(size, LayoutDirection.Ltr, this)
+            if (outline is androidx.compose.ui.graphics.Outline.Generic) {
+                translate(top = 5.dp.toPx()) {
+                    drawPath(path = outline.path, color = shadow)
+                }
+            } else {
+                drawRect(color = shadow, topLeft = Offset(0f, 5.dp.toPx()), size = size)
+            }
         }
-        .border(3.dp, border, shape)
+        .border(2.dp, border, shape)
 
 @Composable
 internal fun Modifier.pixelFrame(): Modifier {
     val scheme = MaterialTheme.colorScheme
     return pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest)
+}
+
+/** Navy pixel-star backdrop, like the Codédex signup page sky. */
+@Composable
+internal fun PixelStarfield(modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    Canvas(modifier = modifier.fillMaxSize()) {
+        val stars = listOf(
+            0.08f to 0.06f, 0.22f to 0.14f, 0.86f to 0.09f, 0.94f to 0.22f,
+            0.14f to 0.34f, 0.90f to 0.42f, 0.06f to 0.58f, 0.96f to 0.66f,
+            0.18f to 0.82f, 0.82f to 0.88f, 0.55f to 0.05f, 0.40f to 0.95f,
+        )
+        stars.forEachIndexed { i, (x, y) ->
+            val px = if (i % 3 == 0) 6.dp.toPx() else 4.dp.toPx()
+            drawRect(
+                color = if (i % 3 == 0) scheme.secondary else scheme.tertiary.copy(alpha = 0.55f),
+                topLeft = Offset(size.width * x, size.height * y),
+                size = androidx.compose.ui.geometry.Size(px, px),
+            )
+        }
+    }
 }
 
 /** Codédex filter chip colors: pill outline, cyan when active. */
@@ -303,10 +334,10 @@ internal fun falcatePillChipColors(): SelectableChipColors {
         containerColor = scheme.surfaceContainer,
         labelColor = scheme.onSurfaceVariant,
         iconColor = scheme.onSurfaceVariant,
-        selectedContainerColor = scheme.primary,
-        selectedLabelColor = scheme.onPrimary,
-        selectedLeadingIconColor = scheme.onPrimary,
-        selectedTrailingIconColor = scheme.onPrimary
+        selectedContainerColor = scheme.secondary,
+        selectedLabelColor = scheme.onSecondary,
+        selectedLeadingIconColor = scheme.onSecondary,
+        selectedTrailingIconColor = scheme.onSecondary
     )
 }
 
@@ -325,8 +356,8 @@ internal fun PixelSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?
     Box(
         modifier = Modifier
             .size(width = 56.dp, height = 32.dp)
-            .background(if (checked) scheme.primary else scheme.surfaceContainerHigh, RoundedCornerShape(0.dp))
-            .border(3.dp, scheme.outline, RoundedCornerShape(0.dp))
+            .background(if (checked) scheme.secondary else scheme.surfaceContainerHigh, PixelSteppedShape(3.dp))
+            .border(2.dp, scheme.outline, PixelSteppedShape(3.dp))
             .then(
                 if (onCheckedChange != null) {
                     Modifier.clickable { onCheckedChange(!checked) }
@@ -340,7 +371,7 @@ internal fun PixelSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?
         Box(
             modifier = Modifier
                 .size(20.dp)
-                .background(if (checked) scheme.onPrimary else scheme.onSurfaceVariant, RoundedCornerShape(0.dp))
+                .background(if (checked) scheme.onSecondary else scheme.onSurfaceVariant, PixelSteppedShape(3.dp))
         )
     }
 }
@@ -866,6 +897,7 @@ class MainActivity : ComponentActivity() {
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
         ) {
+            PixelStarfield()
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -1040,12 +1072,12 @@ class MainActivity : ComponentActivity() {
      * Morph style animates the blur radius with state via state.
      */
     @Composable
-    internal fun Modifier.blurSurface(shape: RoundedCornerShape): Modifier {
+    internal fun Modifier.blurSurface(shape: Shape): Modifier {
         // Pixel chrome: solid navy block, hard border, no blur/glass.
         val scheme = MaterialTheme.colorScheme
         return this
-            .background(scheme.surfaceContainer, shape)
-            .border(3.dp, scheme.outlineVariant, shape)
+            .background(scheme.background, shape)
+            .border(2.dp, scheme.outlineVariant.copy(alpha = 0.45f), shape)
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
@@ -1062,7 +1094,7 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .blurSurface(RoundedCornerShape(0.dp))
+                    .blurSurface(PixelSteppedShape(3.dp))
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -1074,14 +1106,14 @@ class MainActivity : ComponentActivity() {
                     M3Text(
                         text = title.uppercase(),
                         style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = MaterialTheme.colorScheme.onBackground,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     M3Text(
                         text = stringResource(R.string.app_descriptor),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.72f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -1091,7 +1123,7 @@ class MainActivity : ComponentActivity() {
         } else {
             M3TopAppBar(
                 modifier = Modifier.blurSurface(
-                    RoundedCornerShape(0.dp)
+                    PixelSteppedShape(3.dp)
                 ),
                 title = {
                     M3Text(
@@ -1114,9 +1146,11 @@ class MainActivity : ComponentActivity() {
                 },
                 actions = actions ?: {},
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = scheme.surfaceContainer,
+                    containerColor = scheme.background,
                     scrolledContainerColor = Color.Transparent,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onBackground,
+                    actionIconContentColor = MaterialTheme.colorScheme.onBackground
                 )
             )
         }
@@ -1155,7 +1189,7 @@ class MainActivity : ComponentActivity() {
                             // secondary container, square radius.
                             Surface(
                                 modifier = Modifier.matchParentSize()
-                                    .border(3.dp, scheme.primary, FalcatePillShape),
+                                    .border(2.dp, scheme.secondary, FalcatePillShape),
                                 shape = FalcatePillShape,
                                 color = scheme.secondaryContainer,
                                 contentColor = scheme.secondary
@@ -1189,7 +1223,7 @@ class MainActivity : ComponentActivity() {
                                 tint = if (isSelected) {
                                     scheme.secondary
                                 } else {
-                                    scheme.onSurfaceVariant
+                                    scheme.onBackground.copy(alpha = 0.72f)
                                 }
                             )
                         }
@@ -1204,7 +1238,7 @@ class MainActivity : ComponentActivity() {
                             color = if (isSelected) {
                                 scheme.secondary
                             } else {
-                                scheme.onSurfaceVariant
+                                scheme.onBackground.copy(alpha = 0.72f)
                             },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -1222,7 +1256,7 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(modifier = Modifier.pixelFrame().blurSurface(RoundedCornerShape(morphRadius))) {
+                Box(modifier = Modifier.pixelFrame().blurSurface(PixelSteppedShape(6.dp))) {
                     bar()
                 }
             }
@@ -1230,7 +1264,7 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .blurSurface(RoundedCornerShape(topStart = 0.dp, topEnd = 10.dp))
+                    .blurSurface(PixelSteppedShape(6.dp))
             ) {
                 bar()
             }
@@ -1364,7 +1398,7 @@ PixelSwitch(checked = checked)
             modifier = Modifier
                 .fillMaxWidth()
                 .height(10.dp)
-                .border(3.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(2.dp))
+                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, PixelSteppedShape(3.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
         ) {
             Box(
@@ -1524,12 +1558,13 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .fillMaxHeight()
                             .clip(MaterialTheme.shapes.large)
-                            .background(MaterialTheme.colorScheme.surfaceContainer)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Smartphone, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.primary) }
+                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Smartphone, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.secondary) }
                         Text(text = stringResource(R.string.device_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
@@ -1545,7 +1580,8 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .fillMaxHeight()
                             .clip(MaterialTheme.shapes.large)
-                            .background(MaterialTheme.colorScheme.surfaceContainer)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1566,7 +1602,8 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .fillMaxHeight()
                             .clip(MaterialTheme.shapes.large)
-                            .background(MaterialTheme.colorScheme.surfaceContainer)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1794,7 +1831,7 @@ PixelSwitch(checked = checked)
                     .size(26.dp)
                     .graphicsLayer { scaleX = scale; scaleY = scale }
                     .clip(FalcatePillShape)
-                    .border(3.dp, color, RoundedCornerShape(0.dp))
+                    .border(2.dp, color, PixelSteppedShape(3.dp))
             )
             Box(
                 contentAlignment = Alignment.Center,
@@ -1919,7 +1956,7 @@ PixelSwitch(checked = checked)
                     ) {
                         Surface(
                             modifier = Modifier.matchParentSize()
-                                .border(3.dp, scheme.outlineVariant, MaterialTheme.shapes.large),
+                                .border(2.dp, scheme.outlineVariant, MaterialTheme.shapes.large),
                             shape = MaterialTheme.shapes.large,
                             color = hero.managerContainer,
                             contentColor = content
@@ -1958,7 +1995,7 @@ PixelSwitch(checked = checked)
                                     )
                                 ).forEach { meta ->
                                     Surface(
-                                        modifier = Modifier.border(3.dp, scheme.outlineVariant, MaterialTheme.shapes.small),
+                                        modifier = Modifier.border(2.dp, scheme.outlineVariant, MaterialTheme.shapes.small),
                                         shape = MaterialTheme.shapes.small,
                                         color = scheme.surfaceContainerHigh,
                                         contentColor = content
@@ -1981,7 +2018,7 @@ PixelSwitch(checked = checked)
                             modifier = Modifier
                                 .size(38.dp)
                                 .background(scheme.surfaceContainerHigh, MaterialTheme.shapes.medium)
-                                .border(3.dp, scheme.outlineVariant, MaterialTheme.shapes.medium),
+                                .border(2.dp, scheme.outlineVariant, MaterialTheme.shapes.medium),
                             contentAlignment = Alignment.Center
                         ) {
                             AppIcon(
@@ -2005,7 +2042,7 @@ PixelSwitch(checked = checked)
         modifier: Modifier = Modifier,
         trailing: (@Composable () -> Unit)? = null,
     ) {
-        Surface(modifier = modifier.border(3.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large), shape = MaterialTheme.shapes.large, color = cellColor) {
+        Surface(modifier = modifier.border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large), shape = MaterialTheme.shapes.large, color = cellColor) {
             Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2048,7 +2085,7 @@ PixelSwitch(checked = checked)
             // Side by side: primary action wider, Wireless ADB tonal beside
             // it, same height, so the pair takes one row of space.
             Row(
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Button(
@@ -2067,12 +2104,10 @@ PixelSwitch(checked = checked)
                     enabled = !busy,
                     modifier = Modifier
                         .weight(1.4f)
+                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFFB97E00), PixelSteppedShape(5.dp))
                         .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = RoundedCornerShape(
-                        topStart = 10.dp, bottomStart = 10.dp,
-                        topEnd = 4.dp, bottomEnd = 4.dp
-                    ),
-                    border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
+                    shape = PixelSteppedShape(5.dp),
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
                     elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
@@ -2097,12 +2132,14 @@ PixelSwitch(checked = checked)
                     enabled = !busy,
                     modifier = Modifier
                         .weight(1f)
+                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFF0B6FA8), PixelSteppedShape(5.dp))
                         .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = RoundedCornerShape(
-                        topStart = 4.dp, bottomStart = 4.dp,
-                        topEnd = 10.dp, bottomEnd = 10.dp
+                    shape = PixelSteppedShape(5.dp),
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = MaterialTheme.colorScheme.secondary,
+                        contentColor = MaterialTheme.colorScheme.onSecondary
                     ),
-                    border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
                     elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
@@ -2275,7 +2312,7 @@ PixelSwitch(checked = checked)
                     color = if (selected) scheme.secondaryContainer else Color.Transparent,
                     contentColor = if (selected) scheme.secondary else scheme.onSurface,
                     modifier = Modifier.fillMaxWidth().then(
-                        if (selected) Modifier.border(3.dp, scheme.secondary, MaterialTheme.shapes.large) else Modifier
+                        if (selected) Modifier.border(2.dp, scheme.secondary, MaterialTheme.shapes.large) else Modifier
                     )
                 ) {
                     ListItem(
@@ -2305,9 +2342,9 @@ PixelSwitch(checked = checked)
                                         .size(24.dp)
                                         .background(
                                             if (selected) scheme.secondary else Color.Transparent,
-                                            RoundedCornerShape(0.dp)
+                                            PixelSteppedShape(3.dp)
                                         )
-                                        .border(3.dp, if (selected) scheme.secondary else scheme.outline, RoundedCornerShape(0.dp))
+                                        .border(2.dp, if (selected) scheme.secondary else scheme.outline, PixelSteppedShape(3.dp))
                                         .clickable { selectManager(choice) },
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -2347,8 +2384,8 @@ PixelSwitch(checked = checked)
         ModalBottomSheet(
             onDismissRequest = { showPreflight = false },
             sheetState = rememberModalBottomSheetState(),
-            shape = RoundedCornerShape(topStart = 0.dp, topEnd = 10.dp),
-            containerColor = scheme.surfaceContainerHigh,
+            shape = PixelSteppedShape(7.dp),
+            containerColor = scheme.surfaceContainer,
             contentColor = scheme.onSurface
         ) {
             Column(
@@ -2425,7 +2462,7 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .heightIn(min = 56.dp),
                         shape = FalcatePillShape,
-                        border = BorderStroke(3.dp, scheme.outline),
+                        border = BorderStroke(2.dp, scheme.outline),
                         elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp)
                     ) {
                         M3Text(
@@ -2444,7 +2481,7 @@ PixelSwitch(checked = checked)
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.fillMaxWidth().border(3.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+            modifier = Modifier.fillMaxWidth().border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),

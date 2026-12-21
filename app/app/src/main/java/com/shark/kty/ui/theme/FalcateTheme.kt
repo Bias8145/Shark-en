@@ -2,7 +2,6 @@ package com.shark.kty.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -12,7 +11,14 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
@@ -25,7 +31,7 @@ import androidx.compose.ui.unit.sp
 /**
  * Falcate visual system: full Codédex-style 2-bit pixel game UI.
  *
- * Verified reference (codedex.io): near-black navy background, white text,
+ * Verified reference (codedex.io): deep navy background with pixel stars, white stepped-corner cards,
  * golden-yellow primary action, cyan active status, lilac/purple banner,
  * pixel/8-bit headings with clean body text, wide-tracked uppercase labels,
  * rectangular cards with small corner radius and thin blue-grey borders,
@@ -43,47 +49,47 @@ fun falcateUseDynamicColor(monetEnabled: Boolean, sdkInt: Int): Boolean =
 
 /** Codédex dark: navy near-black, gold primary, cyan active, lilac banner. */
 val FalcateDarkColorScheme: ColorScheme = darkColorScheme(
-    primary = Color(0xFFFFD93D),
+    primary = Color(0xFFFFC400),
     onPrimary = Color(0xFF1A1A2E),
-    primaryContainer = Color(0xFF2A1F4D),
-    onPrimaryContainer = Color(0xFFF5F7FF),
-    secondary = Color(0xFF6EE7FF),
-    onSecondary = Color(0xFF06222B),
-    secondaryContainer = Color(0xFF0B1026),
-    onSecondaryContainer = Color(0xFFD9F6FF),
-    tertiary = Color(0xFFB8A9FF),
-    onTertiary = Color(0xFF241A4D),
-    tertiaryContainer = Color(0xFF2A1F4D),
-    onTertiaryContainer = Color(0xFFEDE8FF),
-    error = Color(0xFFFF6B6B),
-    onError = Color(0xFF2B0A0A),
-    errorContainer = Color(0xFF4D1F2A),
-    onErrorContainer = Color(0xFFFFE3E3),
-    background = Color(0xFF0B1026),
+    primaryContainer = Color(0xFFC4B5FD),
+    onPrimaryContainer = Color(0xFF241A4D),
+    secondary = Color(0xFF0F9BE8),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFD6EFFF),
+    onSecondaryContainer = Color(0xFF063A5C),
+    tertiary = Color(0xFF8B7CF6),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFE6DEFF),
+    onTertiaryContainer = Color(0xFF2A1F5C),
+    error = Color(0xFFD64545),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFE3E3),
+    onErrorContainer = Color(0xFF6B1414),
+    background = Color(0xFF050A24),
     onBackground = Color(0xFFF5F7FF),
-    surface = Color(0xFF0B1026),
-    onSurface = Color(0xFFF5F7FF),
-    surfaceVariant = Color(0xFF151B3A),
-    onSurfaceVariant = Color(0xFFB9C2E8),
-    outline = Color(0xFF6EE7FF),
-    outlineVariant = Color(0xFF46538A),
-    surfaceContainerLowest = Color(0xFF060818),
-    surfaceContainerLow = Color(0xFF0B1026),
-    surfaceContainer = Color(0xFF151B3A),
-    surfaceContainerHigh = Color(0xFF151B3A),
-    surfaceContainerHighest = Color(0xFF1E274D),
-    inverseSurface = Color(0xFFF5F7FF),
-    inverseOnSurface = Color(0xFF0B1026),
-    inversePrimary = Color(0xFF8A6D00),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF141A2E),
+    surfaceVariant = Color(0xFFF4F6FB),
+    onSurfaceVariant = Color(0xFF5B6B82),
+    outline = Color(0xFF7C8DA6),
+    outlineVariant = Color(0xFFA8B6C8),
+    surfaceContainerLowest = Color(0xFF8FA3BC),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFF4F6FB),
+    surfaceContainerHighest = Color(0xFFE8EEF7),
+    inverseSurface = Color(0xFFFFFFFF),
+    inverseOnSurface = Color(0xFF141A2E),
+    inversePrimary = Color(0xFF0F7FC4),
 )
 
 /** Codédex light: cream paper, ink borders, same gold/cyan/lilac accents. */
 val FalcateLightColorScheme: ColorScheme = lightColorScheme(
-    primary = Color(0xFFFFD93D),
+    primary = Color(0xFFFFC400),
     onPrimary = Color(0xFF1A1A2E),
     primaryContainer = Color(0xFFEDE8FF),
     onPrimaryContainer = Color(0xFF241A4D),
-    secondary = Color(0xFF0096C7),
+    secondary = Color(0xFF0F9BE8),
     onSecondary = Color(0xFFFFFFFF),
     secondaryContainer = Color(0xFFD9F6FF),
     onSecondaryContainer = Color(0xFF06222B),
@@ -95,34 +101,59 @@ val FalcateLightColorScheme: ColorScheme = lightColorScheme(
     onError = Color(0xFFFFFFFF),
     errorContainer = Color(0xFFFFE3E3),
     onErrorContainer = Color(0xFF4D1F2A),
-    background = Color(0xFFFFF8E7),
-    onBackground = Color(0xFF1A1A2E),
-    surface = Color(0xFFFFF8E7),
-    onSurface = Color(0xFF1A1A2E),
-    surfaceVariant = Color(0xFFFFF1D6),
-    onSurfaceVariant = Color(0xFF4A4A6A),
-    outline = Color(0xFF1A1A2E),
-    outlineVariant = Color(0xFFC9C2E8),
-    surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFFFFDF5),
-    surfaceContainer = Color(0xFFFFF1D6),
-    surfaceContainerHigh = Color(0xFFFFE8B8),
-    surfaceContainerHighest = Color(0xFFFFDF9E),
-    inverseSurface = Color(0xFF0B1026),
-    inverseOnSurface = Color(0xFFF5F7FF),
-    inversePrimary = Color(0xFFFFD93D),
+    background = Color(0xFF0A1440),
+    onBackground = Color(0xFFF5F7FF),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF141A2E),
+    surfaceVariant = Color(0xFFF4F6FB),
+    onSurfaceVariant = Color(0xFF5B6B82),
+    outline = Color(0xFF7C8DA6),
+    outlineVariant = Color(0xFFA8B6C8),
+    surfaceContainerLowest = Color(0xFF8FA3BC),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFF4F6FB),
+    surfaceContainerHighest = Color(0xFFE8EEF7),
+    inverseSurface = Color(0xFFFFFFFF),
+    inverseOnSurface = Color(0xFF141A2E),
+    inversePrimary = Color(0xFF0F7FC4),
 )
 
 fun falcateFallbackColorScheme(darkTheme: Boolean): ColorScheme =
     if (darkTheme) FalcateDarkColorScheme else FalcateLightColorScheme
 
-/** Pixel shape scale: rectangular, small radius only — no pills, no blobs. */
+/**
+ * Stepped pixel corners, exactly like the Codédex signup card/buttons:
+ * each corner is cut in two square steps instead of a round radius.
+ */
+class PixelSteppedShape(private val step: Dp) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val s = with(density) { step.toPx() }
+            .coerceAtMost(minOf(size.width, size.height) / 4f)
+            .coerceAtLeast(0f)
+        val w = size.width
+        val h = size.height
+        val path = Path().apply {
+            moveTo(2 * s, 0f)
+            lineTo(w - 2 * s, 0f); lineTo(w - 2 * s, s); lineTo(w - s, s); lineTo(w - s, 2 * s); lineTo(w, 2 * s)
+            lineTo(w, h - 2 * s); lineTo(w - s, h - 2 * s); lineTo(w - s, h - s); lineTo(w - 2 * s, h - s); lineTo(w - 2 * s, h)
+            lineTo(2 * s, h); lineTo(2 * s, h - s); lineTo(s, h - s); lineTo(s, h - 2 * s); lineTo(0f, h - 2 * s)
+            lineTo(0f, 2 * s); lineTo(s, 2 * s); lineTo(s, s); lineTo(2 * s, s)
+            close()
+        }
+        return Outline.Generic(path)
+    }
+    override fun equals(other: Any?): Boolean = other is PixelSteppedShape && other.step == step
+    override fun hashCode(): Int = step.hashCode()
+}
+
+/** Pixel shape scale: stepped corners everywhere, bigger step on cards. */
 val FalcateShapes = Shapes(
-    extraSmall = RoundedCornerShape(0.dp),
-    small = RoundedCornerShape(0.dp),
-    medium = RoundedCornerShape(0.dp),
-    large = RoundedCornerShape(0.dp),
-    extraLarge = RoundedCornerShape(2.dp),
+    extraSmall = PixelSteppedShape(3.dp),
+    small = PixelSteppedShape(4.dp),
+    medium = PixelSteppedShape(5.dp),
+    large = PixelSteppedShape(6.dp),
+    extraLarge = PixelSteppedShape(7.dp),
 )
 
 private fun pixelStyle(weight: FontWeight, size: Int, line: Int, spacing: Float = 0f) = TextStyle(
@@ -172,8 +203,8 @@ fun falcateVivid(color: Color, minSaturation: Float): Color {
 
 /** Ready panel: lilac banner container, cyan status, navy manager block. */
 fun falcateHeroColors(scheme: ColorScheme): FalcateHeroColors {
-    val container = scheme.primaryContainer
-    val content = scheme.onPrimaryContainer
+    val container = scheme.surfaceContainer
+    val content = scheme.onSurface
     return FalcateHeroColors(
         container = container,
         content = content,
@@ -181,7 +212,7 @@ fun falcateHeroColors(scheme: ColorScheme): FalcateHeroColors {
         statusContainer = scheme.secondaryContainer,
         onStatusContainer = scheme.onSecondaryContainer,
         key = scheme.tertiary,
-        managerContainer = scheme.surfaceContainer,
+        managerContainer = scheme.surfaceContainerHigh,
     )
 }
 
@@ -212,9 +243,8 @@ fun FalcateTheme(
     val baseScheme = if (falcateUseDynamicColor(monetEnabled, Build.VERSION.SDK_INT)) {
         val dynamic = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         pixelBase.copy(
-            primary = falcateVivid(dynamic.primary, 0.55f),
-            secondary = falcateVivid(dynamic.secondary, 0.55f),
             tertiary = falcateVivid(dynamic.tertiary, 0.5f),
+            tertiaryContainer = falcateVivid(dynamic.tertiaryContainer, 0.35f),
         )
     } else {
         pixelBase
