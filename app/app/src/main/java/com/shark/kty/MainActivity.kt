@@ -1689,6 +1689,17 @@ class MainActivity : ComponentActivity() {
                         )
                     )
                 }
+                // Large subtle key watermark on the right background:
+                // low alpha, slight tilt, behind all text.
+                AppIcon(
+                    Icons.Filled.VpnKey, null,
+                    Modifier
+                        .align(Alignment.CenterEnd)
+                        .offset(x = 18.dp)
+                        .size(120.dp)
+                        .graphicsLayer { rotationZ = -18f },
+                    tint = content.copy(alpha = 0.10f)
+                )
                 Column(
                     modifier = Modifier.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -1738,24 +1749,6 @@ class MainActivity : ComponentActivity() {
                                 color = content,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        Spacer(modifier = Modifier.weight(1f))
-                        // Subtle bare key: the breathing dot is the main
-                        // signal, the key stays quiet in the corner.
-                        Box(
-                            modifier = Modifier.size(36.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            AppIcon(
-                                Icons.Filled.VpnKey, null,
-                                Modifier.size(32.dp).offset(x = 1.dp, y = 2.dp),
-                                tint = content.copy(alpha = 0.16f)
-                            )
-                            AppIcon(
-                                Icons.Filled.VpnKey, null,
-                                Modifier.size(32.dp),
-                                tint = content.copy(alpha = 0.55f)
                             )
                         }
                     }
