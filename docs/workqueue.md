@@ -3517,3 +3517,38 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   needed.  Unresolved: #210 (waiting author's remaining clean-boot data),
   #215 (unverified user success report, not promoted), #216 (needs-info),
   plus the older open items awaiting their stated inputs.
+
+### 22:30 JST own-side: PJZ110 .300 follow-up clean-boot runs (22:36–22:42 JST)
+
+- After the first round 2/3 (run3 auto-rebooted), continued with the same
+  20606 APK, same `.300` kernel, same KernelSU Manager 3.3.1 and Shizuku
+  13.6.0.  Each attempt rebooted, confirmed new boot_id, no su/kernelsu,
+  unlocked, started Shizuku via the script, launched Shark-en, verified
+  `.300` + CVE66118 + Shizuku authorized + KernelSU, then tapped One-click.
+- **run4**: boot_id `1938d9be-9557-42e8-87e6-c80f9f3712ea`, start 22:37:28
+  (reboot,shell), **SUCCESS**, EXIT=0, DURATION=3010ms.  Manager
+  Working [Jailbreak mode] v3.3.1 (32680-5) LKM; uid=0, Enforcing,
+  kernelsu 180224 1 Live.  Log
+  `op13-pjz110-300-run4.log` SHA-256
+  `1AAC4159EB8746CCE66152022F94BD525FDB0AFEC6547F46473AD95ED1E6FA07`.
+- **run5**: boot_id `ffa812fe-8254-4d60-bca5-613fb2b20d93`, start 22:39:10,
+  **SUCCESS**, EXIT=0, DURATION=2978ms; same Manager/root state.  Log
+  `op13-pjz110-300-run5.log` SHA-256
+  `C0FC8BD2D935F19C1DEBF6403D1897E0FE302DE8103C78D9B382AB699D189AAC`.
+- **run6**: boot_id `699a25bc-f30a-4304-a645-0a5bace6ebe3`, start 22:40:42,
+  **SUCCESS**, EXIT=0, DURATION=2874ms; same Manager/root state.  Log
+  `op13-pjz110-300-run6.log` SHA-256
+  `B8EE16D0800F3BDEAF5BCF451A5BE848FAC482771CF8153025A479AB02ECB434`.
+  Screenshots `op13-pjz110-300-run{4,5,6}-kernelsu.png` saved in
+  `E:\rootsec_diag` with hashes in the validation note.
+- Sequence: **S S F S S S = 5 successes / 1 auto-reboot in 6 attempts**;
+  run4–6 are three consecutive successes.  The first 3/3 round was not
+  achieved and this is not reported as clean 3/3 validation; `.300`
+  remains pending/not stable claim.
+- Rebooted after run6 to remove root: final boot_id
+  `1c5bf686-5f98-4be4-bb60-c18da3de20be`, uptime16s, `.300` slot B,
+  Enforcing, **no su/kernelsu**, Shizuku stopped, 20606 installed.
+- Updated **`docs/op13-pjz110-300-validation.md`**, README row and
+  Unreleased notes with the aggregate result and all logs/screenshots.
+  Owner decision still needed on accepting 5/6 with one intermittent
+  auto-reboot or isolating the test build/profile further.

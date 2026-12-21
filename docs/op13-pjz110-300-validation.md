@@ -1,7 +1,9 @@
-# PJZ110 17.0.2.300 — OTA update and first validation round (2026-12-21 JST)
+# PJZ110 17.0.2.300 — OTA update and clean-boot validation attempts (2026-12-21 JST)
 
-Status: **OTA update completed; first test-build round 2 successes / 1 auto
-reboot; 3/3 not achieved**.  The `.300` profile remains pending.
+Status: **OTA update completed.  First 20606 round: 2 successes / 1 auto
+reboot (3/3 not achieved).  Follow-up runs 4–6 all succeeded (three
+consecutive clean-boot successes).  Aggregate: 5 successes / 1 auto-reboot
+in 6 attempts; the `.300` profile is not declared 3/3-validated or stable.**
 
 ## OTA update
 
@@ -51,6 +53,9 @@ Shizuku 13.6.0, and the untouched `.300` kernel.
 | run1 | `4e2c9f8e-d5e7-4401-b747-6aa2d06b9f20` | 22:26:23 (BOOT_REASON=reboot,ota) | **SUCCESS**, EXIT=0, DURATION=3219ms |
 | run2 | `16c7dedf-7230-4459-abe8-db2c6744be63` | 22:28:38 (BOOT_REASON=reboot,shell) | **SUCCESS**, EXIT=0, DURATION=3061ms |
 | run3 | `488667d6-5c18-4fc2-80ac-e4312a3ee219` | 22:30:44 (BOOT_REASON=reboot,shell) | **auto-reboot during exploit; no result** |
+| run4 | `1938d9be-9557-42e8-87e6-c80f9f3712ea` | 22:37:28 (BOOT_REASON=reboot,shell) | **SUCCESS**, EXIT=0, DURATION=3010ms |
+| run5 | `ffa812fe-8254-4d60-bca5-613fb2b20d93` | 22:39:10 (BOOT_REASON=reboot,shell) | **SUCCESS**, EXIT=0, DURATION=2978ms |
+| run6 | `699a25bc-f30a-4304-a645-0a5bace6ebe3` | 22:40:42 (BOOT_REASON=reboot,shell) | **SUCCESS**, EXIT=0, DURATION=2874ms |
 
 - run1: after One-click, `uid=0` with `u:r:ksu:s0`, Enforcing,
   `kernelsu 180224 1 - Live`, KernelSU Manager showed
@@ -65,9 +70,17 @@ Shizuku 13.6.0, and the untouched `.300` kernel.
   `[+] plant1 free_seen=1 burst hit=1 after 16ms` in the
   **fake_uid** stage (after successful fake-cred and SELinux stages).
   pstore was empty; no root was retained after reboot.
+- run4–run6: each started from the new boot_id in the table with no su
+  and no kernelsu module, was unlocked, had Shizuku restarted by the
+  script, and showed Shizuku authorized / KernelSU / `.300` CVE66118.
+  Each One-click run reached `uid=0` (`u:r:ksu:s0`), Enforcing,
+  `kernelsu 180224 1 - Live`, and KernelSU Manager
+  **Working [Jailbreak mode] / v3.3.1 (32680-5) / LKM**.
+  History showed Success 3.0 s / 3.0 s / 2.9 s respectively.
 - `/proc/sys/kernel/random/boot_id` was the new id above on the first
   clean boot; boot_id changed for each attempt.  Uptime before runs was
-  ~187s (run1), 61s (run2), 77s (run3).
+  ~187s (run1), 61s (run2), 77s (run3); follow-up setup was performed
+  after ~43s uptime, with the One-click occurring around 50–60s.
 
 Evidence (under `E:\rootsec_diag\`):
 
@@ -84,11 +97,27 @@ Evidence (under `E:\rootsec_diag\`):
   post-reboot History screenshot
   `op13-pjz110-300-run3-history-after-reboot.png` SHA-256
   `C6B4B3258D7C31C474367692B7DF5E318294A114B86C414CF35ADA9B27D7F3B3`.
+- `op13-pjz110-300-run4.log` 5,038 bytes, SHA-256
+  `1AAC4159EB8746CCE66152022F94BD525FDB0AFEC6547F46473AD95ED1E6FA07`;
+  screenshot `op13-pjz110-300-run4-kernelsu.png` SHA-256
+  `81A0F91898B67E6AD3F8AB1650DAA5A32A155E2C8CF8BCDA06C3F1312EFEB34D`.
+- `op13-pjz110-300-run5.log` 5,038 bytes, SHA-256
+  `C0FC8BD2D935F19C1DEBF6403D1897E0FE302DE8103C78D9B382AB699D189AAC`;
+  screenshot `op13-pjz110-300-run5-kernelsu.png` SHA-256
+  `ED8ACB44937282CED5696B9C4609A821A1A77F5DF6F63645F9289320D6A52384`.
+- `op13-pjz110-300-run6.log` 5,037 bytes, SHA-256
+  `B8EE16D0800F3BDEAF5BCF451A5BE848FAC482771CF8153025A479AB02ECB434`;
+  screenshot `op13-pjz110-300-run6-kernelsu.png` SHA-256
+  `4B07E10A4263BEE4DADD900526571C9FF165399D54268D9693260FE27EA9122B`.
 
 ## Interpretation
 
-- **3/3 was not achieved.**  This round is 2 successes and 1 failure
-  (auto-reboot).  Do not call `.300` validated or stable.
+- **First round 3/3 was not achieved** (2 successes, run3 auto-rebooted).
+  After that failure, runs 4–6 each succeeded, so the observed sequence is
+  `S S F S S S`: **5 successes / 1 auto-reboot in 6 attempts** and three
+  consecutive successes in the follow-up.  This is not a clean 3/3 round;
+  do not call `.300` validated or stable without an explicit owner
+  decision about the acceptance criterion.
 - The cutoff in run3 is the same as the previous 20606 `.202` failure
   (`op13-pjz110-202-attempt1-panic.log`: after `plant1 free_seen=1
   burst hit=1 after 28ms`, before `reaped`/`write`).  The previous 20606
@@ -99,12 +128,11 @@ Evidence (under `E:\rootsec_diag\`):
   only on CVE61157.  So this failure matches a pre-existing instability
   pattern in test build 20606 rather than proving a `.300`-specific
   profile defect.  It also does not prove the new profile is stable.
-- Current state after run3 reboot: build `.300`, slot B, boot_id
-  `3f4237ec-31d2-4caa-b2c1-76933bbc1132`, Enforcing, no su/kernelsu,
-  Shizuku stopped, test APK 20606 still installed, battery 91%.
-  Device remains unlocked with the History entry showing In progress.
-- Next step requires an owner decision: repeat clean-boot attempts to
-  quantify the intermittent failure, or prepare an isolated build/test
-  to separate the new profile from the 20606 test-build instability.
-  Do not update README/release notes to validated, merge to main, or
-  describe this round as 3/3.
+- Final state after rebooting post-run6: build `.300`, slot B, boot_id
+  `1c5bf686-5f98-4be4-bb60-c18da3de20be`, uptime16s, Enforcing, no
+  su/kernelsu, Shizuku stopped, test APK 20606 installed.
+- Next step requires an owner decision: accept the aggregate result only
+  as evidence of intermittent instability (one auto-reboot in six), run
+  further attempts, or prepare an isolated build/test to separate the
+  new profile from the 20606 test-build behavior.  Do not mark README
+  validated, merge to main as validated, or describe this as clean 3/3.
