@@ -20,6 +20,16 @@ one of the versions below **exactly**; anything else is rejected.
   (`k66118`, same BTF layout as the older PJZ110 build; timer_site moved
   to `0xffffffc0801a6548`).  Profile available; on-device 3/3 validation
   and testing are still pending.  Not in the 2.6.4 release.
+- OnePlus 13 (PJZ110, CN) / 17.0.1.202: the `gb1422e39c313` profile passed
+  3/3 clean-boot app-UI validation with the official Shark-en 2.6.4
+  (KernelSU 3.3.1, Shizuku 13.6.0; 2026-12-20).  The 17.0.2.300 profile
+  above remains pending.
+- POCO M8 5G (kunzite): narrow the `kunzite` safety gate so it no longer
+  blocks the validated POCO M8 5G (`kunzite_p_global`, brand POCO).
+  Redmi Note 15 5G and other/unknown `kunzite` variants remain blocked.
+  This restores the CVE66118 classification on the reported
+  OS4.0.9.0.XPQMIXM build; that build is not yet 3/3-validated.  Not in
+  the 2.6.4 release.
 
 ## What's new in 2.6.4
 
@@ -698,8 +708,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
-
 
 
 

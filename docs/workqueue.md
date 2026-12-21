@@ -2941,3 +2941,356 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   state, install the test APK, then 3 clean-boot validations on
   17.0.1.202 (gb1422), update to 17.0.2.300, and 3 clean-boot validations
   on ge10635625ae9.
+
+### OP13 PJZ110 validation: official 2.6.4 3/3 on .202, .300 update paused (2026-12-20 19:22–20:00 JST)
+
+- User reported conversion complete.  Booted device: serial `7ce26aee`,
+  product `PJZ110` / `OP5D0DL1`, build `PJZ110_17.0.1.202(CN01)`, kernel
+  `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k`, slot A,
+  Bootloader unlocked, Enforcing, no su / kernelsu.  Installed KernelSU
+  3.3.1 (32680-5) and Shizuku 13.6.0.
+- ColorOS blocked Shizuku with "the permission of adb is limited"; the
+  owner disabled permission monitoring in Developer options.  Permission
+  then granted.  After restarting `libshizuku.so`, Shark-en needed a
+  force-stop/relaunch to rebind (`PYB110 pick: ... shizuku=true`).
+  Also, unlock swipes while Shark-en was foreground scrolled its form;
+  use UI bounds, not a fixed coordinate.
+- First tested the 20606 `2.6.4-op13-test` build (BakaSU + new ge106
+  profile) on .202: 4 attempts, **1 success / 3 failures** —
+  attempt 1 boot `8fee3e21...` → kernel_panic,oops;
+  attempt 2 boot `4abd6445...` → SUCCESS 3097ms;
+  attempt 3 boot `d35ee019...` → auto reboot;
+  attempt 4 boot `2c10ea9f...` → auto reboot.
+  This test-build result is not the official validation.
+- Switched to the exact **official Shark-en 2.6.4 / 20604** (uninstalled
+  20606, installed the official APK, then KernelSU 3.3.1 + Shizuku).
+  Official 2.6.4 contains gb1422 but not ge10635625ae9.  Three separate
+  clean boots with the official build all succeeded via app UI
+  (`Root manager: KernelSU` → One-click root):
+    - run1: boot `6a3df421-06ee-42c6-947f-5dcbddaaa0a2`, UPTIME ~46s,
+      `RESULT=SUCCESS`, `EXIT=0`, `DURATION=2884ms`
+    - run2: boot `d646edf2-7cce-46fe-96b5-01efb883276f`, `DURATION=2984ms`
+    - run3: boot `4d502e37-4d11-4b12-a0ff-5dd4469e0fd4`, `DURATION=3267ms`
+  All: `MANAGER=KernelSU`, uid=0 in `u:r:ksu:s0`, Enforcing,
+  `kernelsu 180224 1 - Live`, KernelSU Manager v3.3.1 (32680-5)
+  Working [Jailbreak mode].  Logs:
+  `E:\rootsec_diag\op13-official-202-run1.log`
+  (`EFF334746FB943A1DEE828394928771B158541B1C84AC7950444FF9047E462AA`),
+  `...run2.log`
+  (`E4421E5BE3923EDA5082E510A98AEB002A67F0F289B17FB13023F97B3EC26B56`),
+  `...run3.log`
+  (`0A646514AD282D3A58FF69AF1E091B5482AF4B2E182C485FB912BAC2EC783AA9`);
+  matching `...success.png` screenshots.
+- **17.0.1.202 / gb1422: 3/3 app-UI clean-boot validated with the
+  official 2.6.4 build, KernelSU 3.3.1, Shizuku 13.6.0 (2026-12-20).**
+  README and Unreleased notes updated to this status; ge106 / 17.0.2.300
+  remains profile-available / 3/3 pending.
+- After the 3/3, rebooted (boot `b8a5edbb...`, unrooted) and navigated
+  to Settings > About device > software update.  Oplus OTA UI shows
+  "No network connection"; direct EntryActivity from adb is denied
+  (`OPLUS_COMPONENT_SAFE`).  Did not find a local-update menu yet and
+  did not push or apply the 9.35GB OTA.  User then said to pause
+  ("一旦止めよう").  Device remains on 17.0.1.202 with official 2.6.4,
+  no su/module, Software update screen open; 17.0.2.300 was not applied.
+  Resume requires Wi-Fi or a local-OTA procedure (user noted Wi-Fi is
+  not configured).  Screen timeout was set to 1800000ms and
+  `svc power stayon usb` enabled for testing; reset those on resume if
+  wanted (original timeout not recorded).
+- 20:00 JST patrol actions: newly opened #209 (new Redmi 15C 5.15.194
+  kernel request) got the standard short refusal and was closed as
+  NOT_PLANNED.  #206 owner supplied a 5.4MB all-buffer logcat containing
+  exact kernel, device/model/fingerprint, Shark-en 2.6.4/20604,
+  KernelSU manager + Shizuku backend, and boot→root→reproduction; the
+  needs-info label was removed and a no-fix-promised acknowledgement
+  posted.  After actions: open issues 8, open PR 0, comments on open
+  issues 38; upstream PR #4 still open/mergeable with 0 reviews.
+
+### 20:30 JST own-side: #204 validation result posted
+
+- Posted the completed OP13 PJZ110 validation result to issue #204
+  (https://github.com/kpgc10kai/Shark-en/issues/204#issuecomment-7885857495):
+  official Shark-en 2.6.4 (20604) + KernelSU 3.3.1 + Shizuku 13.6.0,
+  3/3 clean-boot app-UI successes on 17.0.1.202 / gb1422; README updated;
+  the newer 17.0.2.300 / ge106 profile is separate and still 3/3 pending;
+  no general stability promise.
+- #204 remains OPEN with `question`; no labels changed.  No open issue
+  currently carries `needs-info` (#206's was removed at 20:00 after its
+  logcat supplied the requested fields).
+- No device operations were performed in this slot (user's pause still
+  applies).  Remaining own-side actions are blocked until the user
+  resumes the OP13 update/validation or decides on the next release.
+
+### 21:30 JST own-side: local-OTA route researched (offline only; no device access)
+
+- User's pause still applies; no adb/fastboot command was run in this
+  slot.  Offline research found the likely Wi-Fi-free update route:
+  1. Copy the already-verified `42a80b58081045df98c7bef3cb149169.zip`
+     (PJZ110_17.0.2.300, SHA-256
+     `2E59A80A785E16CD1D7D0D53C1005C4C96FE2E4DE3B7265004D7663F2BE074BE`)
+     to the phone's internal storage (e.g. `/sdcard/Download/`; the phone
+     had 450GB free).
+  2. Open Settings -> System & update -> Software update (or About
+     device -> version -> Software update).  The three-dot menu at the
+     top right should contain **Local install**.  Developer options were
+     already enabled on the OP13.  Reports say Airplane mode and/or
+     clearing the System Update app cache can make this menu visible.
+  3. Pick the full OTA ZIP and install; the OTA UI of Oplus handles
+     normal full-OTA COW partitions.  Reboot when prompted, then confirm
+     build `PJZ110_17.0.2.300(CN01)` and kernel
+     `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` before any
+     root test.
+- Sources checked: XDA thread "Unlocked Bootloader / Root - Updating OOS
+  16 to COS 17 (CN Version)" (mentions the 3-dot Local install after
+  Airplane mode / clearing updater cache) and OnePlus Community step-by-
+  step for local full-package installation.  These are user reports,
+  not guaranteed for this build.
+- Local Skyward notes confirm OPPO's own local updater is the normal
+  full-OTA path on these devices (it handles COW snapshots and OPPO
+  extra partitions); do not substitute a custom update_engine run.
+- The OP13 is at Settings > About device > Software update screen; it
+  shows "No network connection", and the three-dot **More options**
+  button is visible at [912,138]-[1032,258].  The menu itself was not
+  opened before the user paused.  Resume requires only user permission
+  to touch the device; Wi-Fi may not be required for Local install.
+
+### 22:00 JST patrol + PR #4 static review/nit follow-up
+
+- Shark-en: no issue/PR activity since 21:00 (open issues 8, open PR 0,
+  all 39 open-issue comments re-read).  No new-device or needs-info
+  action was required.  Device pause still active; no device access.
+- Upstream PR #4 received a static review comment from Yunnijian at
+  2026-12-20T12:56:11Z: no blocking issues, LGTM modulo non-blocking
+  nits.  It flagged README.zh-CN.md being out of sync, the non-default
+  manager `/data/adb/ksud` fallback, the uncounted reboot caveat, PR
+  volume, and late invalid-KSU_PACKAGE rejection.
+- Pushed **`b99d9e0`** to fork `pr/official-ksu-manager`:
+  synced README.zh-CN.md; made `find_ksud()` use the `/data/adb/ksud`
+  fallback only for the default FinaSU package and log
+  `KSUD_PATH_FALLBACK` / `KSUD_FALLBACK_SKIPPED`; added
+  `valid_ksu_package_env()` at entry before profile load/Stage A/B;
+  documented the uncounted reboot caveat in the run note.  Left the
+  pre-existing shared `/data/adb/ksud` post-load operations unchanged.
+  Both binaries recompiled warning-free with NDK clang 28.2
+  (`aarch64-linux-android33-clang`).
+- Replied on PR #4:
+  https://github.com/AwesomeHyper/CVE-2026-143204/pull/4#issuecomment-7887168527
+  After push: head `b99d9e0`, OPEN, MERGEABLE, 2 comments, 0 reviews.
+  No new device run; the PR validation evidence is unchanged.
+
+### 22:30 JST own-side: upstream PR #4 merged
+
+- **PR #4 is MERGED** by Yunnijian at 2026-12-20T13:07:16Z.
+  Merge commit **`b0ea2d5c93dfca916b07f98b9b57f77439cd0dfd`** has parents
+  `c04bd96c15` (upstream main) and **`b99d9e0`** (our nit-fix commit);
+  upstream main history now contains `b99d9e0`.  Compare API:
+  `b99d9e0...main` ahead_by=1, behind_by=0.
+- Reviewer follow-up at 13:05:11Z clarified that items 1, 3 and 5 were
+  required before merge: zh-CN README sync (1), reboot explanation (3),
+  and entry-time KSU_PACKAGE validation (5).  All three were already
+  in `b99d9e0`; items 2 and 4 were optional.
+- PR is no longer open/pending.  No new device run was done; the merged
+  validation evidence remains two official-manager clean-boot successes
+  plus one default-FinaSU regression, not a 3/3 claim.
+- Remaining own-side OP13 work is still paused by the owner; issue #204
+  was answered, #206 is a bug awaiting triage, #152 awaits a release.
+
+### 23:00 JST patrol: new #210 POCO M8 5G kunzite regression report
+
+- New issue **#210** by LK7U: POCO M8 5G (`kunzite_p_global` / `kunzite`,
+  model code 25118PC98G) is listed as verified 3/3 stable in README, but
+  Shark-en 2.6.4 / 20604 shows `Exploit: Unsupported device` on HyperOS
+  `OS4.0.9.0.XPQMIXM`, same kernel release
+  `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`.  On 2.5.12 the same
+  device/fingerprint classified as CVE-2026-98260-6.6.118.  KernelSU
+  3.3.2, Wireless ADB backend, Enforcing, One-click NOT run.
+- Report provides full device/kernel/app/manager/backend details but no
+  clean-boot log (author offered to supply).  I added `bug` and
+  `needs-info` and commented asking for the Shark-en exported log from a
+  clean boot (Logs -> Export) showing the Unsupported result, without
+  running One-click or flashing.  No fix promised.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7888027317
+  Updated 2026-12-20T14:00:50Z.  needs-info 48h deadline for this last
+  comment is 2026-12-22 23:00:49 JST.
+- Source check (not a fix): `MainActivity.kt` `isBlockedDevice()` returns
+  true when `"${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}"` contains
+  `KUNZITE`, added by 8b5f572 for the Redmi Note 15 5G #123 collision.
+  This is consistent with the report that the gate also blocks POCO M8
+  5G (product `kunzite_p_global`).  README line 159 still says POCO M8 5G
+  verified 3/3 stable; #65 recorded its 3/3.  No code change was made:
+  the required clean-boot log is missing and the gate narrowing must not
+  accidentally re-enable Redmi Note 15 5G (#123).  Need narrow the gate
+  to the Redmi variants only after evidence review.
+- 23:00 patrol scope: open issues 8 -> 9 (new #210), open PR 0.  No new
+  comments/reviews from others; new #210 had 0 comments.  After triage:
+  open issues 9, total open-issue comments 40; no other changes.
+
+### 23:30 JST own-side: #210 scoped-gate candidate (unmerged)
+
+- #210 still had no reply/log at this slot.  Prepared a **candidate only**
+  branch `fix/kunzite-gate-poco-m8`, commit
+  **`ca3ebac`** (pushed to origin, NOT merged to main, not installed).
+- Candidate change in `MainActivity.kt` `isBlockedDevice()`:
+  - still returns true for any MODEL/DEVICE/PRODUCT containing `KUNZITE`;
+  - exempts only `Build.PRODUCT == kunzite_p_global` with
+    `Build.BRAND == POCO` (the POCO M8 5G product from #65/#210);
+  - all Redmi/unknown kunzite variants, including the #123 collision
+    targets, remain blocked.
+- Evidence basis: #65 recorded POCO M8 5G 3/3 success and README promoted
+  it in 2.5.12; #210 reports the same POCO product is blocked by the
+  current blanket `contains("KUNZITE")` gate.  #123's collision was the
+  Redmi Note 15 5G variants (e.g. `kunzite_id`).
+- Validation of candidate: `gradlew :app:compileDebugKotlin` —
+  BUILD SUCCESSFUL (only two pre-existing icon deprecation warnings).
+  No install or device test was done (device pause still active).
+- **Do not merge yet.** #210 is awaiting the clean-boot exported log and
+  exact build properties; the candidate would also allow the untested
+  OS4.0.9.0.XPQMIXM build (same kernel release), so a clean-boot 3/3
+  test or an explicit scoped decision is needed first.
+
+### 00:30 JST (Dec 21) own-side: #206 log re-analysis finds a different failure point
+
+- Re-read the 5.4MB logcat already attached to #206 after the preliminary
+  needs-info removal.  The log **does not support "the exit callback is
+  not delivered"**: at 11:52:43.459 OplusAppSwitchListener detects
+  `com.jundroo.SimplePlanes` background / launcher foreground; at
+  43.511 GameArchitectureFacade logs `processGameEvent ... GAME_STOP`,
+  and GameEventRouter routes a UnifiedGameEvent(GAME_END) / GameExit into
+  GameSpaceUI.GameStateMachine.  It starts game exit at 43.520.
+- The last state-machine lines are `Exit process: cancelling feature scope
+  and waiting for in-flight initialization, child tasks=1` and
+  `Waiting for feature scope to fully stop (no timeout)` (line 30562-30563
+  of the log).  No exit-completion line follows; the log ends at
+  11:52:51.199, only ~7.7s after the game went to background.
+  The OplusAppSwitch observer registrations in this log are only for
+  `com.oplus.athena` and `com.android.systemui`, not `com.oplus.games`.
+- This points at the GameStateMachine's feature-scope shutdown wait rather
+  than a missing Observer callback, but the capture is too short to prove
+  indefinite persistence or whether exit later completes.  Posted the
+  finding to #206 and requested a longer clean-boot log covering >=60s
+  after game background, noting whether an exit completion appears:
+  https://github.com/kpgc10kai/Shark-en/issues/206#issuecomment-7889407548
+  Re-added `needs-info` (labels now `bug, needs-info`); 48h deadline from
+  this comment is **2026-12-23 00:30:54 JST**.  No root-cause conclusion
+  and no fix promise.  No device operation was done.
+
+### 00:37 JST (Dec 21): #206 closed as not planned for Shark-en
+
+- Owner: "if it is not related to Shark-en, close it."  Follow-up log
+  analysis shows GameSpace receives the exit path correctly and waits
+  inside its own feature-scope shutdown (`GameStateMachine: Waiting for
+  feature scope to fully stop (no timeout)`, after an in-flight feature
+  initialization with child tasks=1).  No Shark-en-side failure was
+  identified.
+- Commented and closed #206 as **NOT_PLANNED**; removed `needs-info`,
+  leaving label `bug`.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/206#issuecomment-7889505461
+  The comment states that if the same overlay hang is reproducible on an
+  unrooted clean boot without running Shark-en (or on another stock
+  build), the issue can be reopened with that before/after comparison;
+  no fix is promised.
+- After closure: open issues 8 (#210, #204, #186, #185, #184, #162, #152,
+  #148), open PR 0.  #210 remains bug/needs-info awaiting its clean-boot
+  export log.  No device operation was performed.
+
+### 01:30 JST (Dec 21) own-side: README clarifies POCO M8 5G build status
+
+- README's POCO M8 5G row now reads `verified 3/3, stable on
+  OS4.0.8.0.XPQMIXM`, with `OS4.0.9.0.XPQMIXM` noted as currently showing
+  Unsupported device via the kunzite gate and linked to issue #210.
+  The prior unconditional "verified 3/3, stable" wording was misleading
+  after the 4.0.9 report.  No code/gate change was made; candidate
+  `ca3ebac` remains unmerged pending #210's log.
+- Device pause still active; no device access in this slot.
+
+### 03:00 JST (Dec 21) patrol + #210: over-broad gate confirmed and fixed on main
+
+- #210 author LK7U replied twice (17:44:36Z and 17:57:27Z): the exported
+  Shark-en log contained only `Requested shell binder`; the Home screen
+  shows Unsupported device but that classification is not written to the
+  export.  They asked how to provide the required log without One-click,
+  attached two screenshots, and confirmed the export was from a clean
+  boot before any root attempt.
+- Verified the screenshots: device POCO M8 5G, kernel
+  `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`, System fingerprint
+  `POCO/kunzite_p_global/kunzite:17/CP2A.260605.016/OS4.0.9.0.XPQMIXM:user/release-keys`,
+  Exploit = Unsupported device, SELinux Enforcing; Logs screen showed
+  only `Requested shell binder`.  Our earlier request for an app-export
+  log was unsuitable because that UI does not log classification state;
+  this was corrected in the reply.
+- Confirmed the cause in code: `isBlockedDevice()` matches any
+  MODEL/DEVICE/PRODUCT containing `KUNZITE`, blocking the POCO M8 5G
+  alongside the #123 Redmi Note 15 targets.  The issue is an
+  existing-device regression, not a new-device request.
+- Merged a scoped fix to main by cherry-picking the candidate:
+  **`762080d`** "fix: scope kunzite gate to allow validated POCO M8 5G".
+  Rule: kunzite devices stay blocked unless
+  `Build.PRODUCT == kunzite_p_global` and `Build.BRAND == POCO`.
+  Redmi Note 15 5G and unknown kunzite variants remain blocked.
+  Candidate branch `fix/kunzite-gate-poco-m8` (`ca3ebac`) is the same
+  code.  README/release notes updated in `9695cf3`: OS4.0.8 is the
+  3/3-validated stable build; OS4.0.9 classification is restored in main
+  but **3/3 validation is pending**.  Not in 2.6.4; no device test/install.
+- Replied on #210 and removed `needs-info` (labels now `bug`):
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7891725804
+  Stated the fix is main-only, not in 2.6.4, no ETA or stability promise,
+  and thanked them for not running One-click on the blocked build.
+- 03:00 patrol: open issues 8, open PR 0; one updated issue (#210) with
+  two author comments and one admin reply; no reviews/new/closed.  After
+  actions: open comments total 40, open issues with `needs-info`: none.
+
+### 04:00 JST (Dec 21) patrol: #210 author acknowledges, waits for release
+
+- #210 author LK7U commented at 2026-12-20T18:47:25Z: "Thank you for
+  investigating and fixing the issue! I'll wait for an official release
+  and compatibility confirmation."  (Issue remains OPEN, label `bug`,
+  5 comments; no needs-info.)
+- No reply or code action was needed.  The scoped gate fix (`762080d`) is
+  main-only; it has not yet been released or confirmed on the OS4.0.9
+  POCO M8 build.  Keep #210 open until a release includes the fix and
+  compatibility can be confirmed.
+- 04:00 patrol: open issues 8, open PR 0; updated issue #210 only; one
+  new author comment (plus this slot's earlier admin reply); no new
+  issues, reviews or closures.  All open issues re-read; total open
+  comments 41.  Device pause still active; no device access.
+
+### 08:00 JST (Dec 21) patrol: new-device request #211 closed
+
+- New issue **#211** by h9render (created 2026-12-20T22:54:07Z) asks to
+  allow `MODEL=REDMI Turbo 5` / `klee` / `2511fpc34g` on
+  `OS4.0.2.0.XPJINXM` (HyperOS 4, Android 17), kernel
+  `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`, to use the existing
+  CVE66118 engine.  It cites third-party EEA/Global results for `klee`
+  and notes that the same kernel string is 3/3 stable on POCO X7 Pro and
+  POCO F7.
+- This is a **new-device support request**: `klee` / Redmi Turbo 5 is not
+  in the README supported table; a shared kernel string or third-party
+  results do not change the no-new-device policy.  #211 had no labels.
+- Posted the standard short refusal and closed as NOT_PLANNED:
+  https://github.com/kpgc10kai/Shark-en/issues/211#issuecomment-7896274860
+  "New device support requests are closed (see README). A shared kernel
+  string or third-party results do not make klee a supported device.
+  Closing as not planned; no support is promised."
+- 08:00 patrol: open issues 9 -> 8, open PR 0.  One new issue (#211), zero
+  user comments/reviews, one admin comment, one closure.  After actions:
+  open issues 8 (#210, #204, #186, #185, #184, #162, #152, #148), total
+  open comments 41.  No device access.
+
+### 11:30 JST (Dec 21) own-side check: duplicate klee success report #212 closed
+
+- New issue **#212** by h9render (created 2026-12-21T02:14:38Z) reports one
+  clean-boot success for Redmi Turbo 5 / POCO X8 Pro (`klee`) on
+  `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`, using a local
+  2.6.4-tag build with `SHARK_ALLOW_EXPERIMENTAL=true` and a self-signed
+  key; it says not maintainer-verified, includes a full history log
+  (5855 ms, uid=0, Enforcing) and asks for promotion/consideration.
+- It is the same unsupported device request as #211 (closed NOT_PLANNED).
+  The profile-triage trace is present, but a generic existing profile and
+  a local experimental-flag build do not change the README policy for new
+  devices; no maintainer verification and no 3/3 stable claim.
+- Commented and closed #212 as **NOT_PLANNED**, no labels:
+  https://github.com/kpgc10kai/Shark-en/issues/212#issuecomment-7899654190
+  ("same klee new-device request as #211 ... local build with
+  SHARK_ALLOW_EXPERIMENTAL=true succeeding once does not change the
+  new-device policy ... no support is promised.")
+- After closure: open issues 8, open PR 0, open-issue comments 41
+  (#212 is closed with one admin comment).  No device access.
