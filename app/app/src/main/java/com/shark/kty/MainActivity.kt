@@ -1536,9 +1536,9 @@ class MainActivity : ComponentActivity() {
             },
             summary = if (summary == null) null else {
                 {
-                    Text(
+                    M3Text(
                         text = summary,
-                        kind = CouiTextKind.PreferenceSummary,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = colors.summary,
                         textAlign = TextAlign.Start,
                         maxLines = 2,
@@ -1551,9 +1551,9 @@ class MainActivity : ComponentActivity() {
             enabled = enabled,
             dark = dark
         ) {
-            Text(
+            M3Text(
                 text = title,
-                kind = CouiTextKind.PreferenceTitle,
+                style = MaterialTheme.typography.titleMedium,
                 color = if (enabled) colors.title else colors.disabled,
                 textAlign = TextAlign.Start,
                 maxLines = 1,

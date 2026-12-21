@@ -25,7 +25,12 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.googlefonts.Font as GoogleFontFile
+import androidx.compose.ui.text.googlefonts.GoogleFont
+import com.shark.kty.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -190,13 +195,43 @@ val FalcateShapes = Shapes(
     extraLarge = PixelSteppedShape(7.dp),
 )
 
+/**
+ * Codédex pairing: Pixel Grid headings/labels + Mulish body.
+ * Pixel Grid (Caron Twice) is a paid MyFonts family (app licence), so
+ * the free closest match is bundled instead: Pixelify Sans (SIL OFL
+ * 1.1, Google Fonts). Mulish itself is OFL 1.1 and used as-is.
+ * Both load via downloadable Google Fonts; system font is the
+ * fallback until the download lands or without Play services.
+ */
+@OptIn(ExperimentalTextApi::class)
+private val falcateFontProvider = GoogleFont.Provider(
+    providerAuthority = "com.google.android.gms.fonts",
+    providerPackage = "com.google.android.gms",
+    certificates = R.array.com_google_android_gms_fonts_certs,
+)
+
+@OptIn(ExperimentalTextApi::class)
+val FalcatePixelFontFamily = FontFamily(
+    GoogleFontFile(GoogleFont("Pixelify Sans"), falcateFontProvider, FontWeight.Normal),
+    GoogleFontFile(GoogleFont("Pixelify Sans"), falcateFontProvider, FontWeight.SemiBold),
+    GoogleFontFile(GoogleFont("Pixelify Sans"), falcateFontProvider, FontWeight.Bold),
+)
+
+@OptIn(ExperimentalTextApi::class)
+val FalcateBodyFontFamily = FontFamily(
+    GoogleFontFile(GoogleFont("Mulish"), falcateFontProvider, FontWeight.Normal),
+    GoogleFontFile(GoogleFont("Mulish"), falcateFontProvider, FontWeight.Medium),
+    GoogleFontFile(GoogleFont("Mulish"), falcateFontProvider, FontWeight.SemiBold),
+    GoogleFontFile(GoogleFont("Mulish"), falcateFontProvider, FontWeight.Bold),
+)
+
 private fun pixelStyle(
     weight: FontWeight, size: Int, line: Int, spacing: Float = 0f,
     pixel: Boolean = true,
 ) = TextStyle(
-    // Pixel Grid-style display face for headings/labels; clean sans
-    // (Mulish-like) for body copy, per the Codédex design system.
-    fontFamily = if (pixel) FontFamily.Monospace else FontFamily.SansSerif,
+    // Pixel display face for headings/labels; Mulish for body copy,
+    // per the Codédex design system.
+    fontFamily = if (pixel) FalcatePixelFontFamily else FalcateBodyFontFamily,
     fontWeight = weight,
     fontSize = size.sp,
     lineHeight = line.sp,
