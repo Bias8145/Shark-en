@@ -45,6 +45,10 @@ import androidx.compose.ui.unit.sp
  * Monet keeps only the accent roles (gold/cyan/lilac follow the wallpaper
  * seed when enabled); the navy/cream pixel base never changes.
  *
+ * Style references only (no assets copied): Figma PixelPop UI Kit
+ * (pixel windows/buttons/cards), Free Responsive Retro UI Kit
+ * Smooth+Pixel Art by Enkaria (CC BY 4.0), 2D Game UI Kit (CC BY 4.0).
+ *
  * 3D card palette on every panel: navy background, white card face,
  * golden-yellow primary, blue secondary action, cyan active/status,
  * lilac banner/container, grey-blue edge (outlineVariant border +
