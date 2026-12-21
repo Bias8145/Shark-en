@@ -211,6 +211,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateLogo
+import com.shark.kty.ui.FalcateSpacing
 import com.shark.kty.ui.FalcateLottie
 import com.shark.kty.ui.theme.FalcateTheme
 import com.shark.kty.ui.FalcateBlurStyle
@@ -300,10 +301,10 @@ internal fun SettingsSwitchRow(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 14.dp,
-                start = 10.dp,
-                end = 10.dp,
-                bottom = inner.calculateBottomPadding() + 40.dp
+                top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
+                start = FalcateSpacing.screenInset,
+                end = FalcateSpacing.screenInset,
+                bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
             )
         ) {
             item {
@@ -315,8 +316,8 @@ internal fun SettingsSwitchRow(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 18.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                            .padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
+                        verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
                     ) {
                         Text(
                             text = stringResource(R.string.extras),
@@ -367,7 +368,7 @@ internal fun SettingsSwitchRow(
                         )
                         Row(
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             listOf(
@@ -411,6 +412,75 @@ internal fun SettingsSwitchRow(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainer
                             )
                         )
+                        // App icon + Monet: the colored launcher icon is static by
+                        // Android design; the themed (monochrome) icon is tinted by
+                        // the system from the wallpaper on Android 13+.
+                        Column(
+                            modifier = Modifier.padding(
+                                horizontal = FalcateSpacing.cardPaddingHorizontal,
+                                vertical = FalcateSpacing.cellPaddingVertical
+                            ),
+                            verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
+                        ) {
+                            M3Text(
+                                text = stringResource(R.string.app_icon_monet),
+                                style = MaterialTheme.typography.titleSmall
+                            )
+                            M3Text(
+                                text = stringResource(R.string.app_icon_monet_summary),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(FalcateSpacing.labelGap)
+                                ) {
+                                    Surface(
+                                        shape = RoundedCornerShape(16.dp),
+                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        modifier = Modifier.size(56.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            FalcateLogo(
+                                                modifier = Modifier.size(36.dp),
+                                                followMonet = false,
+                                                contentDescription = null
+                                            )
+                                        }
+                                    }
+                                    M3Text(
+                                        text = stringResource(R.string.app_icon_normal),
+                                        style = MaterialTheme.typography.labelSmall
+                                    )
+                                }
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(FalcateSpacing.labelGap)
+                                ) {
+                                    Surface(
+                                        shape = RoundedCornerShape(16.dp),
+                                        color = MaterialTheme.colorScheme.primaryContainer,
+                                        modifier = Modifier.size(56.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            FalcateLogo(
+                                                modifier = Modifier.size(36.dp),
+                                                followMonet = true,
+                                                contentDescription = null
+                                            )
+                                        }
+                                    }
+                                    M3Text(
+                                        text = stringResource(R.string.app_icon_themed),
+                                        style = MaterialTheme.typography.labelSmall
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }

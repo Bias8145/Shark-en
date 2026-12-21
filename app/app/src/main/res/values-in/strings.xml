@@ -63,4 +63,8 @@
     <string name="undo">Urungkan</string>
     <string name="dismiss">Tutup</string>
     <string name="manager_selected">%1$s dipilih</string>
+    <string name="app_icon_monet">Ikon aplikasi dan Monet</string>
+    <string name="app_icon_monet_summary">Ikon launcher berwarna bersifat statis. Aktifkan ikon bertema di launcher (Android 13+) dan sistem mewarnai hiu monochrome dari wallpaper.</string>
+    <string name="app_icon_normal">Biasa</string>
+    <string name="app_icon_themed">Bertema (Monet)</string>
 </resources>

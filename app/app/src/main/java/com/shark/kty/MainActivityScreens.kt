@@ -213,6 +213,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateLogo
+import com.shark.kty.ui.FalcateSpacing
 import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.SearchBar
@@ -499,7 +500,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                 }
                 SelectionContainer {
                     Box(modifier = Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) {
-                        Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(FalcateSpacing.sectionGap)) {
                             if (contents.isEmpty()) {
                                 Text(
                                     text = stringResource(R.string.license_text_missing),
@@ -509,7 +510,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                                 )
                             }
                             contents.forEach { (license, body) ->
-                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)) {
                                     Text(
                                         text = license.name,
                                         kind = CouiTextKind.PreferenceTitle,
@@ -551,12 +552,12 @@ import com.shark.kty.ui.theme.FalcateTheme
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 16.dp,
+                top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
                 start = 18.dp,
                 end = 18.dp,
-                bottom = inner.calculateBottomPadding() + 40.dp
+                bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
             ),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(FalcateSpacing.sectionGap)
         ) {
             item {
                 Group(
@@ -567,8 +568,8 @@ import com.shark.kty.ui.theme.FalcateTheme
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 18.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                            .padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
+                        verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
                     ) {
                         Text(
                             text = stringResource(R.string.manual),
@@ -622,7 +623,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                         .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
                 ) {
                     FalcateLottie(
                         anim = FalcateAnim.SEARCH,
@@ -654,15 +655,15 @@ import com.shark.kty.ui.theme.FalcateTheme
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
-                bottom = inner.calculateBottomPadding() + 40.dp,
+                top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
+                bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra,
                 start = 14.dp,
                 end = 14.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(5.dp)
+            verticalArrangement = Arrangement.spacedBy(FalcateSpacing.labelGap)
         ) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)) {
                     // Official M3 search bar (m3.material.io search).
                     SearchBar(
                         inputField = {
@@ -739,7 +740,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                         .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
                 ) {
                     FalcateLottie(
                         anim = FalcateAnim.HISTORY,
@@ -756,12 +757,12 @@ import com.shark.kty.ui.theme.FalcateTheme
             val filteredEntries = filterHistoryEntries(entries, resultFilter)
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap),
                 contentPadding = PaddingValues(
-                    top = inner.calculateTopPadding() + 12.dp,
+                    top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
                     start = 8.dp,
                     end = 8.dp,
-                    bottom = inner.calculateBottomPadding() + 40.dp
+                    bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
                 )
             ) {
                 item {

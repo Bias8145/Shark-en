@@ -248,4 +248,8 @@
     <string name="undo">Undo</string>
     <string name="dismiss">Dismiss</string>
     <string name="manager_selected">%1$s selected</string>
+    <string name="app_icon_monet">App icon and Monet</string>
+    <string name="app_icon_monet_summary">The colored launcher icon is static. Enable themed icons in your launcher (Android 13+) and the system tints the monochrome shark from your wallpaper.</string>
+    <string name="app_icon_normal">Normal</string>
+    <string name="app_icon_themed">Themed (Monet)</string>
 </resources>

@@ -210,6 +210,7 @@ import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateLogo
+import com.shark.kty.ui.FalcateSpacing
 import com.shark.kty.ui.theme.FalcateTheme
 
 // Split from MainActivity.kt for maintainability; UI only, same behavior.
@@ -246,10 +247,10 @@ import com.shark.kty.ui.theme.FalcateTheme
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 12.dp,
+                top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
                 start = 12.dp,
                 end = 12.dp,
-                bottom = inner.calculateBottomPadding() + 40.dp
+                bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
             )
         ) {
             item {
@@ -262,7 +263,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp, vertical = 24.dp),
+                            .padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(20.dp)
                     ) {
@@ -300,7 +301,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
                     Column(
-                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp),
+                        modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         M3Text(
@@ -394,10 +395,10 @@ import com.shark.kty.ui.theme.FalcateTheme
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 10.dp,
-                start = 10.dp,
-                end = 10.dp,
-                bottom = inner.calculateBottomPadding() + 40.dp
+                top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
+                start = FalcateSpacing.screenInset,
+                end = FalcateSpacing.screenInset,
+                bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
             ),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -477,7 +478,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                                 )
                             }
                             if (item.licenses.isNotEmpty()) {
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)) {
                                     item.licenses.take(3).forEach { LicenseChip(it.name) }
                                 }
                             }

@@ -165,3 +165,18 @@ Redesign ini tidak mengubah fungsi Shark-en.
 ### Pengecualian yang butuh persetujuan terpisah
 
 Menambah logika validasi baru yang memblokir aksi root (misalnya compatibility checker yang menonaktifkan tombol) adalah perubahan perilaku, bukan sekadar UI. Itu tidak dilakukan kecuali disetujui secara eksplisit sebagai perubahan fungsi. Menampilkan status kompatibilitas dari data yang sudah ada tetap termasuk UI/UX.
+
+## Spacing tokens (konsistensi padding/layout, 2026-12-21)
+
+Satu skala 4/8dp untuk semua layar (`ui/FalcateSpacing.kt`): inset layar
+20dp, atas 16dp, bawah ekstra 40dp (aman floating nav), jarak seksi 16dp
+(rapat 12dp), padding kartu 20×16dp, padding sel/sekat 16×12dp, jarak
+baris 12dp, jarak chip 8dp, jarak label 4dp, wadah ikon 44dp dengan ikon
+22dp tepat tengah. Tombol Verify/root again dan Wireless ADB: pill penuh,
+tinggi minimum sama 64dp, padding dalam sama 16×12dp, ikon+label center,
+kiri-kanan. Radius skala Material 3: 12/16/20/28/32/full.
+
+Ikon aplikasi dan Monet: ikon launcher berwarna statis menurut desain
+Android; themed icon monochrome (Android 13+) diwarnai sistem dari
+wallpaper — layer monochrome hiu kecil di tengah safe zone. Logo dalam
+aplikasi mengikuti Monet. Penjelasan dan pratinjau ada di Extras.

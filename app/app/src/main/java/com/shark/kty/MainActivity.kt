@@ -214,6 +214,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateLogo
+import com.shark.kty.ui.FalcateSpacing
 import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ContentCopy
@@ -1313,10 +1314,10 @@ class MainActivity : ComponentActivity() {
                 if (uiSettings.density == FalcateDensity.COMPACT) 10.dp else 16.dp
             ),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 12.dp,
-                start = 20.dp,
-                end = 20.dp,
-                bottom = inner.calculateBottomPadding() + 40.dp
+                top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
+                start = FalcateSpacing.screenInset,
+                end = FalcateSpacing.screenInset,
+                bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
             )
         ) {
             item {
@@ -1612,13 +1613,13 @@ class MainActivity : ComponentActivity() {
                 // text column shrinks, the 84dp slot never moves.
                 Surface(shape = RoundedCornerShape(24.dp), color = cell, contentColor = content) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
+                        modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(
                             modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
                         ) {
                             M3Text(
                                 text = stringResource(
@@ -1759,9 +1760,9 @@ class MainActivity : ComponentActivity() {
                     enabled = !busy,
                     modifier = Modifier
                         .weight(1.4f)
-                        .heightIn(min = 64.dp),
+                        .heightIn(min = FalcateSpacing.ctaHeight),
                     shape = RoundedCornerShape(999.dp),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                    contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     if (busy) {
                         CircularProgressIndicator(
@@ -1784,9 +1785,9 @@ class MainActivity : ComponentActivity() {
                     enabled = !busy,
                     modifier = Modifier
                         .weight(1f)
-                        .heightIn(min = 64.dp),
+                        .heightIn(min = FalcateSpacing.ctaHeight),
                     shape = RoundedCornerShape(999.dp),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                    contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp))
@@ -1832,7 +1833,7 @@ class MainActivity : ComponentActivity() {
         ) {
             Column(
                 modifier = Modifier.padding(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
             ) {
                 HomePanelRow(
                     icon = Icons.Filled.VpnKey,
@@ -1934,10 +1935,10 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
-                top = inner.calculateTopPadding() + 14.dp,
-                start = 20.dp,
-                end = 20.dp,
-                bottom = inner.calculateBottomPadding() + 40.dp
+                top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
+                start = FalcateSpacing.screenInset,
+                end = FalcateSpacing.screenInset,
+                bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
             )
         ) {
             item {
@@ -1948,7 +1949,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
+                        modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -2060,7 +2061,7 @@ class MainActivity : ComponentActivity() {
                     contentColor = scheme.onTertiaryContainer
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
+                        modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
