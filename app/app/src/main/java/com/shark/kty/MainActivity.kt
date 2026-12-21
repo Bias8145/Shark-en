@@ -221,6 +221,8 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Help
 import androidx.compose.material3.RadioButton
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -1602,9 +1604,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** Breathing status dot: tempo and color follow the real app state. */
+    /**
+     * Breathing status mark: a filled circle carrying the state symbol
+     * (check ready, question needs authorization, cross unsupported,
+     * refresh while running). Color and tempo follow the real app state.
+     */
     @Composable
-    internal fun BreathingDot(color: Color, periodMs: Int, reduceMotion: Boolean) {
+    internal fun BreathingDot(
+        color: Color,
+        symbol: androidx.compose.ui.graphics.vector.ImageVector,
+        symbolColor: Color,
+        periodMs: Int,
+        reduceMotion: Boolean
+    ) {
         val transition = rememberInfiniteTransition(label = "breathingDot")
         val pulse by transition.animateFloat(
             initialValue = 0.72f,
@@ -1616,20 +1628,23 @@ class MainActivity : ComponentActivity() {
             label = "breathingDotPulse"
         )
         val scale = if (reduceMotion) 0.9f else pulse
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(18.dp)) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(22.dp)) {
             Box(
                 modifier = Modifier
-                    .size(18.dp)
+                    .size(22.dp)
                     .graphicsLayer { scaleX = scale; scaleY = scale }
                     .clip(RoundedCornerShape(999.dp))
                     .background(color.copy(alpha = 0.28f))
             )
             Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(9.dp)
+                    .size(17.dp)
                     .clip(RoundedCornerShape(999.dp))
                     .background(color)
-            )
+            ) {
+                AppIcon(symbol, null, Modifier.size(12.dp), tint = symbolColor)
+            }
         }
     }
 
@@ -1689,22 +1704,11 @@ class MainActivity : ComponentActivity() {
                         )
                     )
                 }
-                // Large subtle key watermark on the right background:
-                // low alpha, slight tilt, behind all text.
-                AppIcon(
-                    Icons.Filled.VpnKey, null,
-                    Modifier
-                        .align(Alignment.CenterEnd)
-                        .offset(x = 18.dp)
-                        .size(120.dp)
-                        .graphicsLayer { rotationZ = -18f },
-                    tint = content.copy(alpha = 0.10f)
-                )
                 Column(
                     modifier = Modifier.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    // Top row: status pill left, bare key right, one line.
+                    // Top row: status pill with symbol mark, one line.
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1725,6 +1729,18 @@ class MainActivity : ComponentActivity() {
                                     busy -> scheme.primary
                                     granted -> Color(0xFF4CAF50)
                                     else -> Color(0xFFFFA726)
+                                },
+                                symbol = when {
+                                    unsupported -> Icons.Filled.Close
+                                    busy -> Icons.Filled.Refresh
+                                    granted -> Icons.Filled.Check
+                                    else -> Icons.Filled.Help
+                                },
+                                symbolColor = when {
+                                    unsupported -> scheme.onError
+                                    busy -> scheme.onPrimary
+                                    granted -> Color.White
+                                    else -> Color(0xFF3E2723)
                                 },
                                 periodMs = when {
                                     unsupported -> 1600
