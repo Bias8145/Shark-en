@@ -211,7 +211,6 @@ import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateAnim
-import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateSpacing
 import com.shark.kty.ui.FalcateLottie
 import com.shark.kty.ui.theme.FalcateTheme
@@ -336,7 +335,7 @@ internal fun SettingsSwitchRow(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(28.dp),
+                    shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
@@ -394,7 +393,7 @@ internal fun SettingsSwitchRow(
                         run {
                             val hero = falcateHeroColors(MaterialTheme.colorScheme)
                             Surface(
-                                shape = RoundedCornerShape(28.dp),
+                                shape = MaterialTheme.shapes.extraLarge,
                                 color = hero.container,
                                 contentColor = hero.content,
                                 modifier = Modifier
@@ -440,28 +439,6 @@ internal fun SettingsSwitchRow(
                                 }
                             }
                         }
-                        ListItem(
-                            headlineContent = { M3Text(stringResource(R.string.monet_logo)) },
-                            supportingContent = {
-                                M3Text(stringResource(R.string.monet_logo_summary))
-                            },
-                            leadingContent = {
-                                FalcateLogo(
-                                    modifier = Modifier.size(28.dp),
-                                    followMonet = logoFollowsMonet,
-                                    contentDescription = null
-                                )
-                            },
-                            trailingContent = {
-                                M3Switch(
-                                    checked = logoFollowsMonet,
-                                    onCheckedChange = { updateLogoFollowsMonet(it) }
-                                )
-                            },
-                            colors = ListItemDefaults.colors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer
-                            )
-                        )
                         // App icon + Monet: the colored launcher icon is static by
                         // Android design; the themed (monochrome) icon is tinted by
                         // the system from the wallpaper on Android 13+.
@@ -486,55 +463,6 @@ internal fun SettingsSwitchRow(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(FalcateSpacing.labelGap)
-                                ) {
-                                    Surface(
-                                        shape = RoundedCornerShape(16.dp),
-                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                        modifier = Modifier.size(56.dp)
-                                    ) {
-                                        Box(contentAlignment = Alignment.Center) {
-                                            FalcateLogo(
-                                                modifier = Modifier.size(36.dp),
-                                                followMonet = false,
-                                                contentDescription = null
-                                            )
-                                        }
-                                    }
-                                    M3Text(
-                                        text = stringResource(R.string.app_icon_normal),
-                                        style = MaterialTheme.typography.labelSmall
-                                    )
-                                }
-                                Column(
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(FalcateSpacing.labelGap)
-                                ) {
-                                    Surface(
-                                        shape = RoundedCornerShape(16.dp),
-                                        color = MaterialTheme.colorScheme.primaryContainer,
-                                        modifier = Modifier.size(56.dp)
-                                    ) {
-                                        Box(contentAlignment = Alignment.Center) {
-                                            FalcateLogo(
-                                                modifier = Modifier.size(36.dp),
-                                                followMonet = true,
-                                                contentDescription = null
-                                            )
-                                        }
-                                    }
-                                    M3Text(
-                                        text = stringResource(R.string.app_icon_themed),
-                                        style = MaterialTheme.typography.labelSmall
-                                    )
-                                }
-                            }
                         }
                     }
                 }
@@ -542,7 +470,7 @@ internal fun SettingsSwitchRow(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(28.dp),
+                    shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
@@ -597,7 +525,7 @@ internal fun SettingsSwitchRow(
                                 modifier = Modifier
                                     .padding(horizontal = 20.dp, vertical = 8.dp)
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(28.dp))
+                                    .clip(MaterialTheme.shapes.extraLarge)
                                     .background(MaterialTheme.colorScheme.primaryContainer)
                                     .padding(12.dp),
                                 contentAlignment = Alignment.Center

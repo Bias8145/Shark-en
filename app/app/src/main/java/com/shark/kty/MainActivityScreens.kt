@@ -213,7 +213,6 @@ import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateAnim
-import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateSpacing
 import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material3.FilterChip
@@ -615,7 +614,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth()
-                        .clip(RoundedCornerShape(28.dp))
+                        .clip(MaterialTheme.shapes.extraLarge)
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -712,7 +711,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                     style = logStyle,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(MaterialTheme.shapes.medium)
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                 )
@@ -735,7 +734,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth()
-                        .clip(RoundedCornerShape(28.dp))
+                        .clip(MaterialTheme.shapes.extraLarge)
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -967,7 +966,7 @@ import com.shark.kty.ui.theme.FalcateTheme
     internal fun MainActivity.CouiStatusTag(label: String, backgroundColor: Color, contentColor: Color) {
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(8.dp))
+                .clip(MaterialTheme.shapes.small)
                 .background(backgroundColor)
                 .padding(horizontal = 8.dp, vertical = 4.dp)
         ) {

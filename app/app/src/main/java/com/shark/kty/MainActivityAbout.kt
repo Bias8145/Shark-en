@@ -209,7 +209,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateSpacing
 import com.shark.kty.ui.theme.FalcateTheme
 
@@ -256,7 +255,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(28.dp),
+                    shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
@@ -267,10 +266,6 @@ import com.shark.kty.ui.theme.FalcateTheme
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(20.dp)
                     ) {
-                        FalcateLogo(
-                            modifier = Modifier.size(76.dp),
-                            followMonet = logoFollowsMonet,
-                        )
                         Column(
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -296,7 +291,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(28.dp),
+                    shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
@@ -422,7 +417,7 @@ import com.shark.kty.ui.theme.FalcateTheme
         Row(
             modifier = Modifier
                 .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(MaterialTheme.shapes.medium)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -448,7 +443,7 @@ import com.shark.kty.ui.theme.FalcateTheme
         val scheme = CouiTheme.colorScheme
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(12.dp))
+                .clip(MaterialTheme.shapes.medium)
                 .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.20f else 0.13f))
                 .padding(horizontal = 11.dp, vertical = 6.dp)
         ) {

@@ -216,7 +216,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateSpacing
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ContentCopy
@@ -471,7 +470,6 @@ class MainActivity : ComponentActivity() {
     internal var droidspacesSavedPath by mutableStateOf<String?>(null)
     internal var pairingHelperEnabled by mutableStateOf(false)
     internal var monetEnabled by mutableStateOf(true)
-    internal var logoFollowsMonet by mutableStateOf(true)
     internal var showPreflight by mutableStateOf(false)
     internal var uiSettings by mutableStateOf(FalcateUiSettings())
     internal val hazeState = HazeState()
@@ -689,7 +687,6 @@ class MainActivity : ComponentActivity() {
         unloadGuard = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("unload_guard", true)
         monetEnabled = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("falcate_monet", true)
         uiSettings = loadFalcateUiSettings(getSharedPreferences(FALCATE_PREFS, MODE_PRIVATE))
-        logoFollowsMonet = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("falcate_logo_monet", true)
         susfsSupport = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("susfs_support", false)
         vfsSupport = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("vfs_support", false)
         val savedManager = getSharedPreferences("pyb110", MODE_PRIVATE).getString("manager", null)
@@ -945,12 +942,12 @@ class MainActivity : ComponentActivity() {
                 Snackbar(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
-                        .shadow(6.dp, RoundedCornerShape(12.dp))
+                        .shadow(6.dp, MaterialTheme.shapes.medium)
                         .padding(
                             start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
                             bottom = with(density) { navHeightPx.toDp() } + 12.dp
                         ),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = MaterialTheme.shapes.medium,
                     containerColor = MaterialTheme.colorScheme.inverseSurface,
                     contentColor = MaterialTheme.colorScheme.inverseOnSurface,
                     actionContentColor = MaterialTheme.colorScheme.inversePrimary,
@@ -1046,21 +1043,16 @@ class MainActivity : ComponentActivity() {
         actions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)? = null,
     ) {
         if (large) {
-            // Home header: logo glyph + wordmark, no container shape, no
+            // Home header: wordmark only — no brand logo inside the app;
             // gradient or shadow — tonal surface separation only.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .blurSurface(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
+                    .blurSurface(RoundedCornerShape(0.dp))
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                FalcateLogo(
-                    modifier = Modifier.size(48.dp),
-                    followMonet = logoFollowsMonet,
-                )
-                Spacer(modifier = Modifier.width(14.dp))
                 Column(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -1085,7 +1077,7 @@ class MainActivity : ComponentActivity() {
         } else {
             M3TopAppBar(
                 modifier = Modifier.blurSurface(
-                    RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+                    RoundedCornerShape(0.dp)
                 ),
                 title = {
                     M3Text(
@@ -1356,14 +1348,14 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(10.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(MaterialTheme.shapes.small)
                 .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.08f))
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(progress.coerceIn(0f, 1f))
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(MaterialTheme.shapes.small)
                     .background(scheme.accent)
             )
         }
@@ -1384,7 +1376,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = maxHeight)
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(MaterialTheme.shapes.large)
                     .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.06f))
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp)
@@ -1406,7 +1398,7 @@ class MainActivity : ComponentActivity() {
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
+                .clip(MaterialTheme.shapes.large)
                 .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.18f else 0.12f))
                 .clickable(onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 13.dp)
@@ -1485,7 +1477,7 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(MaterialTheme.shapes.large)
                     .clickable { expanded = !expanded }
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -1516,7 +1508,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(MaterialTheme.shapes.large)
                             .background(MaterialTheme.colorScheme.surfaceContainer)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1537,7 +1529,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(MaterialTheme.shapes.large)
                             .background(MaterialTheme.colorScheme.surfaceContainer)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1558,7 +1550,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(MaterialTheme.shapes.large)
                             .background(MaterialTheme.colorScheme.surfaceContainer)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1750,7 +1742,7 @@ class MainActivity : ComponentActivity() {
         // not nested panels. stackColor kept for call-site compatibility.
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(28.dp),
+            shape = MaterialTheme.shapes.extraLarge,
             color = cardColor,
             contentColor = MaterialTheme.colorScheme.onSurface,
             tonalElevation = 1.dp
@@ -1841,7 +1833,7 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { contentDescription = statusDescription },
-            shape = RoundedCornerShape(28.dp),
+            shape = MaterialTheme.shapes.extraLarge,
             color = container,
             contentColor = content,
             tonalElevation = 1.dp
@@ -1916,7 +1908,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         Surface(
                             modifier = Modifier.matchParentSize(),
-                            shape = RoundedCornerShape(16.dp),
+                            shape = MaterialTheme.shapes.large,
                             color = hero.managerContainer,
                             contentColor = content,
                             tonalElevation = FalcatePillTonalElevation
@@ -1925,7 +1917,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 68.dp)
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(MaterialTheme.shapes.large)
                             .clickable { showManager = true }
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -1955,7 +1947,7 @@ class MainActivity : ComponentActivity() {
                                     )
                                 ).forEach { meta ->
                                     Surface(
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = MaterialTheme.shapes.small,
                                         color = content.copy(alpha = 0.14f),
                                         contentColor = content
                                     ) {
@@ -1976,7 +1968,7 @@ class MainActivity : ComponentActivity() {
                         Box(
                             modifier = Modifier
                                 .size(38.dp)
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(MaterialTheme.shapes.medium)
                                 .background(content.copy(alpha = 0.14f)),
                             contentAlignment = Alignment.Center
                         ) {
@@ -2001,7 +1993,7 @@ class MainActivity : ComponentActivity() {
         modifier: Modifier = Modifier,
         trailing: (@Composable () -> Unit)? = null,
     ) {
-        Surface(modifier = modifier, shape = RoundedCornerShape(16.dp), color = cellColor) {
+        Surface(modifier = modifier, shape = MaterialTheme.shapes.large, color = cellColor) {
             Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2125,7 +2117,7 @@ class MainActivity : ComponentActivity() {
         val installed = remember(manager) { managerInstalledLabel(manager) }
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(28.dp),
+            shape = MaterialTheme.shapes.extraLarge,
             color = scheme.surfaceContainerLow,
             contentColor = scheme.onSurface,
             tonalElevation = 1.dp
@@ -2199,7 +2191,7 @@ class MainActivity : ComponentActivity() {
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
+                .clip(MaterialTheme.shapes.large)
                 .clickable { onClick() }
         )
     }
@@ -2231,7 +2223,7 @@ class MainActivity : ComponentActivity() {
         ) {
             item {
                 Surface(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = MaterialTheme.shapes.large,
                     color = scheme.tertiaryContainer,
                     contentColor = scheme.onTertiaryContainer,
                     modifier = Modifier.fillMaxWidth()
@@ -2252,7 +2244,7 @@ class MainActivity : ComponentActivity() {
             }
             item {
               Surface(
-                shape = RoundedCornerShape(28.dp),
+                shape = MaterialTheme.shapes.extraLarge,
                 color = scheme.surfaceContainerLow,
                 tonalElevation = 1.dp,
                 modifier = Modifier.fillMaxWidth()
@@ -2264,7 +2256,7 @@ class MainActivity : ComponentActivity() {
                   managerChoices().forEach { choice ->
                 val selected = choice == manager
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = MaterialTheme.shapes.large,
                     color = if (selected) scheme.primaryContainer else Color.Transparent,
                     contentColor = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
                     modifier = Modifier.fillMaxWidth()
@@ -2327,7 +2319,7 @@ class MainActivity : ComponentActivity() {
         ModalBottomSheet(
             onDismissRequest = { showPreflight = false },
             sheetState = rememberModalBottomSheetState(),
-            shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
             containerColor = scheme.surfaceContainerHigh,
             contentColor = scheme.onSurface
         ) {
@@ -2366,7 +2358,7 @@ class MainActivity : ComponentActivity() {
                     )
                 }
                 Surface(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = MaterialTheme.shapes.large,
                     color = scheme.tertiaryContainer,
                     contentColor = scheme.onTertiaryContainer
                 ) {
@@ -2403,7 +2395,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 56.dp),
-                        shape = RoundedCornerShape(20.dp)
+                        shape = FalcatePillShape
                     ) {
                         M3Text(
                             text = stringResource(R.string.preflight_confirm),
@@ -2418,7 +2410,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     internal fun PreflightRow(labelRes: Int, value: String) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.fillMaxWidth()
@@ -2465,7 +2457,7 @@ class MainActivity : ComponentActivity() {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(MaterialTheme.shapes.small)
                                 .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.10f))
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
@@ -2614,12 +2606,6 @@ class MainActivity : ComponentActivity() {
         monetEnabled = value
         getSharedPreferences("pyb110", MODE_PRIVATE).edit()
             .putBoolean("falcate_monet", value).apply()
-    }
-
-    internal fun updateLogoFollowsMonet(value: Boolean) {
-        logoFollowsMonet = value
-        getSharedPreferences("pyb110", MODE_PRIVATE).edit()
-            .putBoolean("falcate_logo_monet", value).apply()
     }
 
     internal fun updateAntiRootGuard(value: Boolean) {

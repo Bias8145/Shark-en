@@ -108,13 +108,15 @@ val FalcateLightColorScheme: ColorScheme = lightColorScheme(
 fun falcateFallbackColorScheme(darkTheme: Boolean): ColorScheme =
     if (darkTheme) FalcateDarkColorScheme else FalcateLightColorScheme
 
-/** Fixed radius scale from the design principles: 12 / 20 / 28 / full. */
+/** Official Material 3 shape scale (Figma Design Kit tokens):
+ * extraSmall 4 / small 8 / medium 12 / large 16 / extraLarge 28 / full.
+ * Radius is functional: cards extraLarge, rows large, chips small. */
 val FalcateShapes = Shapes(
-    extraSmall = RoundedCornerShape(12.dp),
-    small = RoundedCornerShape(16.dp),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(28.dp),
-    extraLarge = RoundedCornerShape(32.dp),
+    extraSmall = RoundedCornerShape(4.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(28.dp),
 )
 
 /**
@@ -122,6 +124,10 @@ val FalcateShapes = Shapes(
  * for status headlines and the primary action, per official guidance.
  */
 val FalcateTypography = Typography(
+    displayLarge = TextStyle(fontWeight = FontWeight.Normal, fontSize = 57.sp, lineHeight = 64.sp, letterSpacing = (-0.25).sp),
+    displayMedium = TextStyle(fontWeight = FontWeight.Normal, fontSize = 45.sp, lineHeight = 52.sp),
+    displaySmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 36.sp, lineHeight = 44.sp),
+    headlineLarge = TextStyle(fontWeight = FontWeight.Normal, fontSize = 32.sp, lineHeight = 40.sp),
     headlineMedium = TextStyle(
         fontWeight = FontWeight.SemiBold,
         fontSize = 32.sp,
@@ -151,51 +157,18 @@ val FalcateTypography = Typography(
         lineHeight = 20.sp,
         letterSpacing = 0.25.sp,
     ),
+    headlineSmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 24.sp, lineHeight = 32.sp),
+    titleSmall = TextStyle(fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.1.sp),
+    bodySmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
     labelLarge = TextStyle(
         fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
         lineHeight = 20.sp,
         letterSpacing = 0.1.sp,
     ),
+    labelMedium = TextStyle(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.5.sp),
+    labelSmall = TextStyle(fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = 0.5.sp),
 )
-
-/** Colors for the in-app shark logo, always derived from theme roles. */
-data class FalcateLogoColors(
-    val body: Color,
-    val belly: Color,
-    val gills: Color,
-    val eye: Color,
-)
-
-/**
- * When [followMonet] is on, the logo follows the active (possibly dynamic)
- * primary/tertiary roles. When off, it uses the Falcate fallback roles so the
- * brand stays stable while the rest of the UI follows the wallpaper.
- */
-fun falcateLogoColors(
-    scheme: ColorScheme,
-    darkTheme: Boolean,
-    followMonet: Boolean,
-): FalcateLogoColors {
-    val source = if (followMonet) scheme else falcateFallbackColorScheme(darkTheme)
-    return if (darkTheme) {
-        FalcateLogoColors(
-            // Deepen the light dark-theme primary toward its container so the
-            // body reads as a solid shark against dark surfaces.
-            body = lerp(source.primary, source.primaryContainer, 0.45f),
-            belly = source.onPrimaryContainer,
-            gills = source.tertiary,
-            eye = source.onPrimary,
-        )
-    } else {
-        FalcateLogoColors(
-            body = source.primary,
-            belly = source.primaryContainer,
-            gills = source.tertiary,
-            eye = source.onSurface,
-        )
-    }
-}
 
 /**
  * Ready-panel colors, derived only from the active scheme roles so the panel
