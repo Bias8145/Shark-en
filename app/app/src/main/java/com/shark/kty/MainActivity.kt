@@ -1441,13 +1441,13 @@ M3Switch(checked = checked)
             )
         ) {
             item {
-                StatusCard(granted = binderReady && authorized)
+                StatusPill(granted = binderReady && authorized)
+            }
+            item {
+                HomeListCard()
             }
             item {
                 PrimaryActionCard()
-            }
-            item {
-                HomeBentoGrid()
             }
             item {
                 DeviceOverviewCard()
@@ -1773,25 +1773,21 @@ M3Switch(checked = checked)
         }
     }
 
+    /**
+     * Status pill only (no wide ready panel): breathing symbol mark
+     * (check ready, question needs authorization, cross unsupported,
+     * refresh while running) plus one status line, hugging its content
+     * at the top of Home. Screen readers get the full status text.
+     */
     @Composable
-    internal fun StatusCard(granted: Boolean) {
+    internal fun StatusPill(granted: Boolean) {
         val scheme = MaterialTheme.colorScheme
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
         val unsupported = exploit == ExploitKind.UNSUPPORTED
-        // Ready panel follows the selected theme exactly (Monet dynamic
-        // color when on, Falcate fallback when off); role colors come from
-        // the active scheme only, chroma lifted just enough to avoid dull
-        // grey on desaturated seeds. No fixed brand hue is forced.
+        // Pill follows the selected theme exactly (Monet dynamic color
+        // when on, Falcate fallback when off); role colors come from the
+        // active scheme only. No fixed brand hue is forced.
         val hero = falcateHeroColors(scheme)
-        val container = if (unsupported) {
-            falcateVivid(scheme.errorContainer, 0.42f)
-        } else {
-            hero.container
-        }
-        val content = if (unsupported) scheme.onErrorContainer else hero.content
-        val keyTint = if (unsupported) scheme.error else hero.key
-        // No status headline: color + tempo of the breathing dot is the
-        // signal. Screen readers still get the full status text.
         val statusDescription = when {
             unsupported -> stringResource(R.string.home_unsupported)
             busy -> stringResource(R.string.running)
@@ -1807,137 +1803,66 @@ M3Switch(checked = checked)
             granted -> Color(0xFF7BD88F)
             else -> Color(0xFFFFD93D)
         }
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .m3Tonal()
-                .semantics { contentDescription = statusDescription },
-            shape = MaterialTheme.shapes.extraLarge,
-            color = container,
-            contentColor = content
-        ) {
-            Box {
-                // Plain Monet container, no circuit or decorative background.
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    // Top row: status pill with symbol mark, one line.
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        // Status reads as plain text on the container:
-                        // breathing symbol + label, no pill chrome.
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.weight(1f, fill = false)
-                                .background(hero.statusContainer, RoundedCornerShape(50))
-                                .padding(horizontal = 12.dp, vertical = 8.dp)
-                        ) {
-                            BreathingDot(
-                                color = statusColor,
-                                symbol = when {
-                                    unsupported -> Icons.Filled.Close
-                                    busy -> Icons.Filled.Refresh
-                                    granted -> Icons.Filled.Check
-                                    else -> Icons.Filled.Help
-                                },
-                                symbolColor = when {
-                                    unsupported -> scheme.onError
-                                    busy -> scheme.onPrimary
-                                    granted -> Color.White
-                                    else -> Color(0xFF3E2723)
-                                },
-                                periodMs = when {
-                                    unsupported -> 1600
-                                    busy -> 550
-                                    granted -> 1400
-                                    else -> 800
-                                },
-                                reduceMotion = uiSettings.reduceAnimation
-                            )
-                            M3Text(
-                                text = when {
-                                    unsupported -> stringResource(R.string.home_unsupported)
-                                    busy -> stringResource(R.string.running)
-                                    granted -> stringResource(
-                                        R.string.backend_connected, backendName
-                                    ) + " \u00b7 " + stringResource(R.string.profile_match)
-                                    else -> stringResource(
-                                        R.string.backend_not_connected, backendName
-                                    )
-                                },
-                                style = MaterialTheme.typography.labelLarge,
-                                color = hero.onStatusContainer,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        Spacer(Modifier.weight(1f))
-                    }
-                    // Bento hero: backend + profile mini tiles under status.
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        HeroCell(
-                            label = stringResource(R.string.preflight_backend),
-                            value = backendName,
-                            cellColor = hero.managerContainer,
-                            modifier = Modifier.weight(1f)
-                        )
-                        HeroCell(
-                            label = stringResource(R.string.preflight_profile),
-                            value = if (unsupported) {
-                                stringResource(R.string.home_unsupported)
-                            } else {
-                                stringResource(R.string.profile_match)
-                            },
-                            cellColor = hero.managerContainer,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Surface(
+                modifier = Modifier
+                    .m3Tonal()
+                    .semantics { contentDescription = statusDescription },
+                shape = RoundedCornerShape(50),
+                color = if (unsupported) {
+                    falcateVivid(scheme.errorContainer, 0.42f)
+                } else {
+                    hero.statusContainer
+                },
+                contentColor = if (unsupported) {
+                    scheme.onErrorContainer
+                } else {
+                    hero.onStatusContainer
                 }
-            }
-        }
-    }
-
-    /** One tonal compartment per label/value pair in the ready panel. */
-    @Composable
-    internal fun HeroCell(
-        label: String,
-        value: String,
-        cellColor: Color,
-        modifier: Modifier = Modifier,
-        trailing: (@Composable () -> Unit)? = null,
-    ) {
-        Surface(modifier = modifier.m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large), shape = MaterialTheme.shapes.large, color = cellColor) {
-            Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
                 ) {
+                    BreathingDot(
+                        color = statusColor,
+                        symbol = when {
+                            unsupported -> Icons.Filled.Close
+                            busy -> Icons.Filled.Refresh
+                            granted -> Icons.Filled.Check
+                            else -> Icons.Filled.Help
+                        },
+                        symbolColor = when {
+                            unsupported -> scheme.onError
+                            busy -> scheme.onPrimary
+                            granted -> Color.White
+                            else -> Color(0xFF3E2723)
+                        },
+                        periodMs = when {
+                            unsupported -> 1600
+                            busy -> 550
+                            granted -> 1400
+                            else -> 800
+                        },
+                        reduceMotion = uiSettings.reduceAnimation
+                    )
                     M3Text(
-                        text = label,
-                        style = MaterialTheme.typography.labelMedium,
+                        text = when {
+                            unsupported -> stringResource(R.string.home_unsupported)
+                            busy -> stringResource(R.string.running)
+                            granted -> stringResource(
+                                R.string.backend_connected, backendName
+                            ) + " \u00b7 " + stringResource(R.string.profile_match)
+                            else -> stringResource(
+                                R.string.backend_not_connected, backendName
+                            )
+                        },
+                        style = MaterialTheme.typography.labelLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    M3Text(
-                        text = value,
-                        style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
                 }
-                trailing?.invoke()
             }
         }
     }
@@ -2027,98 +1952,45 @@ M3Switch(checked = checked)
     }
 
 
-    /** Bento tile: M3 extraLarge tonal surface, icon chip, arrow. */
+    /**
+     * Home list card (Material 3): one extraLarge tonal card holding
+     * list rows - Root manager (text only, no manager icon, meta chips
+     * for installed version and recorded attempts), Extras, Manual.
+     * Android/profile facts live in the device card below, not repeated
+     * as tiles here.
+     */
     @Composable
-    internal fun BentoTile(
-        icon: ImageVector?,
-        title: String,
-        summary: String,
-        container: Color,
-        content: Color,
-        modifier: Modifier = Modifier,
-        onClick: (() -> Unit)? = null
-    ) {
+    internal fun HomeListCard() {
+        val scheme = MaterialTheme.colorScheme
         Surface(
-            modifier = modifier.heightIn(min = 112.dp).m3Tonal(),
+            modifier = Modifier.fillMaxWidth().m3Tonal(),
             shape = MaterialTheme.shapes.extraLarge,
-            color = container,
-            contentColor = content
+            color = scheme.surfaceContainerLow,
+            contentColor = scheme.onSurface
         ) {
             Column(
-                modifier = Modifier
-                    .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (icon != null) {
-                        Box(
-                            modifier = Modifier.size(44.dp)
-                                .background(MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.35f), RoundedCornerShape(50)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            AppIcon(icon, null, Modifier.size(24.dp), tint = content)
-                        }
-                    }
-                    Spacer(Modifier.weight(1f))
-                    if (onClick != null) {
-                        AppIcon(
-                            Icons.AutoMirrored.Filled.ArrowForward, null,
-                            Modifier.size(24.dp), tint = content
-                        )
-                    }
-                }
-                M3Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                M3Text(
-                    text = summary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-    }
-
-    /** Bento dashboard grid: manager wide, then paired tiles. */
-    @Composable
-    internal fun HomeBentoGrid() {
-        val scheme = MaterialTheme.colorScheme
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            // Manager wide tile, text only (no manager icon).
-            Surface(
-                modifier = Modifier.fillMaxWidth().m3Tonal(),
-                shape = MaterialTheme.shapes.extraLarge,
-                color = scheme.secondaryContainer,
-                contentColor = scheme.onSecondaryContainer
-            ) {
-                Row(
-                    modifier = Modifier
-                        .clickable { showManager = true }
-                        .padding(horizontal = 16.dp, vertical = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
+                ListItem(
+                    headlineContent = {
                         M3Text(
                             text = manager.fullLabel,
-                            style = MaterialTheme.typography.titleLarge,
+                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    },
+                    supportingContent = {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.padding(top = 4.dp)
+                        ) {
                             listOf(
                                 managerInstalledLabel(manager),
-                                stringResource(R.string.history_attempts, historyEntries.size)
+                                stringResource(
+                                    R.string.history_attempts, historyEntries.size
+                                )
                             ).forEach { meta ->
                                 Surface(
                                     shape = MaterialTheme.shapes.small,
@@ -2130,96 +2002,41 @@ M3Switch(checked = checked)
                                         style = MaterialTheme.typography.labelMedium,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                        modifier = Modifier.padding(
+                                            horizontal = 8.dp, vertical = 4.dp
+                                        )
                                     )
                                 }
                             }
                         }
-                    }
-                    AppIcon(
-                        Icons.AutoMirrored.Filled.ArrowForward, null,
-                        Modifier.size(24.dp), tint = scheme.onSecondaryContainer
-                    )
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                BentoTile(
-                    icon = Icons.Filled.Tune,
-                    title = stringResource(R.string.extras),
-                    summary = stringResource(R.string.extras_summary),
-                    container = scheme.tertiaryContainer,
-                    content = scheme.onTertiaryContainer,
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                    onClick = { showExtras = true }
-                )
-                BentoTile(
-                    icon = Icons.Filled.MenuBook,
-                    title = stringResource(R.string.manual),
-                    summary = stringResource(R.string.manual_summary),
-                    container = scheme.surfaceContainerHigh,
-                    content = scheme.onSurface,
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                    onClick = { showManual = true }
-                )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                BentoTile(
-                    icon = Icons.Filled.Info,
-                    title = "Android ${Build.VERSION.RELEASE}",
-                    summary = selinuxText.ifBlank { getString(R.string.unknown) },
-                    container = scheme.surfaceContainerHigh,
-                    content = scheme.onSurface,
-                    modifier = Modifier.weight(1f).fillMaxHeight()
-                )
-                BentoTile(
-                    icon = Icons.Filled.CheckBox,
-                    title = if (exploit == ExploitKind.UNSUPPORTED) {
-                        stringResource(R.string.home_unsupported)
-                    } else {
-                        stringResource(R.string.profile_match)
                     },
-                    summary = exploit.fullLabel,
-                    container = scheme.primaryContainer,
-                    content = scheme.onPrimaryContainer,
-                    modifier = Modifier.weight(1f).fillMaxHeight()
+                    trailingContent = {
+                        AppIcon(
+                            Icons.AutoMirrored.Filled.ArrowForward, null,
+                            Modifier.size(24.dp), tint = scheme.onSurfaceVariant
+                        )
+                    },
+                    colors = ListItemDefaults.colors(
+                        containerColor = Color.Transparent
+                    ),
+                    modifier = Modifier
+                        .clip(MaterialTheme.shapes.large)
+                        .clickable { showManager = true }
                 )
-            }
-        }
-    }
-
-    /** One Home panel: Root manager + Extras + Manual navigation rows. */
-    @Composable
-    internal fun HomePanelCard() {
-        val scheme = MaterialTheme.colorScheme
-        val installed = remember(manager) { managerInstalledLabel(manager) }
-        Surface(
-            modifier = Modifier.fillMaxWidth().m3Tonal(),
-            shape = MaterialTheme.shapes.extraLarge,
-            color = scheme.surfaceContainerLow,
-            contentColor = scheme.onSurface
-        ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-            ) {
-                PanelTitle(text = stringResource(R.string.home_menu))
                 HomePanelRow(
                     icon = Icons.Filled.Tune,
                     title = stringResource(R.string.extras),
                     summary = stringResource(R.string.extras_summary),
-                    iconContainer = scheme.secondaryContainer, iconTint = scheme.onSecondaryContainer,
+                    iconContainer = scheme.secondaryContainer,
+                    iconTint = scheme.onSecondaryContainer,
                     onClick = { showExtras = true }
                 )
                 HomePanelRow(
                     icon = Icons.Filled.MenuBook,
                     title = stringResource(R.string.manual),
                     summary = stringResource(R.string.manual_summary),
-                    iconContainer = scheme.tertiaryContainer, iconTint = scheme.onTertiaryContainer,
+                    iconContainer = scheme.tertiaryContainer,
+                    iconTint = scheme.onTertiaryContainer,
                     onClick = { showManual = true }
                 )
             }
