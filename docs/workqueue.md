@@ -3715,3 +3715,9 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Commit `e1c7e3c` and this workqueue follow-up added after release.
   No device operations during release; main updated to 2.6.5 as current
   stable and the release is the GitHub Latest non-prerelease release.
+- Post-release 00:00 JST check: all recent CI runs succeeded; GitHub Latest
+  is still `Shark-en_2.6.5`.  Updated the remaining current-state
+  `docs/test-builds.md` Stable baseline from 2.6.4/20604 to
+  **2.6.5 / 20605** with SHA-256
+  `0ed15be152d91a35d203bb9d61b4ccd0d20964e9e066fffce935abe6429c3b9d`.
+  No open PRs; no issue activity since the last check.
