@@ -119,6 +119,8 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
@@ -189,6 +191,7 @@ import android.content.Context
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -212,10 +215,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateSpacing
-import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.VpnKey
@@ -223,6 +224,8 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.RadioButton
 import android.content.ClipData
 import android.content.ClipboardManager
+import com.shark.kty.ui.theme.FalcateDarkColorScheme
+import com.shark.kty.ui.theme.FalcateLightColorScheme
 import com.shark.kty.ui.theme.FalcateTheme
 import com.shark.kty.ui.FALCATE_PREFS
 import com.shark.kty.ui.FalcateBlurStyle
@@ -892,13 +895,22 @@ class MainActivity : ComponentActivity() {
                             bottom = with(density) { navHeightPx.toDp() } + 12.dp
                         ),
                     shape = RoundedCornerShape(16.dp),
+                    containerColor = MaterialTheme.colorScheme.inverseSurface,
+                    contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+                    actionContentColor = MaterialTheme.colorScheme.inversePrimary,
+                    dismissActionContentColor = MaterialTheme.colorScheme.inverseOnSurface,
                     action = {
-                        androidx.compose.material3.TextButton(onClick = {
+                        androidx.compose.material3.TextButton(
+                            colors = ButtonDefaults.textButtonColors(
+                                contentColor = MaterialTheme.colorScheme.inversePrimary
+                            ),
+                            onClick = {
                             val restore = prev
                             previousManager = null
                             selectManager(restore)
                             previousManager = null
-                        }) {
+                            }
+                        ) {
                             M3Text(stringResource(R.string.undo))
                         }
                     },
@@ -1385,13 +1397,13 @@ class MainActivity : ComponentActivity() {
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         AppIcon(Icons.Filled.Smartphone, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.primary)
-                        Text(text = "DEVICE", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
+                        Text(text = stringResource(R.string.device_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
                             kind = CouiTextKind.PreferenceSummary,
                             color = colors.title,
                             textAlign = TextAlign.Center,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -1400,14 +1412,14 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Info, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.primary)
-                        Text(text = "ANDROID", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
+                        AppIcon(Icons.Filled.Info, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.secondary)
+                        Text(text = stringResource(R.string.android_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = "Android ${Build.VERSION.RELEASE}",
                             kind = CouiTextKind.PreferenceSummary,
                             color = colors.title,
                             textAlign = TextAlign.Center,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -1416,14 +1428,14 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Security, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.primary)
-                        Text(text = "SELINUX", kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
+                        AppIcon(Icons.Filled.Security, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.tertiary)
+                        Text(text = stringResource(R.string.selinux_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
                         Text(
                             text = selinuxText.ifBlank { getString(R.string.unknown) },
                             kind = CouiTextKind.PreferenceSummary,
                             color = colors.title,
                             textAlign = TextAlign.Center,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -1438,7 +1450,7 @@ class MainActivity : ComponentActivity() {
                     )
                     SettingItem(
                         Icons.Filled.Info,
-                        "Android Version",
+                        stringResource(R.string.android_version),
                         summary = androidSummary
                     )
                     SettingItem(
@@ -1626,53 +1638,61 @@ class MainActivity : ComponentActivity() {
         val scheme = MaterialTheme.colorScheme
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
         val unsupported = exploit == ExploitKind.UNSUPPORTED
+        // Keep the hero expressive even when the Monet seed is grey: blend
+        // the dynamic container toward the Falcate expressive container so
+        // the panel never reads as dull grey, while still following Monet.
+        val dark = scheme.surface.luminance() < 0.5f
+        val expressive = if (dark) FalcateDarkColorScheme else FalcateLightColorScheme
         val container = when {
             unsupported -> scheme.errorContainer
-            granted -> scheme.primaryContainer
-            else -> scheme.primaryContainer
+            else -> lerp(scheme.primaryContainer, expressive.primaryContainer, 0.55f)
         }
         val content = when {
             unsupported -> scheme.onErrorContainer
-            granted -> scheme.onPrimaryContainer
-            else -> scheme.onPrimaryContainer
+            else -> lerp(scheme.onPrimaryContainer, expressive.onPrimaryContainer, 0.55f)
         }
-        val cell = content.copy(alpha = 0.18f)
+        val keyTint = when {
+            unsupported -> scheme.error
+            granted -> lerp(scheme.tertiary, expressive.tertiary, 0.5f)
+            else -> lerp(scheme.tertiary, expressive.tertiary, 0.5f)
+        }
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(32.dp),
+            shape = RoundedCornerShape(28.dp),
             color = container,
             contentColor = content
         ) {
-          Box {
-            Canvas(modifier = Modifier.matchParentSize()) {
-                val fin = Path().apply {
-                    moveTo(size.width * 0.58f, size.height)
-                    cubicTo(
-                        size.width * 0.72f, size.height * 0.42f,
-                        size.width * 0.88f, size.height * 0.18f,
-                        size.width, size.height * 0.06f
+            Box {
+                // Falcate fin curve: one soft tonal arc in the top corner,
+                // same color family as the panel. No diagonal cut, no
+                // nested panel, never over the text.
+                Canvas(modifier = Modifier.matchParentSize()) {
+                    drawCircle(
+                        color = content.copy(alpha = 0.07f),
+                        radius = size.width * 0.42f,
+                        center = androidx.compose.ui.geometry.Offset(
+                            size.width * 1.02f, -size.height * 0.55f
+                        )
                     )
-                    lineTo(size.width, size.height)
-                    close()
+                    drawCircle(
+                        color = keyTint.copy(alpha = 0.10f),
+                        radius = size.width * 0.26f,
+                        center = androidx.compose.ui.geometry.Offset(
+                            size.width * 1.04f, -size.height * 0.42f
+                        )
+                    )
                 }
-                drawPath(fin, color = content.copy(alpha = 0.08f))
-            }
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                // Status zone: headline + substatus + fixed animation slot,
-                // compartmented from the data cells below. No overlap: the
-                // text column shrinks, the 84dp slot never moves.
-                Surface(shape = RoundedCornerShape(24.dp), color = cell, contentColor = content) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(
                             modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Row(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1683,7 +1703,7 @@ class MainActivity : ComponentActivity() {
                                         unsupported -> scheme.error
                                         busy -> scheme.primary
                                         granted -> Color(0xFF4CAF50)
-                                        else -> scheme.tertiary
+                                        else -> keyTint
                                     },
                                     periodMs = when {
                                         unsupported -> 1600
@@ -1699,14 +1719,16 @@ class MainActivity : ComponentActivity() {
                                         busy -> stringResource(R.string.running)
                                         granted -> stringResource(
                                             R.string.backend_connected, backendName
-                                        ) + " · " + stringResource(R.string.profile_match)
+                                        ) + " \u00b7 " + stringResource(R.string.profile_match)
                                         else -> stringResource(
-                                            R.string.not_connected, backendName
+                                            R.string.backend_not_connected, backendName
                                         )
                                     },
                                     style = MaterialTheme.typography.labelLarge,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    color = content.copy(alpha = 0.85f),
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f)
                                 )
                             }
                             M3Text(
@@ -1722,74 +1744,65 @@ class MainActivity : ComponentActivity() {
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
+                        // Bare key with a soft tonal shadow: no container
+                        // shape, no pulse circle. The small breathing dot
+                        // beside the status carries the state tempo.
                         Box(
-                            modifier = Modifier.size(64.dp),
+                            modifier = Modifier.size(56.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            FalcateLottie(
-                                anim = when {
-                                    unsupported -> FalcateAnim.FAIL
-                                    busy -> FalcateAnim.GEAR
-                                    granted -> FalcateAnim.KEY
-                                    else -> FalcateAnim.PULSE
-                                },
-                                modifier = Modifier
-                                    .size(64.dp)
-                                    .offset(x = 3.dp, y = 5.dp)
-                                    .graphicsLayer { alpha = 0.22f },
-                                contentDescription = null,
-                                reduceMotion = true,
-                                bodyTint = scheme.onPrimaryContainer,
-                                innerTint = container,
-                                accentTint = scheme.onPrimaryContainer,
+                            AppIcon(
+                                Icons.Filled.VpnKey, null,
+                                Modifier.size(46.dp).offset(x = 2.dp, y = 4.dp),
+                                tint = content.copy(alpha = 0.28f)
                             )
-                            FalcateLottie(
-                                anim = when {
-                                    unsupported -> FalcateAnim.FAIL
-                                    busy -> FalcateAnim.GEAR
-                                    granted -> FalcateAnim.KEY
-                                    else -> FalcateAnim.PULSE
-                                },
-                                modifier = Modifier.size(64.dp),
-                                contentDescription = null,
-                                reduceMotion = uiSettings.reduceAnimation,
-                                bodyTint = scheme.primary,
-                                innerTint = container,
-                                accentTint = scheme.tertiary,
+                            AppIcon(
+                                Icons.Filled.VpnKey, null,
+                                Modifier.size(46.dp),
+                                tint = keyTint
                             )
                         }
                     }
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(content.copy(alpha = 0.10f))
-                        .clickable { showManager = true }
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    AppIcon(
-                        Icons.Filled.VpnKey, null, Modifier.size(20.dp),
-                        tint = scheme.primary
-                    )
-                    M3Text(
-                        text = manager.fullLabel + " · " +
-                            managerInstalledLabel(manager) + " · " +
-                            stringResource(R.string.history_attempts, historyEntries.size),
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    AppIcon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
-                        Modifier.size(20.dp), tint = content.copy(alpha = 0.7f)
-                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(content.copy(alpha = 0.12f))
+                            .clickable { showManager = true }
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AppIcon(
+                            Icons.Filled.VpnKey, null, Modifier.size(20.dp),
+                            tint = keyTint
+                        )
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            M3Text(
+                                text = manager.fullLabel,
+                                style = MaterialTheme.typography.titleSmall,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            M3Text(
+                                text = managerInstalledLabel(manager) + " \u00b7 " +
+                                    stringResource(R.string.history_attempts, historyEntries.size),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = content.copy(alpha = 0.85f),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        AppIcon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
+                            Modifier.size(20.dp), tint = content.copy(alpha = 0.7f)
+                        )
+                    }
                 }
             }
-          }
         }
     }
 
@@ -1834,7 +1847,6 @@ class MainActivity : ComponentActivity() {
     internal fun PrimaryActionCard() {
         val ctaHaptics = LocalHapticFeedback.current
         val wirelessReady = WirelessAdb.connected
-        val rootReady = binderReady && authorized
         val label = when {
             busy -> stringResource(R.string.running)
             !binderReady -> stringResource(R.string.one_click_root)
@@ -1916,17 +1928,6 @@ class MainActivity : ComponentActivity() {
                         textAlign = TextAlign.Center
                     )
                 }
-            }
-            if (!rootReady && !busy) {
-                M3Text(
-                    text = stringResource(
-                        R.string.not_connected,
-                        PrivService.pick()?.label ?: "Wireless ADB"
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
             }
         }
     }

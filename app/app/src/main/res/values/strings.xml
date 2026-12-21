@@ -259,4 +259,9 @@
     <string name="build_id">Build ID</string>
     <string name="system_diagnostics">System diagnostics</string>
     <string name="privileged_backend">Privileged backend</string>
+    <string name="backend_not_connected">%1$s not connected</string>
+    <string name="device_label">Device</string>
+    <string name="android_label">Android</string>
+    <string name="selinux_label">SELinux</string>
+    <string name="android_version">Android version</string>
 </resources>
