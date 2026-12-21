@@ -3599,6 +3599,6 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   the 451,872-byte four-kernel lib.  This is the build to use after
   CPH2649 conversion; it also contains the accepted PJZ110 `.300`
   profile.
-- Docs: CPH2649 table row + Unreleased profile entry; 
+- Docs: CPH2649 table row + Unreleased profile entry;
   `docs/op13-cph2649-300-screen.md` status updated to integrated/main
   and combined-test-build, still 3/3 pending.  No release/tag yet.
