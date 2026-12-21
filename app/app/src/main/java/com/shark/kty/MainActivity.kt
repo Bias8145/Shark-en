@@ -926,17 +926,31 @@ class MainActivity : ComponentActivity() {
                     AppBottomBar(selected = tab, onSelect = { tab = it })
                 }
             }
-            // Snackbar undo for manager choice (official M3 pattern).
+            // Snackbar undo for manager choice (official M3 pattern from
+            // the Figma Material 3 Design Kit): inverse surface, medium
+            // 12dp container shape (not a pill), short duration. The raw
+            // Snackbar composable has no built-in timeout, so dismiss it
+            // explicitly: after 4s, on any navigation, or when a new
+            // selection replaces it (effect key changes).
+            LaunchedEffect(previousManager, manager) {
+                if (previousManager != null) {
+                    delay(4_000)
+                    previousManager = null
+                }
+            }
+            LaunchedEffect(tab, showManager, showExtras, showManual) {
+                previousManager = null
+            }
             previousManager?.let { prev ->
                 Snackbar(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
-                        .shadow(FalcatePillShadow, FalcatePillShape)
+                        .shadow(6.dp, RoundedCornerShape(12.dp))
                         .padding(
                             start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
                             bottom = with(density) { navHeightPx.toDp() } + 12.dp
                         ),
-                    shape = FalcatePillShape,
+                    shape = RoundedCornerShape(12.dp),
                     containerColor = MaterialTheme.colorScheme.inverseSurface,
                     contentColor = MaterialTheme.colorScheme.inverseOnSurface,
                     actionContentColor = MaterialTheme.colorScheme.inversePrimary,
@@ -1370,7 +1384,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = maxHeight)
-                    .clip(RoundedCornerShape(22.dp))
+                    .clip(RoundedCornerShape(20.dp))
                     .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.06f))
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp)
@@ -2451,7 +2465,7 @@ class MainActivity : ComponentActivity() {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(8.dp))
                                 .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.10f))
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {

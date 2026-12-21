@@ -14,32 +14,15 @@ import androidx.compose.ui.semantics.semantics
 import com.shark.kty.ui.theme.falcateLogoColors
 
 /**
- * Falcate logo: the full shark from Fluent Emoji Flat (Microsoft, MIT),
- * recolored with Material 3 roles — body primary, belly light, gills
- * tertiary. No container shape or tile behind it, per the rebrand decision.
- * Paths are on the original 32x32 grid.
+ * Falcate mark: mdi:chip from Material Design Icons (Pictogrammers,
+ * Apache 2.0), modified with a cracked split — break kernel. Colored
+ * with the Material 3 primary role: dynamic Monet primary when the
+ * follow-Monet toggle is on, Falcate fallback otherwise. The launcher
+ * themed icon is the monochrome version tinted by the system
+ * (Android 13+). No container shape or tile. 24x24 grid.
  */
-private const val SHARK_BODY =
-    "M26 3c0-.59-.5-1.05-1.09-1c-2.001.185-4.011.865-5.613 1.873q-.435-.033-.877-.033h-1.61" +
-        "c-5.54 0-11.12 2.61-14.45 7.04c-.44.58-.48 1.38-.1 2c.47.78 1.081 1.48 1.79 2.071H17V16.8" +
-        "c0 1.3.73 2.49 1.89 3.08l.09.05A.7.7 0 0 0 20 19.3v-4.35h2.447c1.155.34 2.369.53 3.553.53" +
-        "v-.53h.033v5.885l-7.583 3.637l-.4-.76a10 10 0 0 1-.63.127a.8.8 0 0 1-.75-.28l-1.76-2.2" +
-        "A6.28 6.28 0 0 0 10.02 19H8.77c-.31 0-.49.35-.3.6l5.23 6.97c.19.25.2.6.02.87l-1.32 1.98" +
-        "c-.15.25.03.58.32.58h1.62c1.04 0 2.02-.52 2.6-1.39l.85-1.26a.79.79 0 0 1 .66-.35" +
-        "c.13 0 .26 0 .39-.01C25.04 26.77 30 21.68 30 15.42c0-3.5-1.55-6.635-4-8.758z"
-
-private const val SHARK_BELLY =
-    "M23 13.92V11.5c0-.19.18-.33.39-.28c2.7.73 4.67 3.21 4.64 6.15c-.02 2.13-1.15 4.1-2.94 " +
-        "5.26l-.95.62c-1.85 1.2-3.94 1.99-6.11 2.32v-1.85c.1-.02.19-.05.29-.07c1.856-.7 5.681-2.065 " +
-        "5.681-4.64c0-1.552-1.52-1.987-2.281-2.01H9.15c-1.85-.09-3.68-.85-5.12-2.05l1.41-1.21" +
-        "C7.5 11.97 10.13 11 12.84 11h6.89c.15 0 .27.12.27.27c0 1.22.61 2.37 1.63 3.06l.28.18" +
-        "c.46.31 1.09-.03 1.09-.59"
-
-private const val SHARK_GILLS =
-    "M15 12c0 .28.22.5.5.5c.27 0 .5-.22.5-.5V9.99c0-.27-.22-.5-.5-.5s-.5.22-.5.5zm2 0c0 " +
-        ".28.22.5.5.5c.27 0 .5-.22.5-.5V9.99c0-.28-.22-.5-.5-.5s-.5.22-.5.5z"
-
-private const val SHARK_EYE = "M10.51 12a1 1 0 1 0 0-2a1 1 0 0 0 0 2"
+private const val FALCATE_CHIP =
+    "M6 4h12v1h3v2h-3v2h3v2h-3v2h3v2h-3v2h3v2h-3v1H6v-1H3v-2h3v-2H3v-2h3v-2H3V9h3V7H3V5h3zm5 11v3h1v-3zm2 0v3h1v-3zm2 0v3h1v-3zM13.5 3L11.8 7l1.4 3-2 3.5 1.4 3.5L11 21H9.4l1.6-4-1.4-3.5 2-3.5L10.2 7l1.7-4z"
 
 private fun parsePath(data: String): Path =
     PathParser().parsePathString(data).toPath()
@@ -55,10 +38,7 @@ fun FalcateLogo(
     val colors = remember(scheme, darkTheme, followMonet) {
         falcateLogoColors(scheme, darkTheme, followMonet)
     }
-    val body = remember { parsePath(SHARK_BODY) }
-    val belly = remember { parsePath(SHARK_BELLY) }
-    val gills = remember { parsePath(SHARK_GILLS) }
-    val eye = remember { parsePath(SHARK_EYE) }
+    val chip = remember { parsePath(FALCATE_CHIP).apply { fillType = androidx.compose.ui.graphics.PathFillType.EvenOdd } }
     Canvas(
         modifier = if (contentDescription == null) {
             modifier
@@ -66,12 +46,9 @@ fun FalcateLogo(
             modifier.semantics { this.contentDescription = contentDescription }
         }
     ) {
-        val scaleFactor = size.minDimension / 32f
+        val scaleFactor = size.minDimension / 24f
         scale(scaleFactor, scaleFactor, pivot = androidx.compose.ui.geometry.Offset.Zero) {
-            drawPath(body, colors.body)
-            drawPath(belly, colors.belly)
-            drawPath(gills, colors.gills)
-            drawPath(eye, colors.eye)
+            drawPath(chip, colors.body)
         }
     }
 }

@@ -712,7 +712,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                     style = logStyle,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                 )
@@ -967,7 +967,7 @@ import com.shark.kty.ui.theme.FalcateTheme
     internal fun MainActivity.CouiStatusTag(label: String, backgroundColor: Color, contentColor: Color) {
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(9.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .background(backgroundColor)
                 .padding(horizontal = 8.dp, vertical = 4.dp)
         ) {

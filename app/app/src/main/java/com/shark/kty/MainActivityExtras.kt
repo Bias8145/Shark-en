@@ -336,7 +336,7 @@ internal fun SettingsSwitchRow(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(32.dp),
+                    shape = RoundedCornerShape(28.dp),
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
@@ -394,7 +394,7 @@ internal fun SettingsSwitchRow(
                         run {
                             val hero = falcateHeroColors(MaterialTheme.colorScheme)
                             Surface(
-                                shape = RoundedCornerShape(24.dp),
+                                shape = RoundedCornerShape(28.dp),
                                 color = hero.container,
                                 contentColor = hero.content,
                                 modifier = Modifier
@@ -542,7 +542,7 @@ internal fun SettingsSwitchRow(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(32.dp),
+                    shape = RoundedCornerShape(28.dp),
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
@@ -597,7 +597,7 @@ internal fun SettingsSwitchRow(
                                 modifier = Modifier
                                     .padding(horizontal = 20.dp, vertical = 8.dp)
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(24.dp))
+                                    .clip(RoundedCornerShape(28.dp))
                                     .background(MaterialTheme.colorScheme.primaryContainer)
                                     .padding(12.dp),
                                 contentAlignment = Alignment.Center
