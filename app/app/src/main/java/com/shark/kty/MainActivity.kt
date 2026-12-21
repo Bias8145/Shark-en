@@ -42,7 +42,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -1530,33 +1529,19 @@ M3Switch(checked = checked)
         }
     }
 
-    /** One wrapping device/status chip: icon + value, pill shape. */
+    /**
+     * iOS grouped-list hairline separator: inset from the leading edge
+     * (aligned with row text), no border around the group itself.
+     */
     @Composable
-    internal fun DeviceChip(
-        icon: androidx.compose.ui.graphics.vector.ImageVector,
-        text: String,
-        container: Color,
-        content: Color
-    ) {
-        Surface(
-            shape = RoundedCornerShape(50),
-            color = container,
-            contentColor = content
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
-            ) {
-                AppIcon(icon, null, Modifier.size(20.dp), tint = content)
-                M3Text(
-                    text = text,
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
+    internal fun GroupedHairline() {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 72.dp)
+                .height(0.5.dp)
+                .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+        )
     }
 
     @Composable
@@ -1572,11 +1557,8 @@ M3Switch(checked = checked)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 12.dp)
-                    .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.large)
-                    .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                     .clickable { expanded = !expanded }
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -1594,53 +1576,40 @@ M3Switch(checked = checked)
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
                 )
             }
-            // Chip wrap (B): device / Android / SELinux / profile as
-            // wrapping Material 3 chips, not horizontal cells. Jenis and
-            // kernel move into the expanded details below, no repeats.
-            FlowRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                DeviceChip(
-                    icon = Icons.Filled.Smartphone,
-                    text = deviceModel.ifBlank { Build.MANUFACTURER },
-                    container = MaterialTheme.colorScheme.secondaryContainer,
-                    content = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-                DeviceChip(
-                    icon = Icons.Filled.Info,
-                    text = "Android ${Build.VERSION.RELEASE}",
-                    container = MaterialTheme.colorScheme.tertiaryContainer,
-                    content = MaterialTheme.colorScheme.onTertiaryContainer
-                )
-                DeviceChip(
-                    icon = Icons.Filled.Security,
-                    text = stringResource(R.string.selinux_label) + " " +
-                        selinuxText.ifBlank { getString(R.string.unknown) },
-                    container = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    content = MaterialTheme.colorScheme.onSurface
-                )
-                DeviceChip(
-                    icon = Icons.Filled.CheckBox,
-                    text = if (exploit == ExploitKind.UNSUPPORTED) {
-                        stringResource(R.string.home_unsupported)
-                    } else {
-                        stringResource(R.string.profile_match)
-                    },
-                    container = MaterialTheme.colorScheme.primaryContainer,
-                    content = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
+            // Grouped list (Settings iOS): plain rows in one group,
+            // hairline separators inset between rows, no outer border.
+            // Jenis and kernel stay in the expanded details, no repeats.
+            GroupedHairline()
+            SettingItem(
+                Icons.Filled.Smartphone,
+                deviceModel.ifBlank { Build.MANUFACTURER },
+                summary = stringResource(R.string.device_model)
+            )
+            GroupedHairline()
+            SettingItem(
+                Icons.Filled.Info,
+                "Android ${Build.VERSION.RELEASE}",
+                summary = stringResource(R.string.selinux_label) + " " +
+                    selinuxText.ifBlank { getString(R.string.unknown) }
+            )
+            GroupedHairline()
+            SettingItem(
+                Icons.Filled.CheckBox,
+                if (exploit == ExploitKind.UNSUPPORTED) {
+                    stringResource(R.string.home_unsupported)
+                } else {
+                    stringResource(R.string.profile_match)
+                }
+            )
             AnimatedVisibility(visible = expanded) {
                 Column(modifier = Modifier.padding(bottom = 8.dp)) {
+                    GroupedHairline()
                     SettingItem(
                         Icons.Filled.BugReport,
                         stringResource(R.string.exploit_method),
                         summary = exploit.fullLabel
                     )
+                    GroupedHairline()
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
                         stringResource(R.string.kernel_version),
@@ -1660,21 +1629,25 @@ M3Switch(checked = checked)
                             }
                         }
                     )
+                    GroupedHairline()
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
                         stringResource(R.string.device_codename),
                         summary = Build.DEVICE.ifBlank { getString(R.string.unknown) }
                     )
+                    GroupedHairline()
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
                         stringResource(R.string.build_id),
                         summary = Build.DISPLAY.ifBlank { Build.ID.ifBlank { getString(R.string.unknown) } }
                     )
+                    GroupedHairline()
                     SettingItem(
                         Icons.Filled.Fingerprint,
                         stringResource(R.string.system_fingerprint),
                         summary = Build.FINGERPRINT
                     )
+                    GroupedHairline()
                     SettingItem(
                         Icons.Filled.CheckBox,
                         stringResource(R.string.system_diagnostics),
