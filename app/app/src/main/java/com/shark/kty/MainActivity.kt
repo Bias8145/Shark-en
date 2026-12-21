@@ -238,7 +238,11 @@ import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -995,7 +999,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     M3Text(
                         text = title,
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1586,6 +1590,37 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Breathing status dot: tempo and color follow the real app state. */
+    @Composable
+    internal fun BreathingDot(color: Color, periodMs: Int, reduceMotion: Boolean) {
+        val transition = rememberInfiniteTransition(label = "breathingDot")
+        val pulse by transition.animateFloat(
+            initialValue = 0.72f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(periodMs),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "breathingDotPulse"
+        )
+        val scale = if (reduceMotion) 0.9f else pulse
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(18.dp)) {
+            Box(
+                modifier = Modifier
+                    .size(18.dp)
+                    .graphicsLayer { scaleX = scale; scaleY = scale }
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(color.copy(alpha = 0.28f))
+            )
+            Box(
+                modifier = Modifier
+                    .size(9.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(color)
+            )
+        }
+    }
+
     @Composable
     internal fun StatusCard(granted: Boolean) {
         val scheme = MaterialTheme.colorScheme
@@ -1608,6 +1643,20 @@ class MainActivity : ComponentActivity() {
             color = container,
             contentColor = content
         ) {
+          Box {
+            Canvas(modifier = Modifier.matchParentSize()) {
+                val fin = Path().apply {
+                    moveTo(size.width * 0.58f, size.height)
+                    cubicTo(
+                        size.width * 0.72f, size.height * 0.42f,
+                        size.width * 0.88f, size.height * 0.18f,
+                        size.width, size.height * 0.06f
+                    )
+                    lineTo(size.width, size.height)
+                    close()
+                }
+                drawPath(fin, color = content.copy(alpha = 0.08f))
+            }
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -1625,6 +1674,41 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
                         ) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                BreathingDot(
+                                    color = when {
+                                        unsupported -> scheme.error
+                                        busy -> scheme.primary
+                                        granted -> Color(0xFF4CAF50)
+                                        else -> scheme.tertiary
+                                    },
+                                    periodMs = when {
+                                        unsupported -> 1600
+                                        busy -> 550
+                                        granted -> 1400
+                                        else -> 800
+                                    },
+                                    reduceMotion = uiSettings.reduceAnimation
+                                )
+                                M3Text(
+                                    text = when {
+                                        unsupported -> stringResource(R.string.home_unsupported)
+                                        busy -> stringResource(R.string.running)
+                                        granted -> stringResource(
+                                            R.string.backend_connected, backendName
+                                        )
+                                        else -> stringResource(
+                                            R.string.not_connected, backendName
+                                        )
+                                    },
+                                    style = MaterialTheme.typography.labelLarge,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                             M3Text(
                                 text = stringResource(
                                     when {
@@ -1633,13 +1717,13 @@ class MainActivity : ComponentActivity() {
                                         else -> R.string.home_needs_backend
                                     }
                                 ),
-                                style = MaterialTheme.typography.headlineMedium,
+                                style = MaterialTheme.typography.headlineSmall,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
                             M3Text(
                                 text = if (granted) {
-                                    backendName + " · " + manager.fullLabel
+                                    manager.fullLabel + " · " + managerInstalledLabel(manager)
                                 } else {
                                     stringResource(R.string.not_connected, backendName)
                                 },
@@ -1652,7 +1736,7 @@ class MainActivity : ComponentActivity() {
                             shape = RoundedCornerShape(28.dp),
                             color = scheme.tertiaryContainer,
                             contentColor = scheme.onTertiaryContainer,
-                            modifier = Modifier.size(88.dp)
+                            modifier = Modifier.size(64.dp)
                         ) {
                           Box(contentAlignment = Alignment.Center) {
                             FalcateLottie(
@@ -1662,7 +1746,7 @@ class MainActivity : ComponentActivity() {
                                     granted -> FalcateAnim.KEY
                                     else -> FalcateAnim.PULSE
                                 },
-                                modifier = Modifier.size(88.dp),
+                                modifier = Modifier.size(64.dp),
                                 contentDescription = null,
                                 reduceMotion = uiSettings.reduceAnimation,
                                 bodyTint = scheme.onTertiaryContainer,
@@ -1686,7 +1770,7 @@ class MainActivity : ComponentActivity() {
                             text = stringResource(R.string.profile_match),
                             style = MaterialTheme.typography.labelLarge,
                             maxLines = 1,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
                         )
                     }
                     Surface(
@@ -1700,11 +1784,12 @@ class MainActivity : ComponentActivity() {
                             ),
                             style = MaterialTheme.typography.labelLarge,
                             maxLines = 1,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
                         )
                     }
                 }
             }
+          }
         }
     }
 
@@ -1719,7 +1804,7 @@ class MainActivity : ComponentActivity() {
     ) {
         Surface(modifier = modifier, shape = RoundedCornerShape(16.dp), color = cellColor) {
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -2145,7 +2230,7 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 M3Text(
