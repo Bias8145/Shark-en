@@ -3552,3 +3552,23 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Unreleased notes with the aggregate result and all logs/screenshots.
   Owner decision still needed on accepting 5/6 with one intermittent
   auto-reboot or isolating the test build/profile further.
+
+### Owner acceptance: PJZ110 .300 5/6 result (2026-12-21 JST)
+
+- Owner replied **"受容でいいでしょう"**.  Therefore the 20606 result —
+  **5 successes / 1 automatic reboot in 6 clean-boot attempts** (run3
+  auto-rebooted in fake_uid; run4–6 succeeded consecutively) — is
+  accepted, including the known intermittent auto-reboot risk.  No
+  further trials or isolated build are required for this acceptance.
+- Updated README: added a **Known instability — OnePlus 13 (PJZ110)
+  17.0.2.300** warning before the badges, and changed the PJZ110 row to
+  "profile available; owner accepted 2026-12-21: 5/6 clean-boot successes
+  with one auto-reboot (not a clean 3/3 result)".  Removed "3/3 pending".
+- Updated `docs/release-notes.md` (owner accepted; not clean 3/3; no
+  stability guarantee; not in 2.6.4) and
+  `docs/op13-pjz110-300-validation.md` status/last section.
+- This is acceptance of an intermittent-instability result, **not** a
+  claim that clean 3/3 was achieved.  No code/profile changes, no new
+  build/release/tag, and no further device operations were done for this
+  acceptance update.  Current device state remains `.300`, slot B,
+  rebooted/unrooted, 20606 installed.

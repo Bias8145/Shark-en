@@ -1,9 +1,9 @@
 # PJZ110 17.0.2.300 — OTA update and clean-boot validation attempts (2026-12-21 JST)
 
-Status: **OTA update completed.  First 20606 round: 2 successes / 1 auto
-reboot (3/3 not achieved).  Follow-up runs 4–6 all succeeded (three
-consecutive clean-boot successes).  Aggregate: 5 successes / 1 auto-reboot
-in 6 attempts; the `.300` profile is not declared 3/3-validated or stable.**
+Status: **OTA update completed.  Owner accepted the aggregate result on
+2026-12-21: 5 successes / 1 auto-reboot in 6 clean-boot attempts with the
+20606 build.  This includes the known intermittent auto-reboot risk; it is
+not a clean 3/3 validation and no stability is guaranteed.**
 
 ## OTA update
 
@@ -131,8 +131,8 @@ Evidence (under `E:\rootsec_diag\`):
 - Final state after rebooting post-run6: build `.300`, slot B, boot_id
   `1c5bf686-5f98-4be4-bb60-c18da3de20be`, uptime16s, Enforcing, no
   su/kernelsu, Shizuku stopped, test APK 20606 installed.
-- Next step requires an owner decision: accept the aggregate result only
-  as evidence of intermittent instability (one auto-reboot in six), run
-  further attempts, or prepare an isolated build/test to separate the
-  new profile from the 20606 test-build behavior.  Do not mark README
-  validated, merge to main as validated, or describe this as clean 3/3.
+- On 2026-12-21 the owner accepted the aggregate 5/6 result, including the
+  one auto-reboot, without requiring further isolation or another round.
+  README (row + warning), release notes and workqueue record this as an
+  owner-accepted intermittent-instability result, not as clean 3/3 and
+  not as a stability guarantee.
