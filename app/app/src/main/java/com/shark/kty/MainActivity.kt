@@ -220,25 +220,30 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch as M3Switch
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text as M3Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateSpacing
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Help
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBar
 import android.content.ClipData
 import android.content.ClipboardManager
 import com.shark.kty.ui.theme.falcateHeroColors
 import com.shark.kty.ui.theme.falcateVivid
 import com.shark.kty.ui.theme.FalcateTheme
-import com.shark.kty.ui.theme.PixelSteppedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.LayoutDirection
@@ -274,157 +279,55 @@ import java.util.Locale
 internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 
 /**
- * Pixel frame tokens (Codédex 2-bit): rectangular small radius, hard
- * 2-3dp borders, hard offset bottom-edge shadow. No pills except the
- * Codédex-style filter chips, which keep a pill outline.
+ * Official M3 tokens: full pill for buttons/nav indicator, 8dp chip,
+ * tonal elevation only (no hard shadow).
  */
-/** Discrete 4-step easing: motion jumps like a 2-bit sprite, never glides. */
-internal val PixelSteps = androidx.compose.animation.core.Easing { fraction -> (fraction * 4f).toInt() / 4f }
+internal val M3Easing = androidx.compose.animation.core.FastOutSlowInEasing
 
-internal val FalcatePillShape = PixelSteppedShape(6.dp)
-internal val FalcateChipShape = PixelSteppedShape(5.dp)
+internal val FalcatePillShape = RoundedCornerShape(50)
+internal val FalcateChipShape = RoundedCornerShape(8.dp)
 internal val FalcatePillShadow = 0.dp
-internal val FalcatePillTonalElevation = 0.dp
+internal val FalcatePillTonalElevation = 1.dp
 
 /**
- * Codédex card frame: thin grey-blue border on a stepped-corner card,
- * with a second offset edge below it (the double bottom border of the
- * signup card / Google-GitHub buttons), not a soft shadow.
+ * M3 separation is tonal surface only; legacy frame arguments are
+ * ignored so every panel reads as a plain M3 card/list container.
  */
-internal fun Modifier.pixelFrame(border: Color, shadow: Color, shape: Shape = FalcatePillShape): Modifier =
-    this
-        .drawBehind {
-            // 3D card, 2-bit pixel: every card/panel on every screen gets
-            // the same extruded depth — hard sprite shadow furthest out,
-            // solid side + bottom faces offset from the face, all joined
-            // by solid connectors so border, steps and depth form one
-            // continuous connected outline with no gap at any corner.
-            // Small elements (chips, cells, switch) get shallower depth.
-            val outline = shape.createOutline(size, LayoutDirection.Ltr, this)
-            val small = minOf(size.width, size.height) < 56.dp.toPx()
-            val drop = (if (small) 4.dp else 7.dp).toPx()
-            val side = (if (small) 3.dp else 5.dp).toPx()
-            val sprite = (if (small) 3.dp else 5.dp).toPx()
-            if (outline is androidx.compose.ui.graphics.Outline.Generic) {
-                // Hard sprite shadow: stepped silhouette, no blur.
-                translate(left = side + sprite, top = drop + sprite) {
-                    drawPath(path = outline.path, color = Color.Black.copy(alpha = 0.35f))
-                }
-                // Extruded side + bottom faces with solid connectors.
-                val cut = minOf(size.width, size.height) * 0.18f
-                drawRect(
-                    color = shadow,
-                    topLeft = Offset(0f, cut),
-                    size = androidx.compose.ui.geometry.Size(size.width + side, size.height - cut + drop)
-                )
-                translate(left = side, top = drop) {
-                    drawPath(path = outline.path, color = shadow)
-                }
-                // Darker bottom face line: the underside of the card.
-                drawRect(
-                    color = Color.Black.copy(alpha = 0.22f),
-                    topLeft = Offset(side, size.height + drop - 2.dp.toPx()),
-                    size = androidx.compose.ui.geometry.Size(size.width - side, 2.dp.toPx())
-                )
-            } else {
-                drawRect(color = Color.Black.copy(alpha = 0.35f), topLeft = Offset(side + sprite, drop + sprite), size = size)
-                drawRect(color = shadow, topLeft = Offset(side, drop), size = size)
-            }
-        }
-        .drawWithContent {
-            drawContent()
-            val outline = shape.createOutline(size, LayoutDirection.Ltr, this)
-            if (outline is androidx.compose.ui.graphics.Outline.Generic) {
-                // Top + left highlight and bottom + right inner shade,
-                // clipped to the stepped face: light from upper-left,
-                // the classic 2-bit sprite bevel. Hard bands, no gradient.
-                clipPath(outline.path) {
-                    drawRect(color = Color.White.copy(alpha = 0.55f), size = androidx.compose.ui.geometry.Size(size.width, 3.dp.toPx()))
-                    drawRect(color = Color.White.copy(alpha = 0.28f), size = androidx.compose.ui.geometry.Size(3.dp.toPx(), size.height))
-                    drawRect(
-                        color = Color.Black.copy(alpha = 0.16f),
-                        topLeft = Offset(0f, size.height - 4.dp.toPx()),
-                        size = androidx.compose.ui.geometry.Size(size.width, 4.dp.toPx())
-                    )
-                    drawRect(
-                        color = Color.Black.copy(alpha = 0.10f),
-                        topLeft = Offset(size.width - 4.dp.toPx(), 0f),
-                        size = androidx.compose.ui.geometry.Size(4.dp.toPx(), size.height)
-                    )
-                }
-                // Continuous stepped border stroke over the whole outline,
-                // joining face, highlight and extruded depth in one line.
-                drawPath(
-                    path = outline.path,
-                    color = border,
-                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
-                )
-                // Fantasy-HUD double frame: a fine inset line inside the
-                // border plus square corner rivets, on panels only —
-                // small chips/cells keep a single clean frame.
-                if (size.width > 96.dp.toPx() && size.height > 56.dp.toPx()) {
-                    val inset = 5.dp.toPx()
-                    drawRect(
-                        color = border.copy(alpha = 0.30f),
-                        topLeft = Offset(inset, inset),
-                        size = androidx.compose.ui.geometry.Size(
-                            size.width - inset * 2, size.height - inset * 2
-                        ),
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
-                    )
-                    val rivet = 4.dp.toPx()
-                    val ro = 8.dp.toPx()
-                    listOf(
-                        Offset(ro, ro),
-                        Offset(size.width - ro - rivet, ro),
-                        Offset(ro, size.height - ro - rivet),
-                        Offset(size.width - ro - rivet, size.height - ro - rivet),
-                    ).forEach { pos ->
-                        drawRect(color = border.copy(alpha = 0.55f), topLeft = pos,
-                            size = androidx.compose.ui.geometry.Size(rivet, rivet))
-                    }
-                }
-            }
-        }
-        .border(2.dp, border, shape)
+internal fun Modifier.m3Tonal(border: Color, shadow: Color, shape: Shape = FalcatePillShape): Modifier = this
 
 @Composable
-internal fun Modifier.pixelFrame(): Modifier {
+internal fun Modifier.m3Tonal(): Modifier {
     val scheme = MaterialTheme.colorScheme
-    return pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest)
+    return m3Tonal(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.extraLarge)
 }
 
-/**
- * Outer pixel panel replacing COUI Group: same blunt stepped corners as
- * the base panel, proportional extraLarge radius, hard offset edge.
- * Inner rows carry their own stepped inner panel (see SettingItem).
- */
+/** M3 grouped list container: surfaceContainerLow, extraLarge shape. */
 @Composable
-internal fun PixelGroup(content: @Composable () -> Unit) {
+internal fun M3Group(content: @Composable () -> Unit) {
     Surface(
-        modifier = Modifier.fillMaxWidth().pixelFrame(),
+        modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
         contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         Column(modifier = Modifier.padding(vertical = 8.dp)) { content() }
     }
 }
 
-internal data class PixelDialogAction(
+internal data class M3DialogAction(
     val text: String,
     val onClick: () -> Unit,
     val enabled: Boolean = true,
     val primary: Boolean = false,
 )
 
-/** Dialog panel with the same rounded blunt stepped corners as every panel. */
+/** Official M3 AlertDialog: extraLarge shape, headlineSmall title, pill actions. */
 @Composable
-internal fun PixelDialog(
+internal fun M3Dialog(
     onDismissRequest: () -> Unit,
     title: String,
-    confirmAction: PixelDialogAction,
-    dismissAction: PixelDialogAction? = null,
+    confirmAction: M3DialogAction,
+    dismissAction: M3DialogAction? = null,
     visible: Boolean = true,
     content: @Composable () -> Unit,
 ) {
@@ -433,18 +336,16 @@ internal fun PixelDialog(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         shape = MaterialTheme.shapes.extraLarge,
-        containerColor = scheme.surfaceContainer,
+        containerColor = scheme.surfaceContainerHigh,
         titleContentColor = scheme.onSurface,
         textContentColor = scheme.onSurface,
-        title = { M3Text("■ " + title.uppercase(), style = MaterialTheme.typography.titleLarge, color = scheme.secondary) },
+        title = { M3Text(title, style = MaterialTheme.typography.headlineSmall) },
         text = { content() },
         confirmButton = {
             Button(
                 onClick = confirmAction.onClick,
                 enabled = confirmAction.enabled,
-                shape = FalcateChipShape,
-                border = BorderStroke(2.dp, scheme.outline),
-                elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp)
+                shape = FalcatePillShape
             ) { M3Text(confirmAction.text) }
         },
         dismissButton = dismissAction?.let { action ->
@@ -452,201 +353,25 @@ internal fun PixelDialog(
                 TextButton(
                     onClick = action.onClick,
                     enabled = action.enabled,
-                    shape = FalcateChipShape,
-                    border = BorderStroke(2.dp, scheme.outlineVariant)
+                    shape = FalcatePillShape
                 ) { M3Text(action.text) }
             }
         }
     )
 }
 
-/** Navy backdrop: small pixel stars only. */
-@Composable
-internal fun PixelStarfield(reduceMotion: Boolean = false, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
-    val transition = rememberInfiniteTransition(label = "pixelStars")
-    val phase by transition.animateFloat(
-        initialValue = 0f, targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1600, easing = PixelSteps),
-            repeatMode = RepeatMode.Reverse
-        ), label = "pixelStarsPhase"
-    )
-    val step = if (reduceMotion) 2 else (phase * 4f).toInt().coerceIn(0, 3)
-    Canvas(modifier = modifier.fillMaxSize()) {
-        val stars = listOf(
-            0.08f to 0.06f, 0.22f to 0.14f, 0.86f to 0.09f, 0.94f to 0.22f,
-            0.14f to 0.34f, 0.90f to 0.42f, 0.06f to 0.58f, 0.96f to 0.66f,
-            0.18f to 0.82f, 0.82f to 0.88f, 0.55f to 0.05f, 0.40f to 0.95f,
-            0.34f to 0.24f, 0.68f to 0.30f, 0.28f to 0.52f, 0.74f to 0.58f,
-            0.48f to 0.72f, 0.12f to 0.94f, 0.62f to 0.92f, 0.98f to 0.36f,
-        )
-        stars.forEachIndexed { i, (x, y) ->
-            val px = if (i % 3 == 0) 5.dp.toPx() else 3.dp.toPx()
-            val base = if (i % 3 == 0) scheme.secondary else scheme.tertiary
-            // Discrete twinkle: alpha jumps in 4 hard steps, offset per star.
-            val alpha = 0.35f + ((i + step) % 4) * 0.18f
-            drawRect(
-                color = base.copy(alpha = alpha),
-                topLeft = Offset(size.width * x, size.height * y),
-                size = androidx.compose.ui.geometry.Size(px, px),
-            )
-        }
-    }
-}
-
-/** Small relevant pixel illustration (kernel chip / log / history), not a brand logo. */
-internal enum class PixelArtKind { CHIP, LOG, HISTORY }
-
-@Composable
-internal fun PixelIllustration(kind: PixelArtKind, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
-    val rows = when (kind) {
-        PixelArtKind.CHIP -> listOf(
-            "..a....a..",
-            "..a....a..",
-            ".bbbbbbbb.",
-            "abccbbccba",
-            "abccccccba",
-            "abccddccba",
-            "abccccccba",
-            ".bbbbbbbb.",
-            "..a....a..",
-            "..a....a..",
-        )
-        PixelArtKind.LOG -> listOf(
-            ".bbbbbb...",
-            ".bcccccbb.",
-            ".bcddcccb.",
-            ".bcccccbc.",
-            ".bcddcccb.",
-            ".bcccccbc.",
-            ".bbbbbbcc.",
-            "......cccc",
-            ".......cc.",
-            "..........",
-        )
-        PixelArtKind.HISTORY -> listOf(
-            "...bbbb...",
-            ".bbccccbb.",
-            ".bccddccb.",
-            "bccdddcccb",
-            "bccddccccb",
-            "bccddccccb",
-            "bccccccccc",
-            ".bccddccb.",
-            ".bbccccbb.",
-            "...bbbb...",
-        )
-    }
-    Canvas(modifier = modifier) {
-        val cols = rows.maxOf { it.length }
-        val cell = minOf(size.width / cols, size.height / rows.size)
-        val ox = (size.width - cell * cols) / 2f
-        val oy = (size.height - cell * rows.size) / 2f
-        rows.forEachIndexed { r, row ->
-            row.forEachIndexed { c, ch ->
-                val color = when (ch) {
-                    'a' -> scheme.secondary
-                    'b' -> scheme.outline
-                    'c' -> scheme.primary
-                    'd' -> scheme.tertiary
-                    else -> null
-                }
-                if (color != null) {
-                    drawRect(
-                        color = color,
-                        topLeft = Offset(ox + c * cell, oy + r * cell),
-                        size = androidx.compose.ui.geometry.Size(cell, cell),
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** True pixel glyphs for common icons, drawn on an 8x8 grid. */
-internal fun pixelGlyphRows(name: String): List<String>? = when {
-    name.contains("Home", true) -> listOf("...aa...","..aaaa..",".aaaaaa.","aaaaaaaa","aa.aa.aa","aa.aa.aa","aa....aa","aa....aa")
-    name.contains("History", true) || name.contains("Schedule", true) -> listOf("..aaaa..",".aa..aa.","aa.a..aa","aa.aa.aa","aa..a.aa","aa....aa",".aa..aa.","..aaaa..")
-    name.contains("Search", true) -> listOf(".aaaa...","aa..aa..","aa..aa..",".aaaa...","...aa...","....aa..",".....aa.","......aa")
-    name.contains("Close", true) -> listOf("aa....aa",".aa..aa.","..aaaa..","...aa...","...aa...","..aaaa..",".aa..aa.","aa....aa")
-    name.contains("Check", true) -> listOf(".......a","......aa",".....aa.","a...aa..","aa.aa...",".aaa....","..a.....","........")
-    name.contains("Wifi", true) -> listOf(".aaaaaa.","aa....aa","..aaaa..",".aa..aa.","...aa...","...aa...","........","...aa...")
-    name.contains("Tune", true) || name.contains("Extension", true) -> listOf("aa..aa..","aa..aa..","aaaaaaaa","aa..aa..","..aa..aa","..aa..aa","aaaaaaaa","..aa..aa")
-    name.contains("MenuBook", true) || name.contains("Notes", true) -> listOf(".aaaaaa.","aa....aa","aa.aa.aa","aa....aa","aa.aa.aa","aa....aa","aa....aa",".aaaaaa.")
-    name.contains("Smartphone", true) -> listOf("..aaaa..","..a..a..","..a..a..","..a..a..","..a..a..","..a..a..","..aaaa..","...aa...")
-    name.contains("Security", true) || name.contains("Shield", true) -> listOf(".aaaaaa.","aa....aa","aa.aa.aa","aa.aa.aa",".aa..aa.",".aa..aa.","..aaaa..","...aa...")
-    name.contains("Share", true) -> listOf(".....aa.","....aaaa","...aa...","aaaaaaaa","aaaaaaaa","...aa...","....aaaa",".....aa.")
-    name.contains("ArrowBack", true) -> listOf("...aa...","..aa....",".aa.....","aaaaaaaa","aaaaaaaa",".aa.....","..aa....","...aa...")
-    name.contains("KeyboardArrowRight", true) -> listOf("...aa...","....aa..",".....aa.","aaaaaaaa","aaaaaaaa",".....aa.","....aa..","...aa...")
-    name.contains("Warning", true) || name.contains("Help", true) -> listOf("...aa...","..aaaa..","..a..a..",".aa..aa.",".aaaaaa.","aaaaaaaa","...aa...","........")
-    name.contains("Refresh", true) || name.contains("Restart", true) -> listOf("..aaaaa.",".aa...aa","aa....a.","......aa","..aa....",".aa.....","aa...aa.",".aaaaa..")
-    name.contains("Info", true) -> listOf("..aaaa..",".aa..aa.","aa.aa.aa","aa....aa","aa.aa.aa","aa.aa.aa",".aa..aa.","..aaaa..")
-    name.contains("ContentCopy", true) || name.contains("Copy", true) -> listOf("..aaaaaa","..a....a","..a.aaaa","..a.a..a","aaaaa..a","a...a..a","a...aaaa","aaaaa...")
-    name.contains("Download", true) -> listOf("...aa...","...aa...","...aa...",".aaaaaa.","..aaaa..","...aa...","aaaaaaaa","aaaaaaaa")
-    else -> null
-}
-
-/** 3D press: face drops in hard steps while pressed, depth collapses. */
-@Composable
-internal fun Modifier.pixelPress(source: MutableInteractionSource): Modifier {
-    val pressed by source.collectIsPressedAsState()
-    val drop by animateFloatAsState(
-        targetValue = if (pressed) 1f else 0f,
-        animationSpec = tween(120, easing = PixelSteps),
-        label = "pixelPress"
-    )
-    return this.offset(y = (drop * 5).dp)
-}
-
-/** Pixel wipe: navy blocks sweep across in discrete columns on tab change. */
-@Composable
-internal fun PixelWipeOverlay(tab: AppTab, reduceMotion: Boolean) {
-    if (reduceMotion) return
-    val scheme = MaterialTheme.colorScheme
-    var first by remember { mutableStateOf(true) }
-    val progress = remember { Animatable(1f) }
-    LaunchedEffect(tab) {
-        if (first) { first = false; return@LaunchedEffect }
-        progress.snapTo(0f)
-        progress.animateTo(1f, tween(280, easing = PixelSteps))
-    }
-    if (progress.value >= 1f) return
-    Canvas(modifier = Modifier.fillMaxSize()) {
-        val cols = 8
-        val colW = size.width / cols
-        for (i in 0 until cols) {
-            val local = ((progress.value * (cols + 2)) - i).coerceIn(0f, 1f)
-            val h = size.height * (1f - local)
-            if (h > 0f) {
-                drawRect(
-                    color = scheme.background,
-                    topLeft = Offset(i * colW, 0f),
-                    size = androidx.compose.ui.geometry.Size(colW, h),
-                )
-                drawRect(
-                    color = scheme.secondary,
-                    topLeft = Offset(i * colW, h - 6.dp.toPx()),
-                    size = androidx.compose.ui.geometry.Size(colW, 6.dp.toPx()),
-                )
-            }
-        }
-    }
-}
-
-/** Codédex filter chip colors: pill outline, cyan when active. */
+/** Official M3 filter chip colors: selected secondaryContainer. */
 @Composable
 internal fun falcatePillChipColors(): SelectableChipColors {
     val scheme = MaterialTheme.colorScheme
     return FilterChipDefaults.filterChipColors(
-        containerColor = scheme.surfaceContainer,
+        containerColor = scheme.surfaceContainerHigh,
         labelColor = scheme.onSurfaceVariant,
         iconColor = scheme.onSurfaceVariant,
-        selectedContainerColor = scheme.secondary,
-        selectedLabelColor = scheme.onSecondary,
-        selectedLeadingIconColor = scheme.onSecondary,
-        selectedTrailingIconColor = scheme.onSecondary
+        selectedContainerColor = scheme.secondaryContainer,
+        selectedLabelColor = scheme.onSecondaryContainer,
+        selectedLeadingIconColor = scheme.onSecondaryContainer,
+        selectedTrailingIconColor = scheme.onSecondaryContainer
     )
 }
 
@@ -658,31 +383,10 @@ internal fun falcatePillChipElevation(): SelectableChipElevation =
         disabledElevation = 0.dp
     )
 
-/** Square pixel switch: bordered track, block thumb, gold when on. */
+/** Official M3 Switch. */
 @Composable
-internal fun PixelSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)? = null) {
-    val scheme = MaterialTheme.colorScheme
-    Box(
-        modifier = Modifier
-            .size(width = 56.dp, height = 32.dp)
-            .background(if (checked) scheme.secondary else scheme.surfaceContainerHigh, PixelSteppedShape(4.dp))
-            .pixelFrame(scheme.outline, scheme.surfaceContainerLowest, PixelSteppedShape(4.dp))
-            .then(
-                if (onCheckedChange != null) {
-                    Modifier.clickable { onCheckedChange(!checked) }
-                } else {
-                    Modifier
-                }
-            )
-            .padding(3.dp),
-        contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
-    ) {
-        Box(
-            modifier = Modifier
-                .size(20.dp)
-                .background(if (checked) scheme.onSecondary else scheme.onSurfaceVariant, PixelSteppedShape(4.dp))
-        )
-    }
+internal fun M3Switch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)? = null) {
+    Switch(checked = checked, onCheckedChange = onCheckedChange)
 }
 
 internal data class LicenseText(
@@ -1148,8 +852,7 @@ class MainActivity : ComponentActivity() {
                 monetEnabled = monetEnabled,
                 highContrast = uiSettings.highContrast,
             ) {
-                // COUI screens read the pixel palette, so the Codédex
-                // colors apply app-wide.
+                // COUI screens read the M3 scheme, so Monet applies app-wide.
                 val m3 = MaterialTheme.colorScheme
                 val base = CouiTheme.colorSchemeFor(dark)
                 val mappedScheme = base.copy(
@@ -1206,7 +909,6 @@ class MainActivity : ComponentActivity() {
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
         ) {
-            PixelStarfield(reduceMotion = uiSettings.reduceAnimation)
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -1216,8 +918,8 @@ class MainActivity : ComponentActivity() {
                     targetState = tab,
                     transitionSpec = {
                         val dir = if (targetState.ordinal >= initialState.ordinal) 1 else -1
-                        (slideInHorizontally(tween(160, easing = PixelSteps)) { it / 4 * dir } + fadeIn(tween(160, easing = PixelSteps))) togetherWith
-                            (slideOutHorizontally(tween(160, easing = PixelSteps)) { -it / 4 * dir } + fadeOut(tween(160, easing = PixelSteps)))
+                        (slideInHorizontally(tween(160, easing = M3Easing)) { it / 4 * dir } + fadeIn(tween(160, easing = M3Easing))) togetherWith
+                            (slideOutHorizontally(tween(160, easing = M3Easing)) { -it / 4 * dir } + fadeOut(tween(160, easing = M3Easing)))
                     },
                     label = "tab",
                     modifier = Modifier.fillMaxSize()
@@ -1229,11 +931,10 @@ class MainActivity : ComponentActivity() {
                         AppTab.ABOUT -> AboutScreen(inner)
                     }
                 }
-                PixelWipeOverlay(tab, uiSettings.reduceAnimation)
                 AnimatedVisibility(
                     visible = showManual,
-                    enter = slideInHorizontally(tween(160, easing = PixelSteps)) { it } + fadeIn(tween(160, easing = PixelSteps)),
-                    exit = slideOutHorizontally(tween(160, easing = PixelSteps)) { it } + fadeOut(tween(160, easing = PixelSteps))
+                    enter = slideInHorizontally(tween(160, easing = M3Easing)) { it } + fadeIn(tween(160, easing = M3Easing)),
+                    exit = slideOutHorizontally(tween(160, easing = M3Easing)) { it } + fadeOut(tween(160, easing = M3Easing))
                 ) {
                     Box(
                         modifier = Modifier
@@ -1246,8 +947,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showExtras,
-                    enter = slideInHorizontally(tween(160, easing = PixelSteps)) { it } + fadeIn(tween(160, easing = PixelSteps)),
-                    exit = slideOutHorizontally(tween(160, easing = PixelSteps)) { it } + fadeOut(tween(160, easing = PixelSteps))
+                    enter = slideInHorizontally(tween(160, easing = M3Easing)) { it } + fadeIn(tween(160, easing = M3Easing)),
+                    exit = slideOutHorizontally(tween(160, easing = M3Easing)) { it } + fadeOut(tween(160, easing = M3Easing))
                 ) {
                     Box(
                         modifier = Modifier
@@ -1260,8 +961,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showManager,
-                    enter = slideInHorizontally(tween(160, easing = PixelSteps)) { it } + fadeIn(tween(160, easing = PixelSteps)),
-                    exit = slideOutHorizontally(tween(160, easing = PixelSteps)) { it } + fadeOut(tween(160, easing = PixelSteps))
+                    enter = slideInHorizontally(tween(160, easing = M3Easing)) { it } + fadeIn(tween(160, easing = M3Easing)),
+                    exit = slideOutHorizontally(tween(160, easing = M3Easing)) { it } + fadeOut(tween(160, easing = M3Easing))
                 ) {
                     Box(
                         modifier = Modifier
@@ -1292,7 +993,7 @@ class MainActivity : ComponentActivity() {
                             {
                                 val label = stringResource(R.string.export_log)
                                 IconButton(onClick = { shareCurrentLog() }, modifier = Modifier.clip(FalcateChipShape)) {
-                                    AppIcon(Icons.Filled.Share, label, Modifier.size(28.dp))
+                                    AppIcon(Icons.Filled.Share, label, Modifier.size(24.dp))
                                 }
                             }
                         } else {
@@ -1311,8 +1012,8 @@ class MainActivity : ComponentActivity() {
                     AppBottomBar(selected = tab, onSelect = { tab = it })
                 }
             }
-            // Snackbar undo for manager choice (pixel pattern): inverse surface, square
-            // container with hard offset shadow, short duration. The raw
+            // Snackbar undo for manager choice (M3 pattern): inverse surface,
+            // medium shape, short duration. The raw
             // Snackbar composable has no built-in timeout, so dismiss it
             // explicitly: after 4s, on any navigation, or when a new
             // selection replaces it (effect key changes).
@@ -1329,7 +1030,7 @@ class MainActivity : ComponentActivity() {
                 Snackbar(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
-                        .pixelFrame()
+                        .m3Tonal()
                         .padding(
                             start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
                             bottom = with(density) { navHeightPx.toDp() } + 12.dp
@@ -1383,11 +1084,9 @@ class MainActivity : ComponentActivity() {
      */
     @Composable
     internal fun Modifier.blurSurface(shape: Shape): Modifier {
-        // Pixel chrome: solid navy block, hard border, no blur/glass.
+        // M3 chrome: plain surfaceContainer bar, tonal separation only.
         val scheme = MaterialTheme.colorScheme
-        return this
-            .background(scheme.background, shape)
-            .border(2.dp, scheme.outlineVariant.copy(alpha = 0.45f), shape)
+        return this.background(scheme.surfaceContainer, shape)
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
@@ -1404,7 +1103,7 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .blurSurface(PixelSteppedShape(4.dp))
+                    .blurSurface(RoundedCornerShape(0.dp))
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -1414,7 +1113,7 @@ class MainActivity : ComponentActivity() {
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     M3Text(
-                        text = title.uppercase(),
+                        text = title,
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground,
                         maxLines = 1,
@@ -1424,14 +1123,6 @@ class MainActivity : ComponentActivity() {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        // HUD resource pips beside the descriptor.
-                        listOf(
-                            MaterialTheme.colorScheme.primary,
-                            MaterialTheme.colorScheme.secondary,
-                            MaterialTheme.colorScheme.tertiary
-                        ).forEach { pip ->
-                            Box(modifier = Modifier.size(8.dp).background(pip))
-                        }
                         M3Text(
                             text = stringResource(R.string.app_descriptor),
                             style = MaterialTheme.typography.bodyMedium,
@@ -1441,17 +1132,14 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 }
-                PixelIllustration(PixelArtKind.CHIP, Modifier.size(44.dp))
                 actions?.invoke(this)
             }
         } else {
             M3TopAppBar(
-                modifier = Modifier.blurSurface(
-                    PixelSteppedShape(4.dp)
-                ),
+                modifier = Modifier.blurSurface(RoundedCornerShape(0.dp)),
                 title = {
                     M3Text(
-                        text = title.uppercase(),
+                        text = title,
                         style = MaterialTheme.typography.titleLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1463,14 +1151,14 @@ class MainActivity : ComponentActivity() {
                             AppIcon(
                                 Icons.AutoMirrored.Filled.ArrowBack,
                                 stringResource(R.string.back),
-                                Modifier.size(28.dp)
+                                Modifier.size(24.dp)
                             )
                         }
                     }
                 },
                 actions = actions ?: {},
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = scheme.background,
+                    containerColor = MaterialTheme.colorScheme.surface,
                     scrolledContainerColor = Color.Transparent,
                     titleContentColor = MaterialTheme.colorScheme.onBackground,
                     navigationIconContentColor = MaterialTheme.colorScheme.onBackground,
@@ -1484,91 +1172,46 @@ class MainActivity : ComponentActivity() {
     internal fun AppBottomBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
         val haptics = LocalHapticFeedback.current
         val floating = uiSettings.navStyle == FalcateNavStyle.FLOATING
-        val morphRadius = 0.dp
         val scheme = MaterialTheme.colorScheme
-        // Large selection pill: the active tab is one big tonal-stack
-        // pill in the exact same style as the manager pill and panel
-        // titles — same Monet manager container, FalcatePillShape
-        // (999dp) and FalcatePillShadow — holding the bold bulky icon
-        // and label as one unit. Inactive tabs stay plain on the bar.
-        val pillContainer = scheme.secondaryContainer
+        // Official M3 NavigationBar: surfaceContainer bar, secondaryContainer indicator pill.
         val bar: @Composable () -> Unit = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(88.dp)
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically
+            NavigationBar(
+                containerColor = scheme.surfaceContainer,
+                contentColor = scheme.onSurface
             ) {
                 AppTab.entries.forEach { entry ->
                     val isSelected = entry == selected
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                    ) {
-                        if (isSelected) {
-                            // Pixel selection block: cyan border on
-                            // secondary container, square radius.
-                            Surface(
-                                modifier = Modifier.matchParentSize()
-                                    .pixelFrame(scheme.outline, Color(0xFFB97E00), FalcatePillShape),
-                                shape = FalcatePillShape,
-                                color = scheme.primary,
-                                contentColor = scheme.onPrimary
-                            ) {}
-                        }
-                        Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clip(FalcatePillShape)
-                            .clickable(role = Role.Tab) {
-                                if (uiSettings.haptics) {
-                                    haptics.performHapticFeedback(
-                                        HapticFeedbackType.TextHandleMove
-                                    )
-                                }
-                                onSelect(entry)
+                    NavigationBarItem(
+                        selected = isSelected,
+                        onClick = {
+                            if (uiSettings.haptics) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             }
-                            .semantics {
-                                contentDescription = entry.name
-                            }
-                            .padding(horizontal = 12.dp, vertical = 7.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)
-                    ) {
-                        Box(
-                            modifier = Modifier.size(36.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
+                            onSelect(entry)
+                        },
+                        icon = {
                             AppIcon(
-                                entry.icon, null, Modifier.size(28.dp),
-                                tint = if (isSelected) {
-                                    scheme.onPrimary
-                                } else {
-                                    scheme.onBackground.copy(alpha = 0.72f)
-                                }
+                                entry.icon, null, Modifier.size(24.dp),
+                                tint = if (isSelected) scheme.onSecondaryContainer
+                                else scheme.onSurfaceVariant
                             )
-                        }
-                        M3Text(
-                            text = stringResource(entry.labelRes).uppercase(),
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = if (isSelected) {
-                                FontWeight.Bold
-                            } else {
-                                FontWeight.Medium
-                            },
-                            color = if (isSelected) {
-                                scheme.onPrimary
-                            } else {
-                                scheme.onBackground.copy(alpha = 0.72f)
-                            },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                        },
+                        label = {
+                            M3Text(
+                                text = stringResource(entry.labelRes),
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = scheme.onSecondaryContainer,
+                            selectedTextColor = scheme.onSurface,
+                            indicatorColor = scheme.secondaryContainer,
+                            unselectedIconColor = scheme.onSurfaceVariant,
+                            unselectedTextColor = scheme.onSurfaceVariant
                         )
-                        }
-                    }
+                    )
                 }
             }
         }
@@ -1580,18 +1223,10 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(modifier = Modifier.pixelFrame().blurSurface(PixelSteppedShape(7.dp))) {
-                    bar()
-                }
+                Surface(shape = RoundedCornerShape(28.dp), color = scheme.surfaceContainer) { bar() }
             }
         } else {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .blurSurface(PixelSteppedShape(7.dp))
-            ) {
-                bar()
-            }
+            bar()
         }
     }
 
@@ -1607,67 +1242,24 @@ class MainActivity : ComponentActivity() {
         val color = tint.takeOrElse {
             LocalCouiContentColor.current.takeOrElse { CouiTheme.colorScheme.onSurface }
         }
-        val rows = pixelGlyphRows(icon.name)
-        if (rows != null) {
-            // True pixel icon: glyph drawn cell by cell on an 8x8 grid,
-            // hard offset ink copy behind it like a 2-bit sprite.
-            Canvas(
-                modifier = modifier
-                    .defaultMinSize(minWidth = 24.dp, minHeight = 24.dp)
-                    .then(
-                        if (contentDescription != null) {
-                            Modifier.semantics { this.contentDescription = contentDescription }
-                        } else {
-                            Modifier
-                        }
-                    )
-            ) {
-                val cell = minOf(size.width, size.height) / 8f
-                val ox = (size.width - cell * 8) / 2f
-                val oy = (size.height - cell * 8) / 2f
-                val shadow = 2.dp.toPx()
-                rows.forEachIndexed { r, row ->
-                    row.forEachIndexed { c, ch ->
-                        if (ch == 'a') {
-                            drawRect(
-                                color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                                topLeft = Offset(ox + c * cell + shadow, oy + r * cell + shadow),
-                                size = androidx.compose.ui.geometry.Size(cell, cell),
-                            )
-                            drawRect(
-                                color = color,
-                                topLeft = Offset(ox + c * cell, oy + r * cell),
-                                size = androidx.compose.ui.geometry.Size(cell, cell),
-                            )
-                        }
-                    }
-                }
-            }
-            return
-        }
-        Box(modifier = modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp)) {
-            Image(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.matchParentSize().offset(x = 3.dp, y = 3.dp),
-                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.surfaceContainerLowest)
-            )
-            Image(
-                imageVector = icon,
-                contentDescription = contentDescription,
-                modifier = Modifier.matchParentSize(),
-                colorFilter = ColorFilter.tint(color)
-            )
-        }
+        Image(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            modifier = modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp),
+            colorFilter = ColorFilter.tint(color)
+        )
     }
 
     internal fun itemDividerIndent(): Dp =
         CouiPageDefaults.rowPadding + CouiPageDefaults.iconSize + CouiPageDefaults.iconSpacing
 
     @Composable
-    internal fun Chevron() {
-        val colors = CouiPageDefaults.themeColors()
-        AppIcon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.padding(start = 4.dp).size(24.dp), tint = colors.summary)
+    internal fun ForwardArrow() {
+        AppIcon(
+            Icons.AutoMirrored.Filled.ArrowForward, null,
+            Modifier.size(24.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 
     /**
@@ -1686,31 +1278,15 @@ class MainActivity : ComponentActivity() {
         trailing: @Composable () -> Unit = {}
     ) {
         val colors = CouiPageDefaults.themeColors()
-        // Panel-in-panel: every menu/detail row is its own inner panel
-        // with the same rounded blunt stepped corners as the base panel,
-        // large radius proportional to the row height.
-        Box(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 3.dp)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
-        ) {
+        // Official M3 list row: plain row inside the group container,
+        // no inner panel, no icon plate.
+        Box(modifier = modifier.fillMaxWidth()) {
         Item(
             icon = {
-                // HUD icon slot: inset plate behind the glyph.
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.medium)
-                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium),
-                    contentAlignment = Alignment.Center
-                ) {
+                Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
                     AppIcon(
-                        icon,
-                        null,
-                        Modifier.size(28.dp),
-                        tint = if (enabled) MaterialTheme.colorScheme.onSecondaryContainer else colors.disabled
+                        icon, null, Modifier.size(24.dp),
+                        tint = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else colors.disabled
                     )
                 }
             },
@@ -1757,37 +1333,19 @@ class MainActivity : ComponentActivity() {
             summary = summary,
             onClick = { onCheckedChange(!checked) },
             trailing = {
-PixelSwitch(checked = checked)
+M3Switch(checked = checked)
             }
         )
     }
 
     @Composable
     internal fun CouiProgressBar(progress: Float) {
-        // Retro segmented meter: hard cells fill one by one, no smooth bar.
-        val cells = 16
-        val filled = (progress.coerceIn(0f, 1f) * cells).toInt()
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(14.dp)
-                .border(2.dp, MaterialTheme.colorScheme.outline, PixelSteppedShape(3.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, PixelSteppedShape(3.dp))
-                .padding(2.dp),
-            horizontalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            repeat(cells) { i ->
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .background(
-                            if (i < filled) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.surfaceContainerHighest
-                        )
-                )
-            }
-        }
+        LinearProgressIndicator(
+            progress = { progress.coerceIn(0f, 1f) },
+            modifier = Modifier.fillMaxWidth().height(4.dp),
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+        )
     }
 
     @Composable
@@ -1908,7 +1466,7 @@ PixelSwitch(checked = checked)
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 8.dp)
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                    .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+                    .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                     .clickable { expanded = !expanded }
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -1920,9 +1478,9 @@ PixelSwitch(checked = checked)
                     modifier = Modifier.weight(1f)
                 )
                 AppIcon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    Icons.AutoMirrored.Filled.ArrowForward,
                     null,
-                    Modifier.size(26.dp).graphicsLayer {
+                    Modifier.size(24.dp).graphicsLayer {
                         rotationZ = if (expanded) -90f else 90f
                     },
                     tint = colors.summary
@@ -1940,13 +1498,13 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .fillMaxHeight()
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                            .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+                            .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Smartphone, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.secondary) }
-                        Text(text = stringResource(R.string.device_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Smartphone, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.secondary) }
+                        Text(text = stringResource(R.string.device_label), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
                             kind = CouiTextKind.PreferenceSummary,
@@ -1961,13 +1519,13 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .fillMaxHeight()
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                            .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+                            .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Info, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.secondary) }
-                        Text(text = stringResource(R.string.android_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Info, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.secondary) }
+                        Text(text = stringResource(R.string.android_label), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = "Android ${Build.VERSION.RELEASE}",
                             kind = CouiTextKind.PreferenceSummary,
@@ -1982,13 +1540,13 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .fillMaxHeight()
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                            .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+                            .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Security, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.tertiary) }
-                        Text(text = stringResource(R.string.selinux_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Security, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.tertiary) }
+                        Text(text = stringResource(R.string.selinux_label), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = selinuxText.ifBlank { getString(R.string.unknown) },
                             kind = CouiTextKind.PreferenceSummary,
@@ -2120,89 +1678,32 @@ PixelSwitch(checked = checked)
         }
     }
 
-    /** Bold circle + check, so the badge reads like the KernelSU one. */
+    /** Smooth M3 status badge: circle outline + check. */
     @Composable
     internal fun StatusBadge(tint: Color, modifier: Modifier = Modifier) {
         Canvas(modifier) {
-            val stroke = 12.dp.toPx()
-            // Stepped square badge outline, same blunt pixel corners.
-            val inset = stroke / 2f
-            val cut = size.minDimension * 0.18f
-            val badge = Path().apply {
-                moveTo(inset + cut, inset)
-                lineTo(size.width - inset - cut, inset)
-                lineTo(size.width - inset - cut, inset + cut / 2f)
-                lineTo(size.width - inset, inset + cut)
-                lineTo(size.width - inset, size.height - inset - cut)
-                lineTo(size.width - inset - cut, size.height - inset - cut / 2f)
-                lineTo(size.width - inset - cut, size.height - inset)
-                lineTo(inset + cut, size.height - inset)
-                lineTo(inset + cut, size.height - inset - cut / 2f)
-                lineTo(inset, size.height - inset - cut)
-                lineTo(inset, inset + cut)
-                lineTo(inset + cut, inset + cut / 2f)
-                close()
-            }
-            drawPath(path = badge, color = tint, style = Stroke(width = stroke))
+            val stroke = 6.dp.toPx()
+            drawCircle(color = tint, style = Stroke(width = stroke))
             val path = Path().apply {
                 moveTo(size.width * 0.27f, size.height * 0.52f)
                 lineTo(size.width * 0.43f, size.height * 0.68f)
                 lineTo(size.width * 0.72f, size.height * 0.35f)
             }
-            drawPath(
-                path = path,
-                color = tint,
-                style = Stroke(width = stroke, cap = StrokeCap.Square, join = StrokeJoin.Miter)
-            )
+            drawPath(path = path, color = tint, style = Stroke(width = stroke, cap = StrokeCap.Round, join = StrokeJoin.Round))
         }
     }
 
-    /**
-     * Pixel section header: wide-tracked uppercase subheader
-     * (titleSmall, onSurfaceVariant), not another pill panel nested in
-     * the card. Hierarchy comes from type, not stacked containers.
-     */
+    /** Official M3 section subheader: titleSmall, onSurfaceVariant, plain. */
     @Composable
     internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
-        // Fantasy-HUD title plate: navy plate, gold tracked label,
-        // trailing pixel rule of hard dashes to the card edge.
-        val scheme = MaterialTheme.colorScheme
-        Row(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Surface(
-                modifier = Modifier.pixelFrame(scheme.outline, scheme.surfaceContainerLowest, MaterialTheme.shapes.small),
-                shape = MaterialTheme.shapes.small,
-                color = scheme.background,
-                contentColor = scheme.primary
-            ) {
-                M3Text(
-                    text = "■ " + text.uppercase(),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = scheme.primary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                )
-            }
-            Row(
-                modifier = Modifier.weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                repeat(6) {
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(3.dp)
-                            .background(scheme.outlineVariant.copy(alpha = 0.7f))
-                    )
-                }
-            }
-        }
+        M3Text(
+            text = text,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)
+        )
     }
 
     @Composable
@@ -2211,10 +1712,9 @@ PixelSwitch(checked = checked)
         stackColor: Color,
         content: @Composable () -> Unit
     ) {
-        // Pixel card: small radius, hard border, offset shadow.
-        // stackColor kept for call-site compatibility.
+        // M3 card: extraLarge shape, tonal surface, no outline.
         Surface(
-            modifier = Modifier.fillMaxWidth().pixelFrame(),
+            modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.extraLarge,
             color = cardColor,
             contentColor = MaterialTheme.colorScheme.onSurface
@@ -2246,15 +1746,8 @@ PixelSwitch(checked = checked)
             ),
             label = "breathingDotPulse"
         )
-        val scale = if (reduceMotion) 0.9f else 0.72f + ((pulse - 0.72f) * 4f).toInt() / 4f * 0.28f
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(26.dp)) {
-            Box(
-                modifier = Modifier
-                    .size(26.dp)
-                    .graphicsLayer { scaleX = scale; scaleY = scale }
-                    .clip(FalcatePillShape)
-                    .border(2.dp, color, PixelSteppedShape(4.dp))
-            )
+        val scale = if (reduceMotion) 0.9f else pulse
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(24.dp)) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -2304,7 +1797,7 @@ PixelSwitch(checked = checked)
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .pixelFrame()
+                .m3Tonal()
                 .semantics { contentDescription = statusDescription },
             shape = MaterialTheme.shapes.extraLarge,
             color = container,
@@ -2327,11 +1820,7 @@ PixelSwitch(checked = checked)
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .weight(1f, fill = false)
-                                .background(hero.statusContainer, MaterialTheme.shapes.medium)
-                                .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                            modifier = Modifier.weight(1f, fill = false)
                         ) {
                             BreathingDot(
                                 color = statusColor,
@@ -2367,16 +1856,15 @@ PixelSwitch(checked = checked)
                                     )
                                 },
                                 style = MaterialTheme.typography.labelLarge,
-                                color = hero.onStatusContainer,
+                                color = content,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
                         Spacer(Modifier.weight(1f))
-                        PixelIllustration(PixelArtKind.CHIP, Modifier.size(40.dp))
                     }
-                    // Manager panel: large boxy pixel block, big clear
-                    // text, chevron only (no manager icon).
+                    // Manager row: tonal M3 block, clear text, forward arrow
+                    // only (no manager icon).
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -2384,7 +1872,7 @@ PixelSwitch(checked = checked)
                     ) {
                         Surface(
                             modifier = Modifier.matchParentSize()
-                                .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.large),
+                                .m3Tonal(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.large),
                             shape = MaterialTheme.shapes.large,
                             color = hero.managerContainer,
                             contentColor = content
@@ -2423,7 +1911,7 @@ PixelSwitch(checked = checked)
                                     )
                                 ).forEach { meta ->
                                     Surface(
-                                        modifier = Modifier.pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.small),
+                                        modifier = Modifier.m3Tonal(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.small),
                                         shape = MaterialTheme.shapes.small,
                                         color = scheme.surfaceContainerHigh,
                                         contentColor = content
@@ -2431,7 +1919,7 @@ PixelSwitch(checked = checked)
                                         M3Text(
                                             text = meta,
                                             style = MaterialTheme.typography.labelMedium,
-                                            color = content.copy(alpha = 0.9f),
+                                            color = scheme.onSurface,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                             modifier = Modifier.padding(
@@ -2442,18 +1930,11 @@ PixelSwitch(checked = checked)
                                 }
                             }
                         }
-                        Box(
-                            modifier = Modifier
-                                .size(38.dp)
-                                .background(scheme.surfaceContainerHigh, MaterialTheme.shapes.medium)
-                                .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.medium),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            AppIcon(
-                                Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
-                                Modifier.size(26.dp), tint = content
-                            )
-                        }
+                        AppIcon(
+                            Icons.AutoMirrored.Filled.ArrowForward, null,
+                            Modifier.size(24.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                         }
                     }
                 }
@@ -2470,7 +1951,7 @@ PixelSwitch(checked = checked)
         modifier: Modifier = Modifier,
         trailing: (@Composable () -> Unit)? = null,
     ) {
-        Surface(modifier = modifier.pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large), shape = MaterialTheme.shapes.large, color = cellColor) {
+        Surface(modifier = modifier.m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large), shape = MaterialTheme.shapes.large, color = cellColor) {
             Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2481,7 +1962,7 @@ PixelSwitch(checked = checked)
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     M3Text(
-                        text = label.uppercase(),
+                        text = label,
                         style = MaterialTheme.typography.labelMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -2535,21 +2016,12 @@ PixelSwitch(checked = checked)
                     interactionSource = primaryPress,
                     modifier = Modifier
                         .weight(1.4f)
-                        .pixelPress(primaryPress)
-                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFFB97E00), PixelSteppedShape(6.dp))
                         .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = PixelSteppedShape(6.dp),
-                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
-                    elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
+                    shape = FalcatePillShape,
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     if (busy) {
-                        Box(
-                            modifier = Modifier
-                                .size(22.dp)
-                                .background(MaterialTheme.colorScheme.onPrimary, PixelSteppedShape(4.dp))
-                                .border(2.dp, MaterialTheme.colorScheme.outline, PixelSteppedShape(4.dp))
-                        )
+                        CircularProgressIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
                         Spacer(Modifier.width(10.dp))
                     }
                     M3Text(
@@ -2566,20 +2038,13 @@ PixelSwitch(checked = checked)
                     interactionSource = wirelessPress,
                     modifier = Modifier
                         .weight(1f)
-                        .pixelPress(wirelessPress)
-                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFF0B6FA8), PixelSteppedShape(6.dp))
                         .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = PixelSteppedShape(6.dp),
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.secondary,
-                        contentColor = MaterialTheme.colorScheme.onSecondary
-                    ),
-                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
-                    elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
+                    shape = FalcatePillShape,
+                    colors = ButtonDefaults.filledTonalButtonColors(),
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        AppIcon(Icons.Filled.Wifi, null, Modifier.size(26.dp))
+                        AppIcon(Icons.Filled.Wifi, null, Modifier.size(24.dp))
                     }
                     Spacer(Modifier.width(8.dp))
                     M3Text(
@@ -2604,7 +2069,7 @@ PixelSwitch(checked = checked)
         val scheme = MaterialTheme.colorScheme
         val installed = remember(manager) { managerInstalledLabel(manager) }
         Surface(
-            modifier = Modifier.fillMaxWidth().pixelFrame(),
+            modifier = Modifier.fillMaxWidth().m3Tonal(),
             shape = MaterialTheme.shapes.extraLarge,
             color = scheme.surfaceContainerLow,
             contentColor = scheme.onSurface
@@ -2660,30 +2125,19 @@ PixelSwitch(checked = checked)
                 )
             },
             leadingContent = {
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .background(scheme.secondaryContainer, MaterialTheme.shapes.medium)
-                        .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.medium),
-                    contentAlignment = Alignment.Center
-                ) {
-                    AppIcon(
-                        icon, null, Modifier.size(28.dp),
-                        tint = iconTint ?: scheme.secondary
-                    )
+                Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                    AppIcon(icon, null, Modifier.size(24.dp), tint = scheme.onSurfaceVariant)
                 }
             },
             trailingContent = {
                 AppIcon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
+                    Icons.AutoMirrored.Filled.ArrowForward, null,
                     Modifier.size(24.dp), tint = scheme.onSurfaceVariant
                 )
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier
-                .padding(horizontal = 4.dp, vertical = 3.dp)
-                .background(scheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+                .clip(MaterialTheme.shapes.large)
                 .clickable { onClick() }
         )
     }
@@ -2715,7 +2169,7 @@ PixelSwitch(checked = checked)
         ) {
             item {
                 Surface(
-                    modifier = Modifier.fillMaxWidth().pixelFrame(),
+                    modifier = Modifier.fillMaxWidth().m3Tonal(),
                     shape = MaterialTheme.shapes.large,
                     color = scheme.tertiaryContainer,
                     contentColor = scheme.onTertiaryContainer
@@ -2738,7 +2192,7 @@ PixelSwitch(checked = checked)
               Surface(
                 shape = MaterialTheme.shapes.extraLarge,
                 color = scheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth().pixelFrame()
+                modifier = Modifier.fillMaxWidth().m3Tonal()
               ) {
                 Column(
                     modifier = Modifier.padding(8.dp),
@@ -2750,7 +2204,7 @@ PixelSwitch(checked = checked)
                     shape = MaterialTheme.shapes.large,
                     color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerHigh,
                     contentColor = if (selected) scheme.secondary else scheme.onSurface,
-                    modifier = Modifier.fillMaxWidth().pixelFrame(
+                    modifier = Modifier.fillMaxWidth().m3Tonal(
                         if (selected) scheme.secondary else scheme.outlineVariant,
                         scheme.surfaceContainerLowest,
                         MaterialTheme.shapes.large
@@ -2783,9 +2237,9 @@ PixelSwitch(checked = checked)
                                         .size(24.dp)
                                         .background(
                                             if (selected) scheme.secondary else Color.Transparent,
-                                            PixelSteppedShape(4.dp)
+                                            RoundedCornerShape(8.dp)
                                         )
-                                        .border(2.dp, if (selected) scheme.secondary else scheme.outline, PixelSteppedShape(4.dp))
+                                        .border(1.dp, if (selected) scheme.secondary else scheme.outline, RoundedCornerShape(8.dp))
                                         .clickable { selectManager(choice) },
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -2825,8 +2279,8 @@ PixelSwitch(checked = checked)
         ModalBottomSheet(
             onDismissRequest = { showPreflight = false },
             sheetState = rememberModalBottomSheetState(),
-            shape = PixelSteppedShape(7.dp),
-            containerColor = scheme.surfaceContainer,
+            shape = RoundedCornerShape(28.dp),
+            containerColor = scheme.surfaceContainerHigh,
             contentColor = scheme.onSurface
         ) {
             Column(
@@ -2864,7 +2318,7 @@ PixelSwitch(checked = checked)
                     )
                 }
                 Surface(
-                    modifier = Modifier.fillMaxWidth().pixelFrame(),
+                    modifier = Modifier.fillMaxWidth().m3Tonal(),
                     shape = MaterialTheme.shapes.large,
                     color = scheme.tertiaryContainer,
                     contentColor = scheme.onTertiaryContainer
@@ -2902,9 +2356,7 @@ PixelSwitch(checked = checked)
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 56.dp),
-                        shape = FalcatePillShape,
-                        border = BorderStroke(2.dp, scheme.outline),
-                        elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp)
+                        shape = FalcatePillShape
                     ) {
                         M3Text(
                             text = stringResource(R.string.preflight_confirm),
@@ -2922,14 +2374,14 @@ PixelSwitch(checked = checked)
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.fillMaxWidth().pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+            modifier = Modifier.fillMaxWidth().m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 M3Text(
-                    text = stringResource(labelRes).uppercase(),
+                    text = stringResource(labelRes),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -2978,7 +2430,7 @@ PixelSwitch(checked = checked)
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        Chevron()
+                        AppIcon(Icons.Filled.ArrowDropDown, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
                 onClick = { anchor.open { expanded = true } }
@@ -2988,7 +2440,6 @@ PixelSwitch(checked = checked)
                 onDismissRequest = { expanded = false },
                 shape = MaterialTheme.shapes.large,
                 containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 values.forEach { value ->
                     DropdownMenuItem(
@@ -3048,7 +2499,7 @@ PixelSwitch(checked = checked)
             }
         }
         if (exploit == ExploitKind.CVE99491_X300PRO) {
-            PixelGroup {
+            M3Group {
                 SettingItem(
                     Icons.Filled.Warning,
                     stringResource(R.string.v2502w_chain_warning_title),

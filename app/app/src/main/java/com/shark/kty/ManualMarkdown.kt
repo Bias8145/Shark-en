@@ -28,7 +28,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.itos.coui.layout.Divider
-import com.shark.kty.ui.theme.PixelSteppedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.rememberCouiTextStyle
 import com.itos.coui.theme.CouiTheme
@@ -255,15 +255,15 @@ private fun MdCallout(block: MdBlock.Callout, codeBackground: Color) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .pixelFrame(scheme.onSurface.copy(alpha = 0.35f), scheme.onSurface.copy(alpha = 0.25f), PixelSteppedShape(7.dp))
-            .background(accent.copy(alpha = 0.08f), PixelSteppedShape(7.dp))
+            .m3Tonal(scheme.onSurface.copy(alpha = 0.35f), scheme.onSurface.copy(alpha = 0.25f), RoundedCornerShape(28.dp))
+            .background(accent.copy(alpha = 0.08f), RoundedCornerShape(28.dp))
             .height(IntrinsicSize.Min)
     ) {
         Box(
             modifier = Modifier
                 .width(3.dp)
                 .fillMaxHeight()
-                .background(accent, PixelSteppedShape(4.dp))
+                .background(accent, RoundedCornerShape(8.dp))
         )
         MdText(
             text = markdownInline(block.text, codeBackground),
@@ -288,8 +288,8 @@ private fun MdCode(block: MdBlock.Code) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .pixelFrame(scheme.onSurface.copy(alpha = 0.35f), scheme.onSurface.copy(alpha = 0.25f), PixelSteppedShape(7.dp))
-            .background(scheme.onSurface.copy(alpha = 0.06f), PixelSteppedShape(7.dp))
+            .m3Tonal(scheme.onSurface.copy(alpha = 0.35f), scheme.onSurface.copy(alpha = 0.25f), RoundedCornerShape(28.dp))
+            .background(scheme.onSurface.copy(alpha = 0.06f), RoundedCornerShape(28.dp))
     ) {
         Box(
             modifier = Modifier
@@ -317,14 +317,14 @@ private fun MdTable(block: MdBlock.Table, codeBackground: Color) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .pixelFrame(scheme.onSurface.copy(alpha = 0.35f), scheme.onSurface.copy(alpha = 0.25f), PixelSteppedShape(7.dp))
-            .background(scheme.onSurface.copy(alpha = 0.03f), PixelSteppedShape(7.dp))
+            .m3Tonal(scheme.onSurface.copy(alpha = 0.35f), scheme.onSurface.copy(alpha = 0.25f), RoundedCornerShape(28.dp))
+            .background(scheme.onSurface.copy(alpha = 0.03f), RoundedCornerShape(28.dp))
     ) {
         if (block.headers.isNotEmpty()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(scheme.onSurface.copy(alpha = 0.05f), PixelSteppedShape(5.dp))
+                    .background(scheme.onSurface.copy(alpha = 0.05f), RoundedCornerShape(12.dp))
             ) {
                 block.headers.forEachIndexed { column, header ->
                     MdText(

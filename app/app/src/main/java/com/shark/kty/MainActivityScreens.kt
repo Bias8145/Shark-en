@@ -184,7 +184,7 @@ import com.itos.coui.theme.CouiTheme
 import com.itos.coui.theme.LocalCouiContentColor
 import android.content.Context
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Close
@@ -213,7 +213,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateSpacing
-import com.shark.kty.ui.theme.PixelSteppedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.SearchBar
@@ -233,21 +233,21 @@ import com.shark.kty.ui.theme.FalcateTheme
         val scheme = CouiTheme.colorScheme
         val accent = scheme.accent
         val confirm = when {
-            droidspacesDownloading -> PixelDialogAction(
+            droidspacesDownloading -> M3DialogAction(
                 text = stringResource(R.string.droidspaces_downloading, (droidspacesProgress * 100).toInt()),
                 onClick = {},
                 enabled = false
             )
-            droidspacesLoading -> PixelDialogAction(
+            droidspacesLoading -> M3DialogAction(
                 text = stringResource(R.string.close),
                 onClick = { droidspacesDialogVisible = false }
             )
-            release == null -> PixelDialogAction(
+            release == null -> M3DialogAction(
                 text = stringResource(R.string.retry),
                 onClick = { loadDroidspacesRelease() } ,
                 primary = true
             )
-            savedPath != null -> PixelDialogAction(
+            savedPath != null -> M3DialogAction(
                 text = stringResource(R.string.open_kernelsu),
                 onClick = {
                     droidspacesDialogVisible = false
@@ -255,16 +255,16 @@ import com.shark.kty.ui.theme.FalcateTheme
                 } ,
                 primary = true
             )
-            else -> PixelDialogAction(
+            else -> M3DialogAction(
                 text = stringResource(R.string.download),
                 onClick = { downloadDroidspacesModule() } ,
                 primary = true
             )
         }
         val dismiss = if (droidspacesDownloading || droidspacesLoading) null else {
-            PixelDialogAction(text = stringResource(R.string.close), onClick = { droidspacesDialogVisible = false })
+            M3DialogAction(text = stringResource(R.string.close), onClick = { droidspacesDialogVisible = false })
         }
-        PixelDialog(
+        M3Dialog(
             onDismissRequest = { if (!droidspacesDownloading) droidspacesDialogVisible = false },
             title = stringResource(R.string.droidspaces_module),
             confirmAction = confirm,
@@ -366,10 +366,10 @@ import com.shark.kty.ui.theme.FalcateTheme
         val uriHandler = LocalUriHandler.current
         val scheme = CouiTheme.colorScheme
         val accent = scheme.accent
-        PixelDialog(
+        M3Dialog(
             onDismissRequest = { if (!updateDownloading) updateDialogVisible = false },
             title = stringResource(R.string.update_found, info.version),
-            confirmAction = PixelDialogAction(
+            confirmAction = M3DialogAction(
                 text = when {
                     updateDownloading -> stringResource(R.string.update_downloading, (updateProgress * 100).toInt())
                     pendingApk != null -> stringResource(R.string.install)
@@ -405,7 +405,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                 enabled = !updateDownloading ,
                 primary = true
             ),
-            dismissAction = PixelDialogAction(
+            dismissAction = M3DialogAction(
                 text = stringResource(R.string.later),
                 onClick = { updateDialogVisible = false },
                 enabled = !updateDownloading
@@ -469,10 +469,10 @@ import com.shark.kty.ui.theme.FalcateTheme
                 license to body
             }
         }
-        PixelDialog(
+        M3Dialog(
             onDismissRequest = { aboutLicense = null },
             title = item.name,
-            confirmAction = PixelDialogAction(
+            confirmAction = M3DialogAction(
                 text = stringResource(R.string.close),
                 onClick = { aboutLicense = null } ,
                 primary = true
@@ -555,7 +555,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             verticalArrangement = Arrangement.spacedBy(FalcateSpacing.sectionGap)
         ) {
             item {
-PixelGroup {
+M3Group {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -605,13 +605,12 @@ PixelGroup {
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth()
-                        .pixelFrame()
+                        .m3Tonal()
                         .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
                 ) {
-                    PixelIllustration(PixelArtKind.LOG, Modifier.size(96.dp))
                     FalcateLottie(
                         anim = FalcateAnim.SEARCH,
                         modifier = Modifier.size(96.dp),
@@ -651,7 +650,7 @@ PixelGroup {
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)) {
-                    // Pixel search bar: square radius, hard border.
+                    // Official M3 SearchBar: full shape, surfaceContainer.
                     SearchBar(
                         inputField = {
                             SearchBarDefaults.InputField(
@@ -662,7 +661,7 @@ PixelGroup {
                                 onExpandedChange = { },
                                 placeholder = { M3Text(stringResource(R.string.search_logs)) },
                                 leadingIcon = {
-                                    AppIcon(Icons.Filled.Search, null, Modifier.size(26.dp))
+                                    AppIcon(Icons.Filled.Search, null, Modifier.size(24.dp))
                                 },
                                 trailingIcon = if (query.isNotEmpty()) {
                                     {
@@ -681,7 +680,7 @@ PixelGroup {
                         colors = SearchBarDefaults.colors(
                             containerColor = MaterialTheme.colorScheme.surfaceContainer
                         ),
-                        modifier = Modifier.fillMaxWidth().pixelFrame()
+                        modifier = Modifier.fillMaxWidth().m3Tonal()
                     ) { }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(
@@ -692,7 +691,7 @@ PixelGroup {
                             FilterChip(
                                 selected = level == value,
                                 onClick = { level = value },
-                                label = { M3Text(stringResource(labelRes).uppercase()) },
+                                label = { M3Text(stringResource(labelRes)) },
                                 shape = FalcateChipShape,
                                 colors = falcatePillChipColors(),
                                 elevation = falcatePillChipElevation()
@@ -728,13 +727,12 @@ PixelGroup {
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth()
-                        .pixelFrame()
+                        .m3Tonal()
                         .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
                 ) {
-                    PixelIllustration(PixelArtKind.HISTORY, Modifier.size(96.dp))
                     FalcateLottie(
                         anim = FalcateAnim.HISTORY,
                         modifier = Modifier.size(96.dp),
@@ -771,7 +769,7 @@ PixelGroup {
                             FilterChip(
                                 selected = resultFilter == value,
                                 onClick = { resultFilter = value },
-                                label = { M3Text(stringResource(labelRes).uppercase()) },
+                                label = { M3Text(stringResource(labelRes)) },
                                 shape = FalcateChipShape,
                                 colors = falcatePillChipColors(),
                                 elevation = falcatePillChipElevation()
@@ -850,10 +848,10 @@ PixelGroup {
                             .align(Alignment.CenterEnd)
                             .width(88.dp)
                             .fillMaxHeight()
-                            .clip(PixelSteppedShape(7.dp))
-                            .background(scheme.accent, PixelSteppedShape(7.dp))
+                            .clip(RoundedCornerShape(28.dp))
+                            .background(scheme.accent, RoundedCornerShape(28.dp))
                             .clickable {
-                                scope.launch { offset.animateTo(0f, tween(160, easing = PixelSteps)) }
+                                scope.launch { offset.animateTo(0f, tween(160, easing = M3Easing)) }
                                 onExport()
                             },
                         contentAlignment = Alignment.Center
@@ -866,13 +864,13 @@ PixelGroup {
                 modifier = Modifier
                     .fillMaxWidth()
                     .graphicsLayer { translationX = offset.value }
-                    .pixelFrame()
-                    .clip(PixelSteppedShape(7.dp))
-                    .background(historySurface, PixelSteppedShape(7.dp))
+                    .m3Tonal()
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(historySurface, RoundedCornerShape(28.dp))
                     .couiButtonFeedback(dark, source, list = true)
                     .clickable {
                         if (offset.value < -1f) {
-                            scope.launch { offset.animateTo(0f, tween(160, easing = PixelSteps)) }
+                            scope.launch { offset.animateTo(0f, tween(160, easing = M3Easing)) }
                         } else {
                             onClick()
                         }
@@ -881,10 +879,10 @@ PixelGroup {
                         detectHorizontalDragGestures(
                             onDragEnd = {
                                 val target = if (offset.value < -actionWidth / 2f) -actionWidth else 0f
-                                scope.launch { offset.animateTo(target, tween(160, easing = PixelSteps)) }
+                                scope.launch { offset.animateTo(target, tween(160, easing = M3Easing)) }
                             },
                             onDragCancel = {
-                                scope.launch { offset.animateTo(0f, tween(160, easing = PixelSteps)) }
+                                scope.launch { offset.animateTo(0f, tween(160, easing = M3Easing)) }
                             },
                             onHorizontalDrag = { _, delta ->
                                 scope.launch {
@@ -948,7 +946,7 @@ PixelGroup {
                         modifier = Modifier.padding(start = 12.dp)
                     )
                     AppIcon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        Icons.AutoMirrored.Filled.ArrowForward,
                         null,
                         Modifier.padding(start = 4.dp).size(24.dp),
                         tint = colors.summary
@@ -963,7 +961,7 @@ PixelGroup {
         Box(
             modifier = Modifier
                 .background(backgroundColor, MaterialTheme.shapes.small)
-                .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.small)
+                .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.small)
                 .padding(horizontal = 8.dp, vertical = 4.dp)
         ) {
             Text(
@@ -987,15 +985,15 @@ PixelGroup {
         var lastEntry by remember { mutableStateOf(entry) }
         if (entry != null) lastEntry = entry
         val displayEntry = lastEntry ?: return
-        PixelDialog(
+        M3Dialog(
             onDismissRequest = onDismiss,
             title = "${displayEntry.startTime}  ${displayEntry.manager}",
-            confirmAction = PixelDialogAction(
+            confirmAction = M3DialogAction(
                 text = stringResource(R.string.ok),
                 onClick = onDismiss ,
                 primary = true
             ),
-            dismissAction = PixelDialogAction(text = stringResource(R.string.delete), onClick = onDelete),
+            dismissAction = M3DialogAction(text = stringResource(R.string.delete), onClick = onDelete),
             visible = entry != null
         ) {
             Column(

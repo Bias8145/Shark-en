@@ -33,7 +33,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
-import com.shark.kty.ui.theme.PixelSteppedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -220,11 +220,11 @@ import com.shark.kty.ui.theme.FalcateTheme
             targetState = aboutPage,
             transitionSpec = {
                 if (targetState == AboutPage.LICENSES) {
-                    (slideInHorizontally(tween(160, easing = PixelSteps)) { it } + fadeIn(tween(160, easing = PixelSteps))) togetherWith
-                        (slideOutHorizontally(tween(160, easing = PixelSteps)) { -it / 4 } + fadeOut(tween(160, easing = PixelSteps)))
+                    (slideInHorizontally(tween(160, easing = M3Easing)) { it } + fadeIn(tween(160, easing = M3Easing))) togetherWith
+                        (slideOutHorizontally(tween(160, easing = M3Easing)) { -it / 4 } + fadeOut(tween(160, easing = M3Easing)))
                 } else {
-                    (slideInHorizontally(tween(160, easing = PixelSteps)) { -it / 4 } + fadeIn(tween(160, easing = PixelSteps))) togetherWith
-                        (slideOutHorizontally(tween(160, easing = PixelSteps)) { it } + fadeOut(tween(160, easing = PixelSteps)))
+                    (slideInHorizontally(tween(160, easing = M3Easing)) { -it / 4 } + fadeIn(tween(160, easing = M3Easing))) togetherWith
+                        (slideOutHorizontally(tween(160, easing = M3Easing)) { it } + fadeOut(tween(160, easing = M3Easing)))
                 }
             },
             label = "aboutPage"
@@ -254,7 +254,7 @@ import com.shark.kty.ui.theme.FalcateTheme
         ) {
             item {
                 Surface(
-                    modifier = Modifier.fillMaxWidth().pixelFrame(),
+                    modifier = Modifier.fillMaxWidth().m3Tonal(),
                     shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
@@ -290,7 +290,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             }
             item {
                 Surface(
-                    modifier = Modifier.fillMaxWidth().pixelFrame(),
+                    modifier = Modifier.fillMaxWidth().m3Tonal(),
                     shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
@@ -323,34 +323,34 @@ import com.shark.kty.ui.theme.FalcateTheme
                 }
             }
             item {
-                PixelGroup {
+                M3Group {
                     SettingItem(
                         icon = Icons.Filled.Code,
                         title = stringResource(R.string.view_source),
                         summary = stringResource(R.string.view_source_summary),
                         onClick = { uriHandler.openUri(PROJECT_URL) },
-                        trailing = { Chevron() }
+                        trailing = { ForwardArrow() }
                     )
                     SettingItem(
                         icon = Icons.Filled.BugReport,
                         title = stringResource(R.string.feedback),
                         summary = stringResource(R.string.feedback_summary),
                         onClick = { uriHandler.openUri(PROJECT_URL) },
-                        trailing = { Chevron() }
+                        trailing = { ForwardArrow() }
                     )
                     SettingItem(
                         icon = Icons.Filled.Refresh,
                         title = stringResource(R.string.check_updates),
                         summary = stringResource(R.string.current_version, BuildConfig.VERSION_NAME),
                         onClick = { checkForUpdatesManually() },
-                        trailing = { Chevron() }
+                        trailing = { ForwardArrow() }
                     )
                     SettingItem(
                         icon = Icons.Filled.Copyright,
                         title = stringResource(R.string.licenses),
                         summary = stringResource(R.string.licenses_summary),
                         onClick = { aboutPage = AboutPage.LICENSES },
-                        trailing = { Chevron() }
+                        trailing = { ForwardArrow() }
                     )
                 }
             }
@@ -419,15 +419,15 @@ import com.shark.kty.ui.theme.FalcateTheme
                 .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)
                 .clip(MaterialTheme.shapes.medium)
                 .background(MaterialTheme.colorScheme.background, MaterialTheme.shapes.medium)
-                .pixelFrame(MaterialTheme.colorScheme.outline, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
+                .m3Tonal(MaterialTheme.colorScheme.outline, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
                     .size(width = 8.dp, height = 8.dp)
-                    .clip(PixelSteppedShape(4.dp))
-                    .background(accent, PixelSteppedShape(4.dp))
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(accent, RoundedCornerShape(8.dp))
             )
             Spacer(Modifier.width(9.dp))
             Text(
@@ -445,7 +445,7 @@ import com.shark.kty.ui.theme.FalcateTheme
         Box(
             modifier = Modifier
                 .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.20f else 0.13f), MaterialTheme.shapes.medium)
-                .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
+                .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
                 .padding(horizontal = 11.dp, vertical = 6.dp)
         ) {
             Text(text = text, kind = CouiTextKind.Category, color = scheme.accent)
@@ -456,12 +456,12 @@ import com.shark.kty.ui.theme.FalcateTheme
     internal fun MainActivity.LicenseCard(item: LicenseItem, onClick: () -> Unit) {
         val colors = CouiPageDefaults.themeColors()
         val hasSummary = !item.author.isNullOrBlank() || item.licenses.isNotEmpty()
-        PixelGroup {
+        M3Group {
           Box(
             modifier = Modifier
                 .padding(horizontal = 8.dp, vertical = 3.dp)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+                .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
           ) {
             Item(
                 onClick = onClick,

@@ -6,8 +6,8 @@ import androidx.compose.ui.unit.dp
  * Falcate spacing tokens — one 4/8dp scale for every screen.
  * Screen inset, panel/card padding, gaps, rows, chips and the CTA pair all
  * read from here so Home, Manager, Logs, History, Extras, Manual and About
- * share the same rhythm. Radius stays on the Material 3 shape scale
- * (4/8/12/16/28/full); only nav/chips/CTA are full pills.
+ * share the same rhythm. Radius stays on the official M3 shape scale (4/8/12/16/28);
+ * full pill for buttons and the nav indicator.
  */
 object FalcateSpacing {
     val screenInset = 16.dp
