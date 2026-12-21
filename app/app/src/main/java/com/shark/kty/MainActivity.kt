@@ -42,6 +42,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -1431,7 +1432,7 @@ M3Switch(checked = checked)
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(
-                if (uiSettings.density == FalcateDensity.COMPACT) 10.dp else 16.dp
+                if (uiSettings.density == FalcateDensity.COMPACT) 12.dp else 20.dp
             ),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
@@ -1455,6 +1456,35 @@ M3Switch(checked = checked)
         }
     }
 
+    /** One wrapping device/status chip: icon + value, pill shape. */
+    @Composable
+    internal fun DeviceChip(
+        icon: androidx.compose.ui.graphics.vector.ImageVector,
+        text: String,
+        container: Color,
+        content: Color
+    ) {
+        Surface(
+            shape = RoundedCornerShape(50),
+            color = container,
+            contentColor = content
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+            ) {
+                AppIcon(icon, null, Modifier.size(20.dp), tint = content)
+                M3Text(
+                    text = text,
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+
     @Composable
     internal fun DeviceOverviewCard() {
         val colors = CouiPageDefaults.themeColors()
@@ -1468,7 +1498,7 @@ M3Switch(checked = checked)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 8.dp)
+                    .padding(horizontal = 12.dp, vertical = 12.dp)
                     .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.large)
                     .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                     .clickable { expanded = !expanded }
@@ -1490,117 +1520,72 @@ M3Switch(checked = checked)
                     tint = colors.summary
                 )
             }
-            Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(IntrinsicSize.Max)
-                        .padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.large)
-                            .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
-                            .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Smartphone, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.secondary) }
-                        Text(text = stringResource(R.string.device_label), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-                        Text(
-                            text = deviceModel.ifBlank { Build.MANUFACTURER },
-                            kind = CouiTextKind.PreferenceSummary,
-                            color = colors.title,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .background(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.shapes.large)
-                            .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
-                            .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Info, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.secondary) }
-                        Text(text = stringResource(R.string.android_label), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-                        Text(
-                            text = "Android ${Build.VERSION.RELEASE}",
-                            kind = CouiTextKind.PreferenceSummary,
-                            color = colors.title,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                            .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
-                            .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Security, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.tertiary) }
-                        Text(text = stringResource(R.string.selinux_label), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-                        Text(
-                            text = selinuxText.ifBlank { getString(R.string.unknown) },
-                            kind = CouiTextKind.PreferenceSummary,
-                            color = colors.title,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-            }
-            // Collapse: below the horizontal device/Android/SELinux cells,
-            // a vertical list of exactly three infos — jenis, kernel,
-            // profil. Expand adds the remaining details below, no repeats.
-            Column(modifier = Modifier.padding(bottom = 8.dp)) {
-                SettingItem(
-                    Icons.Filled.BugReport,
-                    stringResource(R.string.exploit_method),
-                    summary = exploit.fullLabel
+            // Chip wrap (B): device / Android / SELinux / profile as
+            // wrapping Material 3 chips, not horizontal cells. Jenis and
+            // kernel move into the expanded details below, no repeats.
+            FlowRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                DeviceChip(
+                    icon = Icons.Filled.Smartphone,
+                    text = deviceModel.ifBlank { Build.MANUFACTURER },
+                    container = MaterialTheme.colorScheme.secondaryContainer,
+                    content = MaterialTheme.colorScheme.onSecondaryContainer
                 )
-                SettingItem(
-                    Icons.Filled.DeveloperBoard,
-                    stringResource(R.string.kernel_version),
-                    summary = kernelVersion,
-                    onClick = {
-                        val cm = getSystemService(ClipboardManager::class.java)
-                        cm?.setPrimaryClip(ClipData.newPlainText("kernel", kernelVersion))
-                        Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
-                    },
-                    trailing = {
-                        Box(contentAlignment = Alignment.Center) {
-                            AppIcon(
-                                Icons.Filled.ContentCopy,
-                                stringResource(R.string.copy_kernel),
-                                Modifier.size(20.dp)
-                            )
-                        }
-                    }
+                DeviceChip(
+                    icon = Icons.Filled.Info,
+                    text = "Android ${Build.VERSION.RELEASE}",
+                    container = MaterialTheme.colorScheme.tertiaryContainer,
+                    content = MaterialTheme.colorScheme.onTertiaryContainer
                 )
-                SettingItem(
-                    Icons.Filled.CheckBox,
-                    stringResource(R.string.preflight_profile),
-                    summary = if (exploit == ExploitKind.UNSUPPORTED) {
+                DeviceChip(
+                    icon = Icons.Filled.Security,
+                    text = stringResource(R.string.selinux_label) + " " +
+                        selinuxText.ifBlank { getString(R.string.unknown) },
+                    container = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    content = MaterialTheme.colorScheme.onSurface
+                )
+                DeviceChip(
+                    icon = Icons.Filled.CheckBox,
+                    text = if (exploit == ExploitKind.UNSUPPORTED) {
                         stringResource(R.string.home_unsupported)
                     } else {
                         stringResource(R.string.profile_match)
-                    }
+                    },
+                    container = MaterialTheme.colorScheme.primaryContainer,
+                    content = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             }
             AnimatedVisibility(visible = expanded) {
                 Column(modifier = Modifier.padding(bottom = 8.dp)) {
+                    SettingItem(
+                        Icons.Filled.BugReport,
+                        stringResource(R.string.exploit_method),
+                        summary = exploit.fullLabel
+                    )
+                    SettingItem(
+                        Icons.Filled.DeveloperBoard,
+                        stringResource(R.string.kernel_version),
+                        summary = kernelVersion,
+                        onClick = {
+                            val cm = getSystemService(ClipboardManager::class.java)
+                            cm?.setPrimaryClip(ClipData.newPlainText("kernel", kernelVersion))
+                            Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
+                        },
+                        trailing = {
+                            Box(contentAlignment = Alignment.Center) {
+                                AppIcon(
+                                    Icons.Filled.ContentCopy,
+                                    stringResource(R.string.copy_kernel),
+                                    Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    )
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
                         stringResource(R.string.device_codename),
@@ -1823,7 +1808,7 @@ M3Switch(checked = checked)
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                 ) {
                     BreathingDot(
                         color = statusColor,
@@ -1859,6 +1844,7 @@ M3Switch(checked = checked)
                             )
                         },
                         style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -1969,13 +1955,13 @@ M3Switch(checked = checked)
             contentColor = scheme.onSurface
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
             ) {
                 ListItem(
                     headlineContent = {
                         M3Text(
                             text = manager.fullLabel,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
