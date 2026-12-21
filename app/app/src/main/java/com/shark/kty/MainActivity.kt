@@ -292,12 +292,24 @@ internal fun Modifier.pixelFrame(border: Color, shadow: Color, shape: Shape = Fa
     this
         .drawBehind {
             val outline = shape.createOutline(size, LayoutDirection.Ltr, this)
+            val drop = 6.dp.toPx()
             if (outline is androidx.compose.ui.graphics.Outline.Generic) {
-                translate(top = 5.dp.toPx()) {
+                // 3D pixel depth: offset bottom edge joined to the card
+                // by solid side connectors, so border, steps and shadow
+                // form one continuous outline with no gap at any corner.
+                val cut = minOf(size.width, size.height) * 0.18f
+                drawRect(color = shadow, topLeft = Offset(0f, cut), size = androidx.compose.ui.geometry.Size(size.width, size.height - cut + drop))
+                translate(top = drop) {
                     drawPath(path = outline.path, color = shadow)
                 }
+                // Continuous stepped border stroke over the whole outline.
+                drawPath(
+                    path = outline.path,
+                    color = border,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
+                )
             } else {
-                drawRect(color = shadow, topLeft = Offset(0f, 5.dp.toPx()), size = size)
+                drawRect(color = shadow, topLeft = Offset(0f, drop), size = size)
             }
         }
         .border(2.dp, border, shape)
@@ -426,7 +438,7 @@ internal fun PixelSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?
         modifier = Modifier
             .size(width = 56.dp, height = 32.dp)
             .background(if (checked) scheme.secondary else scheme.surfaceContainerHigh, PixelSteppedShape(4.dp))
-            .border(2.dp, scheme.outline, PixelSteppedShape(4.dp))
+            .pixelFrame(scheme.outline, scheme.surfaceContainerLowest, PixelSteppedShape(4.dp))
             .then(
                 if (onCheckedChange != null) {
                     Modifier.clickable { onCheckedChange(!checked) }
@@ -1358,7 +1370,7 @@ class MainActivity : ComponentActivity() {
             Image(
                 imageVector = icon,
                 contentDescription = null,
-                modifier = Modifier.matchParentSize().offset(x = 2.dp, y = 2.dp),
+                modifier = Modifier.matchParentSize().offset(x = 3.dp, y = 3.dp),
                 colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.surfaceContainerLowest)
             )
             Image(
@@ -1404,7 +1416,7 @@ class MainActivity : ComponentActivity() {
                 .padding(horizontal = 8.dp, vertical = 3.dp)
                 .clip(MaterialTheme.shapes.large)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+                .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
         ) {
         Item(
             icon = {
@@ -1606,7 +1618,7 @@ PixelSwitch(checked = checked)
                     .padding(horizontal = 8.dp, vertical = 8.dp)
                     .clip(MaterialTheme.shapes.large)
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                    .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+                    .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                     .clickable { expanded = !expanded }
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -1639,7 +1651,7 @@ PixelSwitch(checked = checked)
                             .fillMaxHeight()
                             .clip(MaterialTheme.shapes.large)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                            .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+                            .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1661,7 +1673,7 @@ PixelSwitch(checked = checked)
                             .fillMaxHeight()
                             .clip(MaterialTheme.shapes.large)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                            .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+                            .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1683,7 +1695,7 @@ PixelSwitch(checked = checked)
                             .fillMaxHeight()
                             .clip(MaterialTheme.shapes.large)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                            .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+                            .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -2089,7 +2101,7 @@ PixelSwitch(checked = checked)
                                     )
                                 ).forEach { meta ->
                                     Surface(
-                                        modifier = Modifier.border(2.dp, scheme.outlineVariant, MaterialTheme.shapes.small),
+                                        modifier = Modifier.pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.small),
                                         shape = MaterialTheme.shapes.small,
                                         color = scheme.surfaceContainerHigh,
                                         contentColor = content
@@ -2112,7 +2124,7 @@ PixelSwitch(checked = checked)
                             modifier = Modifier
                                 .size(38.dp)
                                 .background(scheme.surfaceContainerHigh, MaterialTheme.shapes.medium)
-                                .border(2.dp, scheme.outlineVariant, MaterialTheme.shapes.medium),
+                                .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.medium),
                             contentAlignment = Alignment.Center
                         ) {
                             AppIcon(
@@ -2341,7 +2353,7 @@ PixelSwitch(checked = checked)
                 .padding(horizontal = 4.dp, vertical = 3.dp)
                 .clip(MaterialTheme.shapes.large)
                 .background(scheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                .border(2.dp, scheme.outlineVariant, MaterialTheme.shapes.large)
+                .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                 .clickable { onClick() }
         )
     }
@@ -2408,9 +2420,9 @@ PixelSwitch(checked = checked)
                     shape = MaterialTheme.shapes.large,
                     color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerHigh,
                     contentColor = if (selected) scheme.secondary else scheme.onSurface,
-                    modifier = Modifier.fillMaxWidth().border(
-                        2.dp,
+                    modifier = Modifier.fillMaxWidth().pixelFrame(
                         if (selected) scheme.secondary else scheme.outlineVariant,
+                        scheme.surfaceContainerLowest,
                         MaterialTheme.shapes.large
                     )
                 ) {

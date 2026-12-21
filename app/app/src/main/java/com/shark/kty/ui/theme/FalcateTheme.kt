@@ -19,6 +19,8 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
@@ -179,6 +181,12 @@ private fun pixelStyle(weight: FontWeight, size: Int, line: Int, spacing: Float 
     fontSize = size.sp,
     lineHeight = line.sp,
     letterSpacing = spacing.sp,
+    // Hard stepped 3D pixel shadow, no blur: glyphs read as sprites.
+    shadow = Shadow(
+        color = Color(0xFF8FA3BC),
+        offset = Offset(2f, 2f),
+        blurRadius = 0f,
+    ),
 )
 
 /** Pixel type: monospace everywhere, bold headings, wide-tracked labels. */

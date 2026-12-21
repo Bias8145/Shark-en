@@ -280,7 +280,7 @@ internal fun SettingsSwitchRow(
             .padding(horizontal = 8.dp, vertical = 3.dp)
             .clip(MaterialTheme.shapes.large)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-            .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+            .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
     )
 }
 
@@ -359,7 +359,7 @@ PixelGroup {
                                 .padding(horizontal = 8.dp, vertical = 3.dp)
                                 .clip(MaterialTheme.shapes.large)
                                 .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+                                .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                         )
                         Row(
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),

@@ -962,7 +962,7 @@ PixelGroup {
             modifier = Modifier
                 .clip(MaterialTheme.shapes.small)
                 .background(backgroundColor, MaterialTheme.shapes.small)
-                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small)
+                .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.small)
                 .padding(horizontal = 8.dp, vertical = 4.dp)
         ) {
             Text(

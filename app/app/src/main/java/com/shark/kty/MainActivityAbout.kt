@@ -445,7 +445,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             modifier = Modifier
                 .clip(MaterialTheme.shapes.medium)
                 .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.20f else 0.13f), MaterialTheme.shapes.medium)
-                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
+                .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
                 .padding(horizontal = 11.dp, vertical = 6.dp)
         ) {
             Text(text = text, kind = CouiTextKind.Category, color = scheme.accent)
@@ -462,7 +462,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                 .padding(horizontal = 8.dp, vertical = 3.dp)
                 .clip(MaterialTheme.shapes.large)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+                .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
           ) {
             Item(
                 onClick = onClick,
