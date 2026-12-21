@@ -123,22 +123,39 @@ fun falcateFallbackColorScheme(darkTheme: Boolean): ColorScheme =
     if (darkTheme) FalcateDarkColorScheme else FalcateLightColorScheme
 
 /**
- * Stepped pixel corners, exactly like the Codédex signup card/buttons:
- * each corner is cut in two square steps instead of a round radius.
+ * Rounded 2-bit pixel corners, like the Codédex signup card/buttons:
+ * each corner rounds off in four blunt square steps (a pixel staircase
+ * approximating a radius) — never a sharp box, a pointed tip, or a
+ * smooth diagonal cut. [step] is the total corner cut; the staircase
+ * unit is a quarter of it, so bigger shapes round more.
  */
 class PixelSteppedShape(private val step: Dp) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val s = with(density) { step.toPx() }
-            .coerceAtMost(minOf(size.width, size.height) / 4f)
+        val cut = (with(density) { step.toPx() } * 2f)
+            .coerceAtMost(minOf(size.width, size.height) / 2f)
             .coerceAtLeast(0f)
+        val u = cut / 4f
         val w = size.width
         val h = size.height
         val path = Path().apply {
-            moveTo(2 * s, 0f)
-            lineTo(w - 2 * s, 0f); lineTo(w - 2 * s, s); lineTo(w - s, s); lineTo(w - s, 2 * s); lineTo(w, 2 * s)
-            lineTo(w, h - 2 * s); lineTo(w - s, h - 2 * s); lineTo(w - s, h - s); lineTo(w - 2 * s, h - s); lineTo(w - 2 * s, h)
-            lineTo(2 * s, h); lineTo(2 * s, h - s); lineTo(s, h - s); lineTo(s, h - 2 * s); lineTo(0f, h - 2 * s)
-            lineTo(0f, 2 * s); lineTo(s, 2 * s); lineTo(s, s); lineTo(2 * s, s)
+            // Top edge, then each corner as a 4-step blunt staircase.
+            moveTo(cut, 0f)
+            lineTo(w - cut, 0f)
+            lineTo(w - cut, u); lineTo(w - 3 * u, u); lineTo(w - 3 * u, 2 * u)
+            lineTo(w - 2 * u, 2 * u); lineTo(w - 2 * u, 3 * u); lineTo(w - u, 3 * u)
+            lineTo(w - u, cut); lineTo(w, cut)
+            lineTo(w, h - cut)
+            lineTo(w - u, h - cut); lineTo(w - u, h - 3 * u); lineTo(w - 2 * u, h - 3 * u)
+            lineTo(w - 2 * u, h - 2 * u); lineTo(w - 3 * u, h - 2 * u); lineTo(w - 3 * u, h - u)
+            lineTo(w - cut, h - u); lineTo(w - cut, h)
+            lineTo(cut, h)
+            lineTo(cut, h - u); lineTo(3 * u, h - u); lineTo(3 * u, h - 2 * u)
+            lineTo(2 * u, h - 2 * u); lineTo(2 * u, h - 3 * u); lineTo(u, h - 3 * u)
+            lineTo(u, h - cut); lineTo(0f, h - cut)
+            lineTo(0f, cut)
+            lineTo(u, cut); lineTo(u, 3 * u); lineTo(2 * u, 3 * u)
+            lineTo(2 * u, 2 * u); lineTo(3 * u, 2 * u); lineTo(3 * u, u)
+            lineTo(cut, u)
             close()
         }
         return Outline.Generic(path)
