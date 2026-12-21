@@ -253,7 +253,9 @@ internal fun <T> SettingsChoiceRow(
                     selected = value == selected,
                     onClick = { onSelect(value) },
                     label = { M3Text(text, maxLines = 1) },
-                    shape = RoundedCornerShape(999.dp)
+                    shape = FalcatePillShape,
+                    colors = falcatePillChipColors(),
+                    elevation = falcatePillChipElevation()
                 )
             }
         }
@@ -374,7 +376,7 @@ internal fun SettingsSwitchRow(
                                 MaterialTheme.colorScheme.surfaceContainerHigh
                             ).forEach { color ->
                                 Surface(
-                                    shape = RoundedCornerShape(999.dp),
+                                    shape = FalcatePillShape,
                                     color = color,
                                     modifier = Modifier.size(36.dp)
                                 ) {}
@@ -411,9 +413,11 @@ internal fun SettingsSwitchRow(
                                         verticalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
                                         Surface(
-                                            shape = RoundedCornerShape(999.dp),
-                                            color = hero.statusContainer,
-                                            contentColor = hero.onStatusContainer
+                                            shape = FalcatePillShape,
+                                            color = hero.managerContainer,
+                                            contentColor = hero.content,
+                                            tonalElevation = FalcatePillTonalElevation,
+                                            shadowElevation = FalcatePillShadow
                                         ) {
                                             M3Text(
                                                 text = stringResource(R.string.home_ready),
@@ -599,7 +603,7 @@ internal fun SettingsSwitchRow(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Surface(
-                                    shape = RoundedCornerShape(999.dp),
+                                    shape = FalcatePillShape,
                                     color = MaterialTheme.colorScheme.surfaceContainer.copy(
                                         alpha = if (uiSettings.effectiveBlur()) {
                                             uiSettings.blurTintAlpha()

@@ -196,6 +196,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.SelectableChipColors
+import androidx.compose.material3.SelectableChipElevation
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -263,7 +266,7 @@ internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
  * the same Monet manager container (falcateHeroColors.managerContainer),
  * so the pill language never drifts between surfaces.
  */
-internal val FalcatePillShape = RoundedCornerShape(999.dp)
+internal val FalcatePillShape = FalcatePillShape
 internal val FalcatePillShadow = 6.dp
 
 internal data class LicenseText(
@@ -898,12 +901,12 @@ class MainActivity : ComponentActivity() {
                 Snackbar(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
-                        .shadow(6.dp, RoundedCornerShape(16.dp))
+                        .shadow(FalcatePillShadow, FalcatePillShape)
                         .padding(
                             start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
                             bottom = with(density) { navHeightPx.toDp() } + 12.dp
                         ),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = FalcatePillShape,
                     containerColor = MaterialTheme.colorScheme.inverseSurface,
                     contentColor = MaterialTheme.colorScheme.inverseOnSurface,
                     actionContentColor = MaterialTheme.colorScheme.inversePrimary,
@@ -1108,7 +1111,7 @@ class MainActivity : ComponentActivity() {
                                 shape = FalcatePillShape,
                                 color = pillContainer,
                                 contentColor = scheme.onPrimaryContainer,
-                                tonalElevation = 1.dp,
+                                tonalElevation = FalcatePillTonalElevation,
                                 shadowElevation = FalcatePillShadow
                             ) {}
                         }
@@ -1447,8 +1450,8 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 8.dp)
-                    .shadow(2.dp, RoundedCornerShape(16.dp))
-                    .clip(RoundedCornerShape(16.dp))
+                    .shadow(FalcatePillShadow, FalcatePillShape)
+                    .clip(FalcatePillShape)
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                     .clickable { expanded = !expanded }
                     .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -1543,6 +1546,44 @@ class MainActivity : ComponentActivity() {
                         )
                     }
             }
+            // Collapse: below the horizontal device/Android/SELinux cells,
+            // a vertical list of exactly three infos — jenis, kernel,
+            // profil. Expand adds the remaining details below, no repeats.
+            Column(modifier = Modifier.padding(bottom = 8.dp)) {
+                SettingItem(
+                    Icons.Filled.BugReport,
+                    stringResource(R.string.exploit_method),
+                    summary = exploit.fullLabel
+                )
+                SettingItem(
+                    Icons.Filled.DeveloperBoard,
+                    stringResource(R.string.kernel_version),
+                    summary = kernelVersion,
+                    onClick = {
+                        val cm = getSystemService(ClipboardManager::class.java)
+                        cm?.setPrimaryClip(ClipData.newPlainText("kernel", kernelVersion))
+                        Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
+                    },
+                    trailing = {
+                        Box(contentAlignment = Alignment.Center) {
+                            AppIcon(
+                                Icons.Filled.ContentCopy,
+                                stringResource(R.string.copy_kernel),
+                                Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                )
+                SettingItem(
+                    Icons.Filled.CheckCircle,
+                    stringResource(R.string.preflight_profile),
+                    summary = if (exploit == ExploitKind.UNSUPPORTED) {
+                        stringResource(R.string.home_unsupported)
+                    } else {
+                        stringResource(R.string.profile_match)
+                    }
+                )
+            }
             AnimatedVisibility(visible = expanded) {
                 Column(modifier = Modifier.padding(bottom = 8.dp)) {
                     SettingItem(
@@ -1554,30 +1595,6 @@ class MainActivity : ComponentActivity() {
                         Icons.Filled.DeveloperBoard,
                         stringResource(R.string.build_id),
                         summary = Build.DISPLAY.ifBlank { Build.ID.ifBlank { getString(R.string.unknown) } }
-                    )
-                    SettingItem(
-                        Icons.Filled.DeveloperBoard,
-                        stringResource(R.string.kernel_version),
-                        summary = kernelVersion,
-                        onClick = {
-                            val cm = getSystemService(ClipboardManager::class.java)
-                            cm?.setPrimaryClip(ClipData.newPlainText("kernel", kernelVersion))
-                            Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
-                        },
-                        trailing = {
-                            Box(contentAlignment = Alignment.Center) {
-                                AppIcon(
-                                    Icons.Filled.ContentCopy,
-                                    stringResource(R.string.copy_kernel),
-                                    Modifier.size(20.dp)
-                                )
-                            }
-                        }
-                    )
-                    SettingItem(
-                        Icons.Filled.BugReport,
-                        stringResource(R.string.exploit_method),
-                        summary = exploit.fullLabel
                     )
                     SettingItem(
                         Icons.Filled.Fingerprint,
@@ -1678,11 +1695,11 @@ class MainActivity : ComponentActivity() {
     internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
         Surface(
             modifier = modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
+            shape = FalcatePillShape,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = 1.dp,
-            shadowElevation = 2.dp
+            tonalElevation = FalcatePillTonalElevation,
+            shadowElevation = FalcatePillShadow
         ) {
             M3Text(
                 text = text,
@@ -1759,14 +1776,14 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .size(22.dp)
                     .graphicsLayer { scaleX = scale; scaleY = scale }
-                    .clip(RoundedCornerShape(999.dp))
+                    .clip(FalcatePillShape)
                     .background(color.copy(alpha = 0.28f))
             )
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(17.dp)
-                    .clip(RoundedCornerShape(999.dp))
+                    .clip(FalcatePillShape)
                     .background(color)
             ) {
                 AppIcon(symbol, null, Modifier.size(12.dp), tint = symbolColor)
@@ -1897,7 +1914,7 @@ class MainActivity : ComponentActivity() {
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .weight(1f, fill = false)
-                                .shadow(3.dp, FalcatePillShape)
+                                .shadow(FalcatePillShadow, FalcatePillShape)
                                 .clip(FalcatePillShape)
                                 .background(hero.managerContainer)
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
@@ -1956,7 +1973,7 @@ class MainActivity : ComponentActivity() {
                             shape = FalcatePillShape,
                             color = hero.managerContainer,
                             contentColor = content,
-                            tonalElevation = 1.dp,
+                            tonalElevation = FalcatePillTonalElevation,
                             shadowElevation = FalcatePillShadow
                         ) {}
                         Row(
@@ -1994,7 +2011,7 @@ class MainActivity : ComponentActivity() {
                         Box(
                             modifier = Modifier
                                 .size(38.dp)
-                                .clip(RoundedCornerShape(999.dp))
+                                .clip(FalcatePillShape)
                                 .background(content.copy(alpha = 0.14f)),
                             contentAlignment = Alignment.Center
                         ) {

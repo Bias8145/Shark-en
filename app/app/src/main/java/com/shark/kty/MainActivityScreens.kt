@@ -697,7 +697,10 @@ import com.shark.kty.ui.theme.FalcateTheme
                             FilterChip(
                                 selected = level == value,
                                 onClick = { level = value },
-                                label = { M3Text(stringResource(labelRes)) }
+                                label = { M3Text(stringResource(labelRes)) },
+                                shape = FalcatePillShape,
+                                colors = falcatePillChipColors(),
+                                elevation = falcatePillChipElevation()
                             )
                         }
                     }
@@ -774,7 +777,10 @@ import com.shark.kty.ui.theme.FalcateTheme
                             FilterChip(
                                 selected = resultFilter == value,
                                 onClick = { resultFilter = value },
-                                label = { M3Text(stringResource(labelRes)) }
+                                label = { M3Text(stringResource(labelRes)) },
+                                shape = FalcatePillShape,
+                                colors = falcatePillChipColors(),
+                                elevation = falcatePillChipElevation()
                             )
                         }
                     }
