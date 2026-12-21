@@ -1819,8 +1819,8 @@ M3Switch(checked = checked)
             Box {
                 // Plain Monet container, no circuit or decorative background.
                 Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     // Top row: status pill with symbol mark, one line.
                     Row(
@@ -1883,7 +1883,7 @@ M3Switch(checked = checked)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 56.dp)
+                            .heightIn(min = 68.dp)
                     ) {
                         Surface(
                             modifier = Modifier.matchParentSize()
@@ -1895,11 +1895,11 @@ M3Switch(checked = checked)
                         Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 56.dp)
+                            .heightIn(min = 68.dp)
                             .clip(MaterialTheme.shapes.large)
                             .clickable { showManager = true }
                             .padding(horizontal = 16.dp, vertical = 12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(
@@ -1969,7 +1969,7 @@ M3Switch(checked = checked)
         Surface(modifier = modifier.m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large), shape = MaterialTheme.shapes.large, color = cellColor) {
             Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(
@@ -2007,7 +2007,7 @@ M3Switch(checked = checked)
         }
         val primaryPress = remember { MutableInteractionSource() }
         val wirelessPress = remember { MutableInteractionSource() }
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Side by side: primary action wider, Wireless ADB tonal beside
             // it, same height, so the pair takes one row of space.
             Row(
@@ -2178,7 +2178,7 @@ M3Switch(checked = checked)
         val scheme = MaterialTheme.colorScheme
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
                 start = FalcateSpacing.screenInset,
@@ -2195,7 +2195,7 @@ M3Switch(checked = checked)
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AppIcon(Icons.Filled.Warning, null, Modifier.size(24.dp))
@@ -2308,7 +2308,7 @@ M3Switch(checked = checked)
                     .navigationBarsPadding()
                     .padding(horizontal = 24.dp)
                     .padding(bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 M3Text(
                     text = stringResource(R.string.preflight_title),
@@ -2344,7 +2344,7 @@ M3Switch(checked = checked)
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AppIcon(Icons.Filled.Warning, null, Modifier.size(24.dp))
@@ -2357,7 +2357,7 @@ M3Switch(checked = checked)
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(

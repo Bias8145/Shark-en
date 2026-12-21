@@ -10,21 +10,21 @@ import androidx.compose.ui.unit.dp
  * full pill for buttons and the nav indicator.
  */
 object FalcateSpacing {
-    val screenInset = 12.dp
-    val screenTop = 8.dp
-    val screenBottomExtra = 16.dp
-    val sectionGap = 12.dp
-    val sectionGapCompact = 8.dp
-    val cardPaddingHorizontal = 12.dp
-    val cardPaddingVertical = 12.dp
-    val cellPaddingHorizontal = 12.dp
-    val cellPaddingVertical = 8.dp
-    val rowGap = 8.dp
-    val chipGap = 6.dp
+    val screenInset = 16.dp
+    val screenTop = 16.dp
+    val screenBottomExtra = 40.dp
+    val sectionGap = 24.dp
+    val sectionGapCompact = 12.dp
+    val cardPaddingHorizontal = 16.dp
+    val cardPaddingVertical = 16.dp
+    val cellPaddingHorizontal = 16.dp
+    val cellPaddingVertical = 12.dp
+    val rowGap = 12.dp
+    val chipGap = 8.dp
     val labelGap = 4.dp
-    val iconBox = 36.dp
+    val iconBox = 40.dp
     val iconSize = 22.dp
-    val ctaHeight = 52.dp
+    val ctaHeight = 64.dp
     val ctaPaddingHorizontal = 16.dp
-    val ctaPaddingVertical = 8.dp
+    val ctaPaddingVertical = 12.dp
 }

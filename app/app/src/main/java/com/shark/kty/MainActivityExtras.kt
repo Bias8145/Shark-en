@@ -303,7 +303,7 @@ internal fun SettingsSwitchRow(
         }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
                 start = FalcateSpacing.screenInset,
@@ -402,7 +402,7 @@ M3Group {
                                     modifier = Modifier.padding(
                                         horizontal = 16.dp, vertical = 14.dp
                                     ),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column(

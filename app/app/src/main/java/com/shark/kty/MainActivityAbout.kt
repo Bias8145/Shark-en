@@ -244,7 +244,7 @@ import com.shark.kty.ui.theme.FalcateTheme
         val scheme = CouiTheme.colorScheme
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
                 start = FalcateSpacing.screenInset,
