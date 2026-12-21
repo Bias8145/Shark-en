@@ -69,4 +69,10 @@
     <string name="app_icon_themed">Bertema (Monet)</string>
     <string name="backend_connected">%1$s terhubung</string>
     <string name="profile_match">profil cocok</string>
+    <string name="device_system">Perangkat dan sistem</string>
+    <string name="device_model">Model perangkat</string>
+    <string name="device_codename">Codename perangkat</string>
+    <string name="build_id">ID build</string>
+    <string name="system_diagnostics">Diagnostik sistem</string>
+    <string name="privileged_backend">Backend privileged</string>
 </resources>

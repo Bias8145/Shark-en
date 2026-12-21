@@ -1358,7 +1358,7 @@ class MainActivity : ComponentActivity() {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Device & System",
+                    text = stringResource(R.string.device_system),
                     kind = CouiTextKind.PreferenceTitle,
                     color = colors.title,
                     modifier = Modifier.weight(1f)
@@ -1433,7 +1433,7 @@ class MainActivity : ComponentActivity() {
                 Column {
                     SettingItem(
                         Icons.Filled.Smartphone,
-                        "Device Model",
+                        stringResource(R.string.device_model),
                         summary = deviceModel.ifBlank { Build.MANUFACTURER }
                     )
                     SettingItem(
@@ -1443,12 +1443,12 @@ class MainActivity : ComponentActivity() {
                     )
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
-                        "Device Codename",
+                        stringResource(R.string.device_codename),
                         summary = Build.DEVICE.ifBlank { getString(R.string.unknown) }
                     )
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
-                        "Build ID",
+                        stringResource(R.string.build_id),
                         summary = Build.DISPLAY.ifBlank { Build.ID.ifBlank { getString(R.string.unknown) } }
                     )
                     SettingItem(
@@ -1487,7 +1487,7 @@ class MainActivity : ComponentActivity() {
                     )
                     SettingItem(
                         Icons.Rounded.CheckCircleOutline,
-                        "System Diagnostics",
+                        stringResource(R.string.system_diagnostics),
                         summary = when {
                             backendReady && wirelessReady -> "Wireless ADB connected • Backend ready"
                             backendReady -> "Backend ready • Wireless ADB disconnected"
@@ -1545,7 +1545,7 @@ class MainActivity : ComponentActivity() {
             )
             SettingItem(
                 Icons.Rounded.CheckCircleOutline,
-                "Privileged Backend",
+                stringResource(R.string.privileged_backend),
                 summary = if (backendReady) "Ready" else "Waiting for connection or authorization"
             )
         }
