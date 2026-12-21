@@ -266,8 +266,9 @@ internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
  * the same Monet manager container (falcateHeroColors.managerContainer),
  * so the pill language never drifts between surfaces.
  */
-internal val FalcatePillShape = FalcatePillShape
+internal val FalcatePillShape = RoundedCornerShape(999.dp)
 internal val FalcatePillShadow = 6.dp
+internal val FalcatePillTonalElevation = 1.dp
 
 internal data class LicenseText(
     val name: String,
@@ -1959,10 +1960,10 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     }
-                    // Manager pill: large full-width tonal stack, big
-                    // clear text, chevron only (no manager icon). Style B
-                    // tonal stack solid Surface, same tokens the selected
-                    // navbar pill uses.
+                    // Manager panel: large full-width tonal stack, boxy
+                    // panel radius like the other panels (not an oval
+                    // pill), big clear text, chevron only (no manager
+                    // icon). Style B tonal stack solid Surface.
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1970,7 +1971,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         Surface(
                             modifier = Modifier.matchParentSize(),
-                            shape = FalcatePillShape,
+                            shape = RoundedCornerShape(20.dp),
                             color = hero.managerContainer,
                             contentColor = content,
                             tonalElevation = FalcatePillTonalElevation,
@@ -1980,9 +1981,9 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 68.dp)
-                            .clip(FalcatePillShape)
+                            .clip(RoundedCornerShape(20.dp))
                             .clickable { showManager = true }
-                            .padding(horizontal = 20.dp, vertical = 12.dp),
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1997,21 +1998,43 @@ class MainActivity : ComponentActivity() {
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
-                            M3Text(
-                                text = managerInstalledLabel(manager) + " \u00b7 " +
+                            // Meta each in its own small tonal-stack
+                            // panel: installed state and attempt count.
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                listOf(
+                                    managerInstalledLabel(manager),
                                     stringResource(
                                         R.string.history_attempts, historyEntries.size
-                                    ),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = content.copy(alpha = 0.85f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                                    )
+                                ).forEach { meta ->
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = content.copy(alpha = 0.14f),
+                                        contentColor = content,
+                                        tonalElevation = FalcatePillTonalElevation,
+                                        shadowElevation = 2.dp
+                                    ) {
+                                        M3Text(
+                                            text = meta,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = content.copy(alpha = 0.9f),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.padding(
+                                                horizontal = 8.dp, vertical = 4.dp
+                                            )
+                                        )
+                                    }
+                                }
+                            }
                         }
                         Box(
                             modifier = Modifier
                                 .size(38.dp)
-                                .clip(FalcatePillShape)
+                                .clip(RoundedCornerShape(12.dp))
                                 .background(content.copy(alpha = 0.14f)),
                             contentAlignment = Alignment.Center
                         ) {
