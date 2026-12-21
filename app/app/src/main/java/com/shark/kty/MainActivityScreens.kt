@@ -184,7 +184,7 @@ import com.itos.coui.theme.CouiTheme
 import com.itos.coui.theme.LocalCouiContentColor
 import android.content.Context
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Close
@@ -957,10 +957,10 @@ M3Group {
                         modifier = Modifier.padding(start = 12.dp)
                     )
                     AppIcon(
-                        Icons.AutoMirrored.Filled.ArrowForward,
+                        Icons.Filled.KeyboardArrowRight,
                         null,
-                        Modifier.padding(start = 4.dp).size(24.dp),
-                        tint = colors.summary
+                        Modifier.padding(start = 4.dp).size(18.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
                     )
                 }
             }

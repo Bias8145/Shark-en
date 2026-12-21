@@ -228,7 +228,8 @@ import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.shark.kty.ui.FalcateSpacing
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Check
@@ -291,10 +292,10 @@ internal val FalcatePillShadow = 0.dp
 internal val FalcatePillTonalElevation = 1.dp
 
 /**
- * M3 separation is tonal surface only; legacy frame arguments are
- * ignored so every panel reads as a plain M3 card/list container.
+ * Liquid Glass edge: hairline highlight border on every glass panel.
  */
-internal fun Modifier.m3Tonal(border: Color, shadow: Color, shape: Shape = FalcatePillShape): Modifier = this
+internal fun Modifier.m3Tonal(border: Color, shadow: Color, shape: Shape = FalcatePillShape): Modifier =
+    this.border(1.dp, border.copy(alpha = 0.55f), shape)
 
 @Composable
 internal fun Modifier.m3Tonal(): Modifier {
@@ -369,10 +370,10 @@ internal fun falcatePillChipColors(): SelectableChipColors {
         containerColor = scheme.surfaceContainerHigh,
         labelColor = scheme.onSurfaceVariant,
         iconColor = scheme.onSurfaceVariant,
-        selectedContainerColor = scheme.secondaryContainer,
-        selectedLabelColor = scheme.onSecondaryContainer,
-        selectedLeadingIconColor = scheme.onSecondaryContainer,
-        selectedTrailingIconColor = scheme.onSecondaryContainer
+        selectedContainerColor = scheme.primary.copy(alpha = 0.14f),
+        selectedLabelColor = scheme.primary,
+        selectedLeadingIconColor = scheme.primary,
+        selectedTrailingIconColor = scheme.primary
     )
 }
 
@@ -387,7 +388,20 @@ internal fun falcatePillChipElevation(): SelectableChipElevation =
 /** Official M3 Switch. */
 @Composable
 internal fun M3Switch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)? = null) {
-    Switch(checked = checked, onCheckedChange = onCheckedChange)
+    // iOS switch: green track when on, gray track when off, white thumb.
+    val scheme = MaterialTheme.colorScheme
+    Switch(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        colors = androidx.compose.material3.SwitchDefaults.colors(
+            checkedTrackColor = scheme.tertiary,
+            checkedThumbColor = Color.White,
+            checkedBorderColor = Color.Transparent,
+            uncheckedTrackColor = scheme.surfaceContainerHighest,
+            uncheckedThumbColor = Color.White,
+            uncheckedBorderColor = Color.Transparent,
+        )
+    )
 }
 
 internal data class LicenseText(
@@ -1085,9 +1099,45 @@ class MainActivity : ComponentActivity() {
      */
     @Composable
     internal fun Modifier.blurSurface(shape: Shape): Modifier {
-        // M3 chrome: plain surfaceContainer bar, tonal separation only.
+        // iOS 27 Liquid Glass: translucent backdrop blur with a bright
+        // hairline edge; solid glass tint fallback when blur is off,
+        // reduce motion is on, or the API cannot blur.
         val scheme = MaterialTheme.colorScheme
-        return this.background(scheme.surfaceContainer, shape)
+        val glass = scheme.surface.copy(alpha = 0.62f)
+        if (!uiSettings.blurEnabled || uiSettings.reduceAnimation) {
+            return this.clip(shape).background(glass, shape)
+                .border(1.dp, scheme.outlineVariant.copy(alpha = 0.6f), shape)
+        }
+        val morphTarget = when {
+            busy -> 1f
+            showManual || showExtras || showManager -> 0.7f
+            tab != AppTab.HOME -> 0.45f
+            else -> 0.15f
+        }
+        val morph by animateFloatAsState(
+            targetValue = morphTarget,
+            animationSpec = if (uiSettings.reduceAnimation) {
+                androidx.compose.animation.core.snap()
+            } else {
+                spring(dampingRatio = 0.75f, stiffness = 220f)
+            },
+            label = "liquidGlassMorph",
+        )
+        val radius = if (uiSettings.blurStyle == FalcateBlurStyle.MORPH) {
+            morphBlurRadiusDp(morph)
+        } else {
+            24f
+        }
+        return this.clip(shape).hazeEffect(
+            state = hazeState,
+            style = HazeStyle(
+                backgroundColor = scheme.surface,
+                tints = listOf(HazeTint(glass)),
+                blurRadius = radius.dp,
+                noiseFactor = 0.02f,
+                fallbackTint = HazeTint(scheme.surface),
+            ),
+        ).border(1.dp, scheme.outlineVariant.copy(alpha = 0.6f), shape)
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
@@ -1150,19 +1200,20 @@ class MainActivity : ComponentActivity() {
                     if (onBack != null) {
                         IconButton(onClick = onBack, modifier = Modifier.clip(FalcateChipShape)) {
                             AppIcon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
+                                Icons.Filled.KeyboardArrowLeft,
                                 stringResource(R.string.back),
-                                Modifier.size(24.dp)
+                                Modifier.size(28.dp),
+                                tint = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
                 },
                 actions = actions ?: {},
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = Color.Transparent,
                     scrolledContainerColor = Color.Transparent,
                     titleContentColor = MaterialTheme.colorScheme.onBackground,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onBackground,
+                    navigationIconContentColor = MaterialTheme.colorScheme.primary,
                     actionIconContentColor = MaterialTheme.colorScheme.onBackground
                 )
             )
@@ -1174,11 +1225,12 @@ class MainActivity : ComponentActivity() {
         val haptics = LocalHapticFeedback.current
         val floating = uiSettings.navStyle == FalcateNavStyle.FLOATING
         val scheme = MaterialTheme.colorScheme
-        // Official M3 NavigationBar: surfaceContainer bar, secondaryContainer indicator pill.
+        // iOS 27 Liquid Glass tab bar: floating glass pill, blue selected.
         val bar: @Composable () -> Unit = {
             NavigationBar(
-                containerColor = scheme.surfaceContainer,
-                contentColor = scheme.onSurface
+                containerColor = if (floating) Color.Transparent else scheme.surface.copy(alpha = 0.85f),
+                contentColor = scheme.onSurface,
+                tonalElevation = 0.dp
             ) {
                 AppTab.entries.forEach { entry ->
                     val isSelected = entry == selected
@@ -1193,7 +1245,7 @@ class MainActivity : ComponentActivity() {
                         icon = {
                             AppIcon(
                                 entry.icon, null, Modifier.size(24.dp),
-                                tint = if (isSelected) scheme.onSecondaryContainer
+                                tint = if (isSelected) scheme.primary
                                 else scheme.onSurfaceVariant
                             )
                         },
@@ -1206,9 +1258,9 @@ class MainActivity : ComponentActivity() {
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = scheme.onSecondaryContainer,
-                            selectedTextColor = scheme.onSurface,
-                            indicatorColor = scheme.secondaryContainer,
+                            selectedIconColor = scheme.primary,
+                            selectedTextColor = scheme.primary,
+                            indicatorColor = scheme.primary.copy(alpha = 0.14f),
                             unselectedIconColor = scheme.onSurfaceVariant,
                             unselectedTextColor = scheme.onSurfaceVariant
                         )
@@ -1224,7 +1276,13 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Surface(shape = RoundedCornerShape(28.dp), color = scheme.surfaceContainerHigh, tonalElevation = 3.dp, shadowElevation = 6.dp) { bar() }
+                Surface(
+                    shape = FalcatePillShape,
+                    color = Color.Transparent,
+                    tonalElevation = 0.dp,
+                    shadowElevation = 12.dp,
+                    modifier = Modifier.blurSurface(FalcatePillShape)
+                ) { bar() }
             }
         } else {
             bar()
@@ -1256,10 +1314,11 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     internal fun ForwardArrow() {
+        // iOS disclosure chevron: small, gray, neat.
         AppIcon(
-            Icons.AutoMirrored.Filled.ArrowForward, null,
-            Modifier.size(24.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+            Icons.Filled.KeyboardArrowRight, null,
+            Modifier.size(18.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
         )
     }
 
@@ -1512,12 +1571,12 @@ M3Switch(checked = checked)
                     modifier = Modifier.weight(1f)
                 )
                 AppIcon(
-                    Icons.AutoMirrored.Filled.ArrowForward,
+                    Icons.Filled.KeyboardArrowRight,
                     null,
-                    Modifier.size(24.dp).graphicsLayer {
+                    Modifier.size(18.dp).graphicsLayer {
                         rotationZ = if (expanded) -90f else 90f
                     },
-                    tint = colors.summary
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
                 )
             }
             // Chip wrap (B): device / Android / SELinux / profile as
@@ -1785,8 +1844,8 @@ M3Switch(checked = checked)
         val statusColor = when {
             unsupported -> scheme.error
             busy -> scheme.primary
-            granted -> Color(0xFF7BD88F)
-            else -> Color(0xFFFFD93D)
+            granted -> scheme.tertiary
+            else -> Color(0xFFFF9500)
         }
         Row(modifier = Modifier.fillMaxWidth()) {
             Surface(
@@ -1822,7 +1881,7 @@ M3Switch(checked = checked)
                             unsupported -> scheme.onError
                             busy -> scheme.onPrimary
                             granted -> Color.White
-                            else -> Color(0xFF3E2723)
+                            else -> Color.White
                         },
                         periodMs = when {
                             unsupported -> 1600
@@ -1998,8 +2057,9 @@ M3Switch(checked = checked)
                     },
                     trailingContent = {
                         AppIcon(
-                            Icons.AutoMirrored.Filled.ArrowForward, null,
-                            Modifier.size(24.dp), tint = scheme.onSurfaceVariant
+                            Icons.Filled.KeyboardArrowRight, null,
+                            Modifier.size(18.dp),
+                            tint = scheme.onSurfaceVariant.copy(alpha = 0.55f)
                         )
                     },
                     colors = ListItemDefaults.colors(
@@ -2013,16 +2073,16 @@ M3Switch(checked = checked)
                     icon = Icons.Filled.Tune,
                     title = stringResource(R.string.extras),
                     summary = stringResource(R.string.extras_summary),
-                    iconContainer = scheme.secondaryContainer,
-                    iconTint = scheme.onSecondaryContainer,
+                    iconContainer = scheme.primary,
+                    iconTint = Color.White,
                     onClick = { showExtras = true }
                 )
                 HomePanelRow(
                     icon = Icons.Filled.MenuBook,
                     title = stringResource(R.string.manual),
                     summary = stringResource(R.string.manual_summary),
-                    iconContainer = scheme.tertiaryContainer,
-                    iconTint = scheme.onTertiaryContainer,
+                    iconContainer = Color(0xFFFF9500),
+                    iconTint = Color.White,
                     onClick = { showManual = true }
                 )
             }
@@ -2059,17 +2119,18 @@ M3Switch(checked = checked)
             },
             leadingContent = {
                 Box(
-                    modifier = Modifier.size(44.dp)
-                        .background(iconContainer ?: scheme.secondaryContainer, RoundedCornerShape(50)),
+                    modifier = Modifier.size(36.dp)
+                        .background(iconContainer ?: scheme.primary, RoundedCornerShape(9.dp)),
                     contentAlignment = Alignment.Center
                 ) {
-                    AppIcon(icon, null, Modifier.size(24.dp), tint = iconTint ?: scheme.onSecondaryContainer)
+                    AppIcon(icon, null, Modifier.size(20.dp), tint = iconTint ?: Color.White)
                 }
             },
             trailingContent = {
                 AppIcon(
-                    Icons.AutoMirrored.Filled.ArrowForward, null,
-                    Modifier.size(24.dp), tint = scheme.onSurfaceVariant
+                    Icons.Filled.KeyboardArrowRight, null,
+                    Modifier.size(18.dp),
+                    tint = scheme.onSurfaceVariant.copy(alpha = 0.55f)
                 )
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
