@@ -3945,3 +3945,19 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   open-issue threads unchanged from previous full read.  Remaining
   inputs: reporter's decision whether to test given the risks, #216's
   needs-info answers, #210 original author's remaining validation.
+
+### 04:30 JST own-side: #217 reporter declines primary-device test for now
+
+- Scope since 04:00: only **#217** updated.  Reporter `TNVR-HSN` replied at
+  2026-12-21T19:07:06Z that this is their primary daily-use device and they
+  would rather wait for further testing, while remaining interested in
+  future compatibility updates.  No new issue/PR; open Issues 11, PR 0.
+- Replied in English that waiting is sensible for a primary device, the
+  issue remains open for tracking, no support promise or ETA, and we can
+  update the thread if testing happens on another device.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7923974365
+  After reply: #217 has 10 comments; open-issue comments 62.
+- Candidate branch `feat/op13r-61157-gf068` (commit 6186204) and signed
+  APK 20609 remain untested and not merged.  Blocking input is now a
+  spare-device tester or maintainer device test of CPH2691_17.0.1.200;
+  do not treat this as support or release it.  No other self-side work.
