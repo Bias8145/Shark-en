@@ -9,7 +9,7 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -35,16 +35,16 @@ import com.shark.kty.R
 /**
  * Functional animation states, relevant to each feature. The shark stays the
  * logo only (splash/launcher/header/About) so it is never redundant here.
- * Candidates from the audit are Lottie Simple License designs (shield,
+ * Candidates from the audit are Lottie Simple License designs (root key,
  * connection pulse, gear, checkmark, circle error, search, history, palette);
  * the shipped JSON is original simple artwork in that functional language
  * because the licensed files could not be downloaded from the build sandbox.
  * Credit and sources are listed in About.
  */
-enum class FalcateAnim { SHIELD, PULSE, GEAR, SUCCESS, FAIL, SEARCH, HISTORY, PALETTE }
+enum class FalcateAnim { KEY, PULSE, GEAR, SUCCESS, FAIL, SEARCH, HISTORY, PALETTE }
 
 private fun rawRes(anim: FalcateAnim): Int = when (anim) {
-    FalcateAnim.SHIELD -> R.raw.falcate_shield
+    FalcateAnim.KEY -> R.raw.falcate_key
     FalcateAnim.PULSE -> R.raw.falcate_pulse
     FalcateAnim.GEAR -> R.raw.falcate_gear
     FalcateAnim.SUCCESS -> R.raw.falcate_success
@@ -55,7 +55,7 @@ private fun rawRes(anim: FalcateAnim): Int = when (anim) {
 }
 
 private fun fallbackIcon(anim: FalcateAnim): ImageVector = when (anim) {
-    FalcateAnim.SHIELD -> Icons.Filled.Shield
+    FalcateAnim.KEY -> Icons.Filled.VpnKey
     FalcateAnim.PULSE -> Icons.Filled.Wifi
     FalcateAnim.GEAR -> Icons.Filled.Settings
     FalcateAnim.SUCCESS -> Icons.Filled.CheckCircle
@@ -77,7 +77,7 @@ fun FalcateLottie(
     iterations: Int = LottieConstants.IterateForever,
     contentDescription: String? = null,
     reduceMotion: Boolean = false,
-    // Theme-token tints for the shield layers (body/check/ring vs inner),
+    // Theme-token tints for the key layers (body/check/ring vs inner),
     // so it stays high-contrast on any container, Monet included.
     bodyTint: Color? = null,
     innerTint: Color? = null,

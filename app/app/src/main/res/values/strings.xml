@@ -183,7 +183,7 @@
     <string name="about_developer_role">Developer · mod &amp; rebrand</string>
     <string name="about_origin">Falcate is a redesign and rebrand of Shark-en. Root function, payloads and kernel profiles come from the Shark-en project and its contributors, under their respective licenses.</string>
     <string name="about_icon_credit">Icon: Fluent Emoji Flat shark, Microsoft, MIT.</string>
-    <string name="about_design_credit">Design: Material 3 Expressive. Animation: functional Lottie (shield, pulse, gear, check, error, search, history, palette).</string>
+    <string name="about_design_credit">Design: Material 3 Expressive. Animation: functional Lottie (root key, pulse, gear, check, error, search, history, palette).</string>
     <string name="appearance">Appearance</string>
     <string name="monet_theme">Monet theme</string>
     <string name="monet_theme_summary">Colors follow your wallpaper (Android 12+)</string>

@@ -217,7 +217,7 @@ import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.RadioButton
 import android.content.ClipData
@@ -1647,7 +1647,7 @@ class MainActivity : ComponentActivity() {
                             anim = when {
                                 unsupported -> FalcateAnim.FAIL
                                 busy -> FalcateAnim.GEAR
-                                granted -> FalcateAnim.SHIELD
+                                granted -> FalcateAnim.KEY
                                 else -> FalcateAnim.PULSE
                             },
                             modifier = Modifier.size(84.dp),
@@ -1726,6 +1726,7 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     internal fun PrimaryActionCard() {
+        val ctaHaptics = LocalHapticFeedback.current
         val wirelessReady = WirelessAdb.connected
         val rootReady = binderReady && authorized
         val label = when {
@@ -1744,6 +1745,9 @@ class MainActivity : ComponentActivity() {
             ) {
                 Button(
                     onClick = {
+                        if (uiSettings.haptics) {
+                            ctaHaptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        }
                         when {
                             !binderReady -> startWirelessAdbPairing()
                             !authorized -> PrivService.request(REQ_SHIZUKU)
@@ -1831,7 +1835,7 @@ class MainActivity : ComponentActivity() {
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 HomePanelRow(
-                    icon = Icons.Filled.Shield,
+                    icon = Icons.Filled.VpnKey,
                     title = stringResource(R.string.root_manager),
                     summary = "${manager.fullLabel} · $installed",
                     iconContainer = scheme.primaryContainer,
