@@ -1682,24 +1682,6 @@ class MainActivity : ComponentActivity() {
             granted -> Color(0xFF4CAF50)
             else -> Color(0xFFFFA726)
         }
-        val flowTransition = rememberInfiniteTransition(label = "circuitFlow")
-        val flowPhase by flowTransition.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(
-                    when {
-                        unsupported -> 3200
-                        busy -> 1100
-                        granted -> 2800
-                        else -> 1600
-                    },
-                    easing = androidx.compose.animation.core.LinearEasing
-                ),
-                repeatMode = RepeatMode.Restart
-            ),
-            label = "circuitFlowPhase"
-        )
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1708,29 +1690,17 @@ class MainActivity : ComponentActivity() {
             color = container,
             contentColor = content
         ) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(
-                                container,
-                                lerp(container, scheme.secondaryContainer, 0.45f),
-                                lerp(container, scheme.tertiaryContainer, 0.38f)
-                            )
-                        )
-                    )
-            ) {
+            Box {
                 // Android kernel circuit traces: fine right-angle paths
                 // with node dots, kept to the right edge of the panel in
                 // low-alpha on-container color (Monet role, follows the
                 // selected theme). Behind the pill/manager rows, never
                 // over the text; the text stays fully contrasted.
                 Canvas(modifier = Modifier.matchParentSize()) {
-                    val trace = content.copy(alpha = 0.16f)
-                    val node = keyTint.copy(alpha = 0.38f)
+                    val trace = content.copy(alpha = 0.13f)
+                    val node = keyTint.copy(alpha = 0.30f)
                     val stroke = Stroke(
-                        width = 1.4.dp.toPx(),
+                        width = 1.2.dp.toPx(),
                         cap = StrokeCap.Round,
                         join = StrokeJoin.Round
                     )
@@ -1776,80 +1746,12 @@ class MainActivity : ComponentActivity() {
                         offset(w * 0.78f, h * 0.92f),
                         offset(w * 0.88f, h * 0.16f)
                     )
-                    // Nodes glow in the role color: soft halo + bright core.
                     nodes.forEach { center ->
                         drawCircle(
-                            color = node.copy(alpha = 0.18f),
-                            radius = 6.dp.toPx(),
-                            center = center
-                        )
-                        drawCircle(
                             color = node,
-                            radius = 2.6.dp.toPx(),
+                            radius = 2.4.dp.toPx(),
                             center = center
                         )
-                    }
-                    // Status pulse flowing along the traces: green ready,
-                    // orange authorization, error failed, primary running.
-                    // Reduce motion parks the pulse on the nodes.
-                    val routes = listOf(
-                        listOf(
-                            offset(w * 1.01f, h * 0.16f),
-                            offset(w * 0.88f, h * 0.16f),
-                            offset(w * 0.82f, h * 0.34f),
-                            offset(w * 0.74f, h * 0.34f)
-                        ),
-                        listOf(
-                            offset(w * 1.01f, h * 0.52f),
-                            offset(w * 0.92f, h * 0.52f),
-                            offset(w * 0.87f, h * 0.68f)
-                        ),
-                        listOf(
-                            offset(w * 1.01f, h * 0.78f),
-                            offset(w * 0.96f, h * 0.78f),
-                            offset(w * 0.90f, h * 0.92f),
-                            offset(w * 0.78f, h * 0.92f)
-                        )
-                    )
-                    routes.forEachIndexed { index, route ->
-                        val lengths = route.zipWithNext { a, b ->
-                            kotlin.math.hypot(b.x - a.x, b.y - a.y)
-                        }
-                        val total = lengths.sum()
-                        if (total > 0f) {
-                            val phase = if (uiSettings.reduceAnimation) {
-                                1f
-                            } else {
-                                (flowPhase + index * 0.33f) % 1f
-                            }
-                            var remaining = phase * total
-                            var pulseCenter = route.last()
-                            for (i in lengths.indices) {
-                                if (remaining <= lengths[i]) {
-                                    val t = if (lengths[i] == 0f) {
-                                        0f
-                                    } else {
-                                        remaining / lengths[i]
-                                    }
-                                    pulseCenter = offset(
-                                        route[i].x + (route[i + 1].x - route[i].x) * t,
-                                        route[i].y + (route[i + 1].y - route[i].y) * t
-                                    )
-                                    break
-                                }
-                                remaining -= lengths[i]
-                            }
-                            drawCircle(
-                                color = statusColor.copy(alpha = 0.22f),
-                                radius = 7.dp.toPx(),
-                                center = pulseCenter
-                            )
-                            drawCircle(
-                                color = statusColor.copy(alpha = 0.85f),
-                                radius = 3.dp.toPx(),
-                                center = pulseCenter
-                            )
-                        }
                     }
                 }
                 Column(
