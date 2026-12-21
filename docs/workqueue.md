@@ -3346,3 +3346,30 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   full-OTA path stays parked; use the OPPO local updater.
 - **Verdict:** all three pass static compatibility screens; on-device
   tests remain pending.  No device write/flash was performed.
+
+### 18:00 JST (Dec 21) patrol: new-device request #213 closed
+
+- Previous patrol was 11:00 JST; the interval was used for the OP16
+  17.0.2.302 compatibility screen above.  Since 11:00, open issues went
+  8 -> 9 -> 8 and open PRs stayed 0.
+- New **#213** by Edilsonvip76 (created 2026-12-21T08:20:36Z):
+  "Redmi Note 17 4G (HyperOS 4 / Android 17)", model code `26012RN62L`,
+  OS `4.0.5.0.XBUMIXM.D02`, Android 17 / `CP2A.260605.016`, security patch
+  2026-12-01, kernel
+  `5.15.211-android13-8-00052-g9233c33c5d42-ab16736911`, baseband
+  `MPSS.HA.1.2-00082-KD_ALL_PACK-1.141968.8_V050`.  It says temp root is
+  unavailable and asks for this build to be added/released.  No labels,
+  no prior comments.  Treated as a new-device support request per README.
+- Posted the standard short English notice and closed as NOT_PLANNED:
+  https://github.com/kpgc10kai/Shark-en/issues/213#issuecomment-7906943123
+  The first close call did not take (state was still OPEN); after a short
+  wait, retried and verified **CLOSED / NOT_PLANNED**, labels none.
+  The first `gh issue view` before closure showed the comment already
+  attached; closure is now confirmed.
+- 18:00 patrol totals since 11:00: 2 updated issues (#212, #213), 1 new
+  (#213), 2 closed (#212 was the #211 duplicate, #213), 2 admin comments
+  (#212 and #213), 0 other comments, 0 review comments/reviews, 0 PRs.
+  After actions: open issues 8 (#210, #204, #186, #185, #184, #162, #152,
+  #148), open PR 0, total open comments 41, no open needs-info.
+- #210 is still `bug`, open, last comment 2026-12-20T18:47:25Z (author
+  waiting for official release/compatibility confirmation), unchanged.
