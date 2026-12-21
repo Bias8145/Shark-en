@@ -18,7 +18,7 @@
 > [!WARNING]
 > **Known instability — Find X9 Ultra 17.0.2.300 / CPH2841**
 >
-> Shark-en 2.6.4 includes the CPH2841 profile for kernel
+> Shark-en 2.6.5 includes the CPH2841 profile for kernel
 > `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` and is released as Stable,
 > but the CVE-2026-99491 path still has an intermittent, unexplained
 > full-device reboot. It reproduced with KernelSU Next, with a later 7-retry
@@ -30,15 +30,39 @@
 > [!WARNING]
 > **Known instability — vivo X300 Pro OriginOS 17.1.13.12 / V2502W**
 >
-> Shark-en 2.6.4 adds the V2502W chain for the vivo X300 Pro on kernel
+> Shark-en 2.6.5 includes the V2502W chain for the vivo X300 Pro on kernel
 > `6.12.81-android16-6-g653286294e02-abogki584972954-4k` (OriginOS
 > 17.1.13.12.W10). Validation completed 25/28 cold-boot runs overall, not
 > 3/3-clean; one SukiSU Ultra attempt panicked in the wacom write race. Any
 > run can panic or reboot. Do not retry in the same boot; cold-reboot first.
 > Use only on hardware you own and can lose.
 
+> [!WARNING]
+> **Known instability — OnePlus 13 (PJZ110) 17.0.2.300**
+>
+> The `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` profile
+> is included in Shark-en 2.6.5. It was tested with the 20606 build:
+> 5 of 6 clean-boot attempts succeeded; run3 auto-rebooted during the
+> `fake_uid` stage and runs4–6 succeeded. The owner accepted this
+> aggregate result on 2026-12-21. This is not a clean 3/3 validation
+> and stability is not guaranteed. Do not retry in the same boot after
+> a failed attempt; cold-reboot first. Use only on hardware you own
+> and can lose.
+
+> [!WARNING]
+> **Known instability — OnePlus 13 (CPH2649) 17.0.2.300**
+>
+> The `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` profile
+> is included in Shark-en 2.6.5. It was tested on a converted
+> CPH2649 with the 20608 build: 5 of 6 clean-boot attempts succeeded;
+> run1 auto-rebooted during the `fake_uid` stage and runs2–6 succeeded.
+> The owner accepted this aggregate result on 2026-12-21. This is not a
+> clean 3/3 validation and stability is not guaranteed. Do not retry in
+> the same boot after a failed attempt; cold-reboot first. Use only on
+> hardware you own and can lose.
+
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.4.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.5.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -85,22 +109,28 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.4)
+## Current stable (2.6.5)
 
-`Shark-en_2.6.4` is the current stable release. Verified devices and exact
+`Shark-en_2.6.5` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); profiles marked
-3/3-verified are stable. This release also includes the CPH2841 and V2502W
-profiles with the documented residual instability; read the warnings at the
-top before using them.
+3/3-verified are stable. This release includes the CPH2841, V2502W, PJZ110
+.300 and CPH2649 .300 profiles with documented residual instability; read
+the warnings at the top before using them.
 
-2.6.4 adds the V2502W CVE-2026-99491 chain for vivo X300 Pro OriginOS
-17.1.13.12 and switches FinaSU on the X300 Ultra to the manager's stock
-module. The release also keeps the 2.6.3 CPH2841 securebits fix and
-CVE-2026-98260 restoration.
+2.6.5 adds ColorOS 17.0.2.300 profiles for the OnePlus 13 PJZ110 (CN) and
+CPH2649 (IN), adds the BakaSU manager option for the OnePlus 12 CVE61157
+chain, and scopes the kunzite safety gate so the POCO M8 5G regains the
+CVE-2026-98260 classification on OS4.0.9.0.XPQMIXM. The two new `.300`
+profiles were accepted at 5/6 clean-boot successes each (one intermittent
+auto-reboot); they are not clean 3/3 and are not stability guarantees.
+The 2.6.4 CPH2841 and V2502W profiles and their known risks remain included.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.4>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.5>
+
+If you have a 20606–20608 test build installed, its versionCode is higher
+than this stable release (20605); uninstall it before installing 2.6.5.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
@@ -112,10 +142,10 @@ kernel profile.
 
 | Brand | Device | System | Full kernel version |
 | --- | --- | --- | --- |
-| OnePlus | OnePlus 12 (CPH2573) | ColorOS 17 | `6.1.157-android14-11-o-g3d5d51510424` — 3/3 clean-boot verified ([notes](ports/op12-61157/README.md)); BakaSU manager option added to main (3/3 app-UI, not in the 2.6.4 release) |
+| OnePlus | OnePlus 12 (CPH2573) | ColorOS 17 | `6.1.157-android14-11-o-g3d5d51510424` — 3/3 clean-boot verified ([notes](ports/op12-61157/README.md)); BakaSU manager option added in 2.6.5 (3/3 app-UI, base CVE61157 variant) |
 | OnePlus | OnePlus 12 (PJD110, CN) | ColorOS 17 | `6.1.157-android14-11-o-ge6e1b4945763` — same profile as CPH2573; all derived offsets/sites/symbols match; mapped in 2.5.25, 3/3 pending |
-| OnePlus | OnePlus 13 (CPH2649, CPH2653) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — verified on-device ([notes](ports/op13-66118/README.md)) |
-| OnePlus | OnePlus 13 (PJZ110, CN) | ColorOS 17 | `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` (17.0.1.202) — **3/3 verified with official 2.6.4** (KernelSU 3.3.1, Shizuku; 2026-12-20)<br>`6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` (17.0.2.300) — profile available (CVE66118); 3/3 pending |
+| OnePlus | OnePlus 13 (CPH2649, CPH2653) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — verified on-device ([notes](ports/op13-66118/README.md))<br>`6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` (17.0.2.300) — profile available (CVE66118); owner accepted 2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean 3/3 result) |
+| OnePlus | OnePlus 13 (PJZ110, CN) | ColorOS 17 | `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` (17.0.1.202) — **3/3 verified with official 2.6.4** (KernelSU 3.3.1, Shizuku; 2026-12-20)<br>`6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` (17.0.2.300) — profile available (CVE66118); owner accepted 2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean 3/3 result) |
 | OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — **verified 3/3, stable** |
 | OnePlus | OnePlus 15 (PLK110, CPH2745, CPH2747 GLO/EU) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.58-android16-6-g925a103d123c-ab15898589-4k` — profile available; 3/3 pending |
 | OnePlus | OnePlus 15T (PLZ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
@@ -156,7 +186,7 @@ kernel profile.
 | vivo | vivo X300 Ultra (V2562) | OriginOS 16 / 17 | `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` (17.1.6.41) — **CVE-2026-99491 chain, verified 3/3 cold boots**<br>`6.12.58-android16-6-ga0924fec0959-ab16880834-4k` (17.1.7.6) — same chain, **verified 7/7 app-driven cold boots** ([notes](ports/v2562/README.md)) |
 | POCO | POCO F7 (onyx) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string as X7 Pro, **separate device; verified 3/3, stable** |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
-| POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable on OS4.0.8.0.XPQMIXM**; the scoped gate fix in main restores CVE66118 classification on OS4.0.9.0.XPQMIXM, 3/3 pending ([#210](https://github.com/kpgc10kai/Shark-en/issues/210)) |
+| POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable on OS4.0.8.0.XPQMIXM**; the 2.6.5 scoped gate fix restores CVE66118 classification on OS4.0.9.0.XPQMIXM for `kunzite_p_global` (brand POCO) only; `kunzite_p_eea` and other variants remain blocked. The OS4.0.9.0 build is not yet 3/3-validated ([#210](https://github.com/kpgc10kai/Shark-en/issues/210)) |
 | POCO | POCO M8 Pro 5G (flourite, OS3.0.308) | HyperOS 3 / Android 16 | `6.1.157-android14-11-g78a0a76cd7b7-ab15497637` — **verified 3/3, stable** ([notes](ports/flourite-308-61157/README.md)) |
 | POCO | POCO M8 Pro 5G (flourite) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g14047afecd8b-ab16012876` — **verified 3/3, stable** ([notes](ports/flourite-61157/README.md)) |
 | POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)) |
@@ -618,14 +648,6 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
-
-
-
-
-
-
-
 
 
 

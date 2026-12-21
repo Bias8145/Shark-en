@@ -7,15 +7,19 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.6.4** — current stable (tag `Shark-en_2.6.4`, released 2026-12-19).
+**2.6.5** — current stable (tag `Shark-en_2.6.5`, released 2026-12-21).
 APK SHA-256
+`0ED15BE152D91A35D203BB9D61B4CCD0D20964E9E066FFFCE935ABE6429C3B9D`,
+versionCode 20605, 32,802,350 bytes.  Adds the owner-accepted ColorOS
+17.0.2.300 profiles for OnePlus 13 PJZ110 (CN) and CPH2649 (IN) — each
+5/6 clean-boot successes with one intermittent auto-reboot, not clean
+3/3 — plus BakaSU on the OnePlus 12 CVE61157 chain and the scoped kunzite
+gate for POCO M8 5G.  Retains the 2.6.4 CPH2841/V2502W profile risks,
+CPH2841 fix and CVE-2026-98260 restoration.  The CPH2841 intermittent
+reboot remains a known unresolved issue.
+Previously stable: 2.6.4 (tag `Shark-en_2.6.4`; APK SHA-256
 `0E2733DDCE143A828638D0FDDAA4732F13B2542CF1B0472A0C66FCDD322EF62F`,
-versionCode 20604.  Adds the V2502W/CVE-2026-99491 chain for vivo X300 Pro
-OriginOS 17.1.13.12 (25/28 cold-boot runs; known wacom UAF race) and the
-FinaSU stock-module path on X300 Ultra; includes the 2.6.3 CPH2841 fix and
-CVE-2026-98260 restoration.  The CPH2841 intermittent reboot remains a
-known unresolved issue.
-Previously stable: 2.6.3 (tag `Shark-en_2.6.3`; APK SHA-256
+versionCode 20604); 2.6.3 (tag `Shark-en_2.6.3`; APK SHA-256
 `EA00A1F5D85060E160494F5A46119323EAE124E0A64C0C7F106D3C42D8624842`,
 versionCode 20603); 2.6.1 (tag `v2.6.1`; APK SHA-256
 `E1CBCF06A3EBAF7316C8DE36127EB559E45B53FEAC6B185FC98D175B033E40A1`,
@@ -3294,3 +3298,696 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   new-device policy ... no support is promised.")
 - After closure: open issues 8, open PR 0, open-issue comments 41
   (#212 is closed with one admin comment).  No device access.
+
+## OP16 PYB110 17.0.2.302 static compatibility screen (2026-12-21 JST)
+
+- Owner supplied the OnePlus 16 latest-update URL and asked whether
+  gbl-root-hawi, Shark-en, and Skyward still apply.  The original signed URL
+  was already expiring and the first download stopped after 983,040 bytes.
+  A fresh official taste URL was obtained with OPlus-Tracker
+  (`tomboy_pro.py PYB110_11.A cn --anti 1 --mode taste`) and the full ZIP
+  was downloaded successfully.  No device operation or flash was done.
+- Firmware confirmed from metadata: **PYB110_17.0.2.302(CN01)**,
+  OTA ID **PYB110_11.A.49_0490_202612141916**, post-build
+  `C.1661d8e_10db682_111fa62`, security patch 2026-12-01 (unchanged).
+  ZIP 10,188,887,669 bytes; MD5 matches header
+  `1b344c1a13d36be8841e1303909b2c57`; SHA-256
+  `EA9DB4B94C14CB2C33957EB1C6B5AF4FCC3C8AADE7449408D9A057137CFA50B9`.
+- Full local note: **`docs/op16-302-compatibility.md`**.  Artifacts under
+  `E:\rootsec_diag\op16-ota-302\`; ZIP under
+  `E:\rootsec_diag\op16-ota-latest-20261214\`.  All 22 extracted key images
+  matched the payload manifest.
+- **Shark-en:** no mitigation to its current OP16 path found.  `boot` is
+  byte-identical (`EF143C10…33783`), kernel remains
+  `6.18.21-android17-5-g5489049a8442-ab16881216-4k` (raw image SHA
+  `1BBDD7A3…EAA6F`), and `vendor_dlkm` / `system_dlkm` are identical.
+  The kernel maps to `ExploitKind.WACOM61821R` (`libk61821r.so
+  --mode=real_cred`) exactly as before.  The 76 extracted SELinux/control
+  files differ only in `/system/build.prop`; the seven seccomp
+  policies are identical.  No new OP16 Build gate was found.  Note:
+  CVE-2026-143204 UMH is a separate upstream AwesomeHyper PoC and is not
+  in current Shark-en main; do not conflate it with WACOM61821R.
+- **gbl-root-hawi 1.1.28** (latest upstream): its `hawi_ta.exe` accepts
+  the new 302 stock `uefisecapp` with the same ELF64/AArch64 pattern
+  (hook 0x5a38, payload 0xdd64, 730 bytes) and generates
+  `3CA786BFF01D361C2118374AF6E7D0E38BDB524EE943EF7D8C7AD1733094E9B9`.
+  The 301 control output matches the previously used patched hash
+  `B0EB9E9A…`.  `init_boot` changed only in
+  `system/etc/ramdisk/build.prop`; `/init` is byte-identical
+  (`df0d495a…`), no `init.real`, so first-stage init patch inputs are
+  unchanged.  `vendor_boot`, `android_esp`, `dtbo`, `vendor_dlkm` are
+  unchanged; `qmcs` is not an OTA partition.  However `uefi`, `uefi_dtb`,
+  `xbl`, `xbl_config`, `keymaster`, `tz` and other security firmware
+  changed, so the new UEFI boot path still needs on-device validation.
+  After A/B OTA, patch the target slot's own UefiSecApp before reboot and
+  refresh boot.efi from that slot's android_esp.
+- **Skyward actual51** (`op16-skyward-vendor_boot-actual51.img`, SHA-256
+  `79BEABAD…48C`): uses vendor_boot carrier.  The 302 stock `vendor_boot`
+  and `vendor_dlkm`/`dtbo` are identical to 301, so carrier inputs are
+  unchanged and actual51 remains statically compatible.  No new Skyward
+  image was built.  After an official OTA, stock vendor_boot replaces the
+  target slot, so actual51 must be re-applied there.  Skyward's own
+  full-OTA path stays parked; use the OPPO local updater.
+- **Verdict:** all three pass static compatibility screens; on-device
+  tests remain pending.  No device write/flash was performed.
+
+### 18:00 JST (Dec 21) patrol: new-device request #213 closed
+
+- Previous patrol was 11:00 JST; the interval was used for the OP16
+  17.0.2.302 compatibility screen above.  Since 11:00, open issues went
+  8 -> 9 -> 8 and open PRs stayed 0.
+- New **#213** by Edilsonvip76 (created 2026-12-21T08:20:36Z):
+  "Redmi Note 17 4G (HyperOS 4 / Android 17)", model code `26012RN62L`,
+  OS `4.0.5.0.XBUMIXM.D02`, Android 17 / `CP2A.260605.016`, security patch
+  2026-12-01, kernel
+  `5.15.211-android13-8-00052-g9233c33c5d42-ab16736911`, baseband
+  `MPSS.HA.1.2-00082-KD_ALL_PACK-1.141968.8_V050`.  It says temp root is
+  unavailable and asks for this build to be added/released.  No labels,
+  no prior comments.  Treated as a new-device support request per README.
+- Posted the standard short English notice and closed as NOT_PLANNED:
+  https://github.com/kpgc10kai/Shark-en/issues/213#issuecomment-7906943123
+  The first close call did not take (state was still OPEN); after a short
+  wait, retried and verified **CLOSED / NOT_PLANNED**, labels none.
+  The first `gh issue view` before closure showed the comment already
+  attached; closure is now confirmed.
+- 18:00 patrol totals since 11:00: 2 updated issues (#212, #213), 1 new
+  (#213), 2 closed (#212 was the #211 duplicate, #213), 2 admin comments
+  (#212 and #213), 0 other comments, 0 review comments/reviews, 0 PRs.
+  After actions: open issues 8 (#210, #204, #186, #185, #184, #162, #152,
+  #148), open PR 0, total open comments 41, no open needs-info.
+- #210 is still `bug`, open, last comment 2026-12-20T18:47:25Z (author
+  waiting for official release/compatibility confirmation), unchanged.
+
+### CPH2649 17.0.2.300 discovery + static profile screen (2026-12-21 21:15 JST)
+
+- Owner asked whether CPH2649 .300 had been tested and supplied the official
+  OTA URL.  Rechecked all docs/logs/sessions: no CPH2649 .300 test existed;
+  only CPH2649 .202 and separate PJZ110/CPH2841 .300 records.  Downloaded the
+  user-supplied OTA with a Range-GET check (HEAD is not valid for this
+  OSS pre-signed URL) and verified it.
+- OTA metadata: **CPH2649_17.0.2.300(EX01)**, OTA ID
+  **CPH2649_11.H.10_3100_202612081707**, post-build
+  `V.R4T3.456e089-1df6ee4-1df6c34`, patch 2026-12-01.  ZIP 8,968,678,359
+  bytes, MD5 `47be82faccfaa93c46a403defb1886e3` matches header, SHA-256
+  `61E601A6E826F904EA25C4F03F29236D0934994FD47727560FD6CCE6E9E3CC4A`.
+  54 payload partitions; artifacts under
+  `E:\rootsec_diag\op13-cph2649-ota-300\`.
+- New boot SHA-256 `17D8D5FA…E2712`; kernel
+  **`6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k`** (raw image SHA
+  `4B190249…18FC`).  This kernel is **not present in current Shark-en main**;
+  CPH2649 only maps g4127, so .300 has no profile mapping yet.
+- `shark-port pipeline` vs `k66118-cph2653.json`: engine k66118,
+  **same-layout**, only `timer_site` `0xffffffc080195d48` ->
+  `0xffffffc080195d6c` and `timer_low21` `0x195d48` -> `0x195d6c` differ;
+  copy_low21 0xab93c, selinux_state, panic_on_warn, task_cred, k_itimer_it
+  and other BTF fields are unchanged.  Existing g4127 CPH2649 profile uses
+  K66118_FLAG_RELIABILITY.
+- Wrote static note **`docs/op13-cph2649-300-screen.md`**.  No code/native/APK
+  change and no device test/flash.  This new kernel needs its own candidate
+  entry and on-device 3/3 validation; prior CPH2649 .202 result was
+  incomplete (20624 1/3; 2.6.1 baseline 3 successes + one unexplained timeout).
+
+### Follow-up: CPH2649 .300 candidate implementation (2026-12-21 JST)
+
+- Candidate implementation is on pushed branch **`feat/op13-cph2649-300`**
+  (commit **`8b9d3f7`**), not merged to main.  It adds the gcfe96 kernel
+  entry with `timer_site 0xffffffc080195d6c`, `timer_low21 0x195d6c`,
+  `K66118_FLAG_RELIABILITY`, explicit `0x820`, maps it to `CVE66118`, and
+  updates README/Unreleased.
+- Cargo release build (NDK28.2) produced `libk66118.so` 451,872 bytes,
+  SHA-256 `17F37539C7135F84176B6770C7B99B139B9BFDDBD11D86BE06B14920C6E08CB4`;
+  `assembleDebug` and release-signed `assembleRelease` both succeeded.
+  Signed test APK (20607 / `2.6.4-cph2649-test`) is at
+  `E:\rootsec_diag\op13-cph2649-ota-300\Shark-en_2.6.4-cph2649-test.apk`,
+  SHA-256 `69752B2C03B9B1BAABC29B1D3A618B36DACDFD8EBF5A63BF3040DEAAC35A35FA`,
+  with V2 signer matching official cert `6FDCE1B1…9F36`.
+- `begin_new_exec` disassembly on raw .300 kernel shows
+  unshare_files -> set_mm_exe_file -> exec_task_namespaces ->
+  posix_cpu_timers_exit; cleanup_first=false.  Unlike CPH2841 .300, the
+  early-cleanup mitigation is absent.  Candidate is plausible but not proof
+  of exploitability/stability.
+- No device test/install/flash.  Needs 3 clean-boot on-device validations
+  before merge to main or any support claim.  Full record is on the branch
+  in `docs/op13-cph2649-300-screen.md` and workqueue.
+
+### PJZ110 17.0.2.300 OTA update + first validation round (2026-12-21 22:10–22:31 JST)
+
+- User reconnected the PJZ110 (`7ce26aee`) and said to update and validate it
+  first.  Before update: `.202`, slot A, no su/module, official 2.6.4
+  (20604).  Verified the local 9.35GB `17.0.2.300` ZIP, pushed it to
+  `/sdcard/Download/PJZ110_17.0.2.300.zip` (device sha256 matched), and used
+  **Settings -> About device -> top card -> More options -> Local install
+  -> select ZIP -> Install**.  Installer ran 22:10–22:22, reached
+  **Restart now**; rebooted into **PJZ110_17.0.2.300(CN01)**, OTA
+  `PJZ110_11.F.11_2110_202612081718`, incremental
+  `V.5111b2a-299a98e-299a6d3`, kernel
+  `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k`, **slot B**,
+  security patch 2026-12-01, Enforcing.  Update succeeded.
+- Installed the signed test APK **20606 / `2.6.4-op13-test`**
+  (`E:\rootsec_diag\op13-pjz110-test\Shark-en_2.6.4-op13-test.apk`,
+  SHA-256 `9E1C0A9E…F07`) over official 2.6.4.  Started Shizuku 13.6.0
+  with `/data/local/tmp/rootlab-shizuku-start.sh` after every boot;
+  unlocked via `wm dismiss-keyguard` + Cancel USB dialog; launched
+  Shark-en and verified `.300` kernel, KernelSU manager, CVE66118,
+  Shizuku authorized, no su/kernelsu before each attempt.
+- **Run1** (`boot_id 4e2c9f8e…f20`, start 22:26:23,
+  BOOT_REASON=reboot,ota, uptime~187s): One-click -> **SUCCESS**, EXIT=0,
+  DURATION=3219ms; uid=0 u:r:ksu:s0, Enforcing, kernelsu 180224 1 Live;
+  KernelSU Manager Working [Jailbreak mode] v3.3.1 (32680-5) LKM.
+- **Run2** (`boot_id 16c7dedf…be63`, start 22:28:38,
+  BOOT_REASON=reboot,shell, uptime61s): **SUCCESS**, EXIT=0,
+  DURATION=3061ms, same root/Manager state.
+- **Run3** (`boot_id 488667d6…e219`, start 22:30:44,
+  BOOT_REASON=reboot,shell, uptime77s): after about 8s the device
+  disconnected and rebooted to boot_id
+  `3f4237ec-31d2-4caa-b2c1-76933bbc1132`; `ro.boot.bootreason=reboot`;
+  after reboot no su/kernelsu, History entry remains **In progress**.
+  Partial log ends 22:30:46 in **fake_uid** stage at
+  `[+] plant1 free_seen=1 burst hit=1 after 16ms`; no write/DONE/
+  RESULT.  pstore empty.
+- **Result: 2 successes / 1 auto-reboot — 3/3 NOT achieved.**  The
+  failure cutoff matches the earlier 20606 `.202` failure
+  (`op13-pjz110-202-attempt1-panic.log`, also after `burst hit=1` and
+  before reaped/write; that round was 1 success / 3 failures).  Diff from
+  `Shark-en_2.6.4` to test source `495ce8f`: OP13 only new profile entry
+  and mapping; BakaSU change is CVE61157-only.  This points to a
+  pre-existing 20606 test-build instability, not proof of a `.300`-specific
+  profile defect; still not validated.
+- Evidence renamed correctly to
+  `E:\rootsec_diag\op13-pjz110-300-run{1,2}.log`,
+  `...run3-aborted.log`, and matching `...kernelsu.png` /
+  `...run3-history-after-reboot.png` screenshots.  Full record:
+  **`docs/op13-pjz110-300-validation.md`** (created this round).
+- README + Unreleased now say: `.300`, initial 20606 test 2/3 (third
+  auto-rebooted), 3/3 pending.  Current after failure: `.300`, slot B,
+  boot_id 3f4237…, Enforcing, no su/module, Shizuku stopped, 20606
+  installed, battery 91%.  Device left unlocked at History detail.
+  **Next requires owner decision**: further clean-boot repeats to quantify
+  intermittent failure, or an isolated build/test to separate new profile
+  from 20606 flakiness.  Do not promote/merge/claim validated.
+
+### 22:00 JST patrol (live checked 22:34–22:35 JST)
+
+- Scope: since the previous patrol at 21:00 JST through 2026-12-21 22:35
+  JST.  The live list (not a fixed list) was used.  At entry: open Issues
+  11, open PR 0.  After actions: **open Issues 10, open PR 0, 47 comments
+  on open Issues**.
+- In-period updated items: **4** (#210, #214, #215, #216); new Issues 3;
+  closed 1 (#214).  Normal comments in period 5 (including maintainer
+  replies); review comments 0, reviews 0 (no open or updated PRs).
+- **#214 Redmi note 10s** (new-device request, kernel 4.14.186): after
+  an earlier user comment, posted the short policy refusal and closed
+  with reason **NOT_PLANNED**; no labels added.  Comment
+  `https://github.com/kpgc10kai/Shark-en/issues/214#issuecomment-7913774733`.
+- **#215 Xiaomi 17t pro success report 3/3**: user reports Shark-en
+  2.6.3 / Android 17 / HyperOS 4.0.7.0 / kernel
+  `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k`.  Replied that this
+  is recorded as a user report only and does not change supported-device
+  or validation status; left open, no labels.  Comment
+  `https://github.com/kpgc10kai/Shark-en/issues/215#issuecomment-7913775952`.
+- **#216 Mi 15 global eux not working**: existing-device bug report
+  (HyperOS 4.0.8.0.XOCEUXM.D02, kernel g0908354dac1b); kernel string is
+  present but required details are missing.  Added **needs-info** and
+  requested ro.product.device/model/fingerprint, Shark-en
+  versionName/versionCode, manager/backend, and full clean-boot log;
+  told not to run One-click on an unsupported kernel or flash.  Comment
+  `https://github.com/kpgc10kai/Shark-en/issues/216#issuecomment-7913777369`.
+- **#210** received a new author comment at 12:08:18Z: they will do the
+  remaining tests after work and share the requested build/log details.
+  No new request from them; still open/bug awaiting those inputs.
+- All open issue threads were re-read from body through all comments
+  (export `E:\rootsec_diag\shark-open-issues-2200.txt`); no other issue
+  changed after 12:00Z and no correction to our earlier comments was
+  needed.  Unresolved: #210 (waiting author's remaining clean-boot data),
+  #215 (unverified user success report, not promoted), #216 (needs-info),
+  plus the older open items awaiting their stated inputs.
+
+### 22:30 JST own-side: PJZ110 .300 follow-up clean-boot runs (22:36–22:42 JST)
+
+- After the first round 2/3 (run3 auto-rebooted), continued with the same
+  20606 APK, same `.300` kernel, same KernelSU Manager 3.3.1 and Shizuku
+  13.6.0.  Each attempt rebooted, confirmed new boot_id, no su/kernelsu,
+  unlocked, started Shizuku via the script, launched Shark-en, verified
+  `.300` + CVE66118 + Shizuku authorized + KernelSU, then tapped One-click.
+- **run4**: boot_id `1938d9be-9557-42e8-87e6-c80f9f3712ea`, start 22:37:28
+  (reboot,shell), **SUCCESS**, EXIT=0, DURATION=3010ms.  Manager
+  Working [Jailbreak mode] v3.3.1 (32680-5) LKM; uid=0, Enforcing,
+  kernelsu 180224 1 Live.  Log
+  `op13-pjz110-300-run4.log` SHA-256
+  `1AAC4159EB8746CCE66152022F94BD525FDB0AFEC6547F46473AD95ED1E6FA07`.
+- **run5**: boot_id `ffa812fe-8254-4d60-bca5-613fb2b20d93`, start 22:39:10,
+  **SUCCESS**, EXIT=0, DURATION=2978ms; same Manager/root state.  Log
+  `op13-pjz110-300-run5.log` SHA-256
+  `C0FC8BD2D935F19C1DEBF6403D1897E0FE302DE8103C78D9B382AB699D189AAC`.
+- **run6**: boot_id `699a25bc-f30a-4304-a645-0a5bace6ebe3`, start 22:40:42,
+  **SUCCESS**, EXIT=0, DURATION=2874ms; same Manager/root state.  Log
+  `op13-pjz110-300-run6.log` SHA-256
+  `B8EE16D0800F3BDEAF5BCF451A5BE848FAC482771CF8153025A479AB02ECB434`.
+  Screenshots `op13-pjz110-300-run{4,5,6}-kernelsu.png` saved in
+  `E:\rootsec_diag` with hashes in the validation note.
+- Sequence: **S S F S S S = 5 successes / 1 auto-reboot in 6 attempts**;
+  run4–6 are three consecutive successes.  The first 3/3 round was not
+  achieved and this is not reported as clean 3/3 validation; `.300`
+  remains pending/not stable claim.
+- Rebooted after run6 to remove root: final boot_id
+  `1c5bf686-5f98-4be4-bb60-c18da3de20be`, uptime16s, `.300` slot B,
+  Enforcing, **no su/kernelsu**, Shizuku stopped, 20606 installed.
+- Updated **`docs/op13-pjz110-300-validation.md`**, README row and
+  Unreleased notes with the aggregate result and all logs/screenshots.
+  Owner decision still needed on accepting 5/6 with one intermittent
+  auto-reboot or isolating the test build/profile further.
+
+### Owner acceptance: PJZ110 .300 5/6 result (2026-12-21 JST)
+
+- Owner replied **"受容でいいでしょう"**.  Therefore the 20606 result —
+  **5 successes / 1 automatic reboot in 6 clean-boot attempts** (run3
+  auto-rebooted in fake_uid; run4–6 succeeded consecutively) — is
+  accepted, including the known intermittent auto-reboot risk.  No
+  further trials or isolated build are required for this acceptance.
+- Updated README: added a **Known instability — OnePlus 13 (PJZ110)
+  17.0.2.300** warning before the badges, and changed the PJZ110 row to
+  "profile available; owner accepted 2026-12-21: 5/6 clean-boot successes
+  with one auto-reboot (not a clean 3/3 result)".  Removed "3/3 pending".
+- Updated `docs/release-notes.md` (owner accepted; not clean 3/3; no
+  stability guarantee; not in 2.6.4) and
+  `docs/op13-pjz110-300-validation.md` status/last section.
+- This is acceptance of an intermittent-instability result, **not** a
+  claim that clean 3/3 was achieved.  No code/profile changes, no new
+  build/release/tag, and no further device operations were done for this
+  acceptance update.  Current device state remains `.300`, slot B,
+  rebooted/unrooted, 20606 installed.
+
+### CPH2649 .300 support brought into main + combined test APK 20608 (2026-12-21 JST)
+
+- User asked that the converted CPH2649 `.300` not be rejected as
+  Unsupported, and said they will convert CPH2649 to `.300` now and
+  contact again when done.  No device operation was performed in this
+  slot.
+- At main `67b756c`, CPH2649 `.300` was not mapped.  Brought the
+  CPH2649 candidate code from `feat/op13-cph2649-300` (`8b9d3f7`) into
+  main: `K66118_plant.c` adds gcfe96 with `timer_site 0xffffffc080195d6c`,
+  `timer_low21 0x195d6c`, `K66118_FLAG_RELIABILITY`, `0x820`;
+  MainActivity maps `gcfe96e1b603c` to `CVE66118`.
+- Gate check: `isBlockedDevice()` only blocks KUNZITE (with the POCO M8
+  exception); no CPH2649 / OP5D55L1 block.  CPH2649 `.300` therefore does
+  not fall into the Unsupported path once this main build is installed.
+  Official 2.6.4 does not contain this mapping.  3/3 validation is still
+  pending for CPH2649 `.300` (no device test yet).
+- Rebuilt Cargo release from integrated main: `libk66118.so` 451,872
+  bytes, SHA-256 `17F37539C7135F84176B6770C7B99B139B9BFDDBD11D86BE06B14920C6E08CB4`;
+  contains all four strings PJZ gb1422/ge106 and CPH2649 gc4127/gcfe96.
+- Built signed combined test APK: **20608 / `2.6.4-300-test`**
+  at `E:\rootsec_diag\Shark-en_2.6.4-300-test.apk`, 32,802,778 bytes,
+  SHA-256 `BF53450E146AFA7853EA6E13E18C338555FF1ED7996A0B9A72772836479173F5`.
+  V2 signer matches official release cert `6FDCE1B1…9F36`; APK contains
+  the 451,872-byte four-kernel lib.  This is the build to use after
+  CPH2649 conversion; it also contains the accepted PJZ110 `.300`
+  profile.
+- Docs: CPH2649 table row + Unreleased profile entry;
+  `docs/op13-cph2649-300-screen.md` status updated to integrated/main
+  and combined-test-build, still 3/3 pending.  No release/tag yet.
+
+### CPH2649 .300 post-conversion validation (2026-12-21 23:24–23:38 JST)
+
+- User reported conversion ready.  Device serial `7ce26aee`, product
+  `CPH2649IN` / `OP5D55L1`, model `CPH2649`, build
+  `CPH2649_17.0.2.300(EX01)`, kernel
+  `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k`, slot A, Enforcing.
+  First boot boot_id `f1fca54c…e812`, BOOT_REASON=reboot,factory_reset;
+  conversion wiped the user apps.
+- Installed **20608 / 2.6.4-300-test** (the combined build containing
+  accepted PJZ110 .300 + CPH2649 .300), KernelSU v3.3.1 (32680), and
+  Shizuku 13.6.0.  Shizuku initially hit ColorOS "The permission of adb
+  is limited"; the owner set the permission-monitoring workaround
+  ("設定したよ") and Shizuku then showed authorized.  Test settings:
+  screen timeout 30 min, stay_on_while_plugged_in=2.  Restarted Shizuku
+  with `/data/local/tmp/rootlab-shizuku-start.sh` each boot.
+- The converted device **did not show Unsupported**: Shark-en displayed
+  Kernel version gcfe96… and Exploit CVE-2026-98260-6.6.118 before
+  every run, confirming the main mapping works.
+- Results, all with no su/kernelsu and Enforcing beforehand (new
+  boot_id each run):
+  - run1 boot `f1fca54c…e812`, start 23:29:00: **auto-reboot** in
+    fake_uid after `burst hit=1 after 5ms`; after reboot boot_id
+    `f864bd89…c837`, boot reason reboot, no root/kernelsu; History
+    **In progress**.  Partial log SHA-256 `469FE293…9ED9`.
+  - run2 boot `a5140b7d…f757`, start 23:31:18: **SUCCESS**, 2689ms.
+  - run3 boot `00ed209b…67ab`, start 23:32:48: **SUCCESS**, 2872ms.
+  - run4 boot `b58cb659…d364`, start 23:34:23: **SUCCESS**, 2806ms.
+  - run5 boot `5ecce1e3…575e`, start 23:35:56: **SUCCESS**, 2909ms.
+  - run6 boot `faebeba3…8c55`, start 23:37:26: **SUCCESS**, 3190ms.
+  All five successes: uid=0 (u:r:ksu:s0), Enforcing,
+  kernelsu 180224 1 - Live, KernelSU Manager
+  Working [Jailbreak mode] / v3.3.1 (32680-5) / LKM.
+- **Sequence F S S S S S = 5 successes / 1 auto-reboot in 6 attempts**
+  (run2–6 five consecutive successes).  Not a clean 3/3 result; CPH2649
+  .300 stays 3/3 pending.  Owner acceptance is still needed (same
+  decision as the PJZ110 .300 5/6 accepted earlier).
+- Rebooted after run6: final boot_id `49f133f5…fbecdc`, uptime16s,
+  `.300`, slot A, Enforcing, **no su/kernelsu**, Shizuku stopped, 20608
+  installed.  Evidence logs/screenshots names and SHA-256 are in new
+  **`docs/op13-cph2649-300-validation.md`**; README CPH2649 row and
+  Unreleased notes now carry the 5/6 result and pending status.
+- 23:30 JST own-side follow-up: restored the test-only screen settings
+  to `screen_off_timeout=30000` and `stay_on_while_plugged_in=0`;
+  device remains connected, `.300`, slot A, boot_id `49f133f5…fbecdc`,
+  Enforcing, no su/kernelsu, 20608 installed.  No code/build changes.
+  Remaining self-side work is blocked on the owner accepting or
+  rejecting the CPH2649 .300 5/6 result (same decision made for PJZ110
+  .300 earlier).  Do not run further tests, promote status, or cut a
+  release before that decision.
+
+### Owner acceptance: CPH2649 .300 5/6 result (2026-12-21 JST)
+
+- Owner replied **"受容で良いです"**.  The CPH2649 `.300` 20608 result —
+  5 successes / 1 automatic reboot in 6 clean-boot attempts (run1
+  auto-rebooted during fake_uid; run2–6 succeeded) — is accepted,
+  including the known intermittent auto-reboot risk.  No further tests
+  or isolated build required for this acceptance.
+- README: added **Known instability — OnePlus 13 (CPH2649) 17.0.2.300**
+  warning before the badges; CPH2649 table row now says "owner accepted
+  2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean
+  3/3 result)" and removed `3/3 pending`.
+- Updated `docs/release-notes.md` (owner accepted; not clean 3/3; no
+  stability guarantee; not in 2.6.4), `docs/op13-cph2649-300-validation.md`
+  status/interpretation and `docs/op13-cph2649-300-screen.md` status.
+- This is acceptance of an intermittent-instability result, not clean
+  3/3 validation.  No code/profile/binary changes, no new build, no
+  release/tag, and no new device operations for this acceptance update.
+  Device remains `.300`, slot A, boot_id `49f133f5…fbecdc`, Enforcing,
+  no su/kernelsu, 20608 installed, test screen settings restored.
+
+### Shark-en 2.6.5 stable released (2026-12-21 JST)
+
+- Owner instructed **"Stableへ反映してreleaseお願いします"** after
+  accepting the PJZ110 and CPH2649 `.300` 5/6 results.
+- Release version chosen **2.6.5 / versionCode 20605** following the tag
+  rule (`major*10000+minor*100+patch`).  Stable's code is lower than the
+  20606–20608 test builds; release notes and README state that those test
+  builds must be uninstalled before installing 2.6.5.
+- Release prep commit **`e1c7e3c`** on main; tag **`Shark-en_2.6.5`**
+  points at it (both pushed).  Changed README (current stable, warnings,
+  table rows), `docs/release-notes.md` (`Unreleased` promoted to
+  `What's new in 2.6.5`), `app/app/build.gradle.kts` (defaults 20605 /
+  2.6.5), and added `docs/badges/release-2.6.5.svg`.  Local Gradle
+  `assembleRelease` succeeded and reported versionCode 20605/name 2.6.5.
+- GitHub Actions **release run 50825175689**
+  (https://github.com/kpgc10kai/Shark-en/actions/runs/50825175689)
+  succeeded; publish job 2m26s.  Release:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.5
+  — API `releases/latest` = `Shark-en_2.6.5`, prerelease=false,
+  draft=false, published 2026-12-21T14:45:23Z (23:45 JST).
+- Released assets verified after download to
+  `E:\rootsec_diag\Shark-en_2.6.5-release\`:
+  - `Shark-en_2.6.5.apk` 32,802,350 bytes, SHA-256
+    `0ed15be152d91a35d203bb9d61b4ccd0d20964e9e066fffce935abe6429c3b9d`
+    (matches `SHA256SUMS` and APK.sha256.txt).
+  - `aapt2` manifest: package `com.shark.kty`, versionCode 20605,
+    versionName 2.6.5.
+  - apksigner V2 cert SHA-256
+    `6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36`
+    (same release key as 2.6.4).
+  - embedded `lib/arm64-v8a/libk66118.so`: 451,872 bytes, SHA-256
+    `17F37539C7135F84176B6770C7B99B139B9BFDDBD11D86BE06B14920C6E08CB4`;
+    contains PJZ gb1422/ge106 and CPH2649 gc4127/gcfe96 kernel strings.
+  - Release body came from `What's new in 2.6.5`, includes BakaSU and
+    CPH2649 gcfe96 text, and contains no `Unreleased` heading.
+- Commit `e1c7e3c` and this workqueue follow-up added after release.
+  No device operations during release; main updated to 2.6.5 as current
+  stable and the release is the GitHub Latest non-prerelease release.
+- Post-release 00:00 JST check: all recent CI runs succeeded; GitHub Latest
+  is still `Shark-en_2.6.5`.  Updated the remaining current-state
+  `docs/test-builds.md` Stable baseline from 2.6.4/20604 to
+  **2.6.5 / 20605** with SHA-256
+  `0ed15be152d91a35d203bb9d61b4ccd0d20964e9e066fffce935abe6429c3b9d`.
+  No open PRs; no issue activity since the last check.
+
+### OP16 302 on-device failure after gbl-root-hawi module patch (2026-12-22 00:00–00:30 JST)
+
+- Owner reported: after **local update to OP16 `PYB110_17.0.2.302(CN01)`**,
+  they used the **gbl-root-hawi module to patch the inactive slot** and
+  rebooted.  The device became unbootable: black screen, no visible button
+  response, no ADB and no fastboot.
+- PC USB mode checks by us (read-only): initially
+  `Qualcomm HS-USB Diagnostics 900E (COM7)`; after the owner put the phone
+  into EDL, `Qualcomm HS-USB QDLoader 9008 (COM11)`.  So 9008 is reachable,
+  but no flash/recovery attempt was performed.
+- Local materials checked: `gbl_root_hawi-1.1.28` README and toolkit; no
+  device access.  OP16 EDL flashing is reported to require authorization;
+  local OplusEDLTool archives and auth config were present but no attempt
+  was made to use them.  The owner stopped recovery (`無理無理`) after we
+  advised an authorized service.  No write/reboot/flash was issued by us.
+- Exact module menu choice, whether the update/reboot order matched the
+  upstream instructions, slot state and module logs were not captured;
+  root cause is **unconfirmed**.  This is an on-device failure of the
+  gbl-root-hawi scenario on 302, not evidence about Shark-en's WACOM path.
+- Updated **`docs/op16-302-compatibility.md`** with a new
+  `On-device failure follow-up (2026-12-22 JST)` section, changed the
+  status and bottom-line gbl-root-hawi row to **reported unbootable / do
+  not use**, so the earlier static pass is no longer presented as a safe
+  recommendation for 302.
+- No code, release/tag or device write was changed in this slot.  Do not
+  attempt further OP16 boot-chain patches on 302 without a new, tested
+  recovery path; this is a failed on-device result.
+
+### 01:00 JST patrol: #210 EEA kunzite variant comment
+
+- Scope: previous patrol at 2026-12-22 00:00 JST through 01:00 JST.
+  At entry: open Issues 10, open PR 0, open-issue comments 49.  Only
+  one item changed: **#210** received one comment (9→10) from
+  `nazaryakivchuk3-maker` at 2026-12-21T15:47:34Z.  New Issues 0,
+  closed 0, other issue/PR updates 0, review comments/reviews 0.
+- The new comment reports a POCO M8 5G **EEA** variant (`kunzite_p_eea`),
+  OS `OS4.0.1.0.XPQEUXM`, kernel g4127a25dcf3, Shark-en 2.6.5 showing
+  Unsupported; it asks to include `kunzite_p_eea` in the gate fix.
+  This is an existing bug thread, not closed.  Replied in English:
+  scoped gate only exempts validated `kunzite_p_global` + POCO brand;
+  same kernel string does not establish EEA is the validated profile;
+  cannot promise EEA support.  Asked for Shark-en versionCode, root
+  manager/backend and clean-boot screenshot of the Unsupported result;
+  do not run One-click on blocked build.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7918163812
+  After reply: open Issues 10, PR 0, open-issue comments 50.
+- Clarified README POCO M8 row and the 2.6.5 release notes: only
+  `kunzite_p_global` (brand POCO) is exempt; `kunzite_p_eea` and other
+  variants remain blocked.  No code/profile change was made for EEA.
+- Other open issue bodies/comments are unchanged from the previous
+  full read; no correction to our old comments was needed.  Remaining
+  input: #210 reporter's missing fields and original author's remaining
+  validation, #216's missing fields, and other existing open threads.
+
+### 02:00 JST patrol: #210 EEA reporter supplied clean-boot evidence
+
+- Scope: previous patrol 01:00 JST through 02:00 JST.  At entry: open
+  Issues 10, open PR 0, open-issue comments 51.  Only **#210** changed:
+  one new comment (11→12) from `nazaryakivchuk3-maker` at
+  2026-12-21T16:36:29Z.  New Issues 0, closed 0, other issue/PR updates
+  0, review comments/reviews 0.
+- The comment supplied the requested details: Shark-en 2.6.5 /
+  versionCode 20605, KernelSU v3.3.2 (32767) + Shizuku, and a
+  clean-boot screenshot before any One-click.  Downloaded the screenshot
+  to `E:\rootsec_diag\issue210-eea-unsupported.jpg` (390,530 bytes) and
+  verified it shows kernel `g4127a25dcf3`, fingerprint
+  `POCO/kunzite_p_eea/.../OS4.0.1.0.XPQEUXM`, Device model POCO M8 5G,
+  Root manager KernelSU, Exploit `Unsupported device`.
+- Replied in English that the evidence is sufficient for the report, but
+  the 2.6.5 scoped gate intentionally allows only validated
+  `kunzite_p_global`/POCO.  `kunzite_p_eea` is a different unvalidated
+  variant; kernel-string match alone is not enough.  Cannot promise/add
+  EEA support; gate remains as-is; do not One-click on the blocked build;
+  thread remains open for the original report.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7919945444
+- After reply: open Issues 10, PR 0, open-issue comments 52.  No
+  `needs-info` label applies now (the commenter supplied the requested
+  evidence); #210 retains `bug`.  No code/profile change for EEA.
+- Other open issue bodies/comments unchanged since previous full read.
+  Remaining external inputs: #210 original author's remaining clean-boot
+  results, #216's needs-info answers, other existing threads.
+
+### 02:30 JST own-side: new Issue #217 OnePlus 13R new ColorOS 17 kernel
+
+- New **#217** `[Compatibility Request] OnePlus 13R (CPH2691) - Unsupported
+  kernel after ColorOS 17 OTA update` created by `TNVR-HSN` at
+  2026-12-21T17:09:53Z.  No existing activity else: after creation open
+  Issues 11, open PR 0; #210's 17:00:31Z update was our own 02:00 reply.
+- Reporter: CPH2691IN, firmware `CPH2691_17.0.1.200(EX01C20P01)`,
+  Android 17, patch 2026-12-01, kernel
+  `6.1.157-android14-11-o-gf068d80bf43b`, Wireless ADB authorized,
+  KernelSU, Shark-en shows Exploit Unsupported device.  They say root
+  worked before the OTA.  The kernel string is absent from main's
+  mappings; the existing verified 13R profile is the different
+  `gaf313efe1149` kernel (`CVE61157_ACE5`).  This is an existing-device
+  compatibility regression, not a new-device request, so not closed.
+- Added **needs-info** and replied in English asking for exact complete
+  `uname -r`, Shark-en versionName/versionCode, clean-boot full exported
+  log, and a Home screenshot showing Unsupported/kernel.  Told reporter
+  not to retry One-click repeatedly or flash.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7920771318
+  (2026-12-21T17:30:29Z).  A 48h deadline would have been
+  2026-12-24 02:30 JST (corrected from an earlier note that was 24h short);
+  the label was removed at the 03:00 patrol once evidence was supplied,
+  so no timer remains.
+- After reply: open Issues 11, PR 0; no code/profile change (new kernel
+  image not provided, so no mapping can be derived).  Resume when reporter
+  supplies evidence; then extract its boot image and run shark-port.
+
+### 03:00 JST patrol: #217 evidence complete; #218/#219 duplicate, #220 new-device
+
+- Scope: previous patrol 02:00 JST plus the 02:30 own-side triage through
+  03:00 JST.  At entry: open Issues 14, open PR 0, open-issue comments 54.
+  Updated/created: **#217** one new evidence comment at
+  2026-12-21T17:51:48Z; new **#218**, **#219**, **#220** created
+  17:33–17:34Z.  New Issues 3; closed in-period after triage 3; other
+  updates 0; review comments/reviews 0.  After actions: **open Issues 11,
+  PR 0, open-issue comments 55**.
+- **#217** (OnePlus 13R new kernel): the reporter supplied Shark-en
+  2.6.5 / versionCode 20605, exact uname `6.1.157-android14-11-o-gf068d80bf43b`,
+  KernelSU / Wireless ADB, fingerprint, 3 screenshots and the exported log.
+  We downloaded evidence under `E:\rootsec_diag\issue217\` (img1.jpg,
+  img2.jpg, toast.jpg, clean.log); verified Unsupported device toast and
+  Home kernel/model.  clean.log (78 bytes) has only "Requested shell
+  binder" and "Wireless ADB connected (port 45711)".  Removed
+  **needs-info**, explained the exact kernel is unmapped and Unsupported
+  is expected; cannot promise support/ETA; asked for stock boot.img or
+  official OTA link from CPH2691_17.0.1.200 for profile investigation.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7921672363
+- **#218 and #219** (same author, same Xiaomi 15 dada / HyperOS 4.0.8.0
+  EEA compatibility issue; #218 body empty with title, #219 body adds
+  details): both are duplicates of the older open **#216** (Xiaomi 15
+  dada HyperOS 4.0.8.0).  Xiaomi 15 is registered for a different
+  HyperOS 3/Android 16 kernel, so these are existing-device regressions,
+  not new-device requests.  Commented pointing to #216, added
+  `duplicate` label and closed both with reason **DUPLICATE**; #216 stays
+  open with needs-info.  #216's 48h deadline from its last comment
+  (2026-12-21T13:34:59Z) is 2026-12-23 22:35 JST.
+- **#220** Redmi Note 15 Pro 4G (charoite), OS4.0.11.0.XPFMIXM, claimed
+  kernel g0a1dc... and offered a boot.zip: new-device request.  Did not
+  download the boot.zip; posted the standard short English refusal and
+  closed **NOT_PLANNED**, no labels.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/220#issuecomment-7921677838
+- No code/profile change.  Other open issues unchanged from previous
+  full read; #217 label now empty, only #216 carries needs-info among
+  open issues.  Remaining inputs: #216 reporter details, #217 stock
+  boot.img/OTA, #210 original author's remaining validation.
+
+### 03:30–03:45 JST own-side: #217 OTA verified, CPH2691 .200 candidate built
+
+- At 03:05 JST `TNVR-HSN` added the firmware download page to #217.
+  We queried OPlus-Tracker (`tomboy_pro.py CPH2691_11.H in --anti 1 --mode
+  taste`) and got the official signed OTA: `CPH2691_17.0.1.200(EX01)`,
+  OTA ID `CPH2691_11.H.35_3350_202612080029`, patch 2026-12-01.  Downloaded
+  to `E:\rootsec_diag\op13r-ota-200\CPH2691_17.0.1.200.zip`
+  (8,555,919,816 bytes; MD5 `7bb920129447df62cc86cd1086e88193` matches
+  the fwatlas listing; SHA-256
+  `6B0B59BAAD78C020B9AB9C497125E770AC41A2B9DEC37315C322B15317B3C19B`).
+  Metadata matches the reporter's fingerprint.  Commented on #217 that
+  the package is sufficient and confirmed the exact kernel from its
+  stock boot image:
+  comment https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7922679588
+- Extracted `E:\rootsec_diag\op13r-ota-200\extracted\boot.img` with
+  verified partition hash C5026892…C59B2; kernel release
+  `6.1.157-android14-11-o-gf068d80bf43b` (raw SHA 9427772E…6A6F),
+  matching the report.  Static derivation:
+  - `shark-port inspect`: engine **k61157**;
+  - `shark-port pipeline` against `k61157-op12.json`: **exact**,
+    differences {}, suggesting `CVE61157` (generic OP12 k61157), not
+    the old ACE5 profile;
+  - new timer constants: site `0xffffffc00844bcac`, low21 `0x4bcac`,
+    copy_process low21 `0x1ec6b4`; SELinux/root/user-ns and task/cred
+    sizes equal the baseline.  These differ from the old 13R
+    `gaf313efe1149` ACE5 values; must not reuse ACE5 for this kernel.
+  - `timer-extract`: vulnerable YES; old begin_new_exec order; NULL
+    `posix_cpu_timer_del` path leaves node queued at +0x3f8bbc; task BTF
+    0x12c0/max0x16c0; SELinux cred blob 0. `timer-extract --add` failed
+    to write its scratch file; used a temporary Rust wrapper calling
+    `derive()` + `render_profile()` to get the exact constants.
+  - Caveat recorded: BTF k_itimer_it=0x78 while the OP12 baseline note
+    says 0x80; `KIT_IT_OFF` has no source usage, `ic_target.h` uses
+    fixed 0x78.  Needs device validation; no support claim yet.
+- Created **`feat/op13r-61157-gf068`** (commit **`6186204`**, pushed)
+  from main `e3e4ed3`: one mapping line in MainActivity.kt maps the new
+  kernel to **CVE61157**; no native library change; main remains
+  unchanged.  Added `docs/op13r-17.0.1.200-profile-candidate.md` on the
+  branch.  In-tree `libk61157.so` 2,579,856 bytes SHA-256
+  `335312E8B67E2EA07CCC7F6C5E0DF7C234B0C2AB0D42C3B2C13CE1008AD9D047`
+  embeds `6.1.157-android14-11` matcher prefix and `op12-6.1.157`.
+- Built signed candidate test APK
+  `E:\rootsec_diag\op13r-ota-200\Shark-en_2.6.5-op13r-test.apk`:
+  versionName 2.6.5-op13r-test / versionCode 20609, 32,802,850 bytes,
+  SHA-256 `5C5AC61E473BECD666B872E383DE6729737DFAA41487F2F0174D059AAA82D773`.
+  V2 signer matches release key `6FDCE1B1…9F36`; DEX contains new kernel
+  string.  **Not on-device tested; not merged/released; no ETA or support
+  promise.**  Next needed: clean-boot tester on CPH2691_17.0.1.200 using
+  this candidate and report full History logs/outcomes.
+
+### 04:00 JST patrol: #217 tester questions answered; no new issues
+
+- Scope: after the 03:00 patrol through 04:00 JST (includes the 03:30
+  own-side candidate work).  Entry at 04:00: open Issues 11, open PR 0,
+  open-issue comments 59.  Updated: only **#217** — four comments since
+  the prior patrol: reporter supplied OTA links (18:05:37Z), we confirmed
+  the package and extracted boot (18:39:11Z), we reported static-exact
+  candidate (18:44:23Z), and reporter asked about risks (18:55:26Z).
+  New Issues 0, closed 0, reviews 0, review comments 0.
+- The reporter asked whether the candidate persists changes, risks of
+  bootloop/data loss/brick, recovery options, and whether a failed
+  attempt recovers with a normal reboot.  Replied honestly: mapping-only
+  candidate uses existing in-memory temporary-root path; no flash of
+  boot/recovery and root intended to vanish on reboot; normal app logs
+  persist.  New kernel/build is untested; kernel writes mean cannot rule
+  out panic/reboot loop/data loss/stock restore; do not recommend testing
+  on a primary daily-use phone.  On failure, do not retry in same boot;
+  cold-reboot first.  Earlier failures in this family recovered after
+  reboot but no guarantee for this kernel; no verified self-recovery if
+  it cannot boot.  No support promise or ETA.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7923220290
+- After reply: open Issues 11, PR 0, open-issue comments **60**.  Other
+  open-issue threads unchanged from previous full read.  Remaining
+  inputs: reporter's decision whether to test given the risks, #216's
+  needs-info answers, #210 original author's remaining validation.
+
+### 04:30 JST own-side: #217 reporter declines primary-device test for now
+
+- Scope since 04:00: only **#217** updated.  Reporter `TNVR-HSN` replied at
+  2026-12-21T19:07:06Z that this is their primary daily-use device and they
+  would rather wait for further testing, while remaining interested in
+  future compatibility updates.  No new issue/PR; open Issues 11, PR 0.
+- Replied in English that waiting is sensible for a primary device, the
+  issue remains open for tracking, no support promise or ETA, and we can
+  update the thread if testing happens on another device.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7923974365
+  After reply: #217 has 10 comments; open-issue comments 62.
+- Candidate branch `feat/op13r-61157-gf068` (commit 6186204) and signed
+  APK 20609 remain untested and not merged.  Blocking input is now a
+  spare-device tester or maintainer device test of CPH2691_17.0.1.200;
+  do not treat this as support or release it.  No other self-side work.
+
+### 06:30 JST own-side: #210 build verified, #204 closed as completed
+
+- At 06:03 JST `LK7U` posted build details in #210: versionName 2.6.4,
+  versionCode 20604, APK SHA-256
+  `5C80912314F7B9D8A7A17A36310673C309E5405198F8C74E7DD625464AF4BE33`,
+  size 97,596,874 bytes, main commit
+  `57440ca288f1ed96452b9af159ea1211675e287e`, CI run 50765441591,
+  artifact `shark-debug-apk`; they are still at work and will do the
+  remaining runs.
+  Verified via API/git: run 50765441591 is success at 57440ca, commit
+  contains gate fix 762080d.  Downloaded artifact to
+  `E:\rootsec_diag\issue210-main57440ca-artifact\app-debug.apk`
+  (97,596,874 bytes), SHA-256 matches exactly; aapt2 shows
+  versionCode 20604/versionName 2.6.4.  It is a debug-signed test build.
+- Replied on #210 confirming the artifact hash/build/fix tie to the first
+  success and that two more clean-boot runs with the same APK and History
+  exports are still needed.  This remains 1 success, not 3/3 validation
+  and not a stability result; no ETA/support promise.
+  Comment https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7927236896
+  #210 now has 15 comments, open with bug label.
+- **#204** was closed as **completed** by `kpgc10kai` at
+  2026-12-21T21:10:51Z (06:10 JST), then auto-locked by GitHub Actions at
+  21:11:07Z.  This was not part of our 06:30 actions; no reopen.
+  After: open Issues **10** (was 11), open PR 0, open-issue comments
+  **59** (62 at 06:00; #210 +1 comment, closed #204 removed 5, then our
+  reply +1).  Other open threads unchanged from previous full read.
+- Remaining inputs: #210 author's two remaining clean-boot runs/logs,
+  #217 spare-device tester, #216 needs-info answers, other existing
+  open threads.  No new self-side work is possible now.
