@@ -1266,18 +1266,10 @@ class MainActivity : ComponentActivity() {
         trailing: @Composable () -> Unit = {}
     ) {
         val colors = CouiPageDefaults.themeColors()
-        // Bounded tonal-stack cell per icon + caption: fixed centered icon
-        // slot, text truncates inside the cell, never overlaps.
-        Surface(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 4.dp),
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = 1.dp,
-            shadowElevation = 2.dp
-        ) {
+        // Plain list row inside its section container (official M3 list
+        // item): fixed centered icon slot, text truncates, no nested
+        // card per row.
+        Box(modifier = modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
         Item(
             icon = {
                 Box(
@@ -1288,7 +1280,7 @@ class MainActivity : ComponentActivity() {
                         icon,
                         null,
                         Modifier.size(30.dp),
-                        tint = if (enabled) MaterialTheme.colorScheme.primary else colors.disabled
+                        tint = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else colors.disabled
                     )
                 }
             },
@@ -1479,12 +1471,9 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 8.dp)
-                    .shadow(FalcatePillShadow, FalcatePillShape)
-                    .clip(FalcatePillShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .clip(RoundedCornerShape(16.dp))
                     .clickable { expanded = !expanded }
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -1513,9 +1502,8 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .shadow(2.dp, RoundedCornerShape(20.dp))
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainer)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1535,9 +1523,8 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .shadow(2.dp, RoundedCornerShape(20.dp))
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainer)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1557,9 +1544,8 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .shadow(2.dp, RoundedCornerShape(20.dp))
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainer)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1720,25 +1706,23 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** Panel title in its own tonal-stack panel inside the parent panel. */
+    /**
+     * Section header per official M3 list guidance: a plain subheader
+     * (titleSmall, onSurfaceVariant), not another pill panel nested in
+     * the card. Hierarchy comes from type, not stacked containers.
+     */
     @Composable
     internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
-        Surface(
-            modifier = modifier.fillMaxWidth(),
-            shape = FalcatePillShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = FalcatePillTonalElevation,
-            shadowElevation = FalcatePillShadow
-        ) {
-            M3Text(
-                text = text,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
-            )
-        }
+        M3Text(
+            text = text,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(start = 4.dp, top = 8.dp, bottom = 4.dp)
+        )
     }
 
     @Composable
@@ -1747,33 +1731,17 @@ class MainActivity : ComponentActivity() {
         stackColor: Color,
         content: @Composable () -> Unit
     ) {
-        // Tonal stack solid: a solid layer one tonal step behind the card,
-        // offset at the bottom, plus soft elevation — the stacked-card
-        // effect reads clearly in every Monet seed, no translucency.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 6.dp)
+        // One container only (M3 shape extraLarge 28dp, tonal elevation,
+        // no offset stack layer or drop shadow): depth from tonal role,
+        // not nested panels. stackColor kept for call-site compatibility.
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(28.dp),
+            color = cardColor,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            tonalElevation = 1.dp
         ) {
-            Surface(
-                modifier = Modifier
-                    .matchParentSize()
-                    .offset(y = 6.dp)
-                    .padding(horizontal = 14.dp),
-                shape = RoundedCornerShape(32.dp),
-                color = stackColor,
-                contentColor = MaterialTheme.colorScheme.onSurface
-            ) {}
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(32.dp),
-                color = cardColor,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                tonalElevation = 2.dp,
-                shadowElevation = 3.dp
-            ) {
-                Column { content() }
-            }
+            Column { content() }
         }
     }
 
@@ -1859,11 +1827,10 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { contentDescription = statusDescription },
-            shape = RoundedCornerShape(32.dp),
+            shape = RoundedCornerShape(28.dp),
             color = container,
             contentColor = content,
-            tonalElevation = 2.dp,
-            shadowElevation = 4.dp
+            tonalElevation = 1.dp
         ) {
             Box {
                 // Android kernel circuit traces: fine right-angle paths
@@ -1930,8 +1897,8 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     // Top row: status pill with symbol mark, one line.
                     Row(
@@ -1944,7 +1911,6 @@ class MainActivity : ComponentActivity() {
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .weight(1f, fill = false)
-                                .shadow(FalcatePillShadow, FalcatePillShape)
                                 .clip(FalcatePillShape)
                                 .background(hero.managerContainer)
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
@@ -1982,7 +1948,7 @@ class MainActivity : ComponentActivity() {
                                         R.string.backend_not_connected, backendName
                                     )
                                 },
-                                style = MaterialTheme.typography.labelMedium,
+                                style = MaterialTheme.typography.labelLarge,
                                 color = content,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -2000,17 +1966,16 @@ class MainActivity : ComponentActivity() {
                     ) {
                         Surface(
                             modifier = Modifier.matchParentSize(),
-                            shape = RoundedCornerShape(20.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = hero.managerContainer,
                             contentColor = content,
-                            tonalElevation = FalcatePillTonalElevation,
-                            shadowElevation = FalcatePillShadow
+                            tonalElevation = FalcatePillTonalElevation
                         ) {}
                         Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 68.dp)
-                            .clip(RoundedCornerShape(20.dp))
+                            .clip(RoundedCornerShape(16.dp))
                             .clickable { showManager = true }
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2040,11 +2005,9 @@ class MainActivity : ComponentActivity() {
                                     )
                                 ).forEach { meta ->
                                     Surface(
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(8.dp),
                                         color = content.copy(alpha = 0.14f),
-                                        contentColor = content,
-                                        tonalElevation = FalcatePillTonalElevation,
-                                        shadowElevation = 2.dp
+                                        contentColor = content
                                     ) {
                                         M3Text(
                                             text = meta,
@@ -2131,7 +2094,7 @@ class MainActivity : ComponentActivity() {
             // Side by side: primary action wider, Wireless ADB tonal beside
             // it, same height, so the pair takes one row of space.
             Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Button(
@@ -2212,16 +2175,15 @@ class MainActivity : ComponentActivity() {
         val installed = remember(manager) { managerInstalledLabel(manager) }
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(32.dp),
+            shape = RoundedCornerShape(28.dp),
             color = scheme.surfaceContainerLow,
             contentColor = scheme.onSurface,
-            tonalElevation = 2.dp,
-            shadowElevation = 3.dp
+            tonalElevation = 1.dp
         ) {
             Column(
-                modifier = Modifier.padding(8.dp),
-                verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
+                PanelTitle(text = stringResource(R.string.home_menu))
                 HomePanelRow(
                     icon = Icons.Filled.Tune,
                     title = stringResource(R.string.extras),
@@ -2254,7 +2216,7 @@ class MainActivity : ComponentActivity() {
             headlineContent = {
                 M3Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -2285,10 +2247,9 @@ class MainActivity : ComponentActivity() {
                     Modifier.size(24.dp), tint = scheme.onSurfaceVariant
                 )
             },
-            colors = ListItemDefaults.colors(containerColor = scheme.surfaceContainerHigh),
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier
-                .shadow(2.dp, RoundedCornerShape(24.dp))
-                .clip(RoundedCornerShape(24.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .clickable { onClick() }
         )
     }
@@ -2341,10 +2302,9 @@ class MainActivity : ComponentActivity() {
             }
             item {
               Surface(
-                shape = RoundedCornerShape(32.dp),
+                shape = RoundedCornerShape(28.dp),
                 color = scheme.surfaceContainerLow,
-                tonalElevation = 2.dp,
-                shadowElevation = 3.dp,
+                tonalElevation = 1.dp,
                 modifier = Modifier.fillMaxWidth()
               ) {
                 Column(
@@ -2354,11 +2314,9 @@ class MainActivity : ComponentActivity() {
                   managerChoices().forEach { choice ->
                 val selected = choice == manager
                 Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = if (selected) scheme.primaryContainer else scheme.surfaceContainerHigh,
+                    shape = RoundedCornerShape(16.dp),
+                    color = if (selected) scheme.primaryContainer else Color.Transparent,
                     contentColor = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
-                    tonalElevation = 1.dp,
-                    shadowElevation = 2.dp,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     ListItem(
@@ -2390,7 +2348,7 @@ class MainActivity : ComponentActivity() {
                             }
                         },
                         colors = ListItemDefaults.colors(
-                            containerColor = if (selected) scheme.primaryContainer else scheme.surfaceContainerHigh
+                            containerColor = if (selected) scheme.primaryContainer else Color.Transparent
                         ),
                         modifier = Modifier.clickable { selectManager(choice) }
                     )

@@ -82,4 +82,7 @@
     <string name="android_label">Android</string>
     <string name="selinux_label">SELinux</string>
     <string name="android_version">Versi Android</string>
+    <string name="home_menu">Menu</string>
+    <string name="kernel_version">Versi kernel</string>
+    <string name="exploit_method">Jenis exploit</string>
 </resources>
