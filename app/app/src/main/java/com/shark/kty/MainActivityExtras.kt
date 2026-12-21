@@ -214,6 +214,7 @@ import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateSpacing
 import com.shark.kty.ui.FalcateLottie
 import com.shark.kty.ui.theme.FalcateTheme
+import com.shark.kty.ui.theme.falcateHeroColors
 import com.shark.kty.ui.FalcateBlurStyle
 import com.shark.kty.ui.FalcateDensity
 import com.shark.kty.ui.FalcateLanguage
@@ -390,6 +391,56 @@ internal fun SettingsSwitchRow(
                                 reduceMotion = uiSettings.reduceAnimation
                             )
                         }
+                        // Live ready-panel preview in the selected theme:
+                        // same role colors as Home, updates with Monet and
+                        // dark/light/system immediately.
+                        run {
+                            val hero = falcateHeroColors(MaterialTheme.colorScheme)
+                            Surface(
+                                shape = RoundedCornerShape(24.dp),
+                                color = hero.container,
+                                contentColor = hero.content,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 20.dp, vertical = 6.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(
+                                        horizontal = 16.dp, vertical = 14.dp
+                                    ),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(
+                                        modifier = Modifier.weight(1f),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Surface(
+                                            shape = RoundedCornerShape(999.dp),
+                                            color = hero.statusContainer,
+                                            contentColor = hero.onStatusContainer
+                                        ) {
+                                            M3Text(
+                                                text = stringResource(R.string.home_ready),
+                                                style = MaterialTheme.typography.labelMedium,
+                                                modifier = Modifier.padding(
+                                                    horizontal = 10.dp, vertical = 4.dp
+                                                )
+                                            )
+                                        }
+                                        M3Text(
+                                            text = stringResource(R.string.monet_preview),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = hero.content.copy(alpha = 0.85f)
+                                        )
+                                    }
+                                    AppIcon(
+                                        Icons.Filled.VpnKey, null,
+                                        Modifier.size(34.dp), tint = hero.key
+                                    )
+                                }
+                            }
+                        }
                         ListItem(
                             headlineContent = { M3Text(stringResource(R.string.monet_logo)) },
                             supportingContent = {
@@ -428,6 +479,11 @@ internal fun SettingsSwitchRow(
                             )
                             M3Text(
                                 text = stringResource(R.string.app_icon_monet_summary),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            M3Text(
+                                text = stringResource(R.string.app_icon_themed_steps),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

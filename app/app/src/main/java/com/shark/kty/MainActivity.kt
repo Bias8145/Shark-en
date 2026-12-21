@@ -224,8 +224,8 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.RadioButton
 import android.content.ClipData
 import android.content.ClipboardManager
-import com.shark.kty.ui.theme.FalcateDarkColorScheme
-import com.shark.kty.ui.theme.FalcateLightColorScheme
+import com.shark.kty.ui.theme.falcateHeroColors
+import com.shark.kty.ui.theme.falcateVivid
 import com.shark.kty.ui.theme.FalcateTheme
 import com.shark.kty.ui.FALCATE_PREFS
 import com.shark.kty.ui.FalcateBlurStyle
@@ -1638,24 +1638,18 @@ class MainActivity : ComponentActivity() {
         val scheme = MaterialTheme.colorScheme
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
         val unsupported = exploit == ExploitKind.UNSUPPORTED
-        // Keep the hero expressive even when the Monet seed is grey: blend
-        // the dynamic container toward the Falcate expressive container so
-        // the panel never reads as dull grey, while still following Monet.
-        val dark = scheme.surface.luminance() < 0.5f
-        val expressive = if (dark) FalcateDarkColorScheme else FalcateLightColorScheme
-        val container = when {
-            unsupported -> scheme.errorContainer
-            else -> lerp(scheme.primaryContainer, expressive.primaryContainer, 0.55f)
+        // Ready panel follows the selected theme exactly (Monet dynamic
+        // color when on, Falcate fallback when off); role colors come from
+        // the active scheme only, chroma lifted just enough to avoid dull
+        // grey on desaturated seeds. No fixed brand hue is forced.
+        val hero = falcateHeroColors(scheme)
+        val container = if (unsupported) {
+            falcateVivid(scheme.errorContainer, 0.42f)
+        } else {
+            hero.container
         }
-        val content = when {
-            unsupported -> scheme.onErrorContainer
-            else -> lerp(scheme.onPrimaryContainer, expressive.onPrimaryContainer, 0.55f)
-        }
-        val keyTint = when {
-            unsupported -> scheme.error
-            granted -> lerp(scheme.tertiary, expressive.tertiary, 0.5f)
-            else -> lerp(scheme.tertiary, expressive.tertiary, 0.5f)
-        }
+        val content = if (unsupported) scheme.onErrorContainer else hero.content
+        val keyTint = if (unsupported) scheme.error else hero.key
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(28.dp),
@@ -1668,14 +1662,14 @@ class MainActivity : ComponentActivity() {
                 // nested panel, never over the text.
                 Canvas(modifier = Modifier.matchParentSize()) {
                     drawCircle(
-                        color = content.copy(alpha = 0.07f),
+                        color = hero.fin,
                         radius = size.width * 0.42f,
                         center = androidx.compose.ui.geometry.Offset(
                             size.width * 1.02f, -size.height * 0.55f
                         )
                     )
                     drawCircle(
-                        color = keyTint.copy(alpha = 0.10f),
+                        color = keyTint.copy(alpha = 0.14f),
                         radius = size.width * 0.26f,
                         center = androidx.compose.ui.geometry.Offset(
                             size.width * 1.04f, -size.height * 0.42f
@@ -1694,9 +1688,27 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
+                            M3Text(
+                                text = stringResource(
+                                    when {
+                                        unsupported -> R.string.home_unsupported
+                                        granted -> R.string.home_ready
+                                        else -> R.string.home_needs_backend
+                                    }
+                                ),
+                                style = MaterialTheme.typography.headlineSmall,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            // Status in a thin transparent panel, same
+                            // family as the manager row below.
                             Row(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(hero.managerContainer.copy(alpha = 0.45f))
+                                    .padding(horizontal = 12.dp, vertical = 8.dp)
                             ) {
                                 BreathingDot(
                                     color = when {
@@ -1725,24 +1737,12 @@ class MainActivity : ComponentActivity() {
                                         )
                                     },
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = content.copy(alpha = 0.85f),
-                                    maxLines = 2,
+                                    color = content,
+                                    maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f)
                                 )
                             }
-                            M3Text(
-                                text = stringResource(
-                                    when {
-                                        unsupported -> R.string.home_unsupported
-                                        granted -> R.string.home_ready
-                                        else -> R.string.home_needs_backend
-                                    }
-                                ),
-                                style = MaterialTheme.typography.headlineSmall,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
                         }
                         // Bare key with a soft tonal shadow: no container
                         // shape, no pulse circle. The small breathing dot
@@ -1767,7 +1767,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(16.dp))
-                            .background(content.copy(alpha = 0.12f))
+                            .background(hero.managerContainer.copy(alpha = 0.55f))
                             .clickable { showManager = true }
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),

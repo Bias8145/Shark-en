@@ -15,6 +15,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -194,6 +195,55 @@ fun falcateLogoColors(
             eye = source.onSurface,
         )
     }
+}
+
+/**
+ * Ready-panel colors, derived only from the active scheme roles so the panel
+ * follows the selected setting exactly: Monet on = wallpaper dynamic color,
+ * Monet off = Falcate fallback, dark/light/system already resolved upstream.
+ * Role discipline from one seed: primaryContainer panel, secondaryContainer
+ * status pill, tertiary key/accent, fin one tonal step above the panel,
+ * manager row a translucent tertiary blend. No fixed brand hue is forced.
+ */
+data class FalcateHeroColors(
+    val container: Color,
+    val content: Color,
+    val fin: Color,
+    val statusContainer: Color,
+    val onStatusContainer: Color,
+    val key: Color,
+    val managerContainer: Color,
+)
+
+/**
+ * Raise chroma only when a Monet seed is so desaturated the container would
+ * read as dull grey. Hue and value stay untouched, so the color still belongs
+ * to the wallpaper seed and on-color contrast is preserved.
+ */
+fun falcateVivid(color: Color, minSaturation: Float): Color {
+    val hsv = FloatArray(3)
+    android.graphics.Color.colorToHSV(color.toArgb(), hsv)
+    if (hsv[1] >= minSaturation) return color
+    hsv[1] = minSaturation
+    return Color(android.graphics.Color.HSVToColor(hsv))
+}
+
+fun falcateHeroColors(scheme: ColorScheme): FalcateHeroColors {
+    val container = falcateVivid(scheme.primaryContainer, 0.42f)
+    val content = scheme.onPrimaryContainer
+    return FalcateHeroColors(
+        container = container,
+        content = content,
+        fin = lerp(container, content, 0.10f),
+        statusContainer = falcateVivid(scheme.secondaryContainer, 0.38f),
+        onStatusContainer = scheme.onSecondaryContainer,
+        key = falcateVivid(scheme.tertiary, 0.45f),
+        managerContainer = lerp(
+            container,
+            falcateVivid(scheme.tertiaryContainer, 0.38f),
+            0.45f
+        ),
+    )
 }
 
 /** Push on-colors to pure black/white extremes for the high-contrast setting. */

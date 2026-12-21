@@ -252,6 +252,8 @@
     <string name="app_icon_monet_summary">The colored launcher icon is static. Enable themed icons in your launcher (Android 13+) and the system tints the monochrome shark from your wallpaper.</string>
     <string name="app_icon_normal">Normal</string>
     <string name="app_icon_themed">Themed (Monet)</string>
+    <string name="monet_preview">Ready panel preview in the selected theme</string>
+    <string name="app_icon_themed_steps">To turn it on: long-press the home screen, open Wallpaper &amp; style (or launcher settings), then enable Themed icons. If your launcher has no such option, the normal icon stays.</string>
     <string name="backend_connected">%1$s connected</string>
     <string name="profile_match">profile matches</string>
     <string name="device_system">Device and system</string>
