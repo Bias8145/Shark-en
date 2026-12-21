@@ -3823,8 +3823,49 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   log, and a Home screenshot showing Unsupported/kernel.  Told reporter
   not to retry One-click repeatedly or flash.
   Comment: https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7920771318
-  (2026-12-21T17:30:29Z).  needs-info 48h clock starts from this comment:
-  close as not planned after 2026-12-23 02:30 JST if still no reply.
+  (2026-12-21T17:30:29Z).  A 48h deadline would have been
+  2026-12-24 02:30 JST (corrected from an earlier note that was 24h short);
+  the label was removed at the 03:00 patrol once evidence was supplied,
+  so no timer remains.
 - After reply: open Issues 11, PR 0; no code/profile change (new kernel
   image not provided, so no mapping can be derived).  Resume when reporter
   supplies evidence; then extract its boot image and run shark-port.
+
+### 03:00 JST patrol: #217 evidence complete; #218/#219 duplicate, #220 new-device
+
+- Scope: previous patrol 02:00 JST plus the 02:30 own-side triage through
+  03:00 JST.  At entry: open Issues 14, open PR 0, open-issue comments 54.
+  Updated/created: **#217** one new evidence comment at
+  2026-12-21T17:51:48Z; new **#218**, **#219**, **#220** created
+  17:33–17:34Z.  New Issues 3; closed in-period after triage 3; other
+  updates 0; review comments/reviews 0.  After actions: **open Issues 11,
+  PR 0, open-issue comments 55**.
+- **#217** (OnePlus 13R new kernel): the reporter supplied Shark-en
+  2.6.5 / versionCode 20605, exact uname `6.1.157-android14-11-o-gf068d80bf43b`,
+  KernelSU / Wireless ADB, fingerprint, 3 screenshots and the exported log.
+  We downloaded evidence under `E:\rootsec_diag\issue217\` (img1.jpg,
+  img2.jpg, toast.jpg, clean.log); verified Unsupported device toast and
+  Home kernel/model.  clean.log (78 bytes) has only "Requested shell
+  binder" and "Wireless ADB connected (port 45711)".  Removed
+  **needs-info**, explained the exact kernel is unmapped and Unsupported
+  is expected; cannot promise support/ETA; asked for stock boot.img or
+  official OTA link from CPH2691_17.0.1.200 for profile investigation.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7921672363
+- **#218 and #219** (same author, same Xiaomi 15 dada / HyperOS 4.0.8.0
+  EEA compatibility issue; #218 body empty with title, #219 body adds
+  details): both are duplicates of the older open **#216** (Xiaomi 15
+  dada HyperOS 4.0.8.0).  Xiaomi 15 is registered for a different
+  HyperOS 3/Android 16 kernel, so these are existing-device regressions,
+  not new-device requests.  Commented pointing to #216, added
+  `duplicate` label and closed both with reason **DUPLICATE**; #216 stays
+  open with needs-info.  #216's 48h deadline from its last comment
+  (2026-12-21T13:34:59Z) is 2026-12-23 22:35 JST.
+- **#220** Redmi Note 15 Pro 4G (charoite), OS4.0.11.0.XPFMIXM, claimed
+  kernel g0a1dc... and offered a boot.zip: new-device request.  Did not
+  download the boot.zip; posted the standard short English refusal and
+  closed **NOT_PLANNED**, no labels.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/220#issuecomment-7921677838
+- No code/profile change.  Other open issues unchanged from previous
+  full read; #217 label now empty, only #216 carries needs-info among
+  open issues.  Remaining inputs: #216 reporter details, #217 stock
+  boot.img/OTA, #210 original author's remaining validation.
