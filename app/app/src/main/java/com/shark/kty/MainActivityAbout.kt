@@ -248,8 +248,8 @@ import com.shark.kty.ui.theme.FalcateTheme
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
-                start = 12.dp,
-                end = 12.dp,
+                start = FalcateSpacing.screenInset,
+                end = FalcateSpacing.screenInset,
                 bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
             )
         ) {

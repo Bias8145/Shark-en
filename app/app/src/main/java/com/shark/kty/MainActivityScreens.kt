@@ -553,8 +553,8 @@ import com.shark.kty.ui.theme.FalcateTheme
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
-                start = 18.dp,
-                end = 18.dp,
+                start = FalcateSpacing.screenInset,
+                end = FalcateSpacing.screenInset,
                 bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
             ),
             verticalArrangement = Arrangement.spacedBy(FalcateSpacing.sectionGap)
@@ -657,8 +657,8 @@ import com.shark.kty.ui.theme.FalcateTheme
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
                 bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra,
-                start = 14.dp,
-                end = 14.dp
+                start = FalcateSpacing.screenInset,
+                end = FalcateSpacing.screenInset
             ),
             verticalArrangement = Arrangement.spacedBy(FalcateSpacing.labelGap)
         ) {
@@ -760,15 +760,15 @@ import com.shark.kty.ui.theme.FalcateTheme
                 verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap),
                 contentPadding = PaddingValues(
                     top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
-                    start = 8.dp,
-                    end = 8.dp,
+                    start = FalcateSpacing.screenInset,
+                    end = FalcateSpacing.screenInset,
                     bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
                 )
             ) {
                 item {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.padding(horizontal = 8.dp)
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         listOf(
                             "all" to R.string.filter_all,

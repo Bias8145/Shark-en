@@ -219,7 +219,6 @@ import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateSpacing
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Help
@@ -893,7 +892,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .padding(
-                            start = 16.dp, end = 16.dp,
+                            start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
                             bottom = with(density) { navHeightPx.toDp() } + 12.dp
                         ),
                     shape = RoundedCornerShape(16.dp),
@@ -999,7 +998,7 @@ class MainActivity : ComponentActivity() {
                     .fillMaxWidth()
                     .blurSurface(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
                     .windowInsetsPadding(WindowInsets.statusBars)
-                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                    .padding(horizontal = FalcateSpacing.screenInset, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 FalcateLogo(
@@ -1072,7 +1071,7 @@ class MainActivity : ComponentActivity() {
                 containerColor = Color.Transparent,
                 contentColor = MaterialTheme.colorScheme.onSurface,
                 tonalElevation = 0.dp,
-                modifier = if (floating) Modifier else Modifier.fillMaxWidth(),
+                modifier = (if (floating) Modifier else Modifier.fillMaxWidth()).height(72.dp),
             ) {
                 AppTab.entries.forEach { entry ->
                     NavigationBarItem(
@@ -1085,20 +1084,21 @@ class MainActivity : ComponentActivity() {
                         },
                         icon = {
                             Box(contentAlignment = Alignment.Center) {
-                                AppIcon(entry.icon, null, Modifier.size(24.dp))
+                                AppIcon(entry.icon, null, Modifier.size(22.dp))
                             }
                         },
                         label = {
                             M3Text(
                                 text = stringResource(entry.labelRes),
+                                style = MaterialTheme.typography.labelMedium,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                            indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                             unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1111,7 +1111,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.blurSurface(RoundedCornerShape(morphRadius))) {
@@ -1686,7 +1686,7 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { contentDescription = statusDescription },
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(32.dp),
             color = container,
             contentColor = content
         ) {
@@ -1823,10 +1823,6 @@ class MainActivity : ComponentActivity() {
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        AppIcon(
-                            Icons.Filled.VpnKey, null, Modifier.size(20.dp),
-                            tint = keyTint
-                        )
                         M3Text(
                             text = manager.fullLabel + " \u00b7 " +
                                 managerInstalledLabel(manager) + " \u00b7 " +
@@ -1867,7 +1863,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     M3Text(
                         text = label.uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -2147,14 +2143,6 @@ class MainActivity : ComponentActivity() {
                                     selected = selected,
                                     onClick = { selectManager(choice) }
                                 )
-                                AppIcon(
-                                    Icons.Filled.VpnKey, null, Modifier.size(22.dp),
-                                    tint = when (choice.ordinal % 3) {
-                                        0 -> scheme.primary
-                                        1 -> scheme.secondary
-                                        else -> scheme.tertiary
-                                    }
-                                )
                             }
                         },
                         colors = ListItemDefaults.colors(
@@ -2289,7 +2277,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 M3Text(
                     text = stringResource(labelRes).uppercase(),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
