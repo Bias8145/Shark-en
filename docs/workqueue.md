@@ -3644,3 +3644,11 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   installed.  Evidence logs/screenshots names and SHA-256 are in new
   **`docs/op13-cph2649-300-validation.md`**; README CPH2649 row and
   Unreleased notes now carry the 5/6 result and pending status.
+- 23:30 JST own-side follow-up: restored the test-only screen settings
+  to `screen_off_timeout=30000` and `stay_on_while_plugged_in=0`;
+  device remains connected, `.300`, slot A, boot_id `49f133f5…fbecdc`,
+  Enforcing, no su/kernelsu, 20608 installed.  No code/build changes.
+  Remaining self-side work is blocked on the owner accepting or
+  rejecting the CPH2649 .300 5/6 result (same decision made for PJZ110
+  .300 earlier).  Do not run further tests, promote status, or cut a
+  release before that decision.
