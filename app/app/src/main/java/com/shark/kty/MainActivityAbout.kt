@@ -220,11 +220,11 @@ import com.shark.kty.ui.theme.FalcateTheme
             targetState = aboutPage,
             transitionSpec = {
                 if (targetState == AboutPage.LICENSES) {
-                    (slideInHorizontally(tween(240)) { it } + fadeIn(tween(240))) togetherWith
-                        (slideOutHorizontally(tween(240)) { -it / 4 } + fadeOut(tween(240)))
+                    (slideInHorizontally(tween(160, easing = PixelSteps)) { it } + fadeIn(tween(160, easing = PixelSteps))) togetherWith
+                        (slideOutHorizontally(tween(160, easing = PixelSteps)) { -it / 4 } + fadeOut(tween(160, easing = PixelSteps)))
                 } else {
-                    (slideInHorizontally(tween(240)) { -it / 4 } + fadeIn(tween(240))) togetherWith
-                        (slideOutHorizontally(tween(240)) { it } + fadeOut(tween(240)))
+                    (slideInHorizontally(tween(160, easing = PixelSteps)) { -it / 4 } + fadeIn(tween(160, easing = PixelSteps))) togetherWith
+                        (slideOutHorizontally(tween(160, easing = PixelSteps)) { it } + fadeOut(tween(160, easing = PixelSteps)))
                 }
             },
             label = "aboutPage"
@@ -254,7 +254,7 @@ import com.shark.kty.ui.theme.FalcateTheme
         ) {
             item {
                 Surface(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pixelFrame(),
                     shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
@@ -290,7 +290,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             }
             item {
                 Surface(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pixelFrame(),
                     shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface

@@ -34,6 +34,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -58,6 +60,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -109,7 +112,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -260,43 +265,85 @@ import java.util.Locale
 internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 
 /**
- * Shared tonal-stack pill tokens: the manager pill, the status pill and
- * the selected navbar page pill all use this exact shape and shadow, on
- * the same Monet manager container (falcateHeroColors.managerContainer),
- * so the pill language never drifts between surfaces.
+ * Pixel frame tokens (Codédex 2-bit): rectangular small radius, hard
+ * 2-3dp borders, hard offset bottom-edge shadow. No pills except the
+ * Codédex-style filter chips, which keep a pill outline.
  */
-internal val FalcatePillShape = RoundedCornerShape(999.dp)
-internal val FalcatePillShadow = 6.dp
-internal val FalcatePillTonalElevation = 1.dp
+/** Discrete 4-step easing: motion jumps like a 2-bit sprite, never glides. */
+internal val PixelSteps = androidx.compose.animation.core.Easing { fraction -> (fraction * 4f).toInt() / 4f }
 
-/**
- * Style B tonal-stack colors for filter/choice chips: unselected chips sit
- * one tonal step above their panel, the selected chip uses the same Monet
- * manager container as the manager pill and selected navbar pill.
- */
+internal val FalcatePillShape = RoundedCornerShape(0.dp)
+internal val FalcateChipShape = RoundedCornerShape(0.dp)
+internal val FalcatePillShadow = 0.dp
+internal val FalcatePillTonalElevation = 0.dp
+
+/** Hard offset shadow + border: the physical game-button edge. */
+internal fun Modifier.pixelFrame(border: Color, shadow: Color, shape: RoundedCornerShape = FalcatePillShape): Modifier =
+    this
+        .drawBehind {
+            drawRect(
+                color = shadow,
+                topLeft = Offset(6.dp.toPx(), 6.dp.toPx()),
+                size = size,
+            )
+        }
+        .border(3.dp, border, shape)
+
+@Composable
+internal fun Modifier.pixelFrame(): Modifier {
+    val scheme = MaterialTheme.colorScheme
+    return pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest)
+}
+
+/** Codédex filter chip colors: pill outline, cyan when active. */
 @Composable
 internal fun falcatePillChipColors(): SelectableChipColors {
     val scheme = MaterialTheme.colorScheme
-    val hero = falcateHeroColors(scheme)
     return FilterChipDefaults.filterChipColors(
-        containerColor = scheme.surfaceContainerHigh,
+        containerColor = scheme.surfaceContainer,
         labelColor = scheme.onSurfaceVariant,
         iconColor = scheme.onSurfaceVariant,
-        selectedContainerColor = hero.managerContainer,
-        selectedLabelColor = scheme.onPrimaryContainer,
-        selectedLeadingIconColor = scheme.onPrimaryContainer,
-        selectedTrailingIconColor = scheme.onPrimaryContainer
+        selectedContainerColor = scheme.primary,
+        selectedLabelColor = scheme.onPrimary,
+        selectedLeadingIconColor = scheme.onPrimary,
+        selectedTrailingIconColor = scheme.onPrimary
     )
 }
 
-/** Style B tonal-stack elevation for filter/choice chips. */
 @Composable
 internal fun falcatePillChipElevation(): SelectableChipElevation =
     FilterChipDefaults.filterChipElevation(
-        elevation = FalcatePillTonalElevation,
-        pressedElevation = FalcatePillShadow,
+        elevation = 0.dp,
+        pressedElevation = 0.dp,
         disabledElevation = 0.dp
     )
+
+/** Square pixel switch: bordered track, block thumb, gold when on. */
+@Composable
+internal fun PixelSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)? = null) {
+    val scheme = MaterialTheme.colorScheme
+    Box(
+        modifier = Modifier
+            .size(width = 56.dp, height = 32.dp)
+            .background(if (checked) scheme.primary else scheme.surfaceContainerHigh, RoundedCornerShape(0.dp))
+            .border(3.dp, scheme.outline, RoundedCornerShape(0.dp))
+            .then(
+                if (onCheckedChange != null) {
+                    Modifier.clickable { onCheckedChange(!checked) }
+                } else {
+                    Modifier
+                }
+            )
+            .padding(3.dp),
+        contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
+    ) {
+        Box(
+            modifier = Modifier
+                .size(20.dp)
+                .background(if (checked) scheme.onPrimary else scheme.onSurfaceVariant, RoundedCornerShape(0.dp))
+        )
+    }
+}
 
 internal data class LicenseText(
     val name: String,
@@ -761,9 +808,8 @@ class MainActivity : ComponentActivity() {
                 monetEnabled = monetEnabled,
                 highContrast = uiSettings.highContrast,
             ) {
-                // Remaining COUI screens read their colors from the Material 3
-                // scheme, so Monet and the Falcate palette apply app-wide
-                // while screens migrate to Material 3 components.
+                // COUI screens read the pixel palette, so the Codédex
+                // colors apply app-wide.
                 val m3 = MaterialTheme.colorScheme
                 val base = CouiTheme.colorSchemeFor(dark)
                 val mappedScheme = base.copy(
@@ -829,8 +875,8 @@ class MainActivity : ComponentActivity() {
                     targetState = tab,
                     transitionSpec = {
                         val dir = if (targetState.ordinal >= initialState.ordinal) 1 else -1
-                        (slideInHorizontally(tween(240)) { it / 4 * dir } + fadeIn(tween(240))) togetherWith
-                            (slideOutHorizontally(tween(240)) { -it / 4 * dir } + fadeOut(tween(240)))
+                        (slideInHorizontally(tween(160, easing = PixelSteps)) { it / 4 * dir } + fadeIn(tween(160, easing = PixelSteps))) togetherWith
+                            (slideOutHorizontally(tween(160, easing = PixelSteps)) { -it / 4 * dir } + fadeOut(tween(160, easing = PixelSteps)))
                     },
                     label = "tab",
                     modifier = Modifier.fillMaxSize()
@@ -844,8 +890,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showManual,
-                    enter = slideInHorizontally(tween(240)) { it } + fadeIn(tween(240)),
-                    exit = slideOutHorizontally(tween(240)) { it } + fadeOut(tween(240))
+                    enter = slideInHorizontally(tween(160, easing = PixelSteps)) { it } + fadeIn(tween(160, easing = PixelSteps)),
+                    exit = slideOutHorizontally(tween(160, easing = PixelSteps)) { it } + fadeOut(tween(160, easing = PixelSteps))
                 ) {
                     Box(
                         modifier = Modifier
@@ -858,8 +904,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showExtras,
-                    enter = slideInHorizontally(tween(240)) { it } + fadeIn(tween(240)),
-                    exit = slideOutHorizontally(tween(240)) { it } + fadeOut(tween(240))
+                    enter = slideInHorizontally(tween(160, easing = PixelSteps)) { it } + fadeIn(tween(160, easing = PixelSteps)),
+                    exit = slideOutHorizontally(tween(160, easing = PixelSteps)) { it } + fadeOut(tween(160, easing = PixelSteps))
                 ) {
                     Box(
                         modifier = Modifier
@@ -872,8 +918,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showManager,
-                    enter = slideInHorizontally(tween(240)) { it } + fadeIn(tween(240)),
-                    exit = slideOutHorizontally(tween(240)) { it } + fadeOut(tween(240))
+                    enter = slideInHorizontally(tween(160, easing = PixelSteps)) { it } + fadeIn(tween(160, easing = PixelSteps)),
+                    exit = slideOutHorizontally(tween(160, easing = PixelSteps)) { it } + fadeOut(tween(160, easing = PixelSteps))
                 ) {
                     Box(
                         modifier = Modifier
@@ -923,9 +969,8 @@ class MainActivity : ComponentActivity() {
                     AppBottomBar(selected = tab, onSelect = { tab = it })
                 }
             }
-            // Snackbar undo for manager choice (official M3 pattern from
-            // the Figma Material 3 Design Kit): inverse surface, medium
-            // 12dp container shape (not a pill), short duration. The raw
+            // Snackbar undo for manager choice (pixel pattern): inverse surface, square
+            // container with hard offset shadow, short duration. The raw
             // Snackbar composable has no built-in timeout, so dismiss it
             // explicitly: after 4s, on any navigation, or when a new
             // selection replaces it (effect key changes).
@@ -942,7 +987,7 @@ class MainActivity : ComponentActivity() {
                 Snackbar(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
-                        .shadow(6.dp, MaterialTheme.shapes.medium)
+                        .pixelFrame()
                         .padding(
                             start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
                             bottom = with(density) { navHeightPx.toDp() } + 12.dp
@@ -996,42 +1041,11 @@ class MainActivity : ComponentActivity() {
      */
     @Composable
     internal fun Modifier.blurSurface(shape: RoundedCornerShape): Modifier {
+        // Pixel chrome: solid navy block, hard border, no blur/glass.
         val scheme = MaterialTheme.colorScheme
-        if (!uiSettings.effectiveBlur()) {
-            return this.shadow(4.dp, shape).clip(shape).background(scheme.surfaceContainerHigh)
-        }
-        val morphTarget = when {
-            busy -> 1f
-            showManual || showExtras || showManager -> 0.7f
-            tab != AppTab.HOME -> 0.45f
-            else -> 0.15f
-        }
-        val morph by animateFloatAsState(
-            targetValue = morphTarget,
-            animationSpec = if (uiSettings.reduceAnimation) {
-                androidx.compose.animation.core.snap()
-            } else {
-                spring(dampingRatio = 0.75f, stiffness = 220f)
-            },
-            label = "morphBlur",
-        )
-        val radius = if (uiSettings.blurStyle == FalcateBlurStyle.MORPH) {
-            morphBlurRadiusDp(morph)
-        } else {
-            uiSettings.blurRadiusDp()
-        }
-        return this.clip(shape).hazeEffect(
-            state = hazeState,
-            style = HazeStyle(
-                backgroundColor = scheme.surfaceContainer,
-                tints = listOf(
-                    HazeTint(scheme.surfaceContainer.copy(alpha = uiSettings.blurTintAlpha()))
-                ),
-                blurRadius = radius.dp,
-                noiseFactor = uiSettings.noiseFactor(),
-                fallbackTint = HazeTint(scheme.surfaceContainer),
-            ),
-        )
+        return this
+            .background(scheme.surfaceContainer, shape)
+            .border(3.dp, scheme.outlineVariant, shape)
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
@@ -1058,7 +1072,7 @@ class MainActivity : ComponentActivity() {
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     M3Text(
-                        text = title,
+                        text = title.uppercase(),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
@@ -1081,7 +1095,7 @@ class MainActivity : ComponentActivity() {
                 ),
                 title = {
                     M3Text(
-                        text = title,
+                        text = title.uppercase(),
                         style = MaterialTheme.typography.titleLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1100,7 +1114,7 @@ class MainActivity : ComponentActivity() {
                 },
                 actions = actions ?: {},
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
+                    containerColor = scheme.surfaceContainer,
                     scrolledContainerColor = Color.Transparent,
                     titleContentColor = MaterialTheme.colorScheme.onSurface
                 )
@@ -1112,14 +1126,14 @@ class MainActivity : ComponentActivity() {
     internal fun AppBottomBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
         val haptics = LocalHapticFeedback.current
         val floating = uiSettings.navStyle == FalcateNavStyle.FLOATING
-        val morphRadius = 32.dp
+        val morphRadius = 0.dp
         val scheme = MaterialTheme.colorScheme
         // Large selection pill: the active tab is one big tonal-stack
         // pill in the exact same style as the manager pill and panel
         // titles — same Monet manager container, FalcatePillShape
         // (999dp) and FalcatePillShadow — holding the bold bulky icon
         // and label as one unit. Inactive tabs stay plain on the bar.
-        val pillContainer = falcateHeroColors(scheme).managerContainer
+        val pillContainer = scheme.secondaryContainer
         val bar: @Composable () -> Unit = {
             Row(
                 modifier = Modifier
@@ -1137,18 +1151,14 @@ class MainActivity : ComponentActivity() {
                             .fillMaxHeight()
                     ) {
                         if (isSelected) {
-                            // Style B tonal stack solid, exactly like the
-                            // manager pill / panel titles: Surface with
-                            // tonal elevation on the Monet manager
-                            // container, FalcatePillShape and
-                            // FalcatePillShadow — not a plain solid fill.
+                            // Pixel selection block: cyan border on
+                            // secondary container, square radius.
                             Surface(
-                                modifier = Modifier.matchParentSize(),
+                                modifier = Modifier.matchParentSize()
+                                    .border(3.dp, scheme.primary, FalcatePillShape),
                                 shape = FalcatePillShape,
-                                color = pillContainer,
-                                contentColor = scheme.onPrimaryContainer,
-                                tonalElevation = FalcatePillTonalElevation,
-                                shadowElevation = FalcatePillShadow
+                                color = scheme.secondaryContainer,
+                                contentColor = scheme.secondary
                             ) {}
                         }
                         Column(
@@ -1177,14 +1187,14 @@ class MainActivity : ComponentActivity() {
                             AppIcon(
                                 entry.icon, null, Modifier.size(28.dp),
                                 tint = if (isSelected) {
-                                    scheme.onPrimaryContainer
+                                    scheme.secondary
                                 } else {
                                     scheme.onSurfaceVariant
                                 }
                             )
                         }
                         M3Text(
-                            text = stringResource(entry.labelRes),
+                            text = stringResource(entry.labelRes).uppercase(),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = if (isSelected) {
                                 FontWeight.Bold
@@ -1192,7 +1202,7 @@ class MainActivity : ComponentActivity() {
                                 FontWeight.Medium
                             },
                             color = if (isSelected) {
-                                scheme.onPrimaryContainer
+                                scheme.secondary
                             } else {
                                 scheme.onSurfaceVariant
                             },
@@ -1212,7 +1222,7 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(modifier = Modifier.shadow(6.dp, RoundedCornerShape(morphRadius)).blurSurface(RoundedCornerShape(morphRadius))) {
+                Box(modifier = Modifier.pixelFrame().blurSurface(RoundedCornerShape(morphRadius))) {
                     bar()
                 }
             }
@@ -1220,7 +1230,7 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .blurSurface(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                    .blurSurface(RoundedCornerShape(topStart = 0.dp, topEnd = 10.dp))
             ) {
                 bar()
             }
@@ -1239,12 +1249,22 @@ class MainActivity : ComponentActivity() {
         val color = tint.takeOrElse {
             LocalCouiContentColor.current.takeOrElse { CouiTheme.colorScheme.onSurface }
         }
-        Image(
-            imageVector = icon,
-            contentDescription = contentDescription,
-            modifier = modifier,
-            colorFilter = ColorFilter.tint(color)
-        )
+        // Blocky pixel icon: hard offset ink copy behind the glyph,
+        // like a 2-bit sprite drop shadow. No smooth vector look.
+        Box(modifier = modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp)) {
+            Image(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.matchParentSize().offset(x = 2.dp, y = 2.dp),
+                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.surfaceContainerLowest)
+            )
+            Image(
+                imageVector = icon,
+                contentDescription = contentDescription,
+                modifier = Modifier.matchParentSize(),
+                colorFilter = ColorFilter.tint(color)
+            )
+        }
     }
 
     internal fun itemDividerIndent(): Dp =
@@ -1272,8 +1292,7 @@ class MainActivity : ComponentActivity() {
         trailing: @Composable () -> Unit = {}
     ) {
         val colors = CouiPageDefaults.themeColors()
-        // Plain list row inside its section container (official M3 list
-        // item): fixed centered icon slot, text truncates, no nested
+        // Plain pixel list row inside its section container: fixed centered icon slot, text truncates, no nested
         // card per row.
         Box(modifier = modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
         Item(
@@ -1333,10 +1352,7 @@ class MainActivity : ComponentActivity() {
             summary = summary,
             onClick = { onCheckedChange(!checked) },
             trailing = {
-                M3Switch(
-                    checked = checked,
-                    onCheckedChange = null
-                )
+PixelSwitch(checked = checked)
             }
         )
     }
@@ -1348,15 +1364,14 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(10.dp)
-                .clip(MaterialTheme.shapes.small)
-                .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.08f))
+                .border(3.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(2.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(progress.coerceIn(0f, 1f))
                     .fillMaxHeight()
-                    .clip(MaterialTheme.shapes.small)
-                    .background(scheme.accent)
+                    .background(MaterialTheme.colorScheme.primary)
             )
         }
     }
@@ -1707,22 +1722,22 @@ class MainActivity : ComponentActivity() {
             drawPath(
                 path = path,
                 color = tint,
-                style = Stroke(width = stroke, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                style = Stroke(width = stroke, cap = StrokeCap.Square, join = StrokeJoin.Miter)
             )
         }
     }
 
     /**
-     * Section header per official M3 list guidance: a plain subheader
+     * Pixel section header: wide-tracked uppercase subheader
      * (titleSmall, onSurfaceVariant), not another pill panel nested in
      * the card. Hierarchy comes from type, not stacked containers.
      */
     @Composable
     internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
         M3Text(
-            text = text,
+            text = "■ " + text.uppercase(),
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = MaterialTheme.colorScheme.secondary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = modifier
@@ -1737,15 +1752,13 @@ class MainActivity : ComponentActivity() {
         stackColor: Color,
         content: @Composable () -> Unit
     ) {
-        // One container only (M3 shape extraLarge 28dp, tonal elevation,
-        // no offset stack layer or drop shadow): depth from tonal role,
-        // not nested panels. stackColor kept for call-site compatibility.
+        // Pixel card: small radius, hard border, offset shadow.
+        // stackColor kept for call-site compatibility.
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().pixelFrame(),
             shape = MaterialTheme.shapes.extraLarge,
             color = cardColor,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = 1.dp
+            contentColor = MaterialTheme.colorScheme.onSurface
         ) {
             Column { content() }
         }
@@ -1774,19 +1787,19 @@ class MainActivity : ComponentActivity() {
             ),
             label = "breathingDotPulse"
         )
-        val scale = if (reduceMotion) 0.9f else pulse
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(22.dp)) {
+        val scale = if (reduceMotion) 0.9f else 0.72f + ((pulse - 0.72f) * 4f).toInt() / 4f * 0.28f
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(26.dp)) {
             Box(
                 modifier = Modifier
-                    .size(22.dp)
+                    .size(26.dp)
                     .graphicsLayer { scaleX = scale; scaleY = scale }
                     .clip(FalcatePillShape)
-                    .background(color.copy(alpha = 0.28f))
+                    .border(3.dp, color, RoundedCornerShape(0.dp))
             )
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(17.dp)
+                    .size(20.dp)
                     .clip(FalcatePillShape)
                     .background(color)
             ) {
@@ -1826,17 +1839,17 @@ class MainActivity : ComponentActivity() {
         val statusColor = when {
             unsupported -> scheme.error
             busy -> scheme.primary
-            granted -> Color(0xFF4CAF50)
-            else -> Color(0xFFFFA726)
+            granted -> Color(0xFF7BD88F)
+            else -> Color(0xFFFFD93D)
         }
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
+                .pixelFrame()
                 .semantics { contentDescription = statusDescription },
             shape = MaterialTheme.shapes.extraLarge,
             color = container,
-            contentColor = content,
-            tonalElevation = 1.dp
+            contentColor = content
         ) {
             Box {
                 // Plain Monet container, no circuit or decorative background.
@@ -1897,21 +1910,19 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     }
-                    // Manager panel: large full-width tonal stack, boxy
-                    // panel radius like the other panels (not an oval
-                    // pill), big clear text, chevron only (no manager
-                    // icon). Style B tonal stack solid Surface.
+                    // Manager panel: large boxy pixel block, big clear
+                    // text, chevron only (no manager icon).
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 68.dp)
                     ) {
                         Surface(
-                            modifier = Modifier.matchParentSize(),
+                            modifier = Modifier.matchParentSize()
+                                .border(3.dp, scheme.outlineVariant, MaterialTheme.shapes.large),
                             shape = MaterialTheme.shapes.large,
                             color = hero.managerContainer,
-                            contentColor = content,
-                            tonalElevation = FalcatePillTonalElevation
+                            contentColor = content
                         ) {}
                         Row(
                         modifier = Modifier
@@ -1947,8 +1958,9 @@ class MainActivity : ComponentActivity() {
                                     )
                                 ).forEach { meta ->
                                     Surface(
+                                        modifier = Modifier.border(3.dp, scheme.outlineVariant, MaterialTheme.shapes.small),
                                         shape = MaterialTheme.shapes.small,
-                                        color = content.copy(alpha = 0.14f),
+                                        color = scheme.surfaceContainerHigh,
                                         contentColor = content
                                     ) {
                                         M3Text(
@@ -1968,8 +1980,8 @@ class MainActivity : ComponentActivity() {
                         Box(
                             modifier = Modifier
                                 .size(38.dp)
-                                .clip(MaterialTheme.shapes.medium)
-                                .background(content.copy(alpha = 0.14f)),
+                                .background(scheme.surfaceContainerHigh, MaterialTheme.shapes.medium)
+                                .border(3.dp, scheme.outlineVariant, MaterialTheme.shapes.medium),
                             contentAlignment = Alignment.Center
                         ) {
                             AppIcon(
@@ -1993,7 +2005,7 @@ class MainActivity : ComponentActivity() {
         modifier: Modifier = Modifier,
         trailing: (@Composable () -> Unit)? = null,
     ) {
-        Surface(modifier = modifier, shape = MaterialTheme.shapes.large, color = cellColor) {
+        Surface(modifier = modifier.border(3.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large), shape = MaterialTheme.shapes.large, color = cellColor) {
             Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2057,14 +2069,16 @@ class MainActivity : ComponentActivity() {
                         .weight(1.4f)
                         .heightIn(min = FalcateSpacing.ctaHeight),
                     shape = RoundedCornerShape(
-                        topStart = 20.dp, bottomStart = 20.dp,
-                        topEnd = 8.dp, bottomEnd = 8.dp
+                        topStart = 10.dp, bottomStart = 10.dp,
+                        topEnd = 4.dp, bottomEnd = 4.dp
                     ),
+                    border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
+                    elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     if (busy) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier.size(26.dp),
                             color = MaterialTheme.colorScheme.onPrimary,
                             strokeWidth = 3.dp
                         )
@@ -2085,9 +2099,11 @@ class MainActivity : ComponentActivity() {
                         .weight(1f)
                         .heightIn(min = FalcateSpacing.ctaHeight),
                     shape = RoundedCornerShape(
-                        topStart = 8.dp, bottomStart = 8.dp,
-                        topEnd = 20.dp, bottomEnd = 20.dp
+                        topStart = 4.dp, bottomStart = 4.dp,
+                        topEnd = 10.dp, bottomEnd = 10.dp
                     ),
+                    border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
+                    elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -2116,11 +2132,10 @@ class MainActivity : ComponentActivity() {
         val scheme = MaterialTheme.colorScheme
         val installed = remember(manager) { managerInstalledLabel(manager) }
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().pixelFrame(),
             shape = MaterialTheme.shapes.extraLarge,
             color = scheme.surfaceContainerLow,
-            contentColor = scheme.onSurface,
-            tonalElevation = 1.dp
+            contentColor = scheme.onSurface
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
@@ -2223,6 +2238,7 @@ class MainActivity : ComponentActivity() {
         ) {
             item {
                 Surface(
+                    modifier = Modifier.fillMaxWidth().pixelFrame(),
                     shape = MaterialTheme.shapes.large,
                     color = scheme.tertiaryContainer,
                     contentColor = scheme.onTertiaryContainer,
@@ -2246,8 +2262,7 @@ class MainActivity : ComponentActivity() {
               Surface(
                 shape = MaterialTheme.shapes.extraLarge,
                 color = scheme.surfaceContainerLow,
-                tonalElevation = 1.dp,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().pixelFrame()
               ) {
                 Column(
                     modifier = Modifier.padding(8.dp),
@@ -2257,9 +2272,11 @@ class MainActivity : ComponentActivity() {
                 val selected = choice == manager
                 Surface(
                     shape = MaterialTheme.shapes.large,
-                    color = if (selected) scheme.primaryContainer else Color.Transparent,
-                    contentColor = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
-                    modifier = Modifier.fillMaxWidth()
+                    color = if (selected) scheme.secondaryContainer else Color.Transparent,
+                    contentColor = if (selected) scheme.secondary else scheme.onSurface,
+                    modifier = Modifier.fillMaxWidth().then(
+                        if (selected) Modifier.border(3.dp, scheme.secondary, MaterialTheme.shapes.large) else Modifier
+                    )
                 ) {
                     ListItem(
                         headlineContent = {
@@ -2283,14 +2300,25 @@ class MainActivity : ComponentActivity() {
                                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                RadioButton(
-                                    selected = selected,
-                                    onClick = { selectManager(choice) }
-                                )
+                                Box(
+                                    modifier = Modifier
+                                        .size(24.dp)
+                                        .background(
+                                            if (selected) scheme.secondary else Color.Transparent,
+                                            RoundedCornerShape(0.dp)
+                                        )
+                                        .border(3.dp, if (selected) scheme.secondary else scheme.outline, RoundedCornerShape(0.dp))
+                                        .clickable { selectManager(choice) },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (selected) {
+                                        AppIcon(Icons.Filled.Check, null, Modifier.size(16.dp), tint = scheme.onSecondary)
+                                    }
+                                }
                             }
                         },
                         colors = ListItemDefaults.colors(
-                            containerColor = if (selected) scheme.primaryContainer else Color.Transparent
+                            containerColor = if (selected) scheme.secondaryContainer else Color.Transparent
                         ),
                         modifier = Modifier.clickable { selectManager(choice) }
                     )
@@ -2319,7 +2347,7 @@ class MainActivity : ComponentActivity() {
         ModalBottomSheet(
             onDismissRequest = { showPreflight = false },
             sheetState = rememberModalBottomSheetState(),
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            shape = RoundedCornerShape(topStart = 0.dp, topEnd = 10.dp),
             containerColor = scheme.surfaceContainerHigh,
             contentColor = scheme.onSurface
         ) {
@@ -2358,6 +2386,7 @@ class MainActivity : ComponentActivity() {
                     )
                 }
                 Surface(
+                    modifier = Modifier.fillMaxWidth().pixelFrame(),
                     shape = MaterialTheme.shapes.large,
                     color = scheme.tertiaryContainer,
                     contentColor = scheme.onTertiaryContainer
@@ -2395,7 +2424,9 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 56.dp),
-                        shape = FalcatePillShape
+                        shape = FalcatePillShape,
+                        border = BorderStroke(3.dp, scheme.outline),
+                        elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp)
                     ) {
                         M3Text(
                             text = stringResource(R.string.preflight_confirm),
@@ -2413,7 +2444,7 @@ class MainActivity : ComponentActivity() {
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().border(3.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),

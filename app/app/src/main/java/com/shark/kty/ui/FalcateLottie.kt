@@ -132,7 +132,7 @@ fun FalcateLottie(
             }
             LottieAnimation(
                 composition = composition,
-                progress = { if (still) 0.35f else progress },
+                progress = { if (still) 0.375f else (progress * 8f).toInt() / 8f },
                 modifier = Modifier.matchParentSize(),
                 dynamicProperties = dynamicProperties,
             )

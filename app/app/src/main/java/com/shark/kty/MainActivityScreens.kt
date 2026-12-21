@@ -614,8 +614,8 @@ import com.shark.kty.ui.theme.FalcateTheme
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth()
-                        .clip(MaterialTheme.shapes.extraLarge)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .pixelFrame()
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
@@ -659,7 +659,7 @@ import com.shark.kty.ui.theme.FalcateTheme
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)) {
-                    // Official M3 search bar (m3.material.io search).
+                    // Pixel search bar: square radius, hard border.
                     SearchBar(
                         inputField = {
                             SearchBarDefaults.InputField(
@@ -685,7 +685,11 @@ import com.shark.kty.ui.theme.FalcateTheme
                         },
                         expanded = false,
                         onExpandedChange = { },
-                        modifier = Modifier.fillMaxWidth()
+                        shape = FalcatePillShape,
+                        colors = SearchBarDefaults.colors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        ),
+                        modifier = Modifier.fillMaxWidth().pixelFrame()
                     ) { }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(
@@ -696,8 +700,8 @@ import com.shark.kty.ui.theme.FalcateTheme
                             FilterChip(
                                 selected = level == value,
                                 onClick = { level = value },
-                                label = { M3Text(stringResource(labelRes)) },
-                                shape = FalcatePillShape,
+                                label = { M3Text(stringResource(labelRes).uppercase()) },
+                                shape = FalcateChipShape,
                                 colors = falcatePillChipColors(),
                                 elevation = falcatePillChipElevation()
                             )
@@ -711,8 +715,8 @@ import com.shark.kty.ui.theme.FalcateTheme
                     style = logStyle,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.medium)
+                        .border(3.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                 )
             }
@@ -734,8 +738,8 @@ import com.shark.kty.ui.theme.FalcateTheme
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth()
-                        .clip(MaterialTheme.shapes.extraLarge)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .pixelFrame()
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
@@ -776,8 +780,8 @@ import com.shark.kty.ui.theme.FalcateTheme
                             FilterChip(
                                 selected = resultFilter == value,
                                 onClick = { resultFilter = value },
-                                label = { M3Text(stringResource(labelRes)) },
-                                shape = FalcatePillShape,
+                                label = { M3Text(stringResource(labelRes).uppercase()) },
+                                shape = FalcateChipShape,
                                 colors = falcatePillChipColors(),
                                 elevation = falcatePillChipElevation()
                             )
@@ -858,7 +862,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                             .clip(CouiPageDefaults.shape)
                             .background(scheme.accent)
                             .clickable {
-                                scope.launch { offset.animateTo(0f, tween(200)) }
+                                scope.launch { offset.animateTo(0f, tween(160, easing = PixelSteps)) }
                                 onExport()
                             },
                         contentAlignment = Alignment.Center
@@ -876,7 +880,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                     .couiButtonFeedback(dark, source, list = true)
                     .clickable {
                         if (offset.value < -1f) {
-                            scope.launch { offset.animateTo(0f, tween(200)) }
+                            scope.launch { offset.animateTo(0f, tween(160, easing = PixelSteps)) }
                         } else {
                             onClick()
                         }
@@ -885,10 +889,10 @@ import com.shark.kty.ui.theme.FalcateTheme
                         detectHorizontalDragGestures(
                             onDragEnd = {
                                 val target = if (offset.value < -actionWidth / 2f) -actionWidth else 0f
-                                scope.launch { offset.animateTo(target, tween(200)) }
+                                scope.launch { offset.animateTo(target, tween(160, easing = PixelSteps)) }
                             },
                             onDragCancel = {
-                                scope.launch { offset.animateTo(0f, tween(200)) }
+                                scope.launch { offset.animateTo(0f, tween(160, easing = PixelSteps)) }
                             },
                             onHorizontalDrag = { _, delta ->
                                 scope.launch {

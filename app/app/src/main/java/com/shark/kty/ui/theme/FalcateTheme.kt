@@ -4,8 +4,7 @@ import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.MotionScheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -18,166 +17,141 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Falcate theme foundation, following Google's official Material 3 Expressive
- * guidance (m3.material.io + Android Developers):
+ * Falcate visual system: full Codédex-style 2-bit pixel game UI.
  *
- * - [MaterialExpressiveTheme] with the expressive motion scheme.
- * - Monet = official dynamic color: on Android 12+ the scheme is derived from
- *   the user's wallpaper; otherwise (or when Monet is off) the Falcate
- *   fallback scheme below is used. Color roles stay identical either way, so
- *   risk (tertiary) and failure (error) keep their meaning.
- * - Hex values live only here (fallback scheme) and in static launcher
- *   assets. Screens must read colors from `MaterialTheme.colorScheme`.
+ * Verified reference (codedex.io): near-black navy background, white text,
+ * golden-yellow primary action, cyan active status, lilac/purple banner,
+ * pixel/8-bit headings with clean body text, wide-tracked uppercase labels,
+ * rectangular cards with small corner radius and thin blue-grey borders,
+ * hard offset bottom-edge shadows like physical game buttons.
+ *
+ * No Material visual language: Compose components are only the plumbing;
+ * every token below is pixel — square-ish shapes, hard borders, offset
+ * shadows (applied via pixelFrame), monospace pixel-style type.
+ * Monet keeps only the accent roles (gold/cyan/lilac follow the wallpaper
+ * seed when enabled); the navy/cream pixel base never changes.
  */
 
-/** Dynamic color (Monet) is available on Android 12 (API 31) and above. */
 fun falcateUseDynamicColor(monetEnabled: Boolean, sdkInt: Int): Boolean =
     monetEnabled && sdkInt >= Build.VERSION_CODES.S
 
-/** Fallback dark scheme: the characteristic Material 3 Expressive palette. */
+/** Codédex dark: navy near-black, gold primary, cyan active, lilac banner. */
 val FalcateDarkColorScheme: ColorScheme = darkColorScheme(
-    primary = Color(0xFFD0BCFF),
-    onPrimary = Color(0xFF381E72),
-    primaryContainer = Color(0xFF4F378B),
-    onPrimaryContainer = Color(0xFFEADDFF),
-    secondary = Color(0xFFCCC2DC),
-    onSecondary = Color(0xFF332D41),
-    secondaryContainer = Color(0xFF4A4458),
-    onSecondaryContainer = Color(0xFFE8DEF8),
-    tertiary = Color(0xFFEFB8C8),
-    onTertiary = Color(0xFF633B48),
-    tertiaryContainer = Color(0xFF633B48),
-    onTertiaryContainer = Color(0xFFFFD8E4),
-    error = Color(0xFFF2B8B5),
-    onError = Color(0xFF601410),
-    errorContainer = Color(0xFF8C1D18),
-    onErrorContainer = Color(0xFFF9DEDC),
-    background = Color(0xFF141218),
-    onBackground = Color(0xFFE6E0E9),
-    surface = Color(0xFF141218),
-    onSurface = Color(0xFFE6E0E9),
-    surfaceVariant = Color(0xFF49454F),
-    onSurfaceVariant = Color(0xFFCAC4D0),
-    outline = Color(0xFF938F99),
-    outlineVariant = Color(0xFF49454F),
-    surfaceContainerLowest = Color(0xFF0F0D13),
-    surfaceContainerLow = Color(0xFF1D1B20),
-    surfaceContainer = Color(0xFF211F26),
-    surfaceContainerHigh = Color(0xFF2B2930),
-    surfaceContainerHighest = Color(0xFF36343B),
+    primary = Color(0xFFFFD93D),
+    onPrimary = Color(0xFF1A1A2E),
+    primaryContainer = Color(0xFF2A1F4D),
+    onPrimaryContainer = Color(0xFFF5F7FF),
+    secondary = Color(0xFF6EE7FF),
+    onSecondary = Color(0xFF06222B),
+    secondaryContainer = Color(0xFF0B1026),
+    onSecondaryContainer = Color(0xFFD9F6FF),
+    tertiary = Color(0xFFB8A9FF),
+    onTertiary = Color(0xFF241A4D),
+    tertiaryContainer = Color(0xFF2A1F4D),
+    onTertiaryContainer = Color(0xFFEDE8FF),
+    error = Color(0xFFFF6B6B),
+    onError = Color(0xFF2B0A0A),
+    errorContainer = Color(0xFF4D1F2A),
+    onErrorContainer = Color(0xFFFFE3E3),
+    background = Color(0xFF0B1026),
+    onBackground = Color(0xFFF5F7FF),
+    surface = Color(0xFF0B1026),
+    onSurface = Color(0xFFF5F7FF),
+    surfaceVariant = Color(0xFF151B3A),
+    onSurfaceVariant = Color(0xFFB9C2E8),
+    outline = Color(0xFF6EE7FF),
+    outlineVariant = Color(0xFF46538A),
+    surfaceContainerLowest = Color(0xFF060818),
+    surfaceContainerLow = Color(0xFF0B1026),
+    surfaceContainer = Color(0xFF151B3A),
+    surfaceContainerHigh = Color(0xFF151B3A),
+    surfaceContainerHighest = Color(0xFF1E274D),
+    inverseSurface = Color(0xFFF5F7FF),
+    inverseOnSurface = Color(0xFF0B1026),
+    inversePrimary = Color(0xFF8A6D00),
 )
 
-/** Fallback light scheme, same roles as the dark scheme. */
+/** Codédex light: cream paper, ink borders, same gold/cyan/lilac accents. */
 val FalcateLightColorScheme: ColorScheme = lightColorScheme(
-    primary = Color(0xFF6750A4),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFEADDFF),
-    onPrimaryContainer = Color(0xFF21005D),
-    secondary = Color(0xFF625B71),
+    primary = Color(0xFFFFD93D),
+    onPrimary = Color(0xFF1A1A2E),
+    primaryContainer = Color(0xFFEDE8FF),
+    onPrimaryContainer = Color(0xFF241A4D),
+    secondary = Color(0xFF0096C7),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFE8DEF8),
-    onSecondaryContainer = Color(0xFF1D192B),
-    tertiary = Color(0xFF7D5260),
+    secondaryContainer = Color(0xFFD9F6FF),
+    onSecondaryContainer = Color(0xFF06222B),
+    tertiary = Color(0xFF7B61C9),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFFFFD8E4),
-    onTertiaryContainer = Color(0xFF31111D),
-    error = Color(0xFFBA1A1A),
+    tertiaryContainer = Color(0xFFEDE8FF),
+    onTertiaryContainer = Color(0xFF241A4D),
+    error = Color(0xFFD64545),
     onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002),
-    background = Color(0xFFFEF7FF),
-    onBackground = Color(0xFF1D1B20),
-    surface = Color(0xFFFEF7FF),
-    onSurface = Color(0xFF1D1B20),
-    surfaceVariant = Color(0xFFE7E0EC),
-    onSurfaceVariant = Color(0xFF49454F),
-    outline = Color(0xFF79747E),
-    outlineVariant = Color(0xFFCAC4D0),
+    errorContainer = Color(0xFFFFE3E3),
+    onErrorContainer = Color(0xFF4D1F2A),
+    background = Color(0xFFFFF8E7),
+    onBackground = Color(0xFF1A1A2E),
+    surface = Color(0xFFFFF8E7),
+    onSurface = Color(0xFF1A1A2E),
+    surfaceVariant = Color(0xFFFFF1D6),
+    onSurfaceVariant = Color(0xFF4A4A6A),
+    outline = Color(0xFF1A1A2E),
+    outlineVariant = Color(0xFFC9C2E8),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF7F2FA),
-    surfaceContainer = Color(0xFFF3EDF7),
-    surfaceContainerHigh = Color(0xFFECE6F0),
-    surfaceContainerHighest = Color(0xFFE6E0E9),
+    surfaceContainerLow = Color(0xFFFFFDF5),
+    surfaceContainer = Color(0xFFFFF1D6),
+    surfaceContainerHigh = Color(0xFFFFE8B8),
+    surfaceContainerHighest = Color(0xFFFFDF9E),
+    inverseSurface = Color(0xFF0B1026),
+    inverseOnSurface = Color(0xFFF5F7FF),
+    inversePrimary = Color(0xFFFFD93D),
 )
 
 fun falcateFallbackColorScheme(darkTheme: Boolean): ColorScheme =
     if (darkTheme) FalcateDarkColorScheme else FalcateLightColorScheme
 
-/** Official Material 3 shape scale (Figma Design Kit tokens):
- * extraSmall 4 / small 8 / medium 12 / large 16 / extraLarge 28 / full.
- * Radius is functional: cards extraLarge, rows large, chips small. */
+/** Pixel shape scale: rectangular, small radius only — no pills, no blobs. */
 val FalcateShapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
-    extraLarge = RoundedCornerShape(28.dp),
+    extraSmall = RoundedCornerShape(0.dp),
+    small = RoundedCornerShape(0.dp),
+    medium = RoundedCornerShape(0.dp),
+    large = RoundedCornerShape(0.dp),
+    extraLarge = RoundedCornerShape(2.dp),
 )
 
-/**
- * Baseline type scale; emphasized styles are applied at the call site only
- * for status headlines and the primary action, per official guidance.
- */
+private fun pixelStyle(weight: FontWeight, size: Int, line: Int, spacing: Float = 0f) = TextStyle(
+    fontFamily = FontFamily.Monospace,
+    fontWeight = weight,
+    fontSize = size.sp,
+    lineHeight = line.sp,
+    letterSpacing = spacing.sp,
+)
+
+/** Pixel type: monospace everywhere, bold headings, wide-tracked labels. */
 val FalcateTypography = Typography(
-    displayLarge = TextStyle(fontWeight = FontWeight.Normal, fontSize = 57.sp, lineHeight = 64.sp, letterSpacing = (-0.25).sp),
-    displayMedium = TextStyle(fontWeight = FontWeight.Normal, fontSize = 45.sp, lineHeight = 52.sp),
-    displaySmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 36.sp, lineHeight = 44.sp),
-    headlineLarge = TextStyle(fontWeight = FontWeight.Normal, fontSize = 32.sp, lineHeight = 40.sp),
-    headlineMedium = TextStyle(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 32.sp,
-        lineHeight = 40.sp,
-        letterSpacing = (-0.5).sp,
-    ),
-    titleLarge = TextStyle(
-        fontWeight = FontWeight.Medium,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-    ),
-    titleMedium = TextStyle(
-        fontWeight = FontWeight.Medium,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.15.sp,
-    ),
-    bodyLarge = TextStyle(
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp,
-    ),
-    bodyMedium = TextStyle(
-        fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = 0.25.sp,
-    ),
-    headlineSmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 24.sp, lineHeight = 32.sp),
-    titleSmall = TextStyle(fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.1.sp),
-    bodySmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
-    labelLarge = TextStyle(
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = 0.1.sp,
-    ),
-    labelMedium = TextStyle(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.5.sp),
-    labelSmall = TextStyle(fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = 0.5.sp),
+    displayLarge = pixelStyle(FontWeight.Black, 40, 48, 0.6f),
+    displayMedium = pixelStyle(FontWeight.Black, 34, 42, 0.6f),
+    displaySmall = pixelStyle(FontWeight.Black, 28, 36, 0.6f),
+    headlineLarge = pixelStyle(FontWeight.Black, 26, 34, 0.6f),
+    headlineMedium = pixelStyle(FontWeight.Black, 22, 30, 0.6f),
+    headlineSmall = pixelStyle(FontWeight.Black, 20, 28, 0.6f),
+    titleLarge = pixelStyle(FontWeight.Bold, 18, 24, 0.6f),
+    titleMedium = pixelStyle(FontWeight.Bold, 15, 21, 0.6f),
+    titleSmall = pixelStyle(FontWeight.Bold, 13, 18, 0.8f),
+    bodyLarge = pixelStyle(FontWeight.Bold, 15, 22, 0.6f),
+    bodyMedium = pixelStyle(FontWeight.Bold, 13, 19, 0.6f),
+    bodySmall = pixelStyle(FontWeight.Bold, 12, 17, 0.6f),
+    labelLarge = pixelStyle(FontWeight.Bold, 13, 18, 0.8f),
+    labelMedium = pixelStyle(FontWeight.Bold, 11, 15, 1.2f),
+    labelSmall = pixelStyle(FontWeight.Bold, 10, 14, 1.4f),
 )
 
-/**
- * Ready-panel colors, derived only from the active scheme roles so the panel
- * follows the selected setting exactly: Monet on = wallpaper dynamic color,
- * Monet off = Falcate fallback, dark/light/system already resolved upstream.
- * Role discipline from one seed: primaryContainer panel, secondaryContainer
- * status pill, tertiary key/accent, fin one tonal step above the panel,
- * manager row a translucent tertiary blend. No fixed brand hue is forced.
- */
 data class FalcateHeroColors(
     val container: Color,
     val content: Color,
@@ -188,11 +162,6 @@ data class FalcateHeroColors(
     val managerContainer: Color,
 )
 
-/**
- * Raise chroma only when a Monet seed is so desaturated the container would
- * read as dull grey. Hue and value stay untouched, so the color still belongs
- * to the wallpaper seed and on-color contrast is preserved.
- */
 fun falcateVivid(color: Color, minSaturation: Float): Color {
     val hsv = FloatArray(3)
     android.graphics.Color.colorToHSV(color.toArgb(), hsv)
@@ -201,29 +170,24 @@ fun falcateVivid(color: Color, minSaturation: Float): Color {
     return Color(android.graphics.Color.HSVToColor(hsv))
 }
 
+/** Ready panel: lilac banner container, cyan status, navy manager block. */
 fun falcateHeroColors(scheme: ColorScheme): FalcateHeroColors {
-    val container = falcateVivid(scheme.primaryContainer, 0.42f)
+    val container = scheme.primaryContainer
     val content = scheme.onPrimaryContainer
     return FalcateHeroColors(
         container = container,
         content = content,
         fin = lerp(container, content, 0.10f),
-        statusContainer = falcateVivid(scheme.secondaryContainer, 0.38f),
+        statusContainer = scheme.secondaryContainer,
         onStatusContainer = scheme.onSecondaryContainer,
-        key = falcateVivid(scheme.tertiary, 0.45f),
-        managerContainer = lerp(
-            container,
-            falcateVivid(scheme.tertiaryContainer, 0.38f),
-            0.45f
-        ),
+        key = scheme.tertiary,
+        managerContainer = scheme.surfaceContainer,
     )
 }
 
-/** Push on-colors to pure black/white extremes for the high-contrast setting. */
 fun falcateHighContrast(scheme: ColorScheme, darkTheme: Boolean): ColorScheme {
     val on = if (darkTheme) Color.White else Color.Black
     return scheme.copy(
-        onPrimary = if (darkTheme) Color.Black else Color.White,
         onPrimaryContainer = on,
         onSecondaryContainer = on,
         onTertiaryContainer = on,
@@ -242,17 +206,22 @@ fun FalcateTheme(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val baseScheme = when {
-        falcateUseDynamicColor(monetEnabled, Build.VERSION.SDK_INT) && darkTheme ->
-            dynamicDarkColorScheme(context)
-        falcateUseDynamicColor(monetEnabled, Build.VERSION.SDK_INT) ->
-            dynamicLightColorScheme(context)
-        else -> falcateFallbackColorScheme(darkTheme)
+    val pixelBase = falcateFallbackColorScheme(darkTheme)
+    // Monet tints only the accent roles from the wallpaper seed; the
+    // Codédex navy/cream pixel base, borders and shapes stay fixed.
+    val baseScheme = if (falcateUseDynamicColor(monetEnabled, Build.VERSION.SDK_INT)) {
+        val dynamic = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        pixelBase.copy(
+            primary = falcateVivid(dynamic.primary, 0.55f),
+            secondary = falcateVivid(dynamic.secondary, 0.55f),
+            tertiary = falcateVivid(dynamic.tertiary, 0.5f),
+        )
+    } else {
+        pixelBase
     }
     val colorScheme = if (highContrast) falcateHighContrast(baseScheme, darkTheme) else baseScheme
-    MaterialExpressiveTheme(
+    MaterialTheme(
         colorScheme = colorScheme,
-        motionScheme = MotionScheme.expressive(),
         shapes = FalcateShapes,
         typography = FalcateTypography,
         content = content,

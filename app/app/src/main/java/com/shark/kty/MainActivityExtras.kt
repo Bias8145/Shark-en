@@ -252,7 +252,7 @@ internal fun <T> SettingsChoiceRow(
                     selected = value == selected,
                     onClick = { onSelect(value) },
                     label = { M3Text(text, maxLines = 1) },
-                    shape = FalcatePillShape,
+                    shape = FalcateChipShape,
                     colors = falcatePillChipColors(),
                     elevation = falcatePillChipElevation()
                 )
@@ -275,7 +275,7 @@ internal fun SettingsSwitchRow(
         supportingContent = {
             M3Text(summary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         },
-        trailingContent = { M3Switch(checked = checked, onCheckedChange = onCheckedChange) },
+        trailingContent = { PixelSwitch(checked = checked, onCheckedChange = onCheckedChange) },
         colors = ListItemDefaults.colors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
         )
@@ -334,7 +334,7 @@ internal fun SettingsSwitchRow(
             }
             item {
                 Surface(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pixelFrame(),
                     shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
@@ -354,10 +354,7 @@ internal fun SettingsSwitchRow(
                                     tint = MaterialTheme.colorScheme.primary)
                             },
                             trailingContent = {
-                                M3Switch(
-                                    checked = monetEnabled,
-                                    onCheckedChange = { updateMonetEnabled(it) }
-                                )
+                                PixelSwitch(checked = monetEnabled, onCheckedChange = { updateMonetEnabled(it) })
                             },
                             colors = ListItemDefaults.colors(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainer
@@ -399,6 +396,7 @@ internal fun SettingsSwitchRow(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(horizontal = 20.dp, vertical = 6.dp)
+                                    .pixelFrame()
                             ) {
                                 Row(
                                     modifier = Modifier.padding(
@@ -415,8 +413,6 @@ internal fun SettingsSwitchRow(
                                             shape = FalcatePillShape,
                                             color = hero.managerContainer,
                                             contentColor = hero.content,
-                                            tonalElevation = FalcatePillTonalElevation,
-                                            shadowElevation = FalcatePillShadow
                                         ) {
                                             M3Text(
                                                 text = stringResource(R.string.home_ready),
@@ -469,7 +465,7 @@ internal fun SettingsSwitchRow(
             }
             item {
                 Surface(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pixelFrame(),
                     shape = MaterialTheme.shapes.extraLarge,
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
@@ -532,13 +528,7 @@ internal fun SettingsSwitchRow(
                             ) {
                                 Surface(
                                     shape = FalcatePillShape,
-                                    color = MaterialTheme.colorScheme.surfaceContainer.copy(
-                                        alpha = if (uiSettings.effectiveBlur()) {
-                                            uiSettings.blurTintAlpha()
-                                        } else {
-                                            1f
-                                        }
-                                    ),
+                                    color = MaterialTheme.colorScheme.surfaceContainer,
                                     contentColor = MaterialTheme.colorScheme.onSurface
                                 ) {
                                     M3Text(
