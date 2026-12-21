@@ -1833,69 +1833,7 @@ class MainActivity : ComponentActivity() {
             tonalElevation = 1.dp
         ) {
             Box {
-                // Android kernel circuit traces: fine right-angle paths
-                // with node dots, kept to the right edge of the panel in
-                // low-alpha on-container color (Monet role, follows the
-                // selected theme). Behind the pill/manager rows, never
-                // over the text; the text stays fully contrasted.
-                Canvas(modifier = Modifier.matchParentSize()) {
-                    val trace = content.copy(alpha = 0.13f)
-                    val node = keyTint.copy(alpha = 0.30f)
-                    val stroke = Stroke(
-                        width = 1.2.dp.toPx(),
-                        cap = StrokeCap.Round,
-                        join = StrokeJoin.Round
-                    )
-                    val w = size.width
-                    val h = size.height
-                    fun offset(x: Float, y: Float) =
-                        androidx.compose.ui.geometry.Offset(x, y)
-                    // Top trace: in from the right edge, step down, node.
-                    drawPath(
-                        path = Path().apply {
-                            moveTo(w * 1.01f, h * 0.16f)
-                            lineTo(w * 0.88f, h * 0.16f)
-                            lineTo(w * 0.82f, h * 0.34f)
-                            lineTo(w * 0.74f, h * 0.34f)
-                        },
-                        color = trace,
-                        style = stroke
-                    )
-                    // Middle trace: short run ending in a node.
-                    drawPath(
-                        path = Path().apply {
-                            moveTo(w * 1.01f, h * 0.52f)
-                            lineTo(w * 0.92f, h * 0.52f)
-                            lineTo(w * 0.87f, h * 0.68f)
-                        },
-                        color = trace,
-                        style = stroke
-                    )
-                    // Bottom trace: step up toward the corner node.
-                    drawPath(
-                        path = Path().apply {
-                            moveTo(w * 0.78f, h * 0.92f)
-                            lineTo(w * 0.90f, h * 0.92f)
-                            lineTo(w * 0.96f, h * 0.78f)
-                            lineTo(w * 1.01f, h * 0.78f)
-                        },
-                        color = trace,
-                        style = stroke
-                    )
-                    val nodes = listOf(
-                        offset(w * 0.74f, h * 0.34f),
-                        offset(w * 0.87f, h * 0.68f),
-                        offset(w * 0.78f, h * 0.92f),
-                        offset(w * 0.88f, h * 0.16f)
-                    )
-                    nodes.forEach { center ->
-                        drawCircle(
-                            color = node,
-                            radius = 2.4.dp.toPx(),
-                            center = center
-                        )
-                    }
-                }
+                // Plain Monet container, no circuit or decorative background.
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
