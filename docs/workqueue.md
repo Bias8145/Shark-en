@@ -3803,3 +3803,28 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Other open issue bodies/comments unchanged since previous full read.
   Remaining external inputs: #210 original author's remaining clean-boot
   results, #216's needs-info answers, other existing threads.
+
+### 02:30 JST own-side: new Issue #217 OnePlus 13R new ColorOS 17 kernel
+
+- New **#217** `[Compatibility Request] OnePlus 13R (CPH2691) - Unsupported
+  kernel after ColorOS 17 OTA update` created by `TNVR-HSN` at
+  2026-12-21T17:09:53Z.  No existing activity else: after creation open
+  Issues 11, open PR 0; #210's 17:00:31Z update was our own 02:00 reply.
+- Reporter: CPH2691IN, firmware `CPH2691_17.0.1.200(EX01C20P01)`,
+  Android 17, patch 2026-12-01, kernel
+  `6.1.157-android14-11-o-gf068d80bf43b`, Wireless ADB authorized,
+  KernelSU, Shark-en shows Exploit Unsupported device.  They say root
+  worked before the OTA.  The kernel string is absent from main's
+  mappings; the existing verified 13R profile is the different
+  `gaf313efe1149` kernel (`CVE61157_ACE5`).  This is an existing-device
+  compatibility regression, not a new-device request, so not closed.
+- Added **needs-info** and replied in English asking for exact complete
+  `uname -r`, Shark-en versionName/versionCode, clean-boot full exported
+  log, and a Home screenshot showing Unsupported/kernel.  Told reporter
+  not to retry One-click repeatedly or flash.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7920771318
+  (2026-12-21T17:30:29Z).  needs-info 48h clock starts from this comment:
+  close as not planned after 2026-12-23 02:30 JST if still no reply.
+- After reply: open Issues 11, PR 0; no code/profile change (new kernel
+  image not provided, so no mapping can be derived).  Resume when reporter
+  supplies evidence; then extract its boot image and run shark-port.
