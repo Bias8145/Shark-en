@@ -3402,3 +3402,26 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   change and no device test/flash.  This new kernel needs its own candidate
   entry and on-device 3/3 validation; prior CPH2649 .202 result was
   incomplete (20624 1/3; 2.6.1 baseline 3 successes + one unexplained timeout).
+
+### Follow-up: CPH2649 .300 candidate implementation (2026-12-21 JST)
+
+- Candidate implementation is on pushed branch **`feat/op13-cph2649-300`**
+  (commit **`8b9d3f7`**), not merged to main.  It adds the gcfe96 kernel
+  entry with `timer_site 0xffffffc080195d6c`, `timer_low21 0x195d6c`,
+  `K66118_FLAG_RELIABILITY`, explicit `0x820`, maps it to `CVE66118`, and
+  updates README/Unreleased.
+- Cargo release build (NDK28.2) produced `libk66118.so` 451,872 bytes,
+  SHA-256 `17F37539C7135F84176B6770C7B99B139B9BFDDBD11D86BE06B14920C6E08CB4`;
+  `assembleDebug` and release-signed `assembleRelease` both succeeded.
+  Signed test APK (20607 / `2.6.4-cph2649-test`) is at
+  `E:\rootsec_diag\op13-cph2649-ota-300\Shark-en_2.6.4-cph2649-test.apk`,
+  SHA-256 `69752B2C03B9B1BAABC29B1D3A618B36DACDFD8EBF5A63BF3040DEAAC35A35FA`,
+  with V2 signer matching official cert `6FDCE1B1…9F36`.
+- `begin_new_exec` disassembly on raw .300 kernel shows
+  unshare_files -> set_mm_exe_file -> exec_task_namespaces ->
+  posix_cpu_timers_exit; cleanup_first=false.  Unlike CPH2841 .300, the
+  early-cleanup mitigation is absent.  Candidate is plausible but not proof
+  of exploitability/stability.
+- No device test/install/flash.  Needs 3 clean-boot on-device validations
+  before merge to main or any support claim.  Full record is on the branch
+  in `docs/op13-cph2649-300-screen.md` and workqueue.
