@@ -1677,8 +1677,8 @@ class MainActivity : ComponentActivity() {
                     )
                 }
                 Column(
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     // Status pill on top: thin transparent, breathing dot inside.
                     Row(
@@ -1687,7 +1687,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .clip(RoundedCornerShape(999.dp))
                             .background(hero.managerContainer.copy(alpha = 0.45f))
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
                     ) {
                         BreathingDot(
                             color = when {
@@ -1715,14 +1715,14 @@ class MainActivity : ComponentActivity() {
                                     R.string.backend_not_connected, backendName
                                 )
                             },
-                            style = MaterialTheme.typography.labelLarge,
+                            style = MaterialTheme.typography.labelMedium,
                             color = content,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(
@@ -1746,17 +1746,17 @@ class MainActivity : ComponentActivity() {
                         // shape, no pulse circle. The small breathing dot
                         // beside the status carries the state tempo.
                         Box(
-                            modifier = Modifier.size(56.dp),
+                            modifier = Modifier.size(50.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             AppIcon(
                                 Icons.Filled.VpnKey, null,
-                                Modifier.size(46.dp).offset(x = 2.dp, y = 4.dp),
+                                Modifier.size(42.dp).offset(x = 2.dp, y = 4.dp),
                                 tint = content.copy(alpha = 0.28f)
                             )
                             AppIcon(
                                 Icons.Filled.VpnKey, null,
-                                Modifier.size(46.dp),
+                                Modifier.size(42.dp),
                                 tint = keyTint
                             )
                         }
@@ -1767,7 +1767,7 @@ class MainActivity : ComponentActivity() {
                             .clip(RoundedCornerShape(16.dp))
                             .background(hero.managerContainer.copy(alpha = 0.55f))
                             .clickable { showManager = true }
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1775,25 +1775,15 @@ class MainActivity : ComponentActivity() {
                             Icons.Filled.VpnKey, null, Modifier.size(20.dp),
                             tint = keyTint
                         )
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            M3Text(
-                                text = manager.fullLabel,
-                                style = MaterialTheme.typography.titleSmall,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            M3Text(
-                                text = managerInstalledLabel(manager) + " \u00b7 " +
-                                    stringResource(R.string.history_attempts, historyEntries.size),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = content.copy(alpha = 0.85f),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+                        M3Text(
+                            text = manager.fullLabel + " \u00b7 " +
+                                managerInstalledLabel(manager) + " \u00b7 " +
+                                stringResource(R.string.history_attempts, historyEntries.size),
+                            style = MaterialTheme.typography.titleSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
                         AppIcon(
                             Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
                             Modifier.size(20.dp), tint = content.copy(alpha = 0.7f)
