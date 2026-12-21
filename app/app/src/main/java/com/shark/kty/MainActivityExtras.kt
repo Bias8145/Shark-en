@@ -209,7 +209,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
+import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateLogo
+import com.shark.kty.ui.FalcateLottie
 import com.shark.kty.ui.theme.FalcateTheme
 
 // Split from MainActivity.kt for maintainability; UI only, same behavior.
@@ -299,6 +301,29 @@ import com.shark.kty.ui.theme.FalcateTheme
                                 containerColor = MaterialTheme.colorScheme.surfaceContainer
                             )
                         )
+                        Row(
+                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            listOf(
+                                MaterialTheme.colorScheme.primaryContainer,
+                                MaterialTheme.colorScheme.secondaryContainer,
+                                MaterialTheme.colorScheme.tertiaryContainer,
+                                MaterialTheme.colorScheme.surfaceContainerHigh
+                            ).forEach { color ->
+                                Surface(
+                                    shape = RoundedCornerShape(999.dp),
+                                    color = color,
+                                    modifier = Modifier.size(36.dp)
+                                ) {}
+                            }
+                            FalcateLottie(
+                                anim = FalcateAnim.SWIM,
+                                modifier = Modifier.size(width = 84.dp, height = 52.dp),
+                                contentDescription = null
+                            )
+                        }
                         ListItem(
                             headlineContent = { M3Text(stringResource(R.string.monet_logo)) },
                             supportingContent = {

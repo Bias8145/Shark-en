@@ -183,7 +183,7 @@
     <string name="about_developer_role">Developer · mod &amp; rebrand</string>
     <string name="about_origin">Falcate is a redesign and rebrand of Shark-en. Root function, payloads and kernel profiles come from the Shark-en project and its contributors, under their respective licenses.</string>
     <string name="about_icon_credit">Icon: Fluent Emoji Flat shark, Microsoft, MIT.</string>
-    <string name="about_design_credit">Design: Material 3 Expressive.</string>
+    <string name="about_design_credit">Design: Material 3 Expressive. Animation: original Falcate shark Lottie.</string>
     <string name="appearance">Appearance</string>
     <string name="monet_theme">Monet theme</string>
     <string name="monet_theme_summary">Colors follow your wallpaper (Android 12+)</string>
@@ -210,4 +210,16 @@
     <string name="extras_risk_unload_guard">Unloads a kernel security guard after rooting; reduces kernel protection.</string>
     <string name="extras_risk_susfs">Enables SUSFS support in the loaded manager.</string>
     <string name="extras_risk_vfs">Enables VFS support in the loaded manager.</string>
+    <string name="copied">Copied</string>
+    <string name="copy_kernel">Copy kernel version</string>
+    <string name="history_summary">Attempts</string>
+    <string name="history_attempts">%1$d recorded</string>
+    <string name="manager_installed_version">Installed · %1$s</string>
+    <string name="manager_not_installed">Not installed</string>
+    <string name="manager_change_note">Changing the manager only stores your choice. It does not run root.</string>
+    <string name="search_logs">Search logs</string>
+    <string name="filter_all">All</string>
+    <string name="filter_error">Errors</string>
+    <string name="filter_warning">Warnings</string>
+    <string name="about_lottie_credit">Animation: original Falcate shark Lottie, drawn from the app palette.</string>
 </resources>

@@ -209,7 +209,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
+import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateLogo
+import com.shark.kty.ui.FalcateLottie
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import com.shark.kty.ui.theme.FalcateTheme
 
 // Split from MainActivity.kt for maintainability; UI only, same behavior.
@@ -582,6 +589,20 @@ import com.shark.kty.ui.theme.FalcateTheme
 
     /* ===== Logs ===== */
 
+    internal fun filterLogLines(lines: List<String>, query: String, level: String): List<String> =
+        lines.filter { line ->
+            (query.isBlank() || line.contains(query, ignoreCase = true)) &&
+                when (level) {
+                    "error" -> line.contains("error", true) || line.contains("fail", true)
+                    "warning" -> line.contains("warn", true)
+                    else -> true
+                }
+        }
+
+    internal fun filterHistoryEntries(entries: List<HistoryEntry>, result: String): List<HistoryEntry> =
+        if (result == "all") entries else entries.filter { it.result == result }
+
+    @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
     @Composable
     internal fun MainActivity.LogScreen(inner: PaddingValues) {
         val scheme = CouiTheme.colorScheme
@@ -599,22 +620,23 @@ import com.shark.kty.ui.theme.FalcateTheme
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Box(
-                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(20.dp))
-                            .background(scheme.accent.copy(alpha = 0.12f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        AppIcon(Icons.Filled.Notes, null, Modifier.size(27.dp), tint = scheme.accent)
-                    }
+                    FalcateLottie(
+                        anim = FalcateAnim.IDLE,
+                        modifier = Modifier.size(width = 150.dp, height = 90.dp),
+                        contentDescription = null
+                    )
                     Text(text = stringResource(R.string.no_logs), kind = CouiTextKind.SectionTitle,
                         color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
                 }
             }
             return
         }
+        var query by remember { mutableStateOf("") }
+        var level by remember { mutableStateOf("all") }
+        val filtered = filterLogLines(state, query, level)
         val listState = rememberLazyListState()
-        LaunchedEffect(state.size) {
-            listState.scrollToItem(state.lastIndex)
+        LaunchedEffect(filtered.size) {
+            if (filtered.isNotEmpty()) listState.scrollToItem(filtered.lastIndex)
         }
         val logStyle = rememberCouiTextStyle(CouiTextKind.Description).copy(
             fontFamily = FontFamily.Monospace,
@@ -634,7 +656,38 @@ import com.shark.kty.ui.theme.FalcateTheme
             ),
             verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            items(state) { line ->
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    TextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        placeholder = { M3Text(stringResource(R.string.search_logs)) },
+                        singleLine = true,
+                        shape = RoundedCornerShape(28.dp),
+                        colors = TextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(
+                            "all" to R.string.filter_all,
+                            "error" to R.string.filter_error,
+                            "warning" to R.string.filter_warning
+                        ).forEach { (value, labelRes) ->
+                            FilterChip(
+                                selected = level == value,
+                                onClick = { level = value },
+                                label = { M3Text(stringResource(labelRes)) }
+                            )
+                        }
+                    }
+                }
+            }
+            items(filtered) { line ->
                 BasicText(
                     text = line,
                     style = logStyle,
@@ -650,6 +703,7 @@ import com.shark.kty.ui.theme.FalcateTheme
 
     /* ===== History ===== */
 
+    @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
     @Composable
     internal fun MainActivity.HistoryScreen(inner: PaddingValues) {
         LaunchedEffect(Unit) { refreshHistory() }
@@ -668,18 +722,18 @@ import com.shark.kty.ui.theme.FalcateTheme
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Box(
-                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(20.dp))
-                            .background(scheme.accent.copy(alpha = 0.12f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        AppIcon(Icons.Filled.History, null, Modifier.size(27.dp), tint = scheme.accent)
-                    }
+                    FalcateLottie(
+                        anim = FalcateAnim.IDLE,
+                        modifier = Modifier.size(width = 150.dp, height = 90.dp),
+                        contentDescription = null
+                    )
                     Text(text = stringResource(R.string.no_history), kind = CouiTextKind.SectionTitle,
                         color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
                 }
             }
         } else {
+            var resultFilter by remember { mutableStateOf("all") }
+            val filteredEntries = filterHistoryEntries(entries, resultFilter)
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -690,7 +744,25 @@ import com.shark.kty.ui.theme.FalcateTheme
                     bottom = inner.calculateBottomPadding() + 18.dp
                 )
             ) {
-                items(entries) { e ->
+                item {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(horizontal = 8.dp)
+                    ) {
+                        listOf(
+                            "all" to R.string.filter_all,
+                            "SUCCESS" to R.string.success,
+                            "FAIL" to R.string.failure
+                        ).forEach { (value, labelRes) ->
+                            FilterChip(
+                                selected = resultFilter == value,
+                                onClick = { resultFilter = value },
+                                label = { M3Text(stringResource(labelRes)) }
+                            )
+                        }
+                    }
+                }
+                items(filteredEntries) { e ->
                     HistoryEntryCard(
                         entry = e,
                         onClick = {

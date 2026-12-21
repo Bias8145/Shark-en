@@ -210,7 +210,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
+import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateLogo
+import com.shark.kty.ui.FalcateLottie
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material3.RadioButton
+import android.content.ClipData
+import android.content.ClipboardManager
 import com.shark.kty.ui.theme.FalcateTheme
 
 internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
@@ -367,6 +375,7 @@ class MainActivity : ComponentActivity() {
     internal var tab by mutableStateOf(AppTab.HOME)
     internal var showManual by mutableStateOf(false)
     internal var showExtras by mutableStateOf(false)
+    internal var showManager by mutableStateOf(false)
     internal var historyEntries by mutableStateOf(listOf<HistoryEntry>())
     internal var historyDetail by mutableStateOf<HistoryEntry?>(null)
     internal var historyDetailText by mutableStateOf("")
@@ -668,15 +677,16 @@ class MainActivity : ComponentActivity() {
     @Composable
     internal fun AppRoot() {
         val dark = CouiTheme.isDark
-        val overlayVisible = showManual || showExtras
+        val overlayVisible = showManual || showExtras || showManager
         BackHandler(
-            enabled = aboutLicense != null || showManual || showExtras ||
+            enabled = aboutLicense != null || showManual || showExtras || showManager ||
                 (tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES)
         ) {
             when {
                 aboutLicense != null -> aboutLicense = null
                 showManual -> showManual = false
                 showExtras -> showExtras = false
+                showManager -> showManager = false
                 tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES -> aboutPage = AboutPage.HOME
             }
         }
@@ -685,6 +695,7 @@ class MainActivity : ComponentActivity() {
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {
                 when {
+                    showManager -> AppTopBar(stringResource(R.string.root_manager), onBack = { showManager = false })
                     showExtras -> AppTopBar(stringResource(R.string.extras), onBack = { showExtras = false })
                     showManual -> AppTopBar(stringResource(R.string.manual), onBack = { showManual = false })
                     tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES ->
@@ -759,6 +770,20 @@ class MainActivity : ComponentActivity() {
                             .pointerInput(Unit) { detectTapGestures { } }
                     ) {
                         ExtrasScreen(inner)
+                    }
+                }
+                AnimatedVisibility(
+                    visible = showManager,
+                    enter = slideInHorizontally(tween(240)) { it } + fadeIn(tween(240)),
+                    exit = slideOutHorizontally(tween(240)) { it } + fadeOut(tween(240))
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.background)
+                            .pointerInput(Unit) { detectTapGestures { } }
+                    ) {
+                        ManagerScreen(inner)
                     }
                 }
             }
@@ -1081,10 +1106,7 @@ class MainActivity : ComponentActivity() {
                 PrimaryActionCard()
             }
             item {
-                ManagerCard()
-            }
-            item {
-                HomeEntriesCard()
+                HomePanelCard()
             }
             item {
                 DeviceOverviewCard()
@@ -1347,38 +1369,78 @@ class MainActivity : ComponentActivity() {
             contentColor = content
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                M3Text(
-                    text = stringResource(
-                        when {
-                            unsupported -> R.string.home_unsupported
-                            granted -> R.string.home_ready
-                            else -> R.string.home_needs_backend
-                        }
-                    ),
-                    style = MaterialTheme.typography.headlineMedium
-                )
-                M3Text(
-                    text = if (granted) {
-                        stringResource(R.string.connected_ready, backendName)
-                    } else {
-                        stringResource(R.string.not_connected, backendName)
-                    },
-                    style = MaterialTheme.typography.bodyLarge
-                )
-                Spacer(Modifier.height(4.dp))
-                // Real, verifiable state only — no generic status chips.
-                M3Text(
-                    text = listOf(
-                        deviceModel.ifBlank { Build.MANUFACTURER },
-                        kernelVersion,
-                        exploit.fullLabel,
-                    ).filter { it.isNotBlank() }.joinToString("  ·  "),
-                    style = MaterialTheme.typography.bodyMedium
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        M3Text(
+                            text = stringResource(
+                                when {
+                                    unsupported -> R.string.home_unsupported
+                                    granted -> R.string.home_ready
+                                    else -> R.string.home_needs_backend
+                                }
+                            ),
+                            style = MaterialTheme.typography.headlineMedium
+                        )
+                        M3Text(
+                            text = if (granted) {
+                                stringResource(R.string.connected_ready, backendName)
+                            } else {
+                                stringResource(R.string.not_connected, backendName)
+                            },
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+                    FalcateLottie(
+                        anim = when {
+                            unsupported -> FalcateAnim.FAIL
+                            busy -> FalcateAnim.FAST
+                            granted -> FalcateAnim.SWIM
+                            else -> FalcateAnim.WAIT
+                        },
+                        modifier = Modifier.size(width = 116.dp, height = 72.dp),
+                        contentDescription = null
+                    )
+                }
+                HeroInfoRow(stringResource(R.string.preflight_device), deviceModel.ifBlank { Build.MANUFACTURER })
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        HeroInfoRow(stringResource(R.string.preflight_kernel), kernelVersion)
+                    }
+                    IconButton(onClick = {
+                        val cm = getSystemService(ClipboardManager::class.java)
+                        cm?.setPrimaryClip(ClipData.newPlainText("kernel", kernelVersion))
+                        Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
+                    }) {
+                        AppIcon(Icons.Filled.ContentCopy, stringResource(R.string.copy_kernel), Modifier.size(20.dp))
+                    }
+                }
+                HeroInfoRow(stringResource(R.string.preflight_profile), exploit.fullLabel)
+                HeroInfoRow(
+                    stringResource(R.string.history_summary),
+                    stringResource(R.string.history_attempts, historyEntries.size)
                 )
             }
+        }
+    }
+
+    @Composable
+    internal fun HeroInfoRow(label: String, value: String) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            M3Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.width(92.dp)
+            )
+            M3Text(
+                text = value,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 
@@ -1458,57 +1520,153 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    @OptIn(ExperimentalMaterial3Api::class)
+    /** One Home panel: Root manager + Extras + Manual navigation rows. */
     @Composable
-    internal fun ManagerCard() {
+    internal fun HomePanelCard() {
         val scheme = MaterialTheme.colorScheme
+        val installed = remember(manager) { managerInstalledLabel(manager) }
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(28.dp),
-            color = scheme.surfaceContainer,
+            color = scheme.surfaceContainerLow,
             contentColor = scheme.onSurface
         ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                M3Text(
-                    text = stringResource(R.string.root_manager),
-                    style = MaterialTheme.typography.titleMedium
+            Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                HomePanelRow(
+                    icon = Icons.Filled.Shield,
+                    title = stringResource(R.string.root_manager),
+                    summary = "${manager.fullLabel} · $installed",
+                    onClick = { showManager = true }
                 )
-                // Connected button group (official M3 pattern), without
-                // outlines: tonal container separation only.
-                managerChoices().chunked(3).forEach { rowChoices ->
-                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                        rowChoices.forEachIndexed { index, choice ->
-                            SegmentedButton(
-                                selected = choice == manager,
-                                onClick = { selectManager(choice) },
-                                shape = SegmentedButtonDefaults.itemShape(index, rowChoices.size),
-                                modifier = Modifier.weight(1f),
-                                border = BorderStroke(0.dp, Color.Transparent),
-                                colors = SegmentedButtonDefaults.colors(
-                                    activeContainerColor = scheme.secondaryContainer,
-                                    activeContentColor = scheme.onSecondaryContainer,
-                                    inactiveContainerColor = scheme.surfaceContainerHigh,
-                                    inactiveContentColor = scheme.onSurfaceVariant
-                                ),
-                                icon = {}
-                            ) {
-                                M3Text(
-                                    text = when (choice) {
-                                        ManagerKind.NEXT -> "Next"
-                                        ManagerKind.SUKISU -> "SukiSU"
-                                        ManagerKind.NOVA -> "Nova"
-                                        ManagerKind.DYNAMIC -> "Dynamic"
-                                        else -> choice.fullLabel
-                                    },
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
+                HomePanelRow(
+                    icon = Icons.Filled.Tune,
+                    title = stringResource(R.string.extras),
+                    summary = stringResource(R.string.extras_summary),
+                    onClick = { showExtras = true }
+                )
+                HomePanelRow(
+                    icon = Icons.Filled.MenuBook,
+                    title = stringResource(R.string.manual),
+                    summary = stringResource(R.string.manual_summary),
+                    onClick = { showManual = true }
+                )
+            }
+        }
+    }
+
+    @Composable
+    internal fun HomePanelRow(
+        icon: ImageVector,
+        title: String,
+        summary: String,
+        onClick: () -> Unit,
+    ) {
+        val scheme = MaterialTheme.colorScheme
+        ListItem(
+            headlineContent = {
+                M3Text(text = title, style = MaterialTheme.typography.titleMedium)
+            },
+            supportingContent = {
+                M3Text(
+                    text = summary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            },
+            leadingContent = {
+                Surface(shape = RoundedCornerShape(16.dp), color = scheme.secondaryContainer) {
+                    AppIcon(
+                        icon, null,
+                        Modifier.padding(10.dp).size(24.dp),
+                        tint = scheme.onSecondaryContainer
+                    )
+                }
+            },
+            trailingContent = {
+                AppIcon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
+                    Modifier.size(24.dp), tint = scheme.onSurfaceVariant
+                )
+            },
+            colors = ListItemDefaults.colors(containerColor = scheme.surfaceContainerLow),
+            modifier = Modifier.clickable { onClick() }
+        )
+    }
+
+    internal fun managerInstalledLabel(kind: ManagerKind): String {
+        val version = runCatching {
+            packageManager.getPackageInfo(kind.pkg, 0).versionName
+        }.getOrNull()
+        return if (version.isNullOrBlank()) {
+            getString(R.string.manager_not_installed)
+        } else {
+            getString(R.string.manager_installed_version, version)
+        }
+    }
+
+    /** Dedicated Root manager page; selecting only stores the choice. */
+    @Composable
+    internal fun ManagerScreen(inner: PaddingValues) {
+        val scheme = MaterialTheme.colorScheme
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(
+                top = inner.calculateTopPadding() + 14.dp,
+                start = 20.dp,
+                end = 20.dp,
+                bottom = inner.calculateBottomPadding() + 24.dp
+            )
+        ) {
+            item {
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = scheme.tertiaryContainer,
+                    contentColor = scheme.onTertiaryContainer,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AppIcon(Icons.Filled.Warning, null, Modifier.size(24.dp))
+                        M3Text(
+                            text = stringResource(R.string.manager_change_note),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f)
+                        )
                     }
+                }
+            }
+            items(managerChoices()) { choice ->
+                val selected = choice == manager
+                Surface(
+                    shape = RoundedCornerShape(if (selected) 28.dp else 20.dp),
+                    color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerLow,
+                    contentColor = if (selected) scheme.onSecondaryContainer else scheme.onSurface,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    ListItem(
+                        headlineContent = {
+                            M3Text(text = choice.fullLabel, style = MaterialTheme.typography.titleMedium)
+                        },
+                        supportingContent = {
+                            M3Text(
+                                text = managerInstalledLabel(choice),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        },
+                        leadingContent = {
+                            RadioButton(selected = selected, onClick = { selectManager(choice) })
+                        },
+                        colors = ListItemDefaults.colors(
+                            containerColor = if (selected) scheme.secondaryContainer else scheme.surfaceContainerLow
+                        ),
+                        modifier = Modifier.clickable { selectManager(choice) }
+                    )
                 }
             }
         }
@@ -1634,29 +1792,6 @@ class MainActivity : ComponentActivity() {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f)
-            )
-        }
-    }
-
-    @Composable
-    internal fun HomeEntriesCard() {
-        HomeStackCard(
-            cardColor = MaterialTheme.colorScheme.surfaceContainer,
-            stackColor = MaterialTheme.colorScheme.surfaceContainer
-        ) {
-            SettingItem(
-                icon = Icons.Filled.Tune,
-                title = stringResource(R.string.extras),
-                summary = stringResource(R.string.extras_summary),
-                onClick = { showExtras = true },
-                trailing = { Chevron() }
-            )
-            SettingItem(
-                icon = Icons.Filled.MenuBook,
-                title = stringResource(R.string.manual),
-                summary = stringResource(R.string.manual_summary),
-                onClick = { showManual = true },
-                trailing = { Chevron() }
             )
         }
     }
