@@ -255,7 +255,6 @@
     <string name="backend_connected">%1$s connected</string>
     <string name="profile_match">profile matches</string>
     <string name="device_system">Device and system</string>
-    <string name="device_model">Device model</string>
     <string name="device_codename">Device codename</string>
     <string name="build_id">Build ID</string>
     <string name="system_diagnostics">System diagnostics</string>
