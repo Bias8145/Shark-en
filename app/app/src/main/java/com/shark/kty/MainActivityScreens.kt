@@ -550,7 +550,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                 top = inner.calculateTopPadding() + 16.dp,
                 start = 18.dp,
                 end = 18.dp,
-                bottom = inner.calculateBottomPadding() + 24.dp
+                bottom = inner.calculateBottomPadding() + 40.dp
             ),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -651,7 +651,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 10.dp,
-                bottom = inner.calculateBottomPadding() + 14.dp,
+                bottom = inner.calculateBottomPadding() + 40.dp,
                 start = 14.dp,
                 end = 14.dp
             ),
@@ -743,7 +743,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                     top = inner.calculateTopPadding() + 12.dp,
                     start = 8.dp,
                     end = 8.dp,
-                    bottom = inner.calculateBottomPadding() + 18.dp
+                    bottom = inner.calculateBottomPadding() + 40.dp
                 )
             ) {
                 item {

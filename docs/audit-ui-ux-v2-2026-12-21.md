@@ -226,3 +226,7 @@ Aturan dikunci untuk mockup dan implementasi: wadah ikon panel Root manager/Extr
 ### Pemetaan dan batasan setiap tulisan
 
 Tiap label/nilai/keterangan punya zona tonal sendiri di semua layar (hero bersekat, panel, manager, preflight, Logs, History, Extras, About): label kecil uppercase vs nilai medium, `min-width:0`, truncasi maks 2 baris, jarak antar-zona 6–8px, kontrol (chip/radio/salin) tidak menyusut dan tidak menabrak teks. Baris Extras/About dan blok log kini sub-panel tonal sendiri di mockup.
+
+## Perbaikan screenshot nyata 2026-12-21 13:21 WIB
+
+Masukan pengguna: tombol Verify/root again + Wireless ADB dibuat kiri-kanan agar tidak makan space; panel ungu redundan dengan Device & System. Perbaikan: CTA filled (weight 1,4) + Wireless ADB tonal (weight 1) sebaris tinggi sama; hero hanya sekat relevan root (Backend·Manager + Percobaan sebaris, Profil), DEVICE/KERNEL dihapus dari hero dan tetap ada + bisa disalin di kartu Device & System; Lottie shield dikontraskan (badan terang di primaryContainer); contentPadding bawah 40dp di atas floating nav; substatus/CTA Bahasa Indonesia disamakan.

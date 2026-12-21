@@ -51,4 +51,13 @@
     <string name="density">Kepadatan tampilan</string>
     <string name="density_comfortable">Nyaman</string>
     <string name="density_compact">Rapat</string>
+    <string name="connected_ready">Terhubung ke %1$s — siap root</string>
+    <string name="not_connected">Belum terhubung ke %1$s — berikan akses</string>
+    <string name="verify_or_reroot">Verifikasi / root lagi</string>
+    <string name="one_click_root">Root sekali ketuk</string>
+    <string name="grant_shizuku">Berikan izin Shizuku</string>
+    <string name="running">Berjalan…</string>
+    <string name="root_with_manager">Root dengan %1$s</string>
+    <string name="preflight_profile">Profil</string>
+    <string name="preflight_backend">Backend</string>
 </resources>

@@ -303,7 +303,7 @@ internal fun SettingsSwitchRow(
                 top = inner.calculateTopPadding() + 14.dp,
                 start = 10.dp,
                 end = 10.dp,
-                bottom = inner.calculateBottomPadding() + 18.dp
+                bottom = inner.calculateBottomPadding() + 40.dp
             )
         ) {
             item {

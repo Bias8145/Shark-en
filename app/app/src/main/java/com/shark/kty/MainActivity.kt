@@ -1259,7 +1259,7 @@ class MainActivity : ComponentActivity() {
                 top = inner.calculateTopPadding() + 12.dp,
                 start = 20.dp,
                 end = 20.dp,
-                bottom = inner.calculateBottomPadding() + 24.dp
+                bottom = inner.calculateBottomPadding() + 40.dp
             )
         ) {
             item {
@@ -1392,7 +1392,21 @@ class MainActivity : ComponentActivity() {
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
                         stringResource(R.string.kernel_version),
-                        summary = kernelVersion
+                        summary = kernelVersion,
+                        onClick = {
+                            val cm = getSystemService(ClipboardManager::class.java)
+                            cm?.setPrimaryClip(ClipData.newPlainText("kernel", kernelVersion))
+                            Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
+                        },
+                        trailing = {
+                            Box(contentAlignment = Alignment.Center) {
+                                AppIcon(
+                                    Icons.Filled.ContentCopy,
+                                    stringResource(R.string.copy_kernel),
+                                    Modifier.size(20.dp)
+                                )
+                            }
+                        }
                     )
                     SettingItem(
                         Icons.Filled.BugReport,
@@ -1585,44 +1599,28 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 }
-                HeroCell(
-                    label = stringResource(R.string.preflight_device),
-                    value = deviceModel.ifBlank { Build.MANUFACTURER },
-                    cellColor = cell,
-                )
-                HeroCell(
-                    label = stringResource(R.string.preflight_kernel),
-                    value = kernelVersion,
-                    cellColor = cell,
-                    trailing = {
-                        IconButton(onClick = {
-                            val cm = getSystemService(ClipboardManager::class.java)
-                            cm?.setPrimaryClip(ClipData.newPlainText("kernel", kernelVersion))
-                            Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
-                        }) {
-                            Box(contentAlignment = Alignment.Center) {
-                                AppIcon(
-                                    Icons.Filled.ContentCopy,
-                                    stringResource(R.string.copy_kernel),
-                                    Modifier.size(20.dp)
-                                )
-                            }
-                        }
-                    }
-                )
+                // Root-domain cells only: device/kernel live in the
+                // Device & System card below, not duplicated here.
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    HeroCell(
+                        label = stringResource(R.string.preflight_backend),
+                        value = "$backendName · ${manager.fullLabel}",
+                        cellColor = cell,
+                        modifier = Modifier.weight(1.4f),
+                    )
+                    HeroCell(
+                        label = stringResource(R.string.history_summary),
+                        value = stringResource(R.string.history_attempts, historyEntries.size),
+                        cellColor = cell,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
                 HeroCell(
                     label = stringResource(R.string.preflight_profile),
                     value = exploit.fullLabel,
-                    cellColor = cell,
-                )
-                HeroCell(
-                    label = stringResource(R.string.preflight_backend),
-                    value = "$backendName · ${manager.fullLabel}",
-                    cellColor = cell,
-                )
-                HeroCell(
-                    label = stringResource(R.string.history_summary),
-                    value = stringResource(R.string.history_attempts, historyEntries.size),
                     cellColor = cell,
                 )
             }
@@ -1635,9 +1633,10 @@ class MainActivity : ComponentActivity() {
         label: String,
         value: String,
         cellColor: Color,
+        modifier: Modifier = Modifier,
         trailing: (@Composable () -> Unit)? = null,
     ) {
-        Surface(shape = RoundedCornerShape(16.dp), color = cellColor) {
+        Surface(modifier = modifier, shape = RoundedCornerShape(16.dp), color = cellColor) {
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -1677,57 +1676,70 @@ class MainActivity : ComponentActivity() {
             else -> stringResource(R.string.root_with_manager, manager.fullLabel)
         }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(
-                onClick = {
-                    when {
-                        !binderReady -> startWirelessAdbPairing()
-                        !authorized -> PrivService.request(REQ_SHIZUKU)
-                        // Confirmation only: the confirmed action is the exact
-                        // same runFlow() as before, with no new validation.
-                        else -> showPreflight = true
-                    }
-                },
-                enabled = !busy,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 64.dp),
-                shape = RoundedCornerShape(999.dp)
+            // Side by side: primary action wider, Wireless ADB tonal beside
+            // it, same height, so the pair takes one row of space.
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                if (busy) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(22.dp),
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        strokeWidth = 3.dp
-                    )
-                    Spacer(Modifier.width(12.dp))
-                }
-                M3Text(
-                    text = label,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 2,
-                    textAlign = TextAlign.Center
-                )
-            }
-            FilledTonalButton(
-                onClick = { startWirelessAdbPairing() },
-                enabled = !busy,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp),
-                shape = RoundedCornerShape(999.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp))
-                }
-                Spacer(Modifier.width(10.dp))
-                M3Text(
-                    text = if (wirelessReady) {
-                        stringResource(R.string.wireless_adb_connected_button)
-                    } else {
-                        stringResource(R.string.wireless_adb_button)
+                Button(
+                    onClick = {
+                        when {
+                            !binderReady -> startWirelessAdbPairing()
+                            !authorized -> PrivService.request(REQ_SHIZUKU)
+                            // Confirmation only: the confirmed action is the exact
+                            // same runFlow() as before, with no new validation.
+                            else -> showPreflight = true
+                        }
                     },
-                    style = MaterialTheme.typography.labelLarge
-                )
+                    enabled = !busy,
+                    modifier = Modifier
+                        .weight(1.4f)
+                        .heightIn(min = 64.dp),
+                    shape = RoundedCornerShape(999.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    if (busy) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(22.dp),
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            strokeWidth = 3.dp
+                        )
+                        Spacer(Modifier.width(10.dp))
+                    }
+                    M3Text(
+                        text = label,
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center
+                    )
+                }
+                FilledTonalButton(
+                    onClick = { startWirelessAdbPairing() },
+                    enabled = !busy,
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 64.dp),
+                    shape = RoundedCornerShape(999.dp),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp))
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    M3Text(
+                        text = if (wirelessReady) {
+                            stringResource(R.string.wireless_adb_connected_button)
+                        } else {
+                            stringResource(R.string.wireless_adb_button)
+                        },
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
             if (!rootReady && !busy) {
                 M3Text(
@@ -1851,7 +1863,7 @@ class MainActivity : ComponentActivity() {
                 top = inner.calculateTopPadding() + 14.dp,
                 start = 20.dp,
                 end = 20.dp,
-                bottom = inner.calculateBottomPadding() + 24.dp
+                bottom = inner.calculateBottomPadding() + 40.dp
             )
         ) {
             item {
