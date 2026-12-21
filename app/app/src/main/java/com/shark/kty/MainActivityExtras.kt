@@ -321,12 +321,7 @@ internal fun SettingsSwitchRow(
                             .padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                         verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
                     ) {
-                        Text(
-                            text = stringResource(R.string.extras),
-                            kind = CouiTextKind.PageTitle,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            textAlign = TextAlign.Start
-                        )
+                        PanelTitle(text = stringResource(R.string.extras))
                         Text(
                             text = stringResource(R.string.extras_summary),
                             kind = CouiTextKind.Description,
@@ -344,10 +339,9 @@ internal fun SettingsSwitchRow(
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
                     Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                        M3Text(
+                        PanelTitle(
                             text = stringResource(R.string.appearance),
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                         )
                         ListItem(
                             headlineContent = { M3Text(stringResource(R.string.monet_theme)) },
@@ -549,10 +543,9 @@ internal fun SettingsSwitchRow(
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
                     Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                        M3Text(
+                        PanelTitle(
                             text = stringResource(R.string.nav_blur_settings),
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                         )
                         SettingsChoiceRow(
                             label = stringResource(R.string.theme_mode),
@@ -687,7 +680,7 @@ internal fun SettingsSwitchRow(
                 }
             }
             item {
-                Group(colors = colors.copy(card = MaterialTheme.colorScheme.surfaceContainer)) {
+                Group(colors = colors.copy(card = MaterialTheme.colorScheme.surfaceContainerHigh)) {
                     if (exploit != ExploitKind.UNSUPPORTED) {
                         if (!hidesOplusOnlyOptions()) {
                             SettingSwitchItem(

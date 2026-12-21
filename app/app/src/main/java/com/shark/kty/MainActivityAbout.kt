@@ -297,17 +297,14 @@ import com.shark.kty.ui.theme.FalcateTheme
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(32.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    color = MaterialTheme.colorScheme.surfaceContainer,
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
                     Column(
                         modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        M3Text(
-                            text = stringResource(R.string.about_developer),
-                            style = MaterialTheme.typography.titleMedium
-                        )
+                        PanelTitle(text = stringResource(R.string.about_developer))
                         M3Text(
                             text = stringResource(R.string.about_developer_role),
                             style = MaterialTheme.typography.bodyMedium,
@@ -426,7 +423,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             modifier = Modifier
                 .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(accent.copy(alpha = if (CouiTheme.isDark) 0.18f else 0.11f))
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -463,7 +460,7 @@ import com.shark.kty.ui.theme.FalcateTheme
     internal fun MainActivity.LicenseCard(item: LicenseItem, onClick: () -> Unit) {
         val colors = CouiPageDefaults.themeColors()
         val hasSummary = !item.author.isNullOrBlank() || item.licenses.isNotEmpty()
-        Group(colors = colors.copy(card = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Group(colors = colors.copy(card = MaterialTheme.colorScheme.surfaceContainer)) {
             Item(
                 onClick = onClick,
                 summary = if (!hasSummary) null else {

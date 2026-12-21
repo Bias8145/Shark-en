@@ -891,6 +891,7 @@ class MainActivity : ComponentActivity() {
                 Snackbar(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
+                        .shadow(6.dp, RoundedCornerShape(16.dp))
                         .padding(
                             start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
                             bottom = with(density) { navHeightPx.toDp() } + 12.dp
@@ -946,7 +947,7 @@ class MainActivity : ComponentActivity() {
     internal fun Modifier.blurSurface(shape: RoundedCornerShape): Modifier {
         val scheme = MaterialTheme.colorScheme
         if (!uiSettings.effectiveBlur()) {
-            return this.clip(shape).background(scheme.surfaceContainer)
+            return this.shadow(4.dp, shape).clip(shape).background(scheme.surfaceContainerHigh)
         }
         val morphTarget = when {
             busy -> 1f
@@ -1114,7 +1115,7 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(modifier = Modifier.blurSurface(RoundedCornerShape(morphRadius))) {
+                Box(modifier = Modifier.shadow(6.dp, RoundedCornerShape(morphRadius)).blurSurface(RoundedCornerShape(morphRadius))) {
                     bar()
                 }
             }
@@ -1362,13 +1363,17 @@ class MainActivity : ComponentActivity() {
         var expanded by remember { mutableStateOf(false) }
         HomeStackCard(
             cardColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            stackColor = MaterialTheme.colorScheme.surfaceContainerLow
+            stackColor = MaterialTheme.colorScheme.surfaceContainerHigh
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp)
+                    .shadow(2.dp, RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                     .clickable { expanded = !expanded }
-                    .padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -1391,10 +1396,16 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = FalcateSpacing.cardPaddingHorizontal, end = FalcateSpacing.cardPaddingHorizontal, bottom = FalcateSpacing.cardPaddingVertical),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = FalcateSpacing.labelGap),
+                        modifier = Modifier
+                            .weight(1f)
+                            .shadow(2.dp, RoundedCornerShape(20.dp))
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -1410,7 +1421,12 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = FalcateSpacing.labelGap),
+                        modifier = Modifier
+                            .weight(1f)
+                            .shadow(2.dp, RoundedCornerShape(20.dp))
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -1426,7 +1442,12 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = FalcateSpacing.labelGap),
+                        modifier = Modifier
+                            .weight(1f)
+                            .shadow(2.dp, RoundedCornerShape(20.dp))
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -1515,7 +1536,7 @@ class MainActivity : ComponentActivity() {
         if (exploit == ExploitKind.V2562) {
             HomeStackCard(
                 cardColor = MaterialTheme.colorScheme.tertiaryContainer,
-                stackColor = MaterialTheme.colorScheme.tertiaryContainer
+                stackColor = MaterialTheme.colorScheme.tertiary
             ) {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -1527,7 +1548,7 @@ class MainActivity : ComponentActivity() {
         if (exploit == ExploitKind.CVE61258_X300PRO) {
             HomeStackCard(
                 cardColor = MaterialTheme.colorScheme.tertiaryContainer,
-                stackColor = MaterialTheme.colorScheme.tertiaryContainer
+                stackColor = MaterialTheme.colorScheme.tertiary
             ) {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -1545,7 +1566,7 @@ class MainActivity : ComponentActivity() {
         val backendReady = binderReady && authorized
         HomeStackCard(
             cardColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            stackColor = MaterialTheme.colorScheme.surfaceContainerLow
+            stackColor = MaterialTheme.colorScheme.surfaceContainerHigh
         ) {
             SettingItem(
                 Icons.Filled.Wifi,
@@ -1588,19 +1609,60 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Panel title in its own tonal-stack panel inside the parent panel. */
+    @Composable
+    internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
+        Surface(
+            modifier = modifier,
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            tonalElevation = 1.dp,
+            shadowElevation = 2.dp
+        ) {
+            M3Text(
+                text = text,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+            )
+        }
+    }
+
     @Composable
     internal fun HomeStackCard(
         cardColor: Color,
         stackColor: Color,
         content: @Composable () -> Unit
     ) {
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(32.dp),
-            color = cardColor,
-            contentColor = MaterialTheme.colorScheme.onSurface
+        // Tonal stack solid: a solid layer one tonal step behind the card,
+        // offset at the bottom, plus soft elevation — the stacked-card
+        // effect reads clearly in every Monet seed, no translucency.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 6.dp)
         ) {
-            Column { content() }
+            Surface(
+                modifier = Modifier
+                    .matchParentSize()
+                    .offset(y = 6.dp)
+                    .padding(horizontal = 14.dp),
+                shape = RoundedCornerShape(32.dp),
+                color = stackColor,
+                contentColor = MaterialTheme.colorScheme.onSurface
+            ) {}
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(32.dp),
+                color = cardColor,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                tonalElevation = 2.dp,
+                shadowElevation = 3.dp
+            ) {
+                Column { content() }
+            }
         }
     }
 
@@ -1688,7 +1750,9 @@ class MainActivity : ComponentActivity() {
                 .semantics { contentDescription = statusDescription },
             shape = RoundedCornerShape(32.dp),
             color = container,
-            contentColor = content
+            contentColor = content,
+            tonalElevation = 2.dp,
+            shadowElevation = 4.dp
         ) {
             Box {
                 // Android kernel circuit traces: fine right-angle paths
@@ -1769,8 +1833,9 @@ class MainActivity : ComponentActivity() {
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .weight(1f, fill = false)
+                                .shadow(3.dp, RoundedCornerShape(999.dp))
                                 .clip(RoundedCornerShape(999.dp))
-                                .background(hero.managerContainer.copy(alpha = 0.45f))
+                                .background(hero.managerContainer)
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             BreathingDot(
@@ -1816,8 +1881,9 @@ class MainActivity : ComponentActivity() {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .shadow(3.dp, RoundedCornerShape(16.dp))
                             .clip(RoundedCornerShape(16.dp))
-                            .background(hero.managerContainer.copy(alpha = 0.55f))
+                            .background(hero.managerContainer)
                             .clickable { showManager = true }
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1977,7 +2043,9 @@ class MainActivity : ComponentActivity() {
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(32.dp),
             color = scheme.surfaceContainerLow,
-            contentColor = scheme.onSurface
+            contentColor = scheme.onSurface,
+            tonalElevation = 2.dp,
+            shadowElevation = 3.dp
         ) {
             Column(
                 modifier = Modifier.padding(8.dp),
@@ -2046,8 +2114,9 @@ class MainActivity : ComponentActivity() {
                     Modifier.size(24.dp), tint = scheme.onSurfaceVariant
                 )
             },
-            colors = ListItemDefaults.colors(containerColor = scheme.surfaceContainer),
+            colors = ListItemDefaults.colors(containerColor = scheme.surfaceContainerHigh),
             modifier = Modifier
+                .shadow(2.dp, RoundedCornerShape(24.dp))
                 .clip(RoundedCornerShape(24.dp))
                 .clickable { onClick() }
         )
@@ -2103,6 +2172,8 @@ class MainActivity : ComponentActivity() {
               Surface(
                 shape = RoundedCornerShape(32.dp),
                 color = scheme.surfaceContainerLow,
+                tonalElevation = 2.dp,
+                shadowElevation = 3.dp,
                 modifier = Modifier.fillMaxWidth()
               ) {
                 Column(
@@ -2113,8 +2184,10 @@ class MainActivity : ComponentActivity() {
                 val selected = choice == manager
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = if (selected) scheme.primaryContainer else scheme.surfaceContainerLow,
+                    color = if (selected) scheme.primaryContainer else scheme.surfaceContainerHigh,
                     contentColor = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
+                    tonalElevation = 1.dp,
+                    shadowElevation = 2.dp,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     ListItem(
@@ -2146,7 +2219,7 @@ class MainActivity : ComponentActivity() {
                             }
                         },
                         colors = ListItemDefaults.colors(
-                            containerColor = if (selected) scheme.primaryContainer else scheme.surfaceContainerLow
+                            containerColor = if (selected) scheme.primaryContainer else scheme.surfaceContainerHigh
                         ),
                         modifier = Modifier.clickable { selectManager(choice) }
                     )
@@ -2354,7 +2427,7 @@ class MainActivity : ComponentActivity() {
         val colors = CouiPageDefaults.themeColors()
         HomeStackCard(
             cardColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            stackColor = MaterialTheme.colorScheme.surfaceContainerLow
+            stackColor = MaterialTheme.colorScheme.surfaceContainerHigh
         ) {
             SettingItem(Icons.Filled.DeveloperBoard, stringResource(R.string.kernel_version), summary = kernelVersion)
             SettingItem(Icons.Filled.BugReport, stringResource(R.string.exploit_method), summary = exploitLabel)
@@ -2365,7 +2438,7 @@ class MainActivity : ComponentActivity() {
         if (exploit == ExploitKind.V2562) {
             HomeStackCard(
                 cardColor = MaterialTheme.colorScheme.tertiaryContainer,
-                stackColor = MaterialTheme.colorScheme.tertiaryContainer
+                stackColor = MaterialTheme.colorScheme.tertiary
             ) {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -2386,7 +2459,7 @@ class MainActivity : ComponentActivity() {
         if (exploit == ExploitKind.CVE61258_X300PRO) {
             HomeStackCard(
                 cardColor = MaterialTheme.colorScheme.tertiaryContainer,
-                stackColor = MaterialTheme.colorScheme.tertiaryContainer
+                stackColor = MaterialTheme.colorScheme.tertiary
             ) {
                 SettingItem(
                     Icons.Filled.Warning,

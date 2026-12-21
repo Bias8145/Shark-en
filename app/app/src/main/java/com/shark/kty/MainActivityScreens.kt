@@ -562,7 +562,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             item {
                 Group(
                     colors = CouiPageDefaults.themeColors().copy(
-                        card = MaterialTheme.colorScheme.surfaceContainerLow
+                        card = MaterialTheme.colorScheme.surfaceContainer
                     )
                 ) {
                     Column(
@@ -571,12 +571,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                             .padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                         verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
                     ) {
-                        Text(
-                            text = stringResource(R.string.manual),
-                            kind = CouiTextKind.PageTitle,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            textAlign = TextAlign.Start
-                        )
+                        PanelTitle(text = stringResource(R.string.manual))
                         Text(
                             text = stringResource(R.string.manual_summary),
                             kind = CouiTextKind.Description,
@@ -620,7 +615,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                 Column(
                     modifier = Modifier.fillMaxWidth()
                         .clip(RoundedCornerShape(28.dp))
-                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
@@ -714,7 +709,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.06f))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                 )
             }
@@ -737,7 +732,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                 Column(
                     modifier = Modifier.fillMaxWidth()
                         .clip(RoundedCornerShape(28.dp))
-                        .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.08f else 0.05f))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .padding(horizontal = 24.dp, vertical = 32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
@@ -826,7 +821,7 @@ import com.shark.kty.ui.theme.FalcateTheme
         val scheme = CouiTheme.colorScheme
         val colors = CouiPageDefaults.themeColors()
         val dark = CouiTheme.isDark
-        val historySurface = MaterialTheme.colorScheme.surfaceContainerLow
+        val historySurface = MaterialTheme.colorScheme.surfaceContainer
         val scope = rememberCoroutineScope()
         val offset = remember { Animatable(0f) }
         val density = LocalDensity.current
