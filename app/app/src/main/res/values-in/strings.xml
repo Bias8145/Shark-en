@@ -28,4 +28,27 @@
     <string name="monet_theme_summary">Warna mengikuti wallpaper (Android 12+)</string>
     <string name="monet_logo">Logo mengikuti Monet</string>
     <string name="monet_logo_summary">Hiu di aplikasi memakai warna primary dan tertiary dinamis</string>
+    <string name="nav_blur_settings">Navigasi, blur &amp; tampilan</string>
+    <string name="theme_mode">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="nav_style">Gaya navigasi</string>
+    <string name="nav_floating">Floating</string>
+    <string name="nav_fixed">Tetap</string>
+    <string name="blur_toggle">Blur</string>
+    <string name="blur_toggle_summary">Blur latar pada navigasi, header, dan sheet (Android 12+)</string>
+    <string name="blur_style">Gaya blur</string>
+    <string name="blur_preview">Pratinjau blur</string>
+    <string name="high_contrast">Kontras tinggi</string>
+    <string name="high_contrast_summary">Kontras teks lebih kuat di semua permukaan</string>
+    <string name="reduce_animation">Kurangi animasi</string>
+    <string name="reduce_animation_summary">Frame statis dan permukaan solid, tanpa gerak dan blur</string>
+    <string name="haptics">Haptic feedback</string>
+    <string name="haptics_summary">Getaran saat mengetuk navigasi</string>
+    <string name="text_size">Ukuran teks aplikasi</string>
+    <string name="language">Bahasa</string>
+    <string name="density">Kepadatan tampilan</string>
+    <string name="density_comfortable">Nyaman</string>
+    <string name="density_compact">Rapat</string>
 </resources>

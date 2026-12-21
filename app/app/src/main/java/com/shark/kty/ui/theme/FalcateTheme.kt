@@ -110,10 +110,10 @@ fun falcateFallbackColorScheme(darkTheme: Boolean): ColorScheme =
 /** Fixed radius scale from the design principles: 12 / 20 / 28 / full. */
 val FalcateShapes = Shapes(
     extraSmall = RoundedCornerShape(12.dp),
-    small = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(16.dp),
     medium = RoundedCornerShape(20.dp),
     large = RoundedCornerShape(28.dp),
-    extraLarge = RoundedCornerShape(28.dp),
+    extraLarge = RoundedCornerShape(32.dp),
 )
 
 /**
@@ -196,20 +196,37 @@ fun falcateLogoColors(
     }
 }
 
+/** Push on-colors to pure black/white extremes for the high-contrast setting. */
+fun falcateHighContrast(scheme: ColorScheme, darkTheme: Boolean): ColorScheme {
+    val on = if (darkTheme) Color.White else Color.Black
+    return scheme.copy(
+        onPrimary = if (darkTheme) Color.Black else Color.White,
+        onPrimaryContainer = on,
+        onSecondaryContainer = on,
+        onTertiaryContainer = on,
+        onErrorContainer = on,
+        onSurface = on,
+        onSurfaceVariant = on,
+        onBackground = on,
+    )
+}
+
 @Composable
 fun FalcateTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     monetEnabled: Boolean = true,
+    highContrast: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val colorScheme = when {
+    val baseScheme = when {
         falcateUseDynamicColor(monetEnabled, Build.VERSION.SDK_INT) && darkTheme ->
             dynamicDarkColorScheme(context)
         falcateUseDynamicColor(monetEnabled, Build.VERSION.SDK_INT) ->
             dynamicLightColorScheme(context)
         else -> falcateFallbackColorScheme(darkTheme)
     }
+    val colorScheme = if (highContrast) falcateHighContrast(baseScheme, darkTheme) else baseScheme
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
         motionScheme = MotionScheme.expressive(),

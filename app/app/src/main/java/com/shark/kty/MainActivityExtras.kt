@@ -213,6 +213,70 @@ import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateLottie
 import com.shark.kty.ui.theme.FalcateTheme
+import com.shark.kty.ui.FalcateBlurStyle
+import com.shark.kty.ui.FalcateDensity
+import com.shark.kty.ui.FalcateLanguage
+import com.shark.kty.ui.FalcateNavStyle
+import com.shark.kty.ui.FalcateThemeMode
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.FilterChip
+
+/** Label + wrapping choice chips; text shrinks, chips never overlap. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun <T> SettingsChoiceRow(
+    label: String,
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+) {
+    Column(
+        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        M3Text(
+            text = label,
+            style = MaterialTheme.typography.titleSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            options.forEach { (value, text) ->
+                FilterChip(
+                    selected = value == selected,
+                    onClick = { onSelect(value) },
+                    label = { M3Text(text, maxLines = 1) },
+                    shape = RoundedCornerShape(999.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SettingsSwitchRow(
+    label: String,
+    summary: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    ListItem(
+        headlineContent = {
+            M3Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        },
+        supportingContent = {
+            M3Text(summary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        },
+        trailingContent = { M3Switch(checked = checked, onCheckedChange = onCheckedChange) },
+        colors = ListItemDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer
+        )
+    )
+}
 
 // Split from MainActivity.kt for maintainability; UI only, same behavior.
 
@@ -319,9 +383,10 @@ import com.shark.kty.ui.theme.FalcateTheme
                                 ) {}
                             }
                             FalcateLottie(
-                                anim = FalcateAnim.SWIM,
-                                modifier = Modifier.size(width = 84.dp, height = 52.dp),
-                                contentDescription = null
+                                anim = FalcateAnim.PALETTE,
+                                modifier = Modifier.size(64.dp),
+                                contentDescription = null,
+                                reduceMotion = uiSettings.reduceAnimation
                             )
                         }
                         ListItem(
@@ -345,6 +410,151 @@ import com.shark.kty.ui.theme.FalcateTheme
                             colors = ListItemDefaults.colors(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainer
                             )
+                        )
+                    }
+                }
+            }
+            item {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(32.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    contentColor = MaterialTheme.colorScheme.onSurface
+                ) {
+                    Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                        M3Text(
+                            text = stringResource(R.string.nav_blur_settings),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
+                        )
+                        SettingsChoiceRow(
+                            label = stringResource(R.string.theme_mode),
+                            options = listOf(
+                                FalcateThemeMode.SYSTEM to stringResource(R.string.theme_system),
+                                FalcateThemeMode.LIGHT to stringResource(R.string.theme_light),
+                                FalcateThemeMode.DARK to stringResource(R.string.theme_dark),
+                            ),
+                            selected = uiSettings.themeMode,
+                            onSelect = { updateUiSettings(uiSettings.copy(themeMode = it)) }
+                        )
+                        SettingsChoiceRow(
+                            label = stringResource(R.string.nav_style),
+                            options = listOf(
+                                FalcateNavStyle.FLOATING to stringResource(R.string.nav_floating),
+                                FalcateNavStyle.FIXED to stringResource(R.string.nav_fixed),
+                            ),
+                            selected = uiSettings.navStyle,
+                            onSelect = { updateUiSettings(uiSettings.copy(navStyle = it)) }
+                        )
+                        SettingsSwitchRow(
+                            label = stringResource(R.string.blur_toggle),
+                            summary = stringResource(R.string.blur_toggle_summary),
+                            checked = uiSettings.blurEnabled,
+                            onCheckedChange = {
+                                updateUiSettings(uiSettings.copy(blurEnabled = it))
+                            }
+                        )
+                        if (uiSettings.blurEnabled) {
+                            SettingsChoiceRow(
+                                label = stringResource(R.string.blur_style),
+                                options = listOf(
+                                    FalcateBlurStyle.FROST to "Frost",
+                                    FalcateBlurStyle.GLASS to "Glass",
+                                    FalcateBlurStyle.IPHONE to "iPhone",
+                                    FalcateBlurStyle.MORPH to "Morph",
+                                ),
+                                selected = uiSettings.blurStyle,
+                                onSelect = {
+                                    updateUiSettings(uiSettings.copy(blurStyle = it))
+                                }
+                            )
+                            // Live preview: mini floating bar over tonal cells.
+                            Box(
+                                modifier = Modifier
+                                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(24.dp))
+                                    .background(MaterialTheme.colorScheme.primaryContainer)
+                                    .padding(12.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Surface(
+                                    shape = RoundedCornerShape(999.dp),
+                                    color = MaterialTheme.colorScheme.surfaceContainer.copy(
+                                        alpha = if (uiSettings.effectiveBlur()) {
+                                            uiSettings.blurTintAlpha()
+                                        } else {
+                                            1f
+                                        }
+                                    ),
+                                    contentColor = MaterialTheme.colorScheme.onSurface
+                                ) {
+                                    M3Text(
+                                        text = stringResource(R.string.blur_preview),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        modifier = Modifier.padding(
+                                            horizontal = 20.dp, vertical = 10.dp
+                                        ),
+                                        maxLines = 1
+                                    )
+                                }
+                            }
+                        }
+                        SettingsSwitchRow(
+                            label = stringResource(R.string.high_contrast),
+                            summary = stringResource(R.string.high_contrast_summary),
+                            checked = uiSettings.highContrast,
+                            onCheckedChange = {
+                                updateUiSettings(uiSettings.copy(highContrast = it))
+                            }
+                        )
+                        SettingsSwitchRow(
+                            label = stringResource(R.string.reduce_animation),
+                            summary = stringResource(R.string.reduce_animation_summary),
+                            checked = uiSettings.reduceAnimation,
+                            onCheckedChange = {
+                                updateUiSettings(uiSettings.copy(reduceAnimation = it))
+                            }
+                        )
+                        SettingsSwitchRow(
+                            label = stringResource(R.string.haptics),
+                            summary = stringResource(R.string.haptics_summary),
+                            checked = uiSettings.haptics,
+                            onCheckedChange = {
+                                updateUiSettings(uiSettings.copy(haptics = it))
+                            }
+                        )
+                        SettingsChoiceRow(
+                            label = stringResource(R.string.text_size),
+                            options = listOf(
+                                0.9f to "90%",
+                                1f to "100%",
+                                1.15f to "115%",
+                                1.3f to "130%",
+                            ),
+                            selected = uiSettings.textScale,
+                            onSelect = { updateUiSettings(uiSettings.copy(textScale = it)) }
+                        )
+                        SettingsChoiceRow(
+                            label = stringResource(R.string.language),
+                            options = listOf(
+                                FalcateLanguage.SYSTEM to stringResource(R.string.theme_system),
+                                FalcateLanguage.INDONESIAN to "Indonesia",
+                                FalcateLanguage.ENGLISH to "English",
+                            ),
+                            selected = uiSettings.language,
+                            onSelect = { updateUiSettings(uiSettings.copy(language = it)) }
+                        )
+                        SettingsChoiceRow(
+                            label = stringResource(R.string.density),
+                            options = listOf(
+                                FalcateDensity.COMFORTABLE to
+                                    stringResource(R.string.density_comfortable),
+                                FalcateDensity.COMPACT to
+                                    stringResource(R.string.density_compact),
+                            ),
+                            selected = uiSettings.density,
+                            onSelect = { updateUiSettings(uiSettings.copy(density = it)) }
                         )
                     }
                 }

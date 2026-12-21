@@ -220,6 +220,30 @@ import androidx.compose.material3.RadioButton
 import android.content.ClipData
 import android.content.ClipboardManager
 import com.shark.kty.ui.theme.FalcateTheme
+import com.shark.kty.ui.FALCATE_PREFS
+import com.shark.kty.ui.FalcateBlurStyle
+import com.shark.kty.ui.FalcateDensity
+import com.shark.kty.ui.FalcateLanguage
+import com.shark.kty.ui.FalcateNavStyle
+import com.shark.kty.ui.FalcateUiSettings
+import com.shark.kty.ui.loadFalcateUiSettings
+import com.shark.kty.ui.morphBlurRadiusDp
+import com.shark.kty.ui.saveFalcateUiSettings
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeStyle
+import dev.chrisbanes.haze.HazeTint
+import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.hazeSource
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.Density
+import androidx.compose.foundation.layout.navigationBarsPadding
+import android.content.res.Configuration
+import java.util.Locale
 
 internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 
@@ -397,6 +421,34 @@ class MainActivity : ComponentActivity() {
     internal var monetEnabled by mutableStateOf(true)
     internal var logoFollowsMonet by mutableStateOf(true)
     internal var showPreflight by mutableStateOf(false)
+    internal var uiSettings by mutableStateOf(FalcateUiSettings())
+    internal val hazeState = HazeState()
+
+    override fun attachBaseContext(newBase: Context) {
+        val lang = loadFalcateUiSettings(
+            newBase.getSharedPreferences(FALCATE_PREFS, MODE_PRIVATE)
+        ).language
+        val locale = when (lang) {
+            FalcateLanguage.INDONESIAN -> Locale("in")
+            FalcateLanguage.ENGLISH -> Locale.ENGLISH
+            FalcateLanguage.SYSTEM -> null
+        }
+        if (locale == null) {
+            super.attachBaseContext(newBase)
+        } else {
+            Locale.setDefault(locale)
+            val config = Configuration(newBase.resources.configuration)
+            config.setLocale(locale)
+            super.attachBaseContext(newBase.createConfigurationContext(config))
+        }
+    }
+
+    internal fun updateUiSettings(next: FalcateUiSettings) {
+        val languageChanged = next.language != uiSettings.language
+        uiSettings = next
+        saveFalcateUiSettings(getSharedPreferences(FALCATE_PREFS, MODE_PRIVATE), next)
+        if (languageChanged) recreate()
+    }
 
     /* UI-only state hoisted for the COUI top bar / dialogs. */
     internal var aboutPage by mutableStateOf(AboutPage.HOME)
@@ -583,6 +635,7 @@ class MainActivity : ComponentActivity() {
         }
         unloadGuard = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("unload_guard", true)
         monetEnabled = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("falcate_monet", true)
+        uiSettings = loadFalcateUiSettings(getSharedPreferences(FALCATE_PREFS, MODE_PRIVATE))
         logoFollowsMonet = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("falcate_logo_monet", true)
         susfsSupport = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("susfs_support", false)
         vfsSupport = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("vfs_support", false)
@@ -645,8 +698,19 @@ class MainActivity : ComponentActivity() {
         refreshStaticStateAsync()
         refreshKsuAsync()
         setContent {
-            val dark = isSystemInDarkTheme()
-            FalcateTheme(darkTheme = dark, monetEnabled = monetEnabled) {
+            val dark = uiSettings.darkTheme(isSystemInDarkTheme())
+            val baseDensity = LocalDensity.current
+            val density = Density(
+                density = baseDensity.density *
+                    if (uiSettings.density == FalcateDensity.COMPACT) 0.92f else 1f,
+                fontScale = baseDensity.fontScale * uiSettings.textScale,
+            )
+            CompositionLocalProvider(LocalDensity provides density) {
+            FalcateTheme(
+                darkTheme = dark,
+                monetEnabled = monetEnabled,
+                highContrast = uiSettings.highContrast,
+            ) {
                 // Remaining COUI screens read their colors from the Material 3
                 // scheme, so Monet and the Falcate palette apply app-wide
                 // while screens migrate to Material 3 components.
@@ -668,6 +732,7 @@ class MainActivity : ComponentActivity() {
                 CouiTheme(darkTheme = dark, colorScheme = mappedScheme) {
                     AppRoot()
                 }
+            }
             }
         }
     }
@@ -726,6 +791,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background)
+                    .hazeSource(state = hazeState)
             ) {
                 AnimatedContent(
                     targetState = tab,
@@ -795,6 +861,52 @@ class MainActivity : ComponentActivity() {
 
     }
 
+    /**
+     * Rounded tonal/blur surface for floating chrome (header, navigation,
+     * sheet). Real backdrop blur via Haze (RenderEffect, API 31+); tonal
+     * solid fallback when blur is off, reduce motion is on, or API < 31.
+     * Morph style animates the blur radius with state via state.
+     */
+    @Composable
+    internal fun Modifier.blurSurface(shape: RoundedCornerShape): Modifier {
+        val scheme = MaterialTheme.colorScheme
+        if (!uiSettings.effectiveBlur()) {
+            return this.clip(shape).background(scheme.surfaceContainer)
+        }
+        val morphTarget = when {
+            busy -> 1f
+            showManual || showExtras || showManager -> 0.7f
+            tab != AppTab.HOME -> 0.45f
+            else -> 0.15f
+        }
+        val morph by animateFloatAsState(
+            targetValue = morphTarget,
+            animationSpec = if (uiSettings.reduceAnimation) {
+                androidx.compose.animation.core.snap()
+            } else {
+                spring(dampingRatio = 0.75f, stiffness = 220f)
+            },
+            label = "morphBlur",
+        )
+        val radius = if (uiSettings.blurStyle == FalcateBlurStyle.MORPH) {
+            morphBlurRadiusDp(morph)
+        } else {
+            uiSettings.blurRadiusDp()
+        }
+        return this.clip(shape).hazeEffect(
+            state = hazeState,
+            style = HazeStyle(
+                backgroundColor = scheme.surfaceContainer,
+                tints = listOf(
+                    HazeTint(scheme.surfaceContainer.copy(alpha = uiSettings.blurTintAlpha()))
+                ),
+                blurRadius = radius.dp,
+                noiseFactor = uiSettings.noiseFactor(),
+                fallbackTint = HazeTint(scheme.surfaceContainer),
+            ),
+        )
+    }
+
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     internal fun AppTopBar(
@@ -809,6 +921,7 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .blurSurface(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -833,13 +946,17 @@ class MainActivity : ComponentActivity() {
                         text = stringResource(R.string.app_descriptor),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
                 actions?.invoke(this)
             }
         } else {
             M3TopAppBar(
+                modifier = Modifier.blurSurface(
+                    RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+                ),
                 title = {
                     M3Text(
                         text = title,
@@ -861,7 +978,8 @@ class MainActivity : ComponentActivity() {
                 },
                 actions = actions ?: {},
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
                     titleContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
@@ -870,24 +988,67 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     internal fun AppBottomBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
-        NavigationBar(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            contentColor = MaterialTheme.colorScheme.onSurface
-        ) {
-            AppTab.entries.forEach { entry ->
-                NavigationBarItem(
-                    selected = entry == selected,
-                    onClick = { onSelect(entry) },
-                    icon = { AppIcon(entry.icon, null, Modifier.size(24.dp)) },
-                    label = { M3Text(text = stringResource(entry.labelRes), maxLines = 1) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                        selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                        indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
-                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+        val haptics = LocalHapticFeedback.current
+        val floating = uiSettings.navStyle == FalcateNavStyle.FLOATING
+        val morphRadius = 32.dp
+        val bar: @Composable () -> Unit = {
+            NavigationBar(
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                tonalElevation = 0.dp,
+                modifier = if (floating) Modifier else Modifier.fillMaxWidth(),
+            ) {
+                AppTab.entries.forEach { entry ->
+                    NavigationBarItem(
+                        selected = entry == selected,
+                        onClick = {
+                            if (uiSettings.haptics) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                            onSelect(entry)
+                        },
+                        icon = {
+                            Box(contentAlignment = Alignment.Center) {
+                                AppIcon(entry.icon, null, Modifier.size(24.dp))
+                            }
+                        },
+                        label = {
+                            M3Text(
+                                text = stringResource(entry.labelRes),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                            indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     )
-                )
+                }
+            }
+        }
+        if (floating) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(modifier = Modifier.blurSurface(RoundedCornerShape(morphRadius))) {
+                    bar()
+                }
+            }
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .blurSurface(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+            ) {
+                bar()
             }
         }
     }
@@ -1091,7 +1252,9 @@ class MainActivity : ComponentActivity() {
         LaunchedEffect(Unit) { refreshHistory() }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(
+                if (uiSettings.density == FalcateDensity.COMPACT) 10.dp else 16.dp
+            ),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + 12.dp,
                 start = 20.dp,
@@ -1362,85 +1525,143 @@ class MainActivity : ComponentActivity() {
             granted -> scheme.onPrimaryContainer
             else -> scheme.onSecondaryContainer
         }
+        val cell = content.copy(alpha = 0.13f)
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(32.dp),
             color = container,
             contentColor = content
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        M3Text(
-                            text = stringResource(
-                                when {
-                                    unsupported -> R.string.home_unsupported
-                                    granted -> R.string.home_ready
-                                    else -> R.string.home_needs_backend
-                                }
-                            ),
-                            style = MaterialTheme.typography.headlineMedium
-                        )
-                        M3Text(
-                            text = if (granted) {
-                                stringResource(R.string.connected_ready, backendName)
-                            } else {
-                                stringResource(R.string.not_connected, backendName)
+                // Status zone: headline + substatus + fixed animation slot,
+                // compartmented from the data cells below. No overlap: the
+                // text column shrinks, the 84dp slot never moves.
+                Surface(shape = RoundedCornerShape(24.dp), color = cell, contentColor = content) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            M3Text(
+                                text = stringResource(
+                                    when {
+                                        unsupported -> R.string.home_unsupported
+                                        granted -> R.string.home_ready
+                                        else -> R.string.home_needs_backend
+                                    }
+                                ),
+                                style = MaterialTheme.typography.headlineMedium,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            M3Text(
+                                text = if (granted) {
+                                    stringResource(R.string.connected_ready, backendName)
+                                } else {
+                                    stringResource(R.string.not_connected, backendName)
+                                },
+                                style = MaterialTheme.typography.bodyLarge,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        FalcateLottie(
+                            anim = when {
+                                unsupported -> FalcateAnim.FAIL
+                                busy -> FalcateAnim.GEAR
+                                granted -> FalcateAnim.SHIELD
+                                else -> FalcateAnim.PULSE
                             },
-                            style = MaterialTheme.typography.bodyLarge
+                            modifier = Modifier.size(84.dp),
+                            contentDescription = null,
+                            reduceMotion = uiSettings.reduceAnimation,
                         )
                     }
-                    FalcateLottie(
-                        anim = when {
-                            unsupported -> FalcateAnim.FAIL
-                            busy -> FalcateAnim.FAST
-                            granted -> FalcateAnim.SWIM
-                            else -> FalcateAnim.WAIT
-                        },
-                        modifier = Modifier.size(width = 116.dp, height = 72.dp),
-                        contentDescription = null
-                    )
                 }
-                HeroInfoRow(stringResource(R.string.preflight_device), deviceModel.ifBlank { Build.MANUFACTURER })
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        HeroInfoRow(stringResource(R.string.preflight_kernel), kernelVersion)
+                HeroCell(
+                    label = stringResource(R.string.preflight_device),
+                    value = deviceModel.ifBlank { Build.MANUFACTURER },
+                    cellColor = cell,
+                )
+                HeroCell(
+                    label = stringResource(R.string.preflight_kernel),
+                    value = kernelVersion,
+                    cellColor = cell,
+                    trailing = {
+                        IconButton(onClick = {
+                            val cm = getSystemService(ClipboardManager::class.java)
+                            cm?.setPrimaryClip(ClipData.newPlainText("kernel", kernelVersion))
+                            Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
+                        }) {
+                            Box(contentAlignment = Alignment.Center) {
+                                AppIcon(
+                                    Icons.Filled.ContentCopy,
+                                    stringResource(R.string.copy_kernel),
+                                    Modifier.size(20.dp)
+                                )
+                            }
+                        }
                     }
-                    IconButton(onClick = {
-                        val cm = getSystemService(ClipboardManager::class.java)
-                        cm?.setPrimaryClip(ClipData.newPlainText("kernel", kernelVersion))
-                        Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
-                    }) {
-                        AppIcon(Icons.Filled.ContentCopy, stringResource(R.string.copy_kernel), Modifier.size(20.dp))
-                    }
-                }
-                HeroInfoRow(stringResource(R.string.preflight_profile), exploit.fullLabel)
-                HeroInfoRow(
-                    stringResource(R.string.history_summary),
-                    stringResource(R.string.history_attempts, historyEntries.size)
+                )
+                HeroCell(
+                    label = stringResource(R.string.preflight_profile),
+                    value = exploit.fullLabel,
+                    cellColor = cell,
+                )
+                HeroCell(
+                    label = stringResource(R.string.preflight_backend),
+                    value = "$backendName · ${manager.fullLabel}",
+                    cellColor = cell,
+                )
+                HeroCell(
+                    label = stringResource(R.string.history_summary),
+                    value = stringResource(R.string.history_attempts, historyEntries.size),
+                    cellColor = cell,
                 )
             }
         }
     }
 
+    /** One tonal compartment per label/value pair in the ready panel. */
     @Composable
-    internal fun HeroInfoRow(label: String, value: String) {
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            M3Text(
-                text = label,
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.width(92.dp)
-            )
-            M3Text(
-                text = value,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.weight(1f),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+    internal fun HeroCell(
+        label: String,
+        value: String,
+        cellColor: Color,
+        trailing: (@Composable () -> Unit)? = null,
+    ) {
+        Surface(shape = RoundedCornerShape(16.dp), color = cellColor) {
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    M3Text(
+                        text = label.uppercase(),
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    M3Text(
+                        text = value,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                trailing?.invoke()
+            }
         }
     }
 
@@ -1470,7 +1691,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 64.dp),
-                shape = RoundedCornerShape(20.dp)
+                shape = RoundedCornerShape(999.dp)
             ) {
                 if (busy) {
                     CircularProgressIndicator(
@@ -1493,9 +1714,11 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 56.dp),
-                shape = RoundedCornerShape(20.dp)
+                shape = RoundedCornerShape(999.dp)
             ) {
-                AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp))
+                Box(contentAlignment = Alignment.Center) {
+                    AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp))
+                }
                 Spacer(Modifier.width(10.dp))
                 M3Text(
                     text = if (wirelessReady) {
@@ -1527,11 +1750,14 @@ class MainActivity : ComponentActivity() {
         val installed = remember(manager) { managerInstalledLabel(manager) }
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(32.dp),
             color = scheme.surfaceContainerLow,
             contentColor = scheme.onSurface
         ) {
-            Column(modifier = Modifier.padding(vertical = 8.dp)) {
+            Column(
+                modifier = Modifier.padding(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 HomePanelRow(
                     icon = Icons.Filled.Shield,
                     title = stringResource(R.string.root_manager),
@@ -1564,7 +1790,12 @@ class MainActivity : ComponentActivity() {
         val scheme = MaterialTheme.colorScheme
         ListItem(
             headlineContent = {
-                M3Text(text = title, style = MaterialTheme.typography.titleMedium)
+                M3Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             },
             supportingContent = {
                 M3Text(
@@ -1577,11 +1808,12 @@ class MainActivity : ComponentActivity() {
             },
             leadingContent = {
                 Surface(shape = RoundedCornerShape(16.dp), color = scheme.secondaryContainer) {
-                    AppIcon(
-                        icon, null,
-                        Modifier.padding(10.dp).size(24.dp),
-                        tint = scheme.onSecondaryContainer
-                    )
+                    Box(
+                        modifier = Modifier.size(44.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        AppIcon(icon, null, Modifier.size(22.dp), tint = scheme.onSecondaryContainer)
+                    }
                 }
             },
             trailingContent = {
@@ -1590,8 +1822,10 @@ class MainActivity : ComponentActivity() {
                     Modifier.size(24.dp), tint = scheme.onSurfaceVariant
                 )
             },
-            colors = ListItemDefaults.colors(containerColor = scheme.surfaceContainerLow),
-            modifier = Modifier.clickable { onClick() }
+            colors = ListItemDefaults.colors(containerColor = scheme.surfaceContainer),
+            modifier = Modifier
+                .clip(RoundedCornerShape(24.dp))
+                .clickable { onClick() }
         )
     }
 
@@ -1651,12 +1885,19 @@ class MainActivity : ComponentActivity() {
                 ) {
                     ListItem(
                         headlineContent = {
-                            M3Text(text = choice.fullLabel, style = MaterialTheme.typography.titleMedium)
+                            M3Text(
+                                text = choice.fullLabel,
+                                style = MaterialTheme.typography.titleMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         },
                         supportingContent = {
                             M3Text(
                                 text = managerInstalledLabel(choice),
-                                style = MaterialTheme.typography.bodyMedium
+                                style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
                             )
                         },
                         leadingContent = {
@@ -1689,12 +1930,14 @@ class MainActivity : ComponentActivity() {
         ModalBottomSheet(
             onDismissRequest = { showPreflight = false },
             sheetState = rememberModalBottomSheetState(),
+            shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
             containerColor = scheme.surfaceContainerHigh,
             contentColor = scheme.onSurface
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .navigationBarsPadding()
                     .padding(horizontal = 24.dp)
                     .padding(bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -1703,7 +1946,7 @@ class MainActivity : ComponentActivity() {
                     text = stringResource(R.string.preflight_title),
                     style = MaterialTheme.typography.headlineMedium
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     PreflightRow(R.string.preflight_device, deviceModel.ifBlank { Build.MANUFACTURER })
                     PreflightRow(R.string.preflight_kernel, kernelVersion)
                     PreflightRow(R.string.preflight_profile, exploit.fullLabel)
@@ -1777,22 +2020,30 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     internal fun PreflightRow(labelRes: Int, value: String) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            M3Text(
-                text = stringResource(labelRes),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.width(120.dp)
-            )
-            M3Text(
-                text = value,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
-            )
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                M3Text(
+                    text = stringResource(labelRes).uppercase(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                M3Text(
+                    text = value,
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 

@@ -621,9 +621,10 @@ import com.shark.kty.ui.theme.FalcateTheme
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     FalcateLottie(
-                        anim = FalcateAnim.IDLE,
-                        modifier = Modifier.size(width = 150.dp, height = 90.dp),
-                        contentDescription = null
+                        anim = FalcateAnim.SEARCH,
+                        modifier = Modifier.size(96.dp),
+                        contentDescription = null,
+                        reduceMotion = uiSettings.reduceAnimation
                     )
                     Text(text = stringResource(R.string.no_logs), kind = CouiTextKind.SectionTitle,
                         color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
@@ -723,9 +724,10 @@ import com.shark.kty.ui.theme.FalcateTheme
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     FalcateLottie(
-                        anim = FalcateAnim.IDLE,
-                        modifier = Modifier.size(width = 150.dp, height = 90.dp),
-                        contentDescription = null
+                        anim = FalcateAnim.HISTORY,
+                        modifier = Modifier.size(96.dp),
+                        contentDescription = null,
+                        reduceMotion = uiSettings.reduceAnimation
                     )
                     Text(text = stringResource(R.string.no_history), kind = CouiTextKind.SectionTitle,
                         color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
