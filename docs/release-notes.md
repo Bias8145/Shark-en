@@ -8,43 +8,68 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
-## Unreleased
+## What's new in 2.6.5
 
-- OnePlus 12 (CPH2573) / kernel `6.1.157-android14-11-o-g3d5d51510424`:
-  add **BakaSU** (formerly ReSukiSU, `com.resukisu.resukisu`) to the
-  CVE61157 Root manager choices.  Validated 3/3 clean-boot app-UI runs
-  with BakaSU v1.0.0 (35341) on a 2.6.4-based test build; KernelSU and
-  FinaSU remain available.  This option is not in the 2.6.4 release.
-- OnePlus 13 (PJZ110, CN) / ColorOS 17.0.2.300(CN01): add the
-  `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` profile
+Shark-en 2.6.5 is the current stable release. It adds ColorOS 17.0.2.300
+profiles for the OnePlus 13 PJZ110 (CN) and CPH2649 (IN), adds the BakaSU
+manager option for the OnePlus 12 CVE61157 chain, and scopes the kunzite
+device gate so the validated POCO M8 5G is not blocked. The CPH2841 and
+V2502W profiles and their documented instability remain included.
+
+### OnePlus 13 (PJZ110, CN) — ColorOS 17.0.2.300
+
+- Adds the `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` profile
   (`k66118`, same BTF layout as the older PJZ110 build; timer_site moved
-  to `0xffffffc0801a6548`).  Profile available.  The first 20606 round
-  on 2026-12-21 had two successes and a third attempt that auto-rebooted
-  during the fake_uid stage, so 3/3 was not achieved.  Follow-up clean
-  boots run4–6 all succeeded: aggregate 5 successes and one auto-reboot
-  in six attempts.  The owner accepted this result on 2026-12-21 with
-  the known intermittent auto-reboot risk; this is not a clean 3/3
-  validation and no stability is guaranteed.  Not in the 2.6.4 release.
-- OnePlus 13 (CPH2649, IN) / ColorOS 17.0.2.300(EX01): add the
-  `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` profile
+  to `0xffffffc0801a6548`).
+- 20606 validation: runs1–2 succeeded, run3 auto-rebooted during
+  fake_uid; runs4–6 then succeeded. Aggregate **5 successes and one
+  auto-reboot in six attempts**; runs4–6 were three consecutive
+  successes. The owner accepted the result with the known intermittent
+  auto-reboot risk. This is not a clean 3/3 validation and no stability
+  is guaranteed. Use one attempt per clean boot; after a failure or
+  reboot, cold-reboot first.
+- The older 17.0.1.202 `gb1422e39c313` profile passed 3/3 clean-boot
+  app-UI validation with official Shark-en 2.6.4 (KernelSU 3.3.1,
+  Shizuku 13.6.0; 2026-12-20) and remains included.
+
+### OnePlus 13 (CPH2649, IN) — ColorOS 17.0.2.300
+
+- Adds the `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` profile
   (`k66118`, same BTF layout as the older CPH2649 build; timer_site moved
-  to `0xffffffc080195d6c`).  Profile available and mapped so the
-  converted build is not classified as Unsupported.  On the converted
-  device with the combined 20608 build, run1 auto-rebooted in the
-  fake_uid stage and runs2–6 succeeded: 5 successes and one auto-reboot
-  in six clean-boot attempts.  The owner accepted this result on
-  2026-12-21 with the known intermittent auto-reboot risk; this is not
-  clean 3/3 and no stability is guaranteed.  Not in the 2.6.4 release.
-- OnePlus 13 (PJZ110, CN) / 17.0.1.202: the `gb1422e39c313` profile passed
-  3/3 clean-boot app-UI validation with the official Shark-en 2.6.4
-  (KernelSU 3.3.1, Shizuku 13.6.0; 2026-12-20).  The 17.0.2.300 profile
-  above remains pending.
-- POCO M8 5G (kunzite): narrow the `kunzite` safety gate so it no longer
-  blocks the validated POCO M8 5G (`kunzite_p_global`, brand POCO).
-  Redmi Note 15 5G and other/unknown `kunzite` variants remain blocked.
-  This restores the CVE66118 classification on the reported
-  OS4.0.9.0.XPQMIXM build; that build is not yet 3/3-validated.  Not in
-  the 2.6.4 release.
+  to `0xffffffc080195d6c`) and maps it to CVE66118, so the converted
+  build is not classified as Unsupported.
+- 20608 validation on a converted CPH2649: run1 auto-rebooted during
+  fake_uid; runs2–6 then succeeded. Aggregate **5 successes and one
+  auto-reboot in six attempts**; runs2–6 were five consecutive successes.
+  The owner accepted the result with the known intermittent auto-reboot
+  risk. This is not a clean 3/3 validation and no stability is guaranteed.
+  Use one attempt per clean boot; after a failure or reboot, cold-reboot
+  first.
+
+### OnePlus 12 (CPH2573) — BakaSU manager option
+
+- Adds **BakaSU** (formerly ReSukiSU, `com.resukisu.resukisu`) to the
+  CVE61157 Root manager choices for the base CVE61157 variant.
+  KernelSU and FinaSU remain available.
+- BakaSU v1.0.0 (35341) passed 3/3 clean-boot app-UI runs with a
+  2.6.4-based test build. Other 6.1.157 variants and older
+  ReSukiSU-branded builds are not validated.
+
+### POCO M8 5G (kunzite) — scoped safety gate
+
+- Narrows the `kunzite` safety gate so it no longer blocks the validated
+  POCO M8 5G (`kunzite_p_global`, brand POCO). Redmi Note 15 5G and
+  other/unknown `kunzite` variants remain blocked.
+- This restores the CVE66118 classification on the reported
+  OS4.0.9.0.XPQMIXM build. That build has a single user success report
+  (#210), is not yet 3/3-validated, and no stability is guaranteed.
+  The previously verified OS4.0.8.0.XPQMIXM build remains unchanged.
+
+### Upgrading from test builds
+
+Stable 2.6.5 uses versionCode 20605. The 20606–20608 test builds have a
+higher versionCode, so Android will not install 2.6.5 over them. Uninstall
+the test build before installing 2.6.5.
 
 ## What's new in 2.6.4
 
