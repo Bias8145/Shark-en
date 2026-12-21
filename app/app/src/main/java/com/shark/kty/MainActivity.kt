@@ -1650,8 +1650,21 @@ class MainActivity : ComponentActivity() {
         }
         val content = if (unsupported) scheme.onErrorContainer else hero.content
         val keyTint = if (unsupported) scheme.error else hero.key
+        // No status headline: color + tempo of the breathing dot is the
+        // signal. Screen readers still get the full status text.
+        val statusDescription = when {
+            unsupported -> stringResource(R.string.home_unsupported)
+            busy -> stringResource(R.string.running)
+            granted -> stringResource(R.string.home_ready) + " \u00b7 " +
+                stringResource(R.string.backend_connected, backendName) +
+                " \u00b7 " + stringResource(R.string.profile_match)
+            else -> stringResource(R.string.home_needs_backend) + " \u00b7 " +
+                stringResource(R.string.backend_not_connected, backendName)
+        }
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = statusDescription },
             shape = RoundedCornerShape(28.dp),
             color = container,
             contentColor = content
@@ -1700,7 +1713,7 @@ class MainActivity : ComponentActivity() {
                                     unsupported -> scheme.error
                                     busy -> scheme.primary
                                     granted -> Color(0xFF4CAF50)
-                                    else -> keyTint
+                                    else -> Color(0xFFFFA726)
                                 },
                                 periodMs = when {
                                     unsupported -> 1600
@@ -1728,35 +1741,24 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         Spacer(modifier = Modifier.weight(1f))
-                        // Bare key, soft tonal shadow, no container shape.
+                        // Subtle bare key: the breathing dot is the main
+                        // signal, the key stays quiet in the corner.
                         Box(
-                            modifier = Modifier.size(50.dp),
+                            modifier = Modifier.size(36.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             AppIcon(
                                 Icons.Filled.VpnKey, null,
-                                Modifier.size(42.dp).offset(x = 2.dp, y = 4.dp),
-                                tint = content.copy(alpha = 0.28f)
+                                Modifier.size(32.dp).offset(x = 1.dp, y = 2.dp),
+                                tint = content.copy(alpha = 0.16f)
                             )
                             AppIcon(
                                 Icons.Filled.VpnKey, null,
-                                Modifier.size(42.dp),
-                                tint = keyTint
+                                Modifier.size(32.dp),
+                                tint = content.copy(alpha = 0.55f)
                             )
                         }
                     }
-                    M3Text(
-                        text = stringResource(
-                            when {
-                                unsupported -> R.string.home_unsupported
-                                granted -> R.string.home_ready
-                                else -> R.string.home_needs_backend
-                            }
-                        ),
-                        style = MaterialTheme.typography.headlineSmall,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
