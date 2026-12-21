@@ -152,6 +152,7 @@ import roro.stellar.manager.StellarSettings
 import roro.stellar.manager.adb.AdbPairingService
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.BasicText
@@ -1437,7 +1438,6 @@ class MainActivity : ComponentActivity() {
         val colors = CouiPageDefaults.themeColors()
         val wirelessReady = WirelessAdb.connected
         val backendReady = binderReady && authorized
-        val androidSummary = "Android ${Build.VERSION.RELEASE} • API ${Build.VERSION.SDK_INT}"
         var expanded by remember { mutableStateOf(false) }
         HomeStackCard(
             cardColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -1469,10 +1469,10 @@ class MainActivity : ComponentActivity() {
                     tint = colors.summary
                 )
             }
-            AnimatedVisibility(visible = expanded) {
-                Row(
+            Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .height(IntrinsicSize.Max)
                         .padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -1542,20 +1542,9 @@ class MainActivity : ComponentActivity() {
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                }
             }
             AnimatedVisibility(visible = expanded) {
                 Column(modifier = Modifier.padding(bottom = 8.dp)) {
-                    SettingItem(
-                        Icons.Filled.Smartphone,
-                        stringResource(R.string.device_model),
-                        summary = deviceModel.ifBlank { Build.MANUFACTURER }
-                    )
-                    SettingItem(
-                        Icons.Filled.Info,
-                        stringResource(R.string.android_version),
-                        summary = androidSummary
-                    )
                     SettingItem(
                         Icons.Filled.DeveloperBoard,
                         stringResource(R.string.device_codename),
@@ -1594,11 +1583,6 @@ class MainActivity : ComponentActivity() {
                         Icons.Filled.Fingerprint,
                         stringResource(R.string.system_fingerprint),
                         summary = Build.FINGERPRINT
-                    )
-                    SettingItem(
-                        Icons.Filled.Security,
-                        stringResource(R.string.selinux_status),
-                        summary = selinuxText.ifBlank { getString(R.string.unknown) }
                     )
                     SettingItem(
                         Icons.Filled.CheckCircle,
