@@ -2013,92 +2013,86 @@ M3Switch(checked = checked)
 
 
     /**
-     * Home list card (Material 3): one extraLarge tonal card holding
-     * list rows - Root manager (text only, no manager icon, meta chips
-     * for installed version and recorded attempts), Extras, Manual.
-     * Android/profile facts live in the device card below, not repeated
-     * as tiles here.
+     * iOS segmented control: Manager / Extras / Manual segments in one
+     * plain pill container, no border. Tapping a segment opens its page.
+     * Manager segment carries the manager name and meta, text only.
      */
     @Composable
     internal fun HomeListCard() {
         val scheme = MaterialTheme.colorScheme
         Surface(
-            modifier = Modifier.fillMaxWidth().m3Tonal(),
-            shape = MaterialTheme.shapes.extraLarge,
+            modifier = Modifier.fillMaxWidth(),
+            shape = FalcatePillShape,
             color = scheme.surfaceContainerLow,
             contentColor = scheme.onSurface
         ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
+            Row(
+                modifier = Modifier.padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                ListItem(
-                    headlineContent = {
-                        M3Text(
-                            text = manager.fullLabel,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    },
-                    supportingContent = {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            modifier = Modifier.padding(top = 4.dp)
-                        ) {
-                            listOf(
-                                managerInstalledLabel(manager),
-                                stringResource(
-                                    R.string.history_attempts, historyEntries.size
-                                )
-                            ).forEach { meta ->
-                                Surface(
-                                    shape = MaterialTheme.shapes.small,
-                                    color = scheme.tertiaryContainer,
-                                    contentColor = scheme.onTertiaryContainer
-                                ) {
-                                    M3Text(
-                                        text = meta,
-                                        style = MaterialTheme.typography.labelMedium,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.padding(
-                                            horizontal = 8.dp, vertical = 4.dp
-                                        )
-                                    )
-                                }
-                            }
-                        }
-                    },
-                    trailingContent = {
-                        AppIcon(
-                            Icons.Filled.KeyboardArrowRight, null,
-                            Modifier.size(18.dp),
-                            tint = scheme.onSurfaceVariant.copy(alpha = 0.55f)
-                        )
-                    },
-                    colors = ListItemDefaults.colors(
-                        containerColor = Color.Transparent
+                HomeSegment(
+                    title = manager.fullLabel,
+                    subtitle = managerInstalledLabel(manager) + " \u00b7 " + stringResource(
+                        R.string.history_attempts, historyEntries.size
                     ),
-                    modifier = Modifier
-                        .clip(MaterialTheme.shapes.large)
-                        .clickable { showManager = true }
+                    selected = true,
+                    modifier = Modifier.weight(1.4f),
+                    onClick = { showManager = true }
                 )
-                HomePanelRow(
-                    icon = Icons.Filled.Tune,
+                HomeSegment(
                     title = stringResource(R.string.extras),
-                    summary = stringResource(R.string.extras_summary),
-                    iconContainer = scheme.primary,
-                    iconTint = Color.White,
+                    subtitle = stringResource(R.string.extras_summary),
+                    selected = false,
+                    modifier = Modifier.weight(1f),
                     onClick = { showExtras = true }
                 )
-                HomePanelRow(
-                    icon = Icons.Filled.MenuBook,
+                HomeSegment(
                     title = stringResource(R.string.manual),
-                    summary = stringResource(R.string.manual_summary),
-                    iconContainer = Color(0xFFFF9500),
-                    iconTint = Color.White,
+                    subtitle = stringResource(R.string.manual_summary),
+                    selected = false,
+                    modifier = Modifier.weight(1f),
                     onClick = { showManual = true }
+                )
+            }
+        }
+    }
+
+    @Composable
+    internal fun HomeSegment(
+        title: String,
+        subtitle: String,
+        selected: Boolean,
+        modifier: Modifier = Modifier,
+        onClick: () -> Unit,
+    ) {
+        val scheme = MaterialTheme.colorScheme
+        Surface(
+            modifier = modifier
+                .clip(FalcatePillShape)
+                .clickable { onClick() },
+            shape = FalcatePillShape,
+            color = if (selected) scheme.surface else Color.Transparent,
+            contentColor = scheme.onSurface
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                M3Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = if (selected) scheme.primary else scheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                M3Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = scheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 2.dp)
                 )
             }
         }
