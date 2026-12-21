@@ -104,6 +104,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
@@ -595,6 +599,14 @@ class MainActivity : ComponentActivity() {
     internal var uiSettings by mutableStateOf(FalcateUiSettings())
     internal val hazeState = HazeState()
     internal var previousManager by mutableStateOf<ManagerKind?>(null)
+    // iOS large-title collapse (0 = large, 1 = compact nav title),
+    // driven by the visible list scroll; UI-only.
+    internal var largeTitleCollapse by mutableStateOf(0f)
+    // Backend status check / pull-to-refresh; UI-only refresh of the
+    // existing auth/device reads, root flow untouched.
+    internal var backendChecking by mutableStateOf(true)
+    internal var backendRefreshing by mutableStateOf(false)
+    internal var successHapticTick by mutableStateOf(0)
 
     override fun attachBaseContext(newBase: Context) {
         val lang = loadFalcateUiSettings(
@@ -911,6 +923,13 @@ class MainActivity : ComponentActivity() {
     @Composable
     internal fun AppRoot() {
         val dark = CouiTheme.isDark
+        val rootHaptics = LocalHapticFeedback.current
+        LaunchedEffect(tab) { largeTitleCollapse = 0f }
+        LaunchedEffect(successHapticTick) {
+            if (successHapticTick > 0 && uiSettings.haptics) {
+                rootHaptics.performHapticFeedback(HapticFeedbackType.LongPress)
+            }
+        }
         val overlayVisible = showManual || showExtras || showManager
         BackHandler(
             enabled = aboutLicense != null || showManual || showExtras || showManager ||
@@ -1018,7 +1037,9 @@ class MainActivity : ComponentActivity() {
                         AppTopBar(stringResource(R.string.licenses), onBack = { aboutPage = AboutPage.HOME })
                     else -> AppTopBar(
                         title = if (tab == AppTab.HOME) stringResource(R.string.app_name) else stringResource(tab.labelRes),
-                        large = tab == AppTab.HOME,
+                        large = true,
+                        showDescriptor = tab == AppTab.HOME,
+                        collapse = largeTitleCollapse,
                         actions = if (tab == AppTab.LOGS) {
                             {
                                 val label = stringResource(R.string.export_log)
@@ -1160,11 +1181,24 @@ class MainActivity : ComponentActivity() {
         title: String,
         onBack: (() -> Unit)? = null,
         large: Boolean = false,
+        showDescriptor: Boolean = true,
+        collapse: Float = 0f,
         actions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)? = null,
     ) {
         if (large) {
-            // Home header: wordmark only — no brand logo inside the app;
-            // gradient or shadow — tonal surface separation only.
+            // iOS large title: wordmark only — no brand logo inside the
+            // app. Title shrinks toward nav-title size and the descriptor
+            // fades as the list scrolls; container height stays fixed so
+            // content padding never jumps.
+            val collapseAnim by animateFloatAsState(
+                targetValue = collapse.coerceIn(0f, 1f),
+                animationSpec = if (uiSettings.reduceAnimation) {
+                    androidx.compose.animation.core.snap()
+                } else {
+                    tween(180, easing = M3Easing)
+                },
+                label = "largeTitleCollapse",
+            )
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1179,12 +1213,19 @@ class MainActivity : ComponentActivity() {
                 ) {
                     M3Text(
                         text = title,
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.onBackground,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.graphicsLayer {
+                            val scale = 1f - 0.24f * collapseAnim
+                            scaleX = scale
+                            scaleY = scale
+                            transformOrigin = TransformOrigin(0f, 0.5f)
+                        }
                     )
-                    Row(
+                    if (showDescriptor) Row(
+                        modifier = Modifier.graphicsLayer { alpha = 1f - collapseAnim },
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
@@ -1500,9 +1541,68 @@ M3Switch(checked = checked)
     }
 
     @Composable
+    /** Reports list scroll as iOS large-title collapse fraction. */
+    @Composable
+    internal fun ReportLargeTitleCollapse(listState: LazyListState) {
+        LaunchedEffect(listState) {
+            snapshotFlow {
+                if (listState.firstVisibleItemIndex > 0) 1f
+                else (listState.firstVisibleItemScrollOffset / 120f).coerceIn(0f, 1f)
+            }.collect { largeTitleCollapse = it }
+        }
+    }
+
+    /** Skeleton placeholder while the backend status is being checked. */
+    @Composable
+    internal fun BackendSkeleton() {
+        val scheme = MaterialTheme.colorScheme
+        val transition = rememberInfiniteTransition(label = "backendSkeleton")
+        val pulse by transition.animateFloat(
+            initialValue = 0.45f,
+            targetValue = 0.85f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(700),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "backendSkeletonPulse"
+        )
+        val alpha = if (uiSettings.reduceAnimation) 0.65f else pulse
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = getString(R.string.backend_checking) },
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(220.dp)
+                    .height(44.dp)
+                    .clip(FalcatePillShape)
+                    .background(scheme.surfaceContainerHigh.copy(alpha = alpha), FalcatePillShape)
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp)
+                    .clip(FalcatePillShape)
+                    .background(scheme.surfaceContainer.copy(alpha = alpha), FalcatePillShape)
+            )
+        }
+    }
+
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Composable
     internal fun HomeScreen(inner: PaddingValues) {
         LaunchedEffect(Unit) { refreshHistory() }
+        val homeListState = rememberLazyListState()
+        ReportLargeTitleCollapse(homeListState)
+        PullToRefreshBox(
+            isRefreshing = backendRefreshing,
+            onRefresh = { refreshBackendStatus() },
+            modifier = Modifier.fillMaxSize()
+        ) {
         LazyColumn(
+            state = homeListState,
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(
                 if (uiSettings.density == FalcateDensity.COMPACT) 12.dp else 20.dp
@@ -1515,7 +1615,11 @@ M3Switch(checked = checked)
             )
         ) {
             item {
-                StatusPill(granted = binderReady && authorized)
+                if (backendChecking || backendRefreshing) {
+                    BackendSkeleton()
+                } else {
+                    StatusPill(granted = binderReady && authorized)
+                }
             }
             item {
                 HomeListCard()
@@ -1526,6 +1630,7 @@ M3Switch(checked = checked)
             item {
                 DeviceOverviewCard()
             }
+        }
         }
     }
 
@@ -1954,7 +2059,12 @@ M3Switch(checked = checked)
                     )
                 }
                 FilledTonalButton(
-                    onClick = { startWirelessAdbPairing() },
+                    onClick = {
+                        if (uiSettings.haptics) {
+                            ctaHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
+                        startWirelessAdbPairing()
+                    },
                     enabled = !busy,
                     interactionSource = wirelessPress,
                     modifier = Modifier
@@ -2039,10 +2149,16 @@ M3Switch(checked = checked)
         onClick: () -> Unit,
     ) {
         val scheme = MaterialTheme.colorScheme
+        val segmentHaptics = LocalHapticFeedback.current
         Surface(
             modifier = modifier
                 .clip(FalcatePillShape)
-                .clickable { onClick() },
+                .clickable {
+                    if (uiSettings.haptics) {
+                        segmentHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    }
+                    onClick()
+                },
             shape = FalcatePillShape,
             color = if (selected) scheme.surface else Color.Transparent,
             contentColor = scheme.onSurface
@@ -2224,6 +2340,7 @@ M3Switch(checked = checked)
     internal fun PreflightSheet() {
         if (!showPreflight) return
         val scheme = MaterialTheme.colorScheme
+        val preflightHaptics = LocalHapticFeedback.current
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
         val activeExtras = buildList {
             if (antiRootGuard) add(getString(R.string.after_root_disable_popup))
@@ -2306,6 +2423,9 @@ M3Switch(checked = checked)
                     }
                     Button(
                         onClick = {
+                            if (uiSettings.haptics) {
+                                preflightHaptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            }
                             showPreflight = false
                             runFlow()
                         },
@@ -2511,8 +2631,12 @@ M3Switch(checked = checked)
         runFlow()
     }
 
-    internal fun refreshKsuAsync() {
-        if (PrivService.pick() == null) return
+    internal fun refreshKsuAsync(onComplete: () -> Unit = {}) {
+        if (PrivService.pick() == null) {
+            backendChecking = false
+            onComplete()
+            return
+        }
         lifecycleScope.launch(Dispatchers.IO) {
             try {
                 val (active, se) = readDeviceState()
@@ -2522,7 +2646,32 @@ M3Switch(checked = checked)
                 }
             } catch (t: Throwable) {
                 // stay silent while the binder is not ready
+            } finally {
+                withContext(Dispatchers.Main) {
+                    backendChecking = false
+                    onComplete()
+                }
             }
+        }
+    }
+
+    /**
+     * Pull-to-refresh: re-reads backend binder/auth/device state only.
+     * Same reads as binder-received handling; root flow untouched.
+     */
+    internal fun refreshBackendStatus() {
+        if (backendRefreshing) return
+        backendRefreshing = true
+        binderReady = PrivService.pick() != null
+        refreshAuth()
+        refreshStaticStateAsync()
+        refreshHistory()
+        if (binderReady) ShellSupervisorService.start(this)
+        refreshKsuAsync { backendRefreshing = false }
+        // Safety: never leave the refresh indicator spinning.
+        lifecycleScope.launch {
+            delay(4_000)
+            backendRefreshing = false
         }
     }
 
@@ -3031,7 +3180,10 @@ M3Switch(checked = checked)
                 HistoryStore.finish(success, exit, System.currentTimeMillis() - startedAt)
                 getSharedPreferences("pyb110", MODE_PRIVATE).edit()
                     .putBoolean(AutoRootBootReceiver.KEY_RUNNING, false).apply()
-                withContext(Dispatchers.Main) { busy = false }
+                withContext(Dispatchers.Main) {
+                    busy = false
+                    if (success) successHapticTick++
+                }
             }
         }
     }

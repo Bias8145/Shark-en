@@ -85,4 +85,11 @@
     <string name="home_menu">Menu</string>
     <string name="kernel_version">Versi kernel</string>
     <string name="exploit_method">Jenis exploit</string>
+    <string name="no_logs">Belum ada log</string>
+    <string name="no_logs_summary">Jalankan pemeriksaan atau percobaan root dan baris lognya akan muncul di sini. Geser baris ke kanan untuk menyalin, ke kiri untuk mengekspor log.</string>
+    <string name="no_history">Belum ada catatan</string>
+    <string name="no_history_summary">Percobaan root pada boot ini akan tercatat di sini beserta hasilnya.</string>
+    <string name="backend_checking">Memeriksa status backend</string>
+    <string name="copy_log_line">Salin</string>
+    <string name="export">Ekspor</string>
 </resources>

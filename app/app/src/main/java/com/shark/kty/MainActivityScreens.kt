@@ -218,6 +218,15 @@ import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.widget.Toast
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.rememberSwipeToDismissBoxState
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -619,6 +628,12 @@ M3Group {
                     )
                     Text(text = stringResource(R.string.no_logs), kind = CouiTextKind.SectionTitle,
                         color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                    M3Text(
+                        text = stringResource(R.string.no_logs_summary),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
             return
@@ -627,6 +642,7 @@ M3Group {
         var level by remember { mutableStateOf("all") }
         val filtered = filterLogLines(state, query, level)
         val listState = rememberLazyListState()
+        ReportLargeTitleCollapse(listState)
         LaunchedEffect(filtered.size) {
             if (filtered.isNotEmpty()) listState.scrollToItem(filtered.lastIndex)
         }
@@ -701,16 +717,121 @@ M3Group {
                     }
                 }
             }
-            items(filtered) { line ->
-                BasicText(
-                    text = line,
-                    style = logStyle,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.large)
-                        .padding(horizontal = 12.dp, vertical = 8.dp)
-                )
+            if (filtered.isEmpty()) {
+                item {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
+                            .padding(horizontal = 24.dp, vertical = 32.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
+                    ) {
+                        FalcateLottie(
+                            anim = FalcateAnim.SEARCH,
+                            modifier = Modifier.size(96.dp),
+                            contentDescription = null,
+                            reduceMotion = uiSettings.reduceAnimation
+                        )
+                        Text(text = stringResource(R.string.no_logs), kind = CouiTextKind.SectionTitle,
+                            color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                        M3Text(
+                            text = stringResource(R.string.no_logs_summary),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
             }
+            items(filtered) { line ->
+                LogSwipeRow(line = line, logStyle = logStyle)
+            }
+        }
+    }
+
+    /**
+     * Log row swipe actions (iOS style): swipe right copies the line,
+     * swipe left exports the whole log. Row snaps back; nothing is
+     * deleted and the root flow is untouched.
+     */
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Composable
+    internal fun MainActivity.LogSwipeRow(
+        line: String,
+        logStyle: androidx.compose.ui.text.TextStyle
+    ) {
+        val swipeHaptics = LocalHapticFeedback.current
+        val dismissState = rememberSwipeToDismissBoxState(
+            confirmValueChange = { value ->
+                when (value) {
+                    SwipeToDismissBoxValue.StartToEnd -> {
+                        if (uiSettings.haptics) {
+                            swipeHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
+                        val cm = getSystemService(ClipboardManager::class.java)
+                        cm?.setPrimaryClip(ClipData.newPlainText("log", line))
+                        Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
+                    }
+                    SwipeToDismissBoxValue.EndToStart -> {
+                        if (uiSettings.haptics) {
+                            swipeHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
+                        shareCurrentLog()
+                    }
+                    SwipeToDismissBoxValue.Settled -> Unit
+                }
+                false
+            }
+        )
+        SwipeToDismissBox(
+            state = dismissState,
+            backgroundContent = {
+                val direction = dismissState.dismissDirection
+                val isCopy = direction == SwipeToDismissBoxValue.StartToEnd
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(MaterialTheme.shapes.large)
+                        .background(
+                            if (isCopy) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.tertiary,
+                            MaterialTheme.shapes.large
+                        )
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = if (isCopy) Alignment.CenterStart else Alignment.CenterEnd
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        AppIcon(
+                            if (isCopy) Icons.Filled.ContentCopy else Icons.Filled.Share,
+                            null,
+                            Modifier.size(20.dp),
+                            tint = if (isCopy) MaterialTheme.colorScheme.onPrimary
+                            else MaterialTheme.colorScheme.onTertiary
+                        )
+                        M3Text(
+                            text = stringResource(
+                                if (isCopy) R.string.copy_log_line else R.string.export
+                            ),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (isCopy) MaterialTheme.colorScheme.onPrimary
+                            else MaterialTheme.colorScheme.onTertiary
+                        )
+                    }
+                }
+            }
+        ) {
+            BasicText(
+                text = line,
+                style = logStyle,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.large)
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+            )
         }
     }
 
@@ -743,12 +864,21 @@ M3Group {
                     )
                     Text(text = stringResource(R.string.no_history), kind = CouiTextKind.SectionTitle,
                         color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                    M3Text(
+                        text = stringResource(R.string.no_history_summary),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
         } else {
             var resultFilter by remember { mutableStateOf("all") }
             val filteredEntries = filterHistoryEntries(entries, resultFilter)
+            val historyListState = rememberLazyListState()
+            ReportLargeTitleCollapse(historyListState)
             LazyColumn(
+                state = historyListState,
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap),
                 contentPadding = PaddingValues(
@@ -776,6 +906,33 @@ M3Group {
                                 colors = falcatePillChipColors(),
                                 elevation = falcatePillChipElevation(),
                                 border = falcatePillChipBorder(resultFilter == value)
+                            )
+                        }
+                    }
+                }
+                if (filteredEntries.isEmpty()) {
+                    item {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
+                                .padding(horizontal = 24.dp, vertical = 32.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
+                        ) {
+                            FalcateLottie(
+                                anim = FalcateAnim.HISTORY,
+                                modifier = Modifier.size(96.dp),
+                                contentDescription = null,
+                                reduceMotion = uiSettings.reduceAnimation
+                            )
+                            Text(text = stringResource(R.string.no_history), kind = CouiTextKind.SectionTitle,
+                                color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                            M3Text(
+                                text = stringResource(R.string.no_history_summary),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center
                             )
                         }
                     }

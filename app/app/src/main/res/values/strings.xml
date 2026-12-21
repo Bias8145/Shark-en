@@ -95,7 +95,11 @@
 
     <!-- Logs / history -->
     <string name="no_logs">No logs yet</string>
+    <string name="no_logs_summary">Run a check or root attempt and its log lines will appear here. Swipe a line right to copy it, left to export the log.</string>
     <string name="no_history">No records yet</string>
+    <string name="no_history_summary">Root attempts on this boot will be recorded here with their result.</string>
+    <string name="backend_checking">Checking backend status</string>
+    <string name="copy_log_line">Copy</string>
     <string name="success_duration">Success %1$s</string>
     <string name="success">Success</string>
     <string name="failure_duration">Failed %1$s</string>
