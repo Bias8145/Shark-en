@@ -180,3 +180,8 @@ Ikon aplikasi dan Monet: ikon launcher berwarna statis menurut desain
 Android; themed icon monochrome (Android 13+) diwarnai sistem dari
 wallpaper — layer monochrome hiu kecil di tengah safe zone. Logo dalam
 aplikasi mengikuti Monet. Penjelasan dan pratinjau ada di Extras.
+Semua card/panel satu ukuran visual: inset layar sama, radius panel 32dp,
+padding dalam kartu 20×16dp. Verify/root again + Wireless ADB adalah
+connected button group melintang seolah satu pill: dua tombol terpisah,
+keduanya rounded penuh termasuk ujung tengah (tidak ada runcing),
+berdempetan rapat dengan pembatas vertikal tipis di tengah.

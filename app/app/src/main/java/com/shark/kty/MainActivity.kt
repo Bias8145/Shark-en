@@ -1350,7 +1350,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { expanded = !expanded }
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -1372,11 +1372,11 @@ class MainActivity : ComponentActivity() {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 14.dp),
+                        .padding(start = FalcateSpacing.cardPaddingHorizontal, end = FalcateSpacing.cardPaddingHorizontal, bottom = FalcateSpacing.cardPaddingVertical),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = 5.dp),
+                        modifier = Modifier.weight(1f).padding(horizontal = FalcateSpacing.labelGap),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -1392,7 +1392,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = 5.dp),
+                        modifier = Modifier.weight(1f).padding(horizontal = FalcateSpacing.labelGap),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -1408,7 +1408,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = 5.dp),
+                        modifier = Modifier.weight(1f).padding(horizontal = FalcateSpacing.labelGap),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -1576,9 +1576,13 @@ class MainActivity : ComponentActivity() {
         stackColor: Color,
         content: @Composable () -> Unit
     ) {
-        val colors = CouiPageDefaults.themeColors()
-        Group(colors = colors.copy(card = cardColor)) {
-            content()
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(32.dp),
+            color = cardColor,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ) {
+            Column { content() }
         }
     }
 
@@ -1590,14 +1594,14 @@ class MainActivity : ComponentActivity() {
         val container = when {
             unsupported -> scheme.errorContainer
             granted -> scheme.primaryContainer
-            else -> scheme.secondaryContainer
+            else -> scheme.primaryContainer
         }
         val content = when {
             unsupported -> scheme.onErrorContainer
             granted -> scheme.onPrimaryContainer
-            else -> scheme.onSecondaryContainer
+            else -> scheme.onPrimaryContainer
         }
-        val cell = content.copy(alpha = 0.13f)
+        val cell = content.copy(alpha = 0.18f)
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(32.dp),
@@ -1654,9 +1658,9 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.size(84.dp),
                             contentDescription = null,
                             reduceMotion = uiSettings.reduceAnimation,
-                            bodyTint = content,
+                            bodyTint = scheme.primary,
                             innerTint = container,
-                            accentTint = scheme.tertiaryContainer,
+                            accentTint = scheme.tertiary,
                         )
                     }
                 }
@@ -1741,7 +1745,7 @@ class MainActivity : ComponentActivity() {
             // Side by side: primary action wider, Wireless ADB tonal beside
             // it, same height, so the pair takes one row of space.
             Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Button(
@@ -1780,6 +1784,15 @@ class MainActivity : ComponentActivity() {
                         textAlign = TextAlign.Center
                     )
                 }
+                Box(
+                    modifier = Modifier
+                        .width(2.dp)
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(
+                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+                        )
+                )
                 FilledTonalButton(
                     onClick = { startWirelessAdbPairing() },
                     enabled = !busy,
