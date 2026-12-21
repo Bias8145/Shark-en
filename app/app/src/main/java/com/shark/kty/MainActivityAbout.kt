@@ -443,7 +443,6 @@ import com.shark.kty.ui.theme.FalcateTheme
         val scheme = CouiTheme.colorScheme
         Box(
             modifier = Modifier
-                .clip(MaterialTheme.shapes.medium)
                 .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.20f else 0.13f), MaterialTheme.shapes.medium)
                 .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
                 .padding(horizontal = 11.dp, vertical = 6.dp)
@@ -460,7 +459,6 @@ import com.shark.kty.ui.theme.FalcateTheme
           Box(
             modifier = Modifier
                 .padding(horizontal = 8.dp, vertical = 3.dp)
-                .clip(MaterialTheme.shapes.large)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                 .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
           ) {

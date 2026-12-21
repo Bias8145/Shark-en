@@ -44,6 +44,11 @@ import androidx.compose.ui.unit.sp
  * shadows (applied via pixelFrame), monospace pixel-style type.
  * Monet keeps only the accent roles (gold/cyan/lilac follow the wallpaper
  * seed when enabled); the navy/cream pixel base never changes.
+ *
+ * 3D card palette on every panel: navy background, white card face,
+ * golden-yellow primary, blue secondary action, cyan active/status,
+ * lilac banner/container, grey-blue edge (outlineVariant border +
+ * surfaceContainerLowest extruded depth face).
  */
 
 fun falcateUseDynamicColor(monetEnabled: Boolean, sdkInt: Int): Boolean =
@@ -57,8 +62,8 @@ val FalcateDarkColorScheme: ColorScheme = darkColorScheme(
     onPrimaryContainer = Color(0xFF241A4D),
     secondary = Color(0xFF0F9BE8),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFD6EFFF),
-    onSecondaryContainer = Color(0xFF063A5C),
+    secondaryContainer = Color(0xFFCFF6FF),
+    onSecondaryContainer = Color(0xFF063A4D),
     tertiary = Color(0xFF8B7CF6),
     onTertiary = Color(0xFFFFFFFF),
     tertiaryContainer = Color(0xFFE6DEFF),

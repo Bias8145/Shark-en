@@ -278,7 +278,6 @@ internal fun SettingsSwitchRow(
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier = Modifier
             .padding(horizontal = 8.dp, vertical = 3.dp)
-            .clip(MaterialTheme.shapes.large)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
             .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
     )
@@ -357,7 +356,6 @@ PixelGroup {
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                             modifier = Modifier
                                 .padding(horizontal = 8.dp, vertical = 3.dp)
-                                .clip(MaterialTheme.shapes.large)
                                 .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                                 .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                         )
@@ -376,7 +374,7 @@ PixelGroup {
                                     shape = FalcatePillShape,
                                     color = color,
                                     modifier = Modifier.size(36.dp)
-                                        .border(2.dp, MaterialTheme.colorScheme.outlineVariant, FalcatePillShape)
+                                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, FalcatePillShape)
                                 ) {}
                             }
                             FalcateLottie(
@@ -415,6 +413,7 @@ PixelGroup {
                                             shape = FalcatePillShape,
                                             color = hero.managerContainer,
                                             contentColor = hero.content,
+                                            modifier = Modifier.pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, FalcatePillShape)
                                         ) {
                                             M3Text(
                                                 text = stringResource(R.string.home_ready),
@@ -523,7 +522,7 @@ PixelGroup {
                                 modifier = Modifier
                                     .padding(horizontal = 20.dp, vertical = 8.dp)
                                     .fillMaxWidth()
-                                    .clip(MaterialTheme.shapes.extraLarge)
+                                    .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.extraLarge)
                                     .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.extraLarge)
                                     .padding(12.dp),
                                 contentAlignment = Alignment.Center
@@ -531,7 +530,8 @@ PixelGroup {
                                 Surface(
                                     shape = FalcatePillShape,
                                     color = MaterialTheme.colorScheme.surfaceContainer,
-                                    contentColor = MaterialTheme.colorScheme.onSurface
+                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, FalcatePillShape)
                                 ) {
                                     M3Text(
                                         text = stringResource(R.string.blur_preview),

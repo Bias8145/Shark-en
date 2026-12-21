@@ -960,7 +960,6 @@ PixelGroup {
     internal fun MainActivity.CouiStatusTag(label: String, backgroundColor: Color, contentColor: Color) {
         Box(
             modifier = Modifier
-                .clip(MaterialTheme.shapes.small)
                 .background(backgroundColor, MaterialTheme.shapes.small)
                 .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.small)
                 .padding(horizontal = 8.dp, vertical = 4.dp)

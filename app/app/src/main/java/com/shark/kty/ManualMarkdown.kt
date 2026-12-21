@@ -16,7 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -243,7 +242,7 @@ private fun MdCallout(block: MdBlock.Callout, codeBackground: Color) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(PixelSteppedShape(7.dp))
+            .pixelFrame(scheme.onSurface.copy(alpha = 0.35f), scheme.onSurface.copy(alpha = 0.25f), PixelSteppedShape(7.dp))
             .background(accent.copy(alpha = 0.08f), PixelSteppedShape(7.dp))
             .height(IntrinsicSize.Min)
     ) {
@@ -276,7 +275,7 @@ private fun MdCode(block: MdBlock.Code) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(PixelSteppedShape(7.dp))
+            .pixelFrame(scheme.onSurface.copy(alpha = 0.35f), scheme.onSurface.copy(alpha = 0.25f), PixelSteppedShape(7.dp))
             .background(scheme.onSurface.copy(alpha = 0.06f), PixelSteppedShape(7.dp))
     ) {
         Box(
@@ -305,7 +304,7 @@ private fun MdTable(block: MdBlock.Table, codeBackground: Color) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(PixelSteppedShape(7.dp))
+            .pixelFrame(scheme.onSurface.copy(alpha = 0.35f), scheme.onSurface.copy(alpha = 0.25f), PixelSteppedShape(7.dp))
             .background(scheme.onSurface.copy(alpha = 0.03f), PixelSteppedShape(7.dp))
     ) {
         if (block.headers.isNotEmpty()) {

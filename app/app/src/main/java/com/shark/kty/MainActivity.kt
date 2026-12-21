@@ -112,6 +112,8 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -291,25 +293,71 @@ internal val FalcatePillTonalElevation = 0.dp
 internal fun Modifier.pixelFrame(border: Color, shadow: Color, shape: Shape = FalcatePillShape): Modifier =
     this
         .drawBehind {
+            // 3D card, 2-bit pixel: every card/panel on every screen gets
+            // the same extruded depth — hard sprite shadow furthest out,
+            // solid side + bottom faces offset from the face, all joined
+            // by solid connectors so border, steps and depth form one
+            // continuous connected outline with no gap at any corner.
+            // Small elements (chips, cells, switch) get shallower depth.
             val outline = shape.createOutline(size, LayoutDirection.Ltr, this)
-            val drop = 6.dp.toPx()
+            val small = minOf(size.width, size.height) < 56.dp.toPx()
+            val drop = (if (small) 4.dp else 7.dp).toPx()
+            val side = (if (small) 3.dp else 5.dp).toPx()
+            val sprite = (if (small) 3.dp else 5.dp).toPx()
             if (outline is androidx.compose.ui.graphics.Outline.Generic) {
-                // 3D pixel depth: offset bottom edge joined to the card
-                // by solid side connectors, so border, steps and shadow
-                // form one continuous outline with no gap at any corner.
+                // Hard sprite shadow: stepped silhouette, no blur.
+                translate(left = side + sprite, top = drop + sprite) {
+                    drawPath(path = outline.path, color = Color.Black.copy(alpha = 0.35f))
+                }
+                // Extruded side + bottom faces with solid connectors.
                 val cut = minOf(size.width, size.height) * 0.18f
-                drawRect(color = shadow, topLeft = Offset(0f, cut), size = androidx.compose.ui.geometry.Size(size.width, size.height - cut + drop))
-                translate(top = drop) {
+                drawRect(
+                    color = shadow,
+                    topLeft = Offset(0f, cut),
+                    size = androidx.compose.ui.geometry.Size(size.width + side, size.height - cut + drop)
+                )
+                translate(left = side, top = drop) {
                     drawPath(path = outline.path, color = shadow)
                 }
-                // Continuous stepped border stroke over the whole outline.
+                // Darker bottom face line: the underside of the card.
+                drawRect(
+                    color = Color.Black.copy(alpha = 0.22f),
+                    topLeft = Offset(side, size.height + drop - 2.dp.toPx()),
+                    size = androidx.compose.ui.geometry.Size(size.width - side, 2.dp.toPx())
+                )
+            } else {
+                drawRect(color = Color.Black.copy(alpha = 0.35f), topLeft = Offset(side + sprite, drop + sprite), size = size)
+                drawRect(color = shadow, topLeft = Offset(side, drop), size = size)
+            }
+        }
+        .drawWithContent {
+            drawContent()
+            val outline = shape.createOutline(size, LayoutDirection.Ltr, this)
+            if (outline is androidx.compose.ui.graphics.Outline.Generic) {
+                // Top + left highlight and bottom + right inner shade,
+                // clipped to the stepped face: light from upper-left,
+                // the classic 2-bit sprite bevel. Hard bands, no gradient.
+                clipPath(outline.path) {
+                    drawRect(color = Color.White.copy(alpha = 0.55f), size = androidx.compose.ui.geometry.Size(size.width, 3.dp.toPx()))
+                    drawRect(color = Color.White.copy(alpha = 0.28f), size = androidx.compose.ui.geometry.Size(3.dp.toPx(), size.height))
+                    drawRect(
+                        color = Color.Black.copy(alpha = 0.16f),
+                        topLeft = Offset(0f, size.height - 4.dp.toPx()),
+                        size = androidx.compose.ui.geometry.Size(size.width, 4.dp.toPx())
+                    )
+                    drawRect(
+                        color = Color.Black.copy(alpha = 0.10f),
+                        topLeft = Offset(size.width - 4.dp.toPx(), 0f),
+                        size = androidx.compose.ui.geometry.Size(4.dp.toPx(), size.height)
+                    )
+                }
+                // Continuous stepped border stroke over the whole outline,
+                // joining face, highlight and extruded depth in one line.
                 drawPath(
                     path = outline.path,
                     color = border,
                     style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
                 )
-            } else {
-                drawRect(color = shadow, topLeft = Offset(0f, drop), size = size)
             }
         }
         .border(2.dp, border, shape)
@@ -1270,7 +1318,7 @@ class MainActivity : ComponentActivity() {
                             // secondary container, square radius.
                             Surface(
                                 modifier = Modifier.matchParentSize()
-                                    .border(2.dp, scheme.secondary, FalcatePillShape),
+                                    .pixelFrame(scheme.secondary, scheme.surfaceContainerLowest, FalcatePillShape),
                                 shape = FalcatePillShape,
                                 color = scheme.secondaryContainer,
                                 contentColor = scheme.secondary
@@ -1414,7 +1462,6 @@ class MainActivity : ComponentActivity() {
             modifier = modifier
                 .fillMaxWidth()
                 .padding(horizontal = 8.dp, vertical = 3.dp)
-                .clip(MaterialTheme.shapes.large)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                 .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
         ) {
@@ -1616,7 +1663,6 @@ PixelSwitch(checked = checked)
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 8.dp)
-                    .clip(MaterialTheme.shapes.large)
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                     .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                     .clickable { expanded = !expanded }
@@ -1649,7 +1695,6 @@ PixelSwitch(checked = checked)
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(MaterialTheme.shapes.large)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                             .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
@@ -1671,7 +1716,6 @@ PixelSwitch(checked = checked)
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(MaterialTheme.shapes.large)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                             .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
@@ -1693,7 +1737,6 @@ PixelSwitch(checked = checked)
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(MaterialTheme.shapes.large)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                             .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
@@ -2062,7 +2105,7 @@ PixelSwitch(checked = checked)
                     ) {
                         Surface(
                             modifier = Modifier.matchParentSize()
-                                .border(2.dp, scheme.outlineVariant, MaterialTheme.shapes.large),
+                                .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.large),
                             shape = MaterialTheme.shapes.large,
                             color = hero.managerContainer,
                             contentColor = content
@@ -2148,7 +2191,7 @@ PixelSwitch(checked = checked)
         modifier: Modifier = Modifier,
         trailing: (@Composable () -> Unit)? = null,
     ) {
-        Surface(modifier = modifier.border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large), shape = MaterialTheme.shapes.large, color = cellColor) {
+        Surface(modifier = modifier.pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large), shape = MaterialTheme.shapes.large, color = cellColor) {
             Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2351,7 +2394,6 @@ PixelSwitch(checked = checked)
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier
                 .padding(horizontal = 4.dp, vertical = 3.dp)
-                .clip(MaterialTheme.shapes.large)
                 .background(scheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                 .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                 .clickable { onClick() }
@@ -2592,7 +2634,7 @@ PixelSwitch(checked = checked)
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.fillMaxWidth().border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+            modifier = Modifier.fillMaxWidth().pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
