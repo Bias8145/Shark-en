@@ -3294,3 +3294,55 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   new-device policy ... no support is promised.")
 - After closure: open issues 8, open PR 0, open-issue comments 41
   (#212 is closed with one admin comment).  No device access.
+
+## OP16 PYB110 17.0.2.302 static compatibility screen (2026-12-21 JST)
+
+- Owner supplied the OnePlus 16 latest-update URL and asked whether
+  gbl-root-hawi, Shark-en, and Skyward still apply.  The original signed URL
+  was already expiring and the first download stopped after 983,040 bytes.
+  A fresh official taste URL was obtained with OPlus-Tracker
+  (`tomboy_pro.py PYB110_11.A cn --anti 1 --mode taste`) and the full ZIP
+  was downloaded successfully.  No device operation or flash was done.
+- Firmware confirmed from metadata: **PYB110_17.0.2.302(CN01)**,
+  OTA ID **PYB110_11.A.49_0490_202612141916**, post-build
+  `C.1661d8e_10db682_111fa62`, security patch 2026-12-01 (unchanged).
+  ZIP 10,188,887,669 bytes; MD5 matches header
+  `1b344c1a13d36be8841e1303909b2c57`; SHA-256
+  `EA9DB4B94C14CB2C33957EB1C6B5AF4FCC3C8AADE7449408D9A057137CFA50B9`.
+- Full local note: **`docs/op16-302-compatibility.md`**.  Artifacts under
+  `E:\rootsec_diag\op16-ota-302\`; ZIP under
+  `E:\rootsec_diag\op16-ota-latest-20261214\`.  All 22 extracted key images
+  matched the payload manifest.
+- **Shark-en:** no mitigation to its current OP16 path found.  `boot` is
+  byte-identical (`EF143C10…33783`), kernel remains
+  `6.18.21-android17-5-g5489049a8442-ab16881216-4k` (raw image SHA
+  `1BBDD7A3…EAA6F`), and `vendor_dlkm` / `system_dlkm` are identical.
+  The kernel maps to `ExploitKind.WACOM61821R` (`libk61821r.so
+  --mode=real_cred`) exactly as before.  The 76 extracted SELinux/control
+  files differ only in `/system/build.prop`; the seven seccomp
+  policies are identical.  No new OP16 Build gate was found.  Note:
+  CVE-2026-143204 UMH is a separate upstream AwesomeHyper PoC and is not
+  in current Shark-en main; do not conflate it with WACOM61821R.
+- **gbl-root-hawi 1.1.28** (latest upstream): its `hawi_ta.exe` accepts
+  the new 302 stock `uefisecapp` with the same ELF64/AArch64 pattern
+  (hook 0x5a38, payload 0xdd64, 730 bytes) and generates
+  `3CA786BFF01D361C2118374AF6E7D0E38BDB524EE943EF7D8C7AD1733094E9B9`.
+  The 301 control output matches the previously used patched hash
+  `B0EB9E9A…`.  `init_boot` changed only in
+  `system/etc/ramdisk/build.prop`; `/init` is byte-identical
+  (`df0d495a…`), no `init.real`, so first-stage init patch inputs are
+  unchanged.  `vendor_boot`, `android_esp`, `dtbo`, `vendor_dlkm` are
+  unchanged; `qmcs` is not an OTA partition.  However `uefi`, `uefi_dtb`,
+  `xbl`, `xbl_config`, `keymaster`, `tz` and other security firmware
+  changed, so the new UEFI boot path still needs on-device validation.
+  After A/B OTA, patch the target slot's own UefiSecApp before reboot and
+  refresh boot.efi from that slot's android_esp.
+- **Skyward actual51** (`op16-skyward-vendor_boot-actual51.img`, SHA-256
+  `79BEABAD…48C`): uses vendor_boot carrier.  The 302 stock `vendor_boot`
+  and `vendor_dlkm`/`dtbo` are identical to 301, so carrier inputs are
+  unchanged and actual51 remains statically compatible.  No new Skyward
+  image was built.  After an official OTA, stock vendor_boot replaces the
+  target slot, so actual51 must be re-applied there.  Skyward's own
+  full-OTA path stays parked; use the OPPO local updater.
+- **Verdict:** all three pass static compatibility screens; on-device
+  tests remain pending.  No device write/flash was performed.
