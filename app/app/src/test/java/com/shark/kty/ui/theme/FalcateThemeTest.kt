@@ -31,8 +31,8 @@ class FalcateThemeTest {
     @Test
     fun fallbackSchemesKeepSemanticRolesDistinct() {
         for (scheme in listOf(FalcateDarkColorScheme, FalcateLightColorScheme)) {
-            // Risk (tertiary) and failure (error) must never collapse into the
-            // primary action color, whatever the wallpaper seed is.
+            // Ready (tertiary) and failure (error) must never collapse into
+            // the primary action color, whatever the wallpaper seed is.
             assertNotEquals(scheme.primary, scheme.tertiary)
             assertNotEquals(scheme.primary, scheme.error)
             assertNotEquals(scheme.tertiaryContainer, scheme.errorContainer)
@@ -41,35 +41,50 @@ class FalcateThemeTest {
     }
 
     @Test
-    fun fallbackDarkSchemeMatchesDesignTokens() {
-        assertEquals(Color(0xFFD0BCFF), FalcateDarkColorScheme.primary)
-        assertEquals(Color(0xFF4F378B), FalcateDarkColorScheme.primaryContainer)
-        assertEquals(Color(0xFF633B48), FalcateDarkColorScheme.tertiaryContainer)
-        assertEquals(Color(0xFF141218), FalcateDarkColorScheme.surface)
+    fun fallbackDarkSchemeMatchesIosTokens() {
+        // iOS dark: black grouped background, #1C1C1E cards, #0A84FF accent.
+        assertEquals(Color(0xFF0A84FF), FalcateDarkColorScheme.primary)
+        assertEquals(Color(0xFF000000), FalcateDarkColorScheme.background)
+        assertEquals(Color(0xFF1C1C1E), FalcateDarkColorScheme.surface)
+        assertEquals(Color(0xFF30D158), FalcateDarkColorScheme.tertiary)
+        assertEquals(Color(0xFFFF453A), FalcateDarkColorScheme.error)
     }
 
     @Test
-    fun logoFollowsMonetRolesWhenEnabled() {
-        val dynamicLike = FalcateDarkColorScheme.copy(
-            primary = Color(0xFFA9C6FF),
-            tertiary = Color(0xFF8FD0C5),
-        )
-        val colors = falcateLogoColors(dynamicLike, darkTheme = true, followMonet = true)
-        assertEquals(Color(0xFF8FD0C5), colors.gills)
-        assertNotEquals(
-            falcateLogoColors(dynamicLike, darkTheme = true, followMonet = false).body,
-            colors.body,
-        )
+    fun fallbackLightSchemeMatchesIosTokens() {
+        // iOS light: #F2F2F7 grouped background, white cards, #007AFF accent.
+        assertEquals(Color(0xFF007AFF), FalcateLightColorScheme.primary)
+        assertEquals(Color(0xFFF2F2F7), FalcateLightColorScheme.background)
+        assertEquals(Color(0xFFFFFFFF), FalcateLightColorScheme.surface)
+        assertEquals(Color(0xFF34C759), FalcateLightColorScheme.tertiary)
+        assertEquals(Color(0xFFFF3B30), FalcateLightColorScheme.error)
     }
 
     @Test
-    fun logoKeepsBrandRolesWhenMonetFollowingIsOff() {
-        val dynamicLike = FalcateLightColorScheme.copy(
-            primary = Color(0xFF2E6B4F),
-            tertiary = Color(0xFFB26A00),
-        )
-        val colors = falcateLogoColors(dynamicLike, darkTheme = false, followMonet = false)
-        assertEquals(FalcateLightColorScheme.primary, colors.body)
-        assertEquals(FalcateLightColorScheme.tertiary, colors.gills)
+    fun fallbackSchemeFollowsDarkThemeFlag() {
+        assertEquals(FalcateDarkColorScheme, falcateFallbackColorScheme(darkTheme = true))
+        assertEquals(FalcateLightColorScheme, falcateFallbackColorScheme(darkTheme = false))
+    }
+
+    @Test
+    fun highContrastForcesOnColorsOnly() {
+        val dark = falcateHighContrast(FalcateDarkColorScheme, darkTheme = true)
+        assertEquals(Color.White, dark.onSurface)
+        assertEquals(Color.White, dark.onPrimaryContainer)
+        // Surfaces and accents stay iOS; only the on-colors change.
+        assertEquals(FalcateDarkColorScheme.surface, dark.surface)
+        assertEquals(FalcateDarkColorScheme.primary, dark.primary)
+
+        val light = falcateHighContrast(FalcateLightColorScheme, darkTheme = false)
+        assertEquals(Color.Black, light.onSurface)
+        assertEquals(FalcateLightColorScheme.surface, light.surface)
+    }
+
+    @Test
+    fun heroColorsUsePlainIosSurfaces() {
+        val colors = falcateHeroColors(FalcateLightColorScheme)
+        assertEquals(FalcateLightColorScheme.surfaceContainerLow, colors.container)
+        assertEquals(FalcateLightColorScheme.onSurface, colors.content)
+        assertEquals(FalcateLightColorScheme.primary, colors.key)
     }
 }
