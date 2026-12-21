@@ -1733,6 +1733,23 @@ class MainActivity : ComponentActivity() {
                                     granted -> FalcateAnim.KEY
                                     else -> FalcateAnim.PULSE
                                 },
+                                modifier = Modifier
+                                    .size(64.dp)
+                                    .offset(x = 3.dp, y = 5.dp)
+                                    .graphicsLayer { alpha = 0.22f },
+                                contentDescription = null,
+                                reduceMotion = true,
+                                bodyTint = scheme.onPrimaryContainer,
+                                innerTint = container,
+                                accentTint = scheme.onPrimaryContainer,
+                            )
+                            FalcateLottie(
+                                anim = when {
+                                    unsupported -> FalcateAnim.FAIL
+                                    busy -> FalcateAnim.GEAR
+                                    granted -> FalcateAnim.KEY
+                                    else -> FalcateAnim.PULSE
+                                },
                                 modifier = Modifier.size(64.dp),
                                 contentDescription = null,
                                 reduceMotion = uiSettings.reduceAnimation,
@@ -1930,13 +1947,6 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier.padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
             ) {
-                HomePanelRow(
-                    icon = Icons.Filled.VpnKey,
-                    title = stringResource(R.string.root_manager),
-                    summary = "${manager.fullLabel} · $installed",
-                    iconTint = scheme.primary,
-                    onClick = { showManager = true }
-                )
                 HomePanelRow(
                     icon = Icons.Filled.Tune,
                     title = stringResource(R.string.extras),
