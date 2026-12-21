@@ -1223,7 +1223,7 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Surface(shape = RoundedCornerShape(28.dp), color = scheme.surfaceContainer) { bar() }
+                Surface(shape = RoundedCornerShape(28.dp), color = scheme.surfaceContainerHigh, tonalElevation = 3.dp, shadowElevation = 6.dp) { bar() }
             }
         } else {
             bar()
@@ -1283,10 +1283,14 @@ class MainActivity : ComponentActivity() {
         Box(modifier = modifier.fillMaxWidth()) {
         Item(
             icon = {
-                Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier.size(40.dp)
+                        .background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(50)),
+                    contentAlignment = Alignment.Center
+                ) {
                     AppIcon(
                         icon, null, Modifier.size(24.dp),
-                        tint = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else colors.disabled
+                        tint = if (enabled) MaterialTheme.colorScheme.onSecondaryContainer else colors.disabled
                     )
                 }
             },
@@ -1465,7 +1469,7 @@ M3Switch(checked = checked)
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 8.dp)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+                    .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.large)
                     .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                     .clickable { expanded = !expanded }
                     .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -1497,7 +1501,7 @@ M3Switch(checked = checked)
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+                            .background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.large)
                             .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1518,7 +1522,7 @@ M3Switch(checked = checked)
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+                            .background(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.shapes.large)
                             .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1693,17 +1697,26 @@ M3Switch(checked = checked)
         }
     }
 
-    /** Official M3 section subheader: titleSmall, onSurfaceVariant, plain. */
+    /** M3 Expressive section header: primary marker + emphasized title. */
     @Composable
     internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
-        M3Text(
-            text = text,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)
-        )
+        Row(
+            modifier = modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Box(
+                modifier = Modifier.size(width = 4.dp, height = 16.dp)
+                    .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(50))
+            )
+            M3Text(
+                text = text,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 
     @Composable
@@ -1821,6 +1834,8 @@ M3Switch(checked = checked)
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.weight(1f, fill = false)
+                                .background(hero.statusContainer, RoundedCornerShape(50))
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
                         ) {
                             BreathingDot(
                                 color = statusColor,
@@ -1856,7 +1871,7 @@ M3Switch(checked = checked)
                                     )
                                 },
                                 style = MaterialTheme.typography.labelLarge,
-                                color = content,
+                                color = hero.onStatusContainer,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -1913,13 +1928,13 @@ M3Switch(checked = checked)
                                     Surface(
                                         modifier = Modifier.m3Tonal(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.small),
                                         shape = MaterialTheme.shapes.small,
-                                        color = scheme.surfaceContainerHigh,
-                                        contentColor = content
+                                        color = scheme.tertiaryContainer,
+                                        contentColor = scheme.onTertiaryContainer
                                     ) {
                                         M3Text(
                                             text = meta,
                                             style = MaterialTheme.typography.labelMedium,
-                                            color = scheme.onSurface,
+                                            color = scheme.onTertiaryContainer,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                             modifier = Modifier.padding(
@@ -2082,14 +2097,14 @@ M3Switch(checked = checked)
                     icon = Icons.Filled.Tune,
                     title = stringResource(R.string.extras),
                     summary = stringResource(R.string.extras_summary),
-                    iconTint = scheme.secondary,
+                    iconContainer = scheme.secondaryContainer, iconTint = scheme.onSecondaryContainer,
                     onClick = { showExtras = true }
                 )
                 HomePanelRow(
                     icon = Icons.Filled.MenuBook,
                     title = stringResource(R.string.manual),
                     summary = stringResource(R.string.manual_summary),
-                    iconTint = scheme.tertiary,
+                    iconContainer = scheme.tertiaryContainer, iconTint = scheme.onTertiaryContainer,
                     onClick = { showManual = true }
                 )
             }
@@ -2125,8 +2140,12 @@ M3Switch(checked = checked)
                 )
             },
             leadingContent = {
-                Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                    AppIcon(icon, null, Modifier.size(24.dp), tint = scheme.onSurfaceVariant)
+                Box(
+                    modifier = Modifier.size(44.dp)
+                        .background(iconContainer ?: scheme.secondaryContainer, RoundedCornerShape(50)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    AppIcon(icon, null, Modifier.size(24.dp), tint = iconTint ?: scheme.onSecondaryContainer)
                 }
             },
             trailingContent = {
