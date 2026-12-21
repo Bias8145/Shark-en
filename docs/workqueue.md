@@ -3775,3 +3775,31 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   full read; no correction to our old comments was needed.  Remaining
   input: #210 reporter's missing fields and original author's remaining
   validation, #216's missing fields, and other existing open threads.
+
+### 02:00 JST patrol: #210 EEA reporter supplied clean-boot evidence
+
+- Scope: previous patrol 01:00 JST through 02:00 JST.  At entry: open
+  Issues 10, open PR 0, open-issue comments 51.  Only **#210** changed:
+  one new comment (11→12) from `nazaryakivchuk3-maker` at
+  2026-12-21T16:36:29Z.  New Issues 0, closed 0, other issue/PR updates
+  0, review comments/reviews 0.
+- The comment supplied the requested details: Shark-en 2.6.5 /
+  versionCode 20605, KernelSU v3.3.2 (32767) + Shizuku, and a
+  clean-boot screenshot before any One-click.  Downloaded the screenshot
+  to `E:\rootsec_diag\issue210-eea-unsupported.jpg` (390,530 bytes) and
+  verified it shows kernel `g4127a25dcf3`, fingerprint
+  `POCO/kunzite_p_eea/.../OS4.0.1.0.XPQEUXM`, Device model POCO M8 5G,
+  Root manager KernelSU, Exploit `Unsupported device`.
+- Replied in English that the evidence is sufficient for the report, but
+  the 2.6.5 scoped gate intentionally allows only validated
+  `kunzite_p_global`/POCO.  `kunzite_p_eea` is a different unvalidated
+  variant; kernel-string match alone is not enough.  Cannot promise/add
+  EEA support; gate remains as-is; do not One-click on the blocked build;
+  thread remains open for the original report.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7919945444
+- After reply: open Issues 10, PR 0, open-issue comments 52.  No
+  `needs-info` label applies now (the commenter supplied the requested
+  evidence); #210 retains `bug`.  No code/profile change for EEA.
+- Other open issue bodies/comments unchanged since previous full read.
+  Remaining external inputs: #210 original author's remaining clean-boot
+  results, #216's needs-info answers, other existing threads.
