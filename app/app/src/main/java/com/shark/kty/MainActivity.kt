@@ -1906,14 +1906,12 @@ class MainActivity : ComponentActivity() {
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        // Status reads as plain text on the container:
+                        // breathing symbol + label, no pill chrome.
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .weight(1f, fill = false)
-                                .clip(FalcatePillShape)
-                                .background(hero.managerContainer)
-                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                            modifier = Modifier.weight(1f, fill = false)
                         ) {
                             BreathingDot(
                                 color = statusColor,
