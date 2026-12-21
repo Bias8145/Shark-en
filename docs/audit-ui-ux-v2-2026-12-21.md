@@ -208,3 +208,21 @@ Keputusan: panel "Siap untuk root / Ready to root" tidak lagi berupa baris label
 Alasan sekat tonal, bukan garis: preferensi terkunci pengguna adalah Material 3 Expressive tanpa borderline/outline/divider. Sekat dibuat dari perbedaan tonal surface + radius + jarak sesuai panduan M3 Expressive Google (pemisahan lewat warna container dan bentuk), bukan divider line. Dengan Monet, seed berubah tetapi peran token tetap: hero `primaryContainer`, sub-panel turunan `onPrimaryContainer` alpha rendah atau `surfaceContainer` bertingkat, teks `onPrimaryContainer`/`onSurface`.
 
 Pemetaan token implementasi (Compose): hero `primaryContainer` radius 28dp; zona status dan sel data `colorScheme.onPrimaryContainer.copy(alpha=0.13f)` radius 20/12dp; label `labelSmall` uppercase, nilai `bodyMedium` maks 2 baris ellipsis; jarak sel 8dp; tombol salin `FilledTonalButton` kecil / `TextButton` pill di dalam sel kernel. Uji font scaling 1,0/1,3/2,0: sel tumbuh vertikal, tidak overlap.
+
+## Center-icon, batasan tulisan, ikon app kecil (2026-12-21)
+
+Penegasan pengguna: "Semua harus center icon pada shape itu lalu pemetaan dan batasan setiap tulisan harus jelas agar ciamik. Icon apps kecil dan jangan mepet ke shape".
+
+### Ikon launcher: center optik, kecil, tidak mepet
+
+Pengukuran glyph hiu (alpha) sebelum perbaikan, kanvas adaptive 108dp: bbox 26–82 × 26–82 (56dp, ~52% kanvas) — bbox sudah tepat tengah, tetapi pusat massa visual (centroid alpha) di (56,4; 50,2), bergeser +2,4dp kanan dan −3,8dp atas dari pusat (54,54) karena hiu asimetris (kepala kiri, sirip/ekor kanan-atas). Itu sebabnya ikon terasa tidak center di dalam shape mask.
+
+Perbaikan: glyph digeser −1,5dp horizontal dan +2,5dp vertikal (translate vector 22,8/22,8 → 21,3/25,3, scale tetap 1,95) pada adaptive foreground + monochrome, legacy PNG 5 densitas digenerate ulang dengan geser proporsional. Sesudah: bbox foreground mdpi 25–81 × 29–85, centroid (55,6; 52,9) — offset optik tersisa +1,6/−1,1dp, jauh lebih center tanpa bbox terlihat miring; glyph tetap ~52% kanvas, margin ≥23dp dari tepi, tidak mepet mask lingkaran/squircle. Legacy: centroid mdpi (24,5; 23,7) dari pusat 24. Splash memakai foreground yang sama.
+
+### Semua ikon dalam shape center
+
+Aturan dikunci untuk mockup dan implementasi: wadah ikon panel Root manager/Extras/Manual (42dp, ikon 22dp), chip status/filter, radio manager (titik tengah persis), tombol Salin, navigation bar (indikator + label kolom tengah), empty state, header logo, step dot — semua `align/justify center`, ikon `display:block` tanpa baseline shift, ukuran ikon proporsional wadah. Di Compose: `Box(contentAlignment = Center)` / `Icon` ukuran tetap di dalam wadah tetap, bukan padding asimetris.
+
+### Pemetaan dan batasan setiap tulisan
+
+Tiap label/nilai/keterangan punya zona tonal sendiri di semua layar (hero bersekat, panel, manager, preflight, Logs, History, Extras, About): label kecil uppercase vs nilai medium, `min-width:0`, truncasi maks 2 baris, jarak antar-zona 6–8px, kontrol (chip/radio/salin) tidak menyusut dan tidak menabrak teks. Baris Extras/About dan blok log kini sub-panel tonal sendiri di mockup.
