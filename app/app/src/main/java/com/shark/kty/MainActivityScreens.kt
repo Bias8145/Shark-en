@@ -219,7 +219,6 @@ import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.widget.Toast
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -801,7 +800,7 @@ M3Group {
                         }
                         val cm = getSystemService(ClipboardManager::class.java)
                         cm?.setPrimaryClip(ClipData.newPlainText("log", line))
-                        Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@LogSwipeRow, R.string.copied, Toast.LENGTH_SHORT).show()
                     }
                     SwipeToDismissBoxValue.EndToStart -> {
                         if (uiSettings.haptics) {

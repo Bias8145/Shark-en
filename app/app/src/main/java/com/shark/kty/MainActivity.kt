@@ -35,7 +35,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.border
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -210,7 +209,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.SelectableChipBorder
 import androidx.compose.material3.SelectableChipColors
 import androidx.compose.material3.SelectableChipElevation
 import androidx.compose.material3.IconButton
@@ -274,10 +272,8 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Density
-import androidx.compose.foundation.layout.navigationBarsPadding
 import android.content.res.Configuration
 import java.util.Locale
 
@@ -391,7 +387,7 @@ internal fun falcatePillChipElevation(): SelectableChipElevation =
 
 /** No border on chips: plain filled surface only. */
 @Composable
-internal fun falcatePillChipBorder(selected: Boolean): SelectableChipBorder =
+internal fun falcatePillChipBorder(selected: Boolean) =
     FilterChipDefaults.filterChipBorder(
         enabled = true,
         selected = selected,
@@ -1605,7 +1601,6 @@ M3Switch(checked = checked)
         }
     }
 
-    @Composable
     /** Reports list scroll as iOS large-title collapse fraction. */
     @Composable
     internal fun ReportLargeTitleCollapse(listState: LazyListState) {
