@@ -7,15 +7,19 @@ only a status report while an item below is executable.
 
 ## Current stable
 
-**2.6.4** — current stable (tag `Shark-en_2.6.4`, released 2026-12-19).
+**2.6.5** — current stable (tag `Shark-en_2.6.5`, released 2026-12-21).
 APK SHA-256
+`0ED15BE152D91A35D203BB9D61B4CCD0D20964E9E066FFFCE935ABE6429C3B9D`,
+versionCode 20605, 32,802,350 bytes.  Adds the owner-accepted ColorOS
+17.0.2.300 profiles for OnePlus 13 PJZ110 (CN) and CPH2649 (IN) — each
+5/6 clean-boot successes with one intermittent auto-reboot, not clean
+3/3 — plus BakaSU on the OnePlus 12 CVE61157 chain and the scoped kunzite
+gate for POCO M8 5G.  Retains the 2.6.4 CPH2841/V2502W profile risks,
+CPH2841 fix and CVE-2026-98260 restoration.  The CPH2841 intermittent
+reboot remains a known unresolved issue.
+Previously stable: 2.6.4 (tag `Shark-en_2.6.4`; APK SHA-256
 `0E2733DDCE143A828638D0FDDAA4732F13B2542CF1B0472A0C66FCDD322EF62F`,
-versionCode 20604.  Adds the V2502W/CVE-2026-99491 chain for vivo X300 Pro
-OriginOS 17.1.13.12 (25/28 cold-boot runs; known wacom UAF race) and the
-FinaSU stock-module path on X300 Ultra; includes the 2.6.3 CPH2841 fix and
-CVE-2026-98260 restoration.  The CPH2841 intermittent reboot remains a
-known unresolved issue.
-Previously stable: 2.6.3 (tag `Shark-en_2.6.3`; APK SHA-256
+versionCode 20604); 2.6.3 (tag `Shark-en_2.6.3`; APK SHA-256
 `EA00A1F5D85060E160494F5A46119323EAE124E0A64C0C7F106D3C42D8624842`,
 versionCode 20603); 2.6.1 (tag `v2.6.1`; APK SHA-256
 `E1CBCF06A3EBAF7316C8DE36127EB559E45B53FEAC6B185FC98D175B033E40A1`,
@@ -3672,3 +3676,42 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   release/tag, and no new device operations for this acceptance update.
   Device remains `.300`, slot A, boot_id `49f133f5…fbecdc`, Enforcing,
   no su/kernelsu, 20608 installed, test screen settings restored.
+
+### Shark-en 2.6.5 stable released (2026-12-21 JST)
+
+- Owner instructed **"Stableへ反映してreleaseお願いします"** after
+  accepting the PJZ110 and CPH2649 `.300` 5/6 results.
+- Release version chosen **2.6.5 / versionCode 20605** following the tag
+  rule (`major*10000+minor*100+patch`).  Stable's code is lower than the
+  20606–20608 test builds; release notes and README state that those test
+  builds must be uninstalled before installing 2.6.5.
+- Release prep commit **`e1c7e3c`** on main; tag **`Shark-en_2.6.5`**
+  points at it (both pushed).  Changed README (current stable, warnings,
+  table rows), `docs/release-notes.md` (`Unreleased` promoted to
+  `What's new in 2.6.5`), `app/app/build.gradle.kts` (defaults 20605 /
+  2.6.5), and added `docs/badges/release-2.6.5.svg`.  Local Gradle
+  `assembleRelease` succeeded and reported versionCode 20605/name 2.6.5.
+- GitHub Actions **release run 50825175689**
+  (https://github.com/kpgc10kai/Shark-en/actions/runs/50825175689)
+  succeeded; publish job 2m26s.  Release:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.5
+  — API `releases/latest` = `Shark-en_2.6.5`, prerelease=false,
+  draft=false, published 2026-12-21T14:45:23Z (23:45 JST).
+- Released assets verified after download to
+  `E:\rootsec_diag\Shark-en_2.6.5-release\`:
+  - `Shark-en_2.6.5.apk` 32,802,350 bytes, SHA-256
+    `0ed15be152d91a35d203bb9d61b4ccd0d20964e9e066fffce935abe6429c3b9d`
+    (matches `SHA256SUMS` and APK.sha256.txt).
+  - `aapt2` manifest: package `com.shark.kty`, versionCode 20605,
+    versionName 2.6.5.
+  - apksigner V2 cert SHA-256
+    `6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36`
+    (same release key as 2.6.4).
+  - embedded `lib/arm64-v8a/libk66118.so`: 451,872 bytes, SHA-256
+    `17F37539C7135F84176B6770C7B99B139B9BFDDBD11D86BE06B14920C6E08CB4`;
+    contains PJZ gb1422/ge106 and CPH2649 gc4127/gcfe96 kernel strings.
+  - Release body came from `What's new in 2.6.5`, includes BakaSU and
+    CPH2649 gcfe96 text, and contains no `Unreleased` heading.
+- Commit `e1c7e3c` and this workqueue follow-up added after release.
+  No device operations during release; main updated to 2.6.5 as current
+  stable and the release is the GitHub Latest non-prerelease release.
