@@ -256,6 +256,15 @@ import java.util.Locale
 
 internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 
+/**
+ * Shared tonal-stack pill tokens: the manager pill, the status pill and
+ * the selected navbar page pill all use this exact shape and shadow, on
+ * the same Monet manager container (falcateHeroColors.managerContainer),
+ * so the pill language never drifts between surfaces.
+ */
+internal val FalcatePillShape = RoundedCornerShape(999.dp)
+internal val FalcatePillShadow = 6.dp
+
 internal data class LicenseText(
     val name: String,
     val url: String?,
@@ -1066,36 +1075,46 @@ class MainActivity : ComponentActivity() {
         val morphRadius = 32.dp
         val scheme = MaterialTheme.colorScheme
         // Large selection pill: the active tab is one big tonal-stack
-        // pill (primaryContainer, Monet) holding icon + label together,
-        // same radius/shadow tokens as the manager pill and panel
-        // titles. Inactive tabs stay plain on the bar surface.
+        // pill in the exact same style as the manager pill and panel
+        // titles — same Monet manager container, FalcatePillShape
+        // (999dp) and FalcatePillShadow — holding the bold bulky icon
+        // and label as one unit. Inactive tabs stay plain on the bar.
+        val pillContainer = falcateHeroColors(scheme).managerContainer
         val bar: @Composable () -> Unit = {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(80.dp)
+                    .height(88.dp)
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AppTab.entries.forEach { entry ->
                     val isSelected = entry == selected
-                    Column(
+                    Box(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .then(
-                                if (isSelected) {
-                                    Modifier
-                                        .shadow(6.dp, RoundedCornerShape(999.dp))
-                                        .clip(RoundedCornerShape(999.dp))
-                                        .background(
-                                            falcateVivid(scheme.primaryContainer, 0.42f)
-                                        )
-                                } else {
-                                    Modifier.clip(RoundedCornerShape(999.dp))
-                                }
-                            )
+                    ) {
+                        if (isSelected) {
+                            // Style B tonal stack solid, exactly like the
+                            // manager pill / panel titles: Surface with
+                            // tonal elevation on the Monet manager
+                            // container, FalcatePillShape and
+                            // FalcatePillShadow — not a plain solid fill.
+                            Surface(
+                                modifier = Modifier.matchParentSize(),
+                                shape = FalcatePillShape,
+                                color = pillContainer,
+                                contentColor = scheme.onPrimaryContainer,
+                                tonalElevation = 1.dp,
+                                shadowElevation = FalcatePillShadow
+                            ) {}
+                        }
+                        Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(FalcatePillShape)
                             .clickable(role = Role.Tab) {
                                 if (uiSettings.haptics) {
                                     haptics.performHapticFeedback(
@@ -1107,12 +1126,12 @@ class MainActivity : ComponentActivity() {
                             .semantics {
                                 contentDescription = entry.name
                             }
-                            .padding(horizontal = 4.dp, vertical = 6.dp),
+                            .padding(horizontal = 12.dp, vertical = 7.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
+                        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)
                     ) {
                         Box(
-                            modifier = Modifier.size(40.dp),
+                            modifier = Modifier.size(36.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             AppIcon(
@@ -1140,6 +1159,7 @@ class MainActivity : ComponentActivity() {
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
+                        }
                     }
                 }
             }
@@ -1893,8 +1913,8 @@ class MainActivity : ComponentActivity() {
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .weight(1f, fill = false)
-                                .shadow(3.dp, RoundedCornerShape(999.dp))
-                                .clip(RoundedCornerShape(999.dp))
+                                .shadow(3.dp, FalcatePillShape)
+                                .clip(FalcatePillShape)
                                 .background(hero.managerContainer)
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
@@ -1939,14 +1959,27 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                     // Manager pill: large full-width tonal stack, big
-                    // clear text, chevron only (no manager icon).
-                    Row(
+                    // clear text, chevron only (no manager icon). Style B
+                    // tonal stack solid Surface, same tokens the selected
+                    // navbar pill uses.
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 68.dp)
-                            .shadow(6.dp, RoundedCornerShape(999.dp))
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(hero.managerContainer)
+                    ) {
+                        Surface(
+                            modifier = Modifier.matchParentSize(),
+                            shape = FalcatePillShape,
+                            color = hero.managerContainer,
+                            contentColor = content,
+                            tonalElevation = 1.dp,
+                            shadowElevation = FalcatePillShadow
+                        ) {}
+                        Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 68.dp)
+                            .clip(FalcatePillShape)
                             .clickable { showManager = true }
                             .padding(horizontal = 20.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -1985,6 +2018,7 @@ class MainActivity : ComponentActivity() {
                                 Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
                                 Modifier.size(26.dp), tint = content
                             )
+                        }
                         }
                     }
                 }
