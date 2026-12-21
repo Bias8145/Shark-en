@@ -192,3 +192,19 @@ Atribusi About (satu baris ringkas + daftar di lisensi): "Animasi: Louie, Tcharl
 - Hero: slot animasi tetap 76–88dp + spacer 16dp, headline/substatus `weight(1f)` maks 2 baris ellipsis.
 - Chip filter Logs/History menjadi flow/wrap; teks log `overflow-wrap:anywhere`.
 - Uji font scaling 1,3 dan 2,0 + layar sempit sebelum rilis; tidak ada `Box` bertumpuk untuk animasi di atas teks.
+
+## Revisi 2026-12-21 11:49 — sekat tonal panel siap root
+
+Masukan pengguna: "Untuk panel siap root, aku ingin ada sekat sekat setiap tulisan dan keterangan".
+
+Keputusan: panel "Siap untuk root / Ready to root" tidak lagi berupa baris label–nilai telanjang di atas `primaryContainer`. Setiap tulisan dan keterangan punya sekatnya sendiri:
+
+- **Zona status tersekat:** headline + substatus + slot Lottie shield berada dalam satu sub-panel tonal (`onPrimaryContainer` 13% di atas `primaryContainer`, radius large 16–20dp), terpisah jelas dari blok data di bawahnya. Slot Lottie tetap 76–88dp, jarak teks–animasi ≥16dp, anti-overlap dipertahankan.
+- **Satu sub-panel per keterangan:** perangkat, kernel, profil, backend/manager, dan percobaan boot ini masing-masing sub-panel tonal sendiri radius medium 12dp, jarak antar-sub-panel 8dp. Label kecil uppercase di atas, nilai di bawahnya (`min-width:0`, truncasi maks 2 baris), sehingga tiap keterangan mudah dipindai tanpa membaca baris yang menyatu.
+- **Tombol salin kernel** berada di dalam sub-panel kernel sebagai pill tonal di kanan nilai, tidak menabrak teks; nilai penuh tetap bisa disalin walau tampil terpotong.
+- **Keadaan menunggu backend** memakai pola sama: zona status + sub-panel perangkat/backend/manager di atas `surfaceContainerHigh` dengan sub-panel `surfaceContainerLow`.
+- **Pola sekat konsisten:** ringkasan preflight sheet memakai sub-panel per keterangan yang sama (`surfaceContainer` di atas sheet `surfaceContainerHigh`); halaman Root manager sudah satu kartu tonal per manager dengan status terpisah; satu panel Home Root manager+Extras+Manual kini tiap barisnya sub-panel tonal `surfaceContainer` di dalam panel `surfaceContainerLow`, jarak antar-baris 6dp.
+
+Alasan sekat tonal, bukan garis: preferensi terkunci pengguna adalah Material 3 Expressive tanpa borderline/outline/divider. Sekat dibuat dari perbedaan tonal surface + radius + jarak sesuai panduan M3 Expressive Google (pemisahan lewat warna container dan bentuk), bukan divider line. Dengan Monet, seed berubah tetapi peran token tetap: hero `primaryContainer`, sub-panel turunan `onPrimaryContainer` alpha rendah atau `surfaceContainer` bertingkat, teks `onPrimaryContainer`/`onSurface`.
+
+Pemetaan token implementasi (Compose): hero `primaryContainer` radius 28dp; zona status dan sel data `colorScheme.onPrimaryContainer.copy(alpha=0.13f)` radius 20/12dp; label `labelSmall` uppercase, nilai `bodyMedium` maks 2 baris ellipsis; jarak sel 8dp; tombol salin `FilledTonalButton` kecil / `TextButton` pill di dalam sel kernel. Uji font scaling 1,0/1,3/2,0: sel tumbuh vertikal, tidak overlap.
