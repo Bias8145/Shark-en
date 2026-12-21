@@ -3749,3 +3749,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - No code, release/tag or device write was changed in this slot.  Do not
   attempt further OP16 boot-chain patches on 302 without a new, tested
   recovery path; this is a failed on-device result.
+
+### 01:00 JST patrol: #210 EEA kunzite variant comment
+
+- Scope: previous patrol at 2026-12-22 00:00 JST through 01:00 JST.
+  At entry: open Issues 10, open PR 0, open-issue comments 49.  Only
+  one item changed: **#210** received one comment (9→10) from
+  `nazaryakivchuk3-maker` at 2026-12-21T15:47:34Z.  New Issues 0,
+  closed 0, other issue/PR updates 0, review comments/reviews 0.
+- The new comment reports a POCO M8 5G **EEA** variant (`kunzite_p_eea`),
+  OS `OS4.0.1.0.XPQEUXM`, kernel g4127a25dcf3, Shark-en 2.6.5 showing
+  Unsupported; it asks to include `kunzite_p_eea` in the gate fix.
+  This is an existing bug thread, not closed.  Replied in English:
+  scoped gate only exempts validated `kunzite_p_global` + POCO brand;
+  same kernel string does not establish EEA is the validated profile;
+  cannot promise EEA support.  Asked for Shark-en versionCode, root
+  manager/backend and clean-boot screenshot of the Unsupported result;
+  do not run One-click on blocked build.  Comment:
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7918163812
+  After reply: open Issues 10, PR 0, open-issue comments 50.
+- Clarified README POCO M8 row and the 2.6.5 release notes: only
+  `kunzite_p_global` (brand POCO) is exempt; `kunzite_p_eea` and other
+  variants remain blocked.  No code/profile change was made for EEA.
+- Other open issue bodies/comments are unchanged from the previous
+  full read; no correction to our old comments was needed.  Remaining
+  input: #210 reporter's missing fields and original author's remaining
+  validation, #216's missing fields, and other existing open threads.

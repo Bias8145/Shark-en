@@ -59,7 +59,8 @@ V2502W profiles and their documented instability remain included.
 
 - Narrows the `kunzite` safety gate so it no longer blocks the validated
   POCO M8 5G (`kunzite_p_global`, brand POCO). Redmi Note 15 5G and
-  other/unknown `kunzite` variants remain blocked.
+  other/unknown `kunzite` variants — including the EEA
+  `kunzite_p_eea` variant — remain blocked.
 - This restores the CVE66118 classification on the reported
   OS4.0.9.0.XPQMIXM build. That build has a single user success report
   (#210), is not yet 3/3-validated, and no stability is guaranteed.
