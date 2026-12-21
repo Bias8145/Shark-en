@@ -1625,46 +1625,6 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
                         ) {
-                            Surface(
-                                shape = RoundedCornerShape(999.dp),
-                                color = container.copy(alpha = 0.55f),
-                                contentColor = content
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(
-                                        horizontal = 12.dp, vertical = 6.dp
-                                    ),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(8.dp)
-                                            .clip(RoundedCornerShape(999.dp))
-                                            .background(
-                                                if (granted) {
-                                                    Color(0xFF4CAF50)
-                                                } else {
-                                                    scheme.tertiary
-                                                }
-                                            )
-                                    )
-                                    M3Text(
-                                        text = if (granted) {
-                                            stringResource(
-                                                R.string.backend_connected, backendName
-                                            )
-                                        } else {
-                                            stringResource(
-                                                R.string.not_connected, backendName
-                                            )
-                                        },
-                                        style = MaterialTheme.typography.labelMedium,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
                             M3Text(
                                 text = stringResource(
                                     when {
@@ -1679,8 +1639,7 @@ class MainActivity : ComponentActivity() {
                             )
                             M3Text(
                                 text = if (granted) {
-                                    manager.fullLabel + " · " +
-                                        stringResource(R.string.profile_match)
+                                    backendName + " · " + manager.fullLabel
                                 } else {
                                     stringResource(R.string.not_connected, backendName)
                                 },
@@ -1689,7 +1648,13 @@ class MainActivity : ComponentActivity() {
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        Box(modifier = Modifier.size(88.dp)) {
+                        Surface(
+                            shape = RoundedCornerShape(28.dp),
+                            color = scheme.tertiaryContainer,
+                            contentColor = scheme.onTertiaryContainer,
+                            modifier = Modifier.size(88.dp)
+                        ) {
+                          Box(contentAlignment = Alignment.Center) {
                             FalcateLottie(
                                 anim = when {
                                     unsupported -> FalcateAnim.FAIL
@@ -1700,54 +1665,45 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier.size(88.dp),
                                 contentDescription = null,
                                 reduceMotion = uiSettings.reduceAnimation,
-                                bodyTint = scheme.primary,
-                                innerTint = container,
+                                bodyTint = scheme.onTertiaryContainer,
+                                innerTint = scheme.tertiaryContainer,
                                 accentTint = scheme.tertiary,
                             )
-                            if (granted && !busy) {
-                                Surface(
-                                    shape = RoundedCornerShape(999.dp),
-                                    color = scheme.primary,
-                                    contentColor = scheme.onPrimary,
-                                    modifier = Modifier
-                                        .align(Alignment.BottomEnd)
-                                        .size(28.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        AppIcon(
-                                            Icons.Filled.Check, null,
-                                            Modifier.size(16.dp)
-                                        )
-                                    }
-                                }
-                            }
+                          }
                         }
                     }
                 }
-                // Root-domain cells only: device/kernel live in the
-                // Device & System card below, not duplicated here.
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    HeroCell(
-                        label = stringResource(R.string.preflight_backend),
-                        value = "$backendName · ${manager.fullLabel}",
-                        cellColor = cell,
-                        modifier = Modifier.weight(1.4f),
-                    )
-                    HeroCell(
-                        label = stringResource(R.string.history_summary),
-                        value = stringResource(R.string.history_attempts, historyEntries.size),
-                        cellColor = cell,
-                        modifier = Modifier.weight(1f),
-                    )
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = scheme.secondaryContainer,
+                        contentColor = scheme.onSecondaryContainer
+                    ) {
+                        M3Text(
+                            text = stringResource(R.string.profile_match),
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = scheme.tertiaryContainer,
+                        contentColor = scheme.onTertiaryContainer
+                    ) {
+                        M3Text(
+                            text = stringResource(
+                                R.string.history_attempts, historyEntries.size
+                            ),
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                        )
+                    }
                 }
-                HeroCell(
-                    label = stringResource(R.string.preflight_profile),
-                    value = exploit.fullLabel,
-                    cellColor = cell,
-                )
             }
         }
     }
@@ -1918,12 +1874,16 @@ class MainActivity : ComponentActivity() {
                     icon = Icons.Filled.Tune,
                     title = stringResource(R.string.extras),
                     summary = stringResource(R.string.extras_summary),
+                    iconContainer = scheme.secondaryContainer,
+                    iconTint = scheme.onSecondaryContainer,
                     onClick = { showExtras = true }
                 )
                 HomePanelRow(
                     icon = Icons.Filled.MenuBook,
                     title = stringResource(R.string.manual),
                     summary = stringResource(R.string.manual_summary),
+                    iconContainer = scheme.tertiaryContainer,
+                    iconTint = scheme.onTertiaryContainer,
                     onClick = { showManual = true }
                 )
             }
