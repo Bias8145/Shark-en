@@ -208,6 +208,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.SelectableChipBorder
 import androidx.compose.material3.SelectableChipColors
 import androidx.compose.material3.SelectableChipElevation
 import androidx.compose.material3.IconButton
@@ -292,10 +293,11 @@ internal val FalcatePillShadow = 0.dp
 internal val FalcatePillTonalElevation = 1.dp
 
 /**
- * Liquid Glass edge: hairline highlight border on every glass panel.
+ * No border: plain iOS surface only, no hairline or edge anywhere.
+ * Parameters kept so existing call sites stay unchanged.
  */
-internal fun Modifier.m3Tonal(border: Color, shadow: Color, shape: Shape = FalcatePillShape): Modifier =
-    this.border(1.dp, border.copy(alpha = 0.55f), shape)
+@Suppress("UNUSED_PARAMETER")
+internal fun Modifier.m3Tonal(border: Color, shadow: Color, shape: Shape = FalcatePillShape): Modifier = this
 
 @Composable
 internal fun Modifier.m3Tonal(): Modifier {
@@ -383,6 +385,20 @@ internal fun falcatePillChipElevation(): SelectableChipElevation =
         elevation = 0.dp,
         pressedElevation = 0.dp,
         disabledElevation = 0.dp
+    )
+
+/** No border on chips: plain filled surface only. */
+@Composable
+internal fun falcatePillChipBorder(selected: Boolean): SelectableChipBorder =
+    FilterChipDefaults.filterChipBorder(
+        enabled = true,
+        selected = selected,
+        borderColor = Color.Transparent,
+        selectedBorderColor = Color.Transparent,
+        disabledBorderColor = Color.Transparent,
+        disabledSelectedBorderColor = Color.Transparent,
+        borderWidth = 0.dp,
+        selectedBorderWidth = 0.dp
     )
 
 /** Official M3 Switch. */
@@ -1099,14 +1115,13 @@ class MainActivity : ComponentActivity() {
      */
     @Composable
     internal fun Modifier.blurSurface(shape: Shape): Modifier {
-        // iOS 27 Liquid Glass: translucent backdrop blur with a bright
-        // hairline edge; solid glass tint fallback when blur is off,
+        // iOS 27 Liquid Glass: translucent backdrop blur, no border;
+        // solid glass tint fallback when blur is off,
         // reduce motion is on, or the API cannot blur.
         val scheme = MaterialTheme.colorScheme
         val glass = scheme.surface.copy(alpha = 0.62f)
         if (!uiSettings.blurEnabled || uiSettings.reduceAnimation) {
             return this.clip(shape).background(glass, shape)
-                .border(1.dp, scheme.outlineVariant.copy(alpha = 0.6f), shape)
         }
         val morphTarget = when {
             busy -> 1f
@@ -1137,7 +1152,7 @@ class MainActivity : ComponentActivity() {
                 noiseFactor = 0.02f,
                 fallbackTint = HazeTint(scheme.surface),
             ),
-        ).border(1.dp, scheme.outlineVariant.copy(alpha = 0.6f), shape)
+        )
     }
 
     @OptIn(ExperimentalMaterial3Api::class)

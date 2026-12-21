@@ -694,7 +694,8 @@ M3Group {
                                 label = { M3Text(stringResource(labelRes)) },
                                 shape = FalcateChipShape,
                                 colors = falcatePillChipColors(),
-                                elevation = falcatePillChipElevation()
+                                elevation = falcatePillChipElevation(),
+                                border = falcatePillChipBorder(level == value)
                             )
                         }
                     }
@@ -773,7 +774,8 @@ M3Group {
                                 label = { M3Text(stringResource(labelRes)) },
                                 shape = FalcateChipShape,
                                 colors = falcatePillChipColors(),
-                                elevation = falcatePillChipElevation()
+                                elevation = falcatePillChipElevation(),
+                                border = falcatePillChipBorder(resultFilter == value)
                             )
                         }
                     }

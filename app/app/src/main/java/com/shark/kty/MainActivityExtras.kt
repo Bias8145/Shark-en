@@ -253,7 +253,8 @@ internal fun <T> SettingsChoiceRow(
                     label = { M3Text(text, maxLines = 1) },
                     shape = FalcateChipShape,
                     colors = falcatePillChipColors(),
-                    elevation = falcatePillChipElevation()
+                    elevation = falcatePillChipElevation(),
+                    border = falcatePillChipBorder(value == selected)
                 )
             }
         }

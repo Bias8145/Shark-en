@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.sp
  * #2C2C2E), bright blue accent (#0A84FF). Monet, when enabled, only tints
  * the accent; the iOS surfaces stay. Shape: iOS Liquid Glass radii
  * 8/12/16/22/28. Type: iOS-like scale, system sans. Separation is the
- * grouped background plus hairline separators (outlineVariant).
+ * grouped background only; no border, hairline, or edge anywhere.
  */
 
 fun falcateUseDynamicColor(monetEnabled: Boolean, sdkInt: Int): Boolean =
