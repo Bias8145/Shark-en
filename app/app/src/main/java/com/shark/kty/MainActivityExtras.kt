@@ -349,7 +349,7 @@ internal fun SettingsSwitchRow(
                                 M3Text(stringResource(R.string.monet_theme_summary))
                             },
                             leadingContent = {
-                                AppIcon(Icons.Filled.Palette, null, Modifier.size(24.dp),
+                                AppIcon(Icons.Filled.Palette, null, Modifier.size(30.dp),
                                     tint = MaterialTheme.colorScheme.primary)
                             },
                             trailingContent = {

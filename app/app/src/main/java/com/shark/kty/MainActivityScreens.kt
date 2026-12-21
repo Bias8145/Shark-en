@@ -185,6 +185,7 @@ import com.itos.coui.theme.CouiTheme
 import com.itos.coui.theme.LocalCouiContentColor
 import android.content.Context
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Close
@@ -670,12 +671,12 @@ import com.shark.kty.ui.theme.FalcateTheme
                                 onExpandedChange = { },
                                 placeholder = { M3Text(stringResource(R.string.search_logs)) },
                                 leadingIcon = {
-                                    AppIcon(Icons.Filled.Search, null, Modifier.size(22.dp))
+                                    AppIcon(Icons.Filled.Search, null, Modifier.size(26.dp))
                                 },
                                 trailingIcon = if (query.isNotEmpty()) {
                                     {
                                         IconButton(onClick = { query = "" }) {
-                                            AppIcon(Icons.Filled.Close, null, Modifier.size(20.dp))
+                                            AppIcon(Icons.Filled.Close, null, Modifier.size(24.dp))
                                         }
                                     }
                                 } else {
@@ -946,9 +947,9 @@ import com.shark.kty.ui.theme.FalcateTheme
                         modifier = Modifier.padding(start = 12.dp)
                     )
                     AppIcon(
-                        CouiIcons.Next,
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         null,
-                        Modifier.padding(start = 4.dp).size(18.dp),
+                        Modifier.padding(start = 4.dp).size(24.dp),
                         tint = colors.summary
                     )
                 }

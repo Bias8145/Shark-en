@@ -93,7 +93,7 @@ import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.rounded.CheckCircleOutline
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -200,9 +200,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold as M3Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -867,7 +864,7 @@ class MainActivity : ComponentActivity() {
                             {
                                 val label = stringResource(R.string.export_log)
                                 IconButton(onClick = { shareCurrentLog() }) {
-                                    AppIcon(Icons.Filled.Share, label, Modifier.size(24.dp))
+                                    AppIcon(Icons.Filled.Share, label, Modifier.size(28.dp))
                                 }
                             }
                         } else {
@@ -918,7 +915,7 @@ class MainActivity : ComponentActivity() {
                     },
                     dismissAction = {
                         IconButton(onClick = { previousManager = null }) {
-                            AppIcon(Icons.Filled.Close, stringResource(R.string.dismiss), Modifier.size(20.dp))
+                            AppIcon(Icons.Filled.Close, stringResource(R.string.dismiss), Modifier.size(24.dp))
                         }
                     }
                 ) {
@@ -1047,7 +1044,7 @@ class MainActivity : ComponentActivity() {
                             AppIcon(
                                 Icons.AutoMirrored.Filled.ArrowBack,
                                 stringResource(R.string.back),
-                                Modifier.size(24.dp)
+                                Modifier.size(28.dp)
                             )
                         }
                     }
@@ -1067,43 +1064,83 @@ class MainActivity : ComponentActivity() {
         val haptics = LocalHapticFeedback.current
         val floating = uiSettings.navStyle == FalcateNavStyle.FLOATING
         val morphRadius = 32.dp
+        val scheme = MaterialTheme.colorScheme
+        // Large selection pill: the active tab is one big tonal-stack
+        // pill (primaryContainer, Monet) holding icon + label together,
+        // same radius/shadow tokens as the manager pill and panel
+        // titles. Inactive tabs stay plain on the bar surface.
         val bar: @Composable () -> Unit = {
-            NavigationBar(
-                containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                tonalElevation = 0.dp,
-                modifier = (if (floating) Modifier else Modifier.fillMaxWidth()).height(72.dp),
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(80.dp)
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 AppTab.entries.forEach { entry ->
-                    NavigationBarItem(
-                        selected = entry == selected,
-                        onClick = {
-                            if (uiSettings.haptics) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            }
-                            onSelect(entry)
-                        },
-                        icon = {
-                            Box(contentAlignment = Alignment.Center) {
-                                AppIcon(entry.icon, null, Modifier.size(22.dp))
-                            }
-                        },
-                        label = {
-                            M3Text(
-                                text = stringResource(entry.labelRes),
-                                style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                    val isSelected = entry == selected
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .then(
+                                if (isSelected) {
+                                    Modifier
+                                        .shadow(6.dp, RoundedCornerShape(999.dp))
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(
+                                            falcateVivid(scheme.primaryContainer, 0.42f)
+                                        )
+                                } else {
+                                    Modifier.clip(RoundedCornerShape(999.dp))
+                                }
                             )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            .clickable(role = Role.Tab) {
+                                if (uiSettings.haptics) {
+                                    haptics.performHapticFeedback(
+                                        HapticFeedbackType.TextHandleMove
+                                    )
+                                }
+                                onSelect(entry)
+                            }
+                            .semantics {
+                                contentDescription = entry.name
+                            }
+                            .padding(horizontal = 4.dp, vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Box(
+                            modifier = Modifier.size(40.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            AppIcon(
+                                entry.icon, null, Modifier.size(28.dp),
+                                tint = if (isSelected) {
+                                    scheme.onPrimaryContainer
+                                } else {
+                                    scheme.onSurfaceVariant
+                                }
+                            )
+                        }
+                        M3Text(
+                            text = stringResource(entry.labelRes),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = if (isSelected) {
+                                FontWeight.Bold
+                            } else {
+                                FontWeight.Medium
+                            },
+                            color = if (isSelected) {
+                                scheme.onPrimaryContainer
+                            } else {
+                                scheme.onSurfaceVariant
+                            },
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
-                    )
+                    }
                 }
             }
         }
@@ -1156,7 +1193,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     internal fun Chevron() {
         val colors = CouiPageDefaults.themeColors()
-        AppIcon(CouiIcons.Next, null, Modifier.padding(start = 4.dp).size(18.dp), tint = colors.summary)
+        AppIcon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.padding(start = 4.dp).size(24.dp), tint = colors.summary)
     }
 
     /**
@@ -1190,13 +1227,13 @@ class MainActivity : ComponentActivity() {
         Item(
             icon = {
                 Box(
-                    modifier = Modifier.size(40.dp),
+                    modifier = Modifier.size(48.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     AppIcon(
                         icon,
                         null,
-                        Modifier.size(24.dp),
+                        Modifier.size(30.dp),
                         tint = if (enabled) MaterialTheme.colorScheme.primary else colors.disabled
                     )
                 }
@@ -1404,9 +1441,9 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.weight(1f)
                 )
                 AppIcon(
-                    CouiIcons.Next,
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     null,
-                    Modifier.size(18.dp).graphicsLayer {
+                    Modifier.size(26.dp).graphicsLayer {
                         rotationZ = if (expanded) -90f else 90f
                     },
                     tint = colors.summary
@@ -1430,7 +1467,7 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Smartphone, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary) }
+                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Smartphone, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.primary) }
                         Text(text = stringResource(R.string.device_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
@@ -1452,7 +1489,7 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Info, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.secondary) }
+                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Info, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.secondary) }
                         Text(text = stringResource(R.string.android_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = "Android ${Build.VERSION.RELEASE}",
@@ -1474,7 +1511,7 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Security, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.tertiary) }
+                        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Security, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.tertiary) }
                         Text(text = stringResource(R.string.selinux_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = selinuxText.ifBlank { getString(R.string.unknown) },
@@ -1544,7 +1581,7 @@ class MainActivity : ComponentActivity() {
                         summary = selinuxText.ifBlank { getString(R.string.unknown) }
                     )
                     SettingItem(
-                        Icons.Rounded.CheckCircleOutline,
+                        Icons.Filled.CheckCircle,
                         stringResource(R.string.system_diagnostics),
                         summary = when {
                             backendReady && wirelessReady -> "Wireless ADB connected • Backend ready"
@@ -1602,7 +1639,7 @@ class MainActivity : ComponentActivity() {
                 summary = if (authorized) "Authorized" else "Not authorized"
             )
             SettingItem(
-                Icons.Rounded.CheckCircleOutline,
+                Icons.Filled.CheckCircle,
                 stringResource(R.string.privileged_backend),
                 summary = if (backendReady) "Ready" else "Waiting for connection or authorization"
             )
@@ -2062,7 +2099,7 @@ class MainActivity : ComponentActivity() {
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        AppIcon(Icons.Filled.Wifi, null, Modifier.size(20.dp))
+                        AppIcon(Icons.Filled.Wifi, null, Modifier.size(26.dp))
                     }
                     Spacer(Modifier.width(8.dp))
                     M3Text(
@@ -2146,11 +2183,11 @@ class MainActivity : ComponentActivity() {
             },
             leadingContent = {
                 Box(
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier.size(40.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     AppIcon(
-                        icon, null, Modifier.size(24.dp),
+                        icon, null, Modifier.size(30.dp),
                         tint = iconTint ?: scheme.secondary
                     )
                 }
