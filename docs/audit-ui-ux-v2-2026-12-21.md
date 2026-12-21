@@ -11,7 +11,7 @@ Keluhan pengguna yang menjadi pemicu: (1) root manager terlalu memakan space, (2
 
 ### P0 — Root manager memakan ~28% tinggi layar untuk pilihan yang jarang diganti
 Bukti screenshot: 7 manager (KernelSU, FinaSU, Next, BakaSU, SukiSU, YukiSU, Nova) dirender sebagai segmented 3 baris di dalam kartu besar. Pilihan manager adalah keputusan sekali atur, tetapi diberi ruang permanen lebih besar daripada CTA utama. Baris ketiga ("Nova" sendirian selebar kartu) terlihat seperti tombol aksi, bukan opsi. Di kode: `ManagerCard()` memakai `SingleChoiceSegmentedButtonRow` per baris.
-Keputusan mockup: satu baris ringkas "Root manager — KernelSU · terpasang" + tombol **Ganti** yang membuka bottom sheet grid 2 kolom berisi semua manager dengan status terpasang/tidak dan tanda terpilih. Home hemat ±180dp; Extras/Manual naik ke atas fold.
+Keputusan mockup (klarifikasi pengguna 2026-12-21): Home memakai **satu panel** berisi tiga baris navigasi — **Root manager**, **Extras**, **Manual** — tanpa divider/borderline dan sejajar inset dengan hero/CTA. Baris Root manager menampilkan manager aktif ("KernelSU · terpasang") dan membuka **halaman Root manager sendiri**, bukan sheet dan bukan disembunyikan di dalam Extras. Alasan discoverability: manager adalah pilihan inti sebelum root, jadi status aktifnya harus terlihat sekali lirik di Home; halaman sendiri memberi ruang untuk 7 manager dengan radio resmi M3, status terpasang/versi, dan keterangan singkat. Home hemat ±180dp dibanding segmented 3 baris.
 
 ### P0 — Hero "Ready to root" abu kusam, bukan primaryContainer yang hidup
 Bukti screenshot: hero berwarna abu-biru desaturasi (seed Monet wallpaper pengguna) sehingga status terpenting di aplikasi terlihat seperti kartu netral. Teks "Connected to Stellar - ready to root" mengulang headline. Data perangkat/kernel/profil dirangkai satu paragraf bold yang wrap 3 baris dengan pemisah "·" menggantung di ujung baris; build kernel panjang mendominasi dan sulit dipindai/dibandingkan.
@@ -27,7 +27,7 @@ Keputusan mockup: opsi "Logo mengikuti Monet" tetap ada, tetapi default logo mem
 
 ### P1 — Kartu Extras/Manual inset tidak sejajar dengan kartu lain
 Bukti screenshot: kartu Extras/Manual lebih sempit (margin kiri/kanan lebih besar) daripada hero/CTA/manager, terlihat seperti elemen asing. Di kode ini sisa `HomeEntriesCard()` bergaya COUI.
-Keputusan mockup: semua kartu Home satu margin 20dp, radius 28, tonal surface sama; Extras/Manual menjadi dua baris list resmi M3.
+Keputusan mockup: semua elemen Home satu margin 20dp dan radius konsisten; Root manager, Extras, dan Manual digabung dalam **satu panel tonal surface** berisi tiga baris list resmi M3, sehingga tidak ada lagi kartu Extras/Manual terpisah yang inset-nya asing.
 
 ### P1 — CTA dan aksi sekunder terlalu tinggi, hierarki datar
 Bukti screenshot: "Verify / root again" dan "Wireless ADB" sama-sama pill raksasa setinggi ±72dp; yang sekunder hampir sekuat yang utama. Label "Verify / root again" ambigu: memverifikasi atau me-root ulang adalah dua konsekuensi berbeda dalam satu tombol.
@@ -35,7 +35,7 @@ Keputusan mockup: CTA utama filled medium-large satu; Wireless ADB menjadi tonal
 
 ### P2 — Ruang kosong dan ritme vertikal
 Bukti screenshot: jarak antarkartu tidak konsisten dan bagian bawah Home kosong sebelum bottom nav, sementara konten penting (Extras/Manual) terdorong ke bawah oleh manager 3 baris.
-Keputusan mockup: grid 4dp, jarak grup 16dp konsisten; setelah manager ringkas, Home muat tanpa scroll di layar umum.
+Keputusan mockup: grid 4dp, jarak grup 16dp konsisten; setelah panel satu wadah, Home muat tanpa scroll di layar umum.
 
 ### P2 — Bahasa campuran dan copy
 UI saat ini Inggris penuh ("Ready to root", "Additional preferences...") sementara pengguna berbahasa Indonesia dan mockup sebelumnya Indonesia. Keputusan: tambah lokalisasi Indonesia sebagai pilihan bahasa (string resource, bukan hardcode), Inggris tetap default rilis. Ini UI saja.
@@ -63,19 +63,19 @@ Aturan: hormati reduce motion / animator duration scale 0 (tampilkan frame stati
 
 ## Fitur relevan yang diusulkan (UI/UX saja)
 
-1. Manager ringkas + sheet pilihan dengan status terpasang/versi (data yang sudah bisa dibaca aplikasi).
+1. Satu panel Home (Root manager, Extras, Manual) + halaman Root manager sendiri dengan radio M3, status terpasang/versi, dan keterangan singkat (data yang sudah bisa dibaca aplikasi).
 2. Salin info perangkat/kernel/profil satu ketuk untuk laporan bug.
 3. Ringkasan boot ini di Home/History: percobaan ke berapa, hasil terakhir, manager terakhir.
 4. Logs: pencarian, filter level (info/peringatan/error), salin/ekspor log dari layar Logs.
 5. History: filter hasil (berhasil/gagal) dan ekspor entri yang sudah ada dibuat lebih mudah ditemukan.
 6. Extras: pratinjau Monet (seed saat ini) sebelum toggle, pilihan bahasa Indonesia/Inggris, toggle kurangi animasi.
-7. Aksesibilitas: target sentuh ≥48dp pada baris manager ringkas, content description animasi, font scaling diuji pada hero dan sheet manager.
+7. Aksesibilitas: target sentuh ≥48dp pada tiga baris panel Home dan baris manager, content description animasi, font scaling diuji pada hero, panel Home, dan halaman Root manager.
 
 Yang butuh persetujuan fungsi terpisah (tidak termasuk mockup ini): validasi kompatibilitas yang memblokir root, perubahan kanal update, auto-root/soft-reboot behavior, dan apa pun yang mengubah urutan root. Preflight tetap hanya konfirmasi.
 
 ## Rencana fase implementasi berikutnya
 
-- Fase A: Home v2 — hero Lottie + data ringkas + CTA + manager ringkas/sheet + kartu sejajar. Uji screenshot dark/light + Monet beberapa seed.
+- Fase A: Home v2 — hero Lottie + data ringkas + CTA + satu panel Root manager/Extras/Manual + halaman Root manager sendiri. Uji screenshot dark/light + Monet beberapa seed.
 - Fase B: Preflight/proses/berhasil/gagal memakai bahasa visual dan Lottie yang sama.
 - Fase C: Logs pencarian/filter/ekspor, History ringkasan boot + filter, Extras pratinjau Monet + bahasa + kurangi animasi, About kredit Lottie.
 - Fase D: lokalisasi Indonesia penuh, aksesibilitas (TalkBack, font scaling, reduce motion), screenshot README baru.
@@ -86,7 +86,7 @@ Setiap fase: build CI resmi, bukan APK manual; fungsi root tidak berubah.
 
 - Lisensi Lottie: verifikasi ulang aset final dan syarat atribusi sebelum rilis; simpan salinan lisensi di repo.
 - Monet seed kusam dapat membuat hero tetap datar; mitigasi lewat animasi, tipografi, dan logo merek, bukan memaksa hex.
-- Sheet manager menambah satu ketukan untuk ganti manager; diterima karena ganti manager jarang, dan status terpasang justru lebih informatif.
+- Halaman Root manager menambah satu ketukan untuk ganti manager; diterima karena ganti manager jarang, status aktif tetap terlihat di panel Home, dan halaman sendiri lebih informatif daripada sheet sempit.
 
 ## Lottie variatif per keadaan (arahan pengguna 2026-12-21)
 
@@ -106,14 +106,26 @@ Satu animasi tidak diulang di mana-mana. Setiap keadaan nyata punya animasi, pem
 
 Catatan lisensi: hanya aset Lottie Simple License gratis yang dipakai; Premium/IconScout dilarang. Setiap aset final diverifikasi ulang halaman lisensinya, salinan lisensi + nama animator disimpan di repo dan dikreditkan di About. Keadaan tanpa kandidat gratis bersih ditandai "perlu dibuat" di tabel, bukan diisi aset Premium.
 
+## Penguatan Material 3 Expressive ala Google
+
+Arahan pengguna 2026-12-21: perkuat style Material 3 Expressive ala Google, bukan sekadar label. Aturan yang dikunci untuk implementasi:
+
+- **Tipografi resmi M3:** baseline untuk isi/label; emphasized hanya headline status ("Siap untuk root", "Root berhasil/gagal") dan label CTA utama. Tidak semua teks bold.
+- **Skala bentuk resmi:** medium 12dp, large 16dp, extra-large 28dp, full untuk tombol/chip. Shape morph hanya saat state berubah: CTA ditekan, baris manager terpilih, navigasi aktif, loading indicator. Bukan radius acak/asimetris.
+- **Warna peran resmi:** `primary`/`onPrimary` CTA utama; `primaryContainer` hero kesiapan; `secondaryContainer` navigasi aktif, baris manager terpilih, tonal button, wadah ikon panel; `tertiaryContainer` hanya risiko/peringatan; `errorContainer` hanya kegagalan. Monet dynamic color mengganti seed dari wallpaper, pemetaan peran tidak berubah.
+- **Tonal surface bertingkat:** `surface` latar, `surfaceContainerLow` panel Home/kartu, `surfaceContainer` search bar, `surfaceContainerHigh` modal bottom sheet preflight dan filter chip. Pemisahan tanpa borderline/outline/divider.
+- **Komponen resmi Google:** filled button (CTA), tonal button (Wireless ADB/Batal), list item navigasi satu panel (Root manager, Extras, Manual), radio button (halaman Root manager), modal bottom sheet (preflight), navigation bar, loading indicator/wavy progress (proses), switch (Extras), search bar + filter chips/connected button group hanya untuk filter kompak (Logs/History).
+- **Motion physics Expressive:** spring untuk transisi Home → halaman Root manager/Extras/Manual, sheet preflight, dan perubahan state; bukan animasi hias. Lottie variatif mengikuti token warna M3/Monet via dynamic properties, frame statis saat reduce motion.
+- **Ikon:** Material Symbols Rounded satu keluarga untuk UI; logo hiu utuh multiwarna adalah satu-satunya pengecualian identitas.
+
 ## Pemetaan komponen resmi Material 3 Expressive per layar
 
-Acuan Google: m3.material.io + Android Developers, `MaterialExpressiveTheme` dengan motion scheme Expressive. Emphasized typography hanya headline status dan CTA utama. Shape morph hanya pada perubahan keadaan. Motion physics spring untuk sheet, pilihan manager, dan transisi proses. Tanpa borderline: pemisahan tonal surface + jarak.
+Acuan Google: m3.material.io + Android Developers, `MaterialExpressiveTheme` dengan motion scheme Expressive. Emphasized typography hanya headline status dan CTA utama. Shape morph hanya pada perubahan keadaan. Motion physics spring untuk transisi panel ke halaman Root manager/Extras/Manual, pilihan manager, dan transisi proses. Tanpa borderline: pemisahan tonal surface + jarak.
 
 | Layar | Komponen resmi | Catatan ekspresif |
 | --- | --- | --- |
-| Home | `primaryContainer` hero, filled button medium-large, tonal button, list item, navigation bar | Lottie hero; CTA shape morph saat ditekan; manager satu baris |
-| Sheet manager | Modal bottom sheet, grid pilihan tonal, radio/check M3 | Spring masuk; pilihan terpilih shape morph + secondaryContainer |
+| Home | `primaryContainer` hero, filled button medium-large, tonal button, satu panel list item (Root manager, Extras, Manual), navigation bar | Lottie hero; CTA shape morph saat ditekan; status manager aktif terlihat di panel |
+| Root manager | Halaman sendiri, list row/kartu kompak, radio button M3, status chip tonal | Transisi spring dari panel Home; pilihan terpilih secondaryContainer |
 | Preflight | Modal bottom sheet, list row label-nilai, `tertiaryContainer` peringatan, filled + text button | Data sama ringkasnya dengan hero |
 | Proses | Wavy progress indicator, loading indicator untuk langkah singkat, stepper teks jujur | Lottie cepat; tidak ada persen karangan |
 | Berhasil/Gagal | Container semantik primary/error, filled button | Lottie sekali jalan, lalu diam |
@@ -123,4 +135,4 @@ Acuan Google: m3.material.io + Android Developers, `MaterialExpressiveTheme` den
 | About | List item, logo tanpa tile, kredit lisensi | Kredit Shark-en, Khaliq, Fluent Emoji MIT, Lottie |
 | Navigasi | Navigation bar; floating toolbar hanya kontekstual | Tidak tampil bersamaan dengan navigation bar |
 
-Connected button group resmi hanya dipakai bila benar-benar kompak (mis. filter Logs 3 opsi); untuk 7 root manager, segmented 3 baris diganti baris ringkas + sheet karena memakan ruang.
+Connected button group resmi hanya dipakai bila benar-benar kompak (mis. filter Logs 3 opsi); untuk 7 root manager, segmented 3 baris diganti satu panel Home + halaman Root manager sendiri karena memakan ruang dan detail status/versi butuh ruang.
