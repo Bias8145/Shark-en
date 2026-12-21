@@ -36,9 +36,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Falcate visual system: Fantasy RPG 2-bit pixel game UI (option C).
+ * Falcate visual system: full Codédex-style 2-bit pixel game UI.
  *
- * Verified reference (codedex.io): arcane navy background with pixel stars, deep indigo HUD panels,
+ * Verified reference (codedex.io): deep navy background with pixel stars, white stepped-corner cards,
  * golden-yellow primary action, cyan active status, lilac/purple banner,
  * pixel/8-bit headings with clean body text, wide-tracked uppercase labels,
  * rectangular cards with small corner radius and thin blue-grey borders,
@@ -60,84 +60,85 @@ import androidx.compose.ui.unit.sp
  * resource badges), Retro UI Kit by Enkaria (CC BY 4.0; segmented
  * meters, plate headers), 2D Game UI Kit (CC BY 4.0).
  *
- * 3D card palette on every panel: arcane navy background, indigo panel face,
- * gold primary, cyan secondary/status, arcane purple containers,
- * purple edge (outlineVariant border + surfaceContainerLowest depth).
+ * 3D card palette on every panel: navy background, white card face,
+ * golden-yellow primary, blue secondary action, cyan active/status,
+ * lilac banner/container, grey-blue edge (outlineVariant border +
+ * surfaceContainerLowest extruded depth face).
  */
 
 fun falcateUseDynamicColor(monetEnabled: Boolean, sdkInt: Int): Boolean =
     monetEnabled && sdkInt >= Build.VERSION_CODES.S
 
-/** Fantasy dark: arcane navy, gold primary, cyan status, purple HUD. */
+/** Codédex dark: navy near-black, gold primary, cyan active, lilac banner. */
 val FalcateDarkColorScheme: ColorScheme = darkColorScheme(
     primary = Color(0xFFFFC400),
     onPrimary = Color(0xFF1A1A2E),
-    primaryContainer = Color(0xFF3B2A7A),
-    onPrimaryContainer = Color(0xFFFFE082),
-    secondary = Color(0xFF22D3EE),
-    onSecondary = Color(0xFF06222B),
-    secondaryContainer = Color(0xFF0E3A4D),
-    onSecondaryContainer = Color(0xFFA5F3FC),
-    tertiary = Color(0xFFA78BFA),
+    primaryContainer = Color(0xFFC4B5FD),
+    onPrimaryContainer = Color(0xFF241A4D),
+    secondary = Color(0xFF0F9BE8),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFCFF6FF),
+    onSecondaryContainer = Color(0xFF063A4D),
+    tertiary = Color(0xFF8B7CF6),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFF2E1065),
-    onTertiaryContainer = Color(0xFFDDD6FE),
+    tertiaryContainer = Color(0xFFE6DEFF),
+    onTertiaryContainer = Color(0xFF2A1F5C),
     error = Color(0xFFD64545),
     onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFF5C1414),
-    onErrorContainer = Color(0xFFFFC9C9),
-    background = Color(0xFF070B1E),
+    errorContainer = Color(0xFFFFE3E3),
+    onErrorContainer = Color(0xFF6B1414),
+    background = Color(0xFF050A24),
     onBackground = Color(0xFFF5F7FF),
-    surface = Color(0xFF1B2A4A),
-    onSurface = Color(0xFFF5F7FF),
-    surfaceVariant = Color(0xFF24365E),
-    onSurfaceVariant = Color(0xFFB8C4DE),
-    outline = Color(0xFF7C5CFF),
-    outlineVariant = Color(0xFF5B4A9E),
-    surfaceContainerLowest = Color(0xFF0B1026),
-    surfaceContainerLow = Color(0xFF16233F),
-    surfaceContainer = Color(0xFF1B2A4A),
-    surfaceContainerHigh = Color(0xFF24365E),
-    surfaceContainerHighest = Color(0xFF2E4470),
-    inverseSurface = Color(0xFFF5F7FF),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF141A2E),
+    surfaceVariant = Color(0xFFF4F6FB),
+    onSurfaceVariant = Color(0xFF5B6B82),
+    outline = Color(0xFF54677F),
+    outlineVariant = Color(0xFF93A7BF),
+    surfaceContainerLowest = Color(0xFF8FA3BC),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFF4F6FB),
+    surfaceContainerHighest = Color(0xFFE8EEF7),
+    inverseSurface = Color(0xFFFFFFFF),
     inverseOnSurface = Color(0xFF141A2E),
-    inversePrimary = Color(0xFF7C5CFF),
+    inversePrimary = Color(0xFF0F7FC4),
 )
 
-/** Fantasy light: indigo arcane, same gold/cyan/purple accents. */
+/** Codédex light: cream paper, ink borders, same gold/cyan/lilac accents. */
 val FalcateLightColorScheme: ColorScheme = lightColorScheme(
     primary = Color(0xFFFFC400),
     onPrimary = Color(0xFF1A1A2E),
-    primaryContainer = Color(0xFF4C2FB3),
-    onPrimaryContainer = Color(0xFFFFE082),
-    secondary = Color(0xFF22D3EE),
-    onSecondary = Color(0xFF06222B),
-    secondaryContainer = Color(0xFF164E63),
-    onSecondaryContainer = Color(0xFFCFFAFE),
+    primaryContainer = Color(0xFFEDE8FF),
+    onPrimaryContainer = Color(0xFF241A4D),
+    secondary = Color(0xFF0F9BE8),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFD9F6FF),
+    onSecondaryContainer = Color(0xFF06222B),
     tertiary = Color(0xFF7B61C9),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFF3B2A7A),
+    tertiaryContainer = Color(0xFFEDE8FF),
     onTertiaryContainer = Color(0xFF241A4D),
     error = Color(0xFFD64545),
     onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFF5C1414),
+    errorContainer = Color(0xFFFFE3E3),
     onErrorContainer = Color(0xFF4D1F2A),
-    background = Color(0xFF0B1230),
+    background = Color(0xFF0A1440),
     onBackground = Color(0xFFF5F7FF),
-    surface = Color(0xFF1B2A4A),
-    onSurface = Color(0xFFF5F7FF),
-    surfaceVariant = Color(0xFF24365E),
-    onSurfaceVariant = Color(0xFFB8C4DE),
-    outline = Color(0xFF7C5CFF),
-    outlineVariant = Color(0xFF5B4A9E),
-    surfaceContainerLowest = Color(0xFF0B1026),
-    surfaceContainerLow = Color(0xFF16233F),
-    surfaceContainer = Color(0xFF1B2A4A),
-    surfaceContainerHigh = Color(0xFF24365E),
-    surfaceContainerHighest = Color(0xFF2E4470),
-    inverseSurface = Color(0xFFF5F7FF),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF141A2E),
+    surfaceVariant = Color(0xFFF4F6FB),
+    onSurfaceVariant = Color(0xFF5B6B82),
+    outline = Color(0xFF54677F),
+    outlineVariant = Color(0xFF93A7BF),
+    surfaceContainerLowest = Color(0xFF8FA3BC),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFF4F6FB),
+    surfaceContainerHighest = Color(0xFFE8EEF7),
+    inverseSurface = Color(0xFFFFFFFF),
     inverseOnSurface = Color(0xFF141A2E),
-    inversePrimary = Color(0xFF7C5CFF),
+    inversePrimary = Color(0xFF0F7FC4),
 )
 
 fun falcateFallbackColorScheme(darkTheme: Boolean): ColorScheme =
@@ -238,7 +239,7 @@ private fun pixelStyle(
     // Hard stepped 3D pixel shadow, no blur: glyphs read as sprites.
     // Sprite shadow only on pixel display type; body stays clean.
     shadow = if (pixel) Shadow(
-        color = Color(0xFF3B2A7A),
+        color = Color(0xFF8FA3BC),
         offset = Offset(2f, 2f),
         blurRadius = 0f,
     ) else null,
@@ -319,7 +320,7 @@ fun FalcateTheme(
     val context = LocalContext.current
     val pixelBase = falcateFallbackColorScheme(darkTheme)
     // Monet tints only the accent roles from the wallpaper seed; the
-    // arcane navy pixel base, borders and shapes stay fixed.
+    // Codédex navy/cream pixel base, borders and shapes stay fixed.
     val baseScheme = if (falcateUseDynamicColor(monetEnabled, Build.VERSION.SDK_INT)) {
         val dynamic = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         pixelBase.copy(
