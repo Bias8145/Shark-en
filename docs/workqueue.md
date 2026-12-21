@@ -3961,3 +3961,33 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   APK 20609 remain untested and not merged.  Blocking input is now a
   spare-device tester or maintainer device test of CPH2691_17.0.1.200;
   do not treat this as support or release it.  No other self-side work.
+
+### 06:30 JST own-side: #210 build verified, #204 closed as completed
+
+- At 06:03 JST `LK7U` posted build details in #210: versionName 2.6.4,
+  versionCode 20604, APK SHA-256
+  `5C80912314F7B9D8A7A17A36310673C309E5405198F8C74E7DD625464AF4BE33`,
+  size 97,596,874 bytes, main commit
+  `57440ca288f1ed96452b9af159ea1211675e287e`, CI run 50765441591,
+  artifact `shark-debug-apk`; they are still at work and will do the
+  remaining runs.
+  Verified via API/git: run 50765441591 is success at 57440ca, commit
+  contains gate fix 762080d.  Downloaded artifact to
+  `E:\rootsec_diag\issue210-main57440ca-artifact\app-debug.apk`
+  (97,596,874 bytes), SHA-256 matches exactly; aapt2 shows
+  versionCode 20604/versionName 2.6.4.  It is a debug-signed test build.
+- Replied on #210 confirming the artifact hash/build/fix tie to the first
+  success and that two more clean-boot runs with the same APK and History
+  exports are still needed.  This remains 1 success, not 3/3 validation
+  and not a stability result; no ETA/support promise.
+  Comment https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7927236896
+  #210 now has 15 comments, open with bug label.
+- **#204** was closed as **completed** by `kpgc10kai` at
+  2026-12-21T21:10:51Z (06:10 JST), then auto-locked by GitHub Actions at
+  21:11:07Z.  This was not part of our 06:30 actions; no reopen.
+  After: open Issues **10** (was 11), open PR 0, open-issue comments
+  **59** (62 at 06:00; #210 +1 comment, closed #204 removed 5, then our
+  reply +1).  Other open threads unchanged from previous full read.
+- Remaining inputs: #210 author's two remaining clean-boot runs/logs,
+  #217 spare-device tester, #216 needs-info answers, other existing
+  open threads.  No new self-side work is possible now.
