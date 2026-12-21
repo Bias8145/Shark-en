@@ -108,7 +108,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
@@ -426,8 +425,8 @@ import com.shark.kty.ui.theme.FalcateTheme
             Box(
                 modifier = Modifier
                     .size(width = 8.dp, height = 8.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(accent, RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(accent, RoundedCornerShape(10.dp))
             )
             Spacer(Modifier.width(9.dp))
             Text(

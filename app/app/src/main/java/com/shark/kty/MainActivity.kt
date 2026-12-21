@@ -24,7 +24,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
@@ -34,7 +33,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -120,7 +118,6 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
@@ -285,13 +282,13 @@ import java.util.Locale
 internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 
 /**
- * Official M3 tokens: full pill for buttons/nav indicator, 8dp chip,
- * tonal elevation only (no hard shadow).
+ * iOS 27 tokens: full pill for buttons, chips and the tab indicator;
+ * plain surfaces only, no border, no hard shadow.
  */
-internal val M3Easing = androidx.compose.animation.core.FastOutSlowInEasing
+internal val M3Easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
 
 internal val FalcatePillShape = RoundedCornerShape(50)
-internal val FalcateChipShape = RoundedCornerShape(8.dp)
+internal val FalcateChipShape = RoundedCornerShape(50)
 internal val FalcatePillShadow = 0.dp
 internal val FalcatePillTonalElevation = 1.dp
 
@@ -308,7 +305,7 @@ internal fun Modifier.m3Tonal(): Modifier {
     return m3Tonal(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.extraLarge)
 }
 
-/** M3 grouped list container: surfaceContainerLow, extraLarge shape. */
+/** iOS grouped list container: plain grouped surface, large radius. */
 @Composable
 internal fun M3Group(content: @Composable () -> Unit) {
     Surface(
@@ -328,7 +325,7 @@ internal data class M3DialogAction(
     val primary: Boolean = false,
 )
 
-/** Official M3 AlertDialog: extraLarge shape, headlineSmall title, pill actions. */
+/** iOS alert: grouped surface, semibold title, pill actions. */
 @Composable
 internal fun M3Dialog(
     onDismissRequest: () -> Unit,
@@ -343,10 +340,10 @@ internal fun M3Dialog(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         shape = MaterialTheme.shapes.extraLarge,
-        containerColor = scheme.surfaceContainerHigh,
+        containerColor = scheme.surface,
         titleContentColor = scheme.onSurface,
         textContentColor = scheme.onSurface,
-        title = { M3Text(title, style = MaterialTheme.typography.headlineSmall) },
+        title = { M3Text(title, style = MaterialTheme.typography.titleLarge) },
         text = { content() },
         confirmButton = {
             Button(
@@ -367,12 +364,12 @@ internal fun M3Dialog(
     )
 }
 
-/** Official M3 filter chip colors: selected secondaryContainer. */
+/** iOS filter chip colors: plain surface, blue tint when selected. */
 @Composable
 internal fun falcatePillChipColors(): SelectableChipColors {
     val scheme = MaterialTheme.colorScheme
     return FilterChipDefaults.filterChipColors(
-        containerColor = scheme.surfaceContainerHigh,
+        containerColor = scheme.surface,
         labelColor = scheme.onSurfaceVariant,
         iconColor = scheme.onSurfaceVariant,
         selectedContainerColor = scheme.primary.copy(alpha = 0.14f),
@@ -404,7 +401,7 @@ internal fun falcatePillChipBorder(selected: Boolean): SelectableChipBorder =
         selectedBorderWidth = 0.dp
     )
 
-/** Official M3 Switch. */
+/** iOS Switch. */
 @Composable
 internal fun M3Switch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)? = null) {
     // iOS switch: green track when on, gray track when off, white thumb.
@@ -1232,7 +1229,7 @@ class MainActivity : ComponentActivity() {
                         M3Text(
                             text = stringResource(R.string.app_descriptor),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.72f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -1335,7 +1332,7 @@ class MainActivity : ComponentActivity() {
                     shape = FalcatePillShape,
                     color = Color.Transparent,
                     tonalElevation = 0.dp,
-                    shadowElevation = 12.dp,
+                    shadowElevation = 8.dp,
                     modifier = Modifier.blurSurface(FalcatePillShape)
                 ) { bar() }
             }
@@ -1393,19 +1390,19 @@ class MainActivity : ComponentActivity() {
         trailing: @Composable () -> Unit = {}
     ) {
         val colors = CouiPageDefaults.themeColors()
-        // Official M3 list row: plain row inside the group container,
-        // no inner panel, no icon plate.
+        // iOS Settings row: plain row inside the group container,
+        // colored squircle icon, no inner panel.
         Box(modifier = modifier.fillMaxWidth()) {
         Item(
             icon = {
                 Box(
-                    modifier = Modifier.size(40.dp)
-                        .background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(50)),
+                    modifier = Modifier.size(32.dp)
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f), RoundedCornerShape(8.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     AppIcon(
-                        icon, null, Modifier.size(24.dp),
-                        tint = if (enabled) MaterialTheme.colorScheme.onSecondaryContainer else colors.disabled
+                        icon, null, Modifier.size(19.dp),
+                        tint = if (enabled) MaterialTheme.colorScheme.primary else colors.disabled
                     )
                 }
             },
@@ -1428,7 +1425,7 @@ class MainActivity : ComponentActivity() {
         ) {
             M3Text(
                 text = title,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 color = if (enabled) colors.title else colors.disabled,
                 textAlign = TextAlign.Start,
                 maxLines = 1,
@@ -1819,7 +1816,7 @@ M3Switch(checked = checked)
         }
     }
 
-    /** Smooth M3 status badge: circle outline + check. */
+    /** iOS status badge: circle outline + check. */
     @Composable
     internal fun StatusBadge(tint: Color, modifier: Modifier = Modifier) {
         Canvas(modifier) {
@@ -1834,7 +1831,7 @@ M3Switch(checked = checked)
         }
     }
 
-    /** M3 Expressive section header: primary marker + emphasized title. */
+    /** iOS grouped section header: small secondary label, no marker. */
     @Composable
     internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
         Row(
@@ -1842,14 +1839,10 @@ M3Switch(checked = checked)
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Box(
-                modifier = Modifier.size(width = 4.dp, height = 16.dp)
-                    .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(50))
-            )
             M3Text(
-                text = text,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface,
+                text = text.uppercase(),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -1862,7 +1855,7 @@ M3Switch(checked = checked)
         stackColor: Color,
         content: @Composable () -> Unit
     ) {
-        // M3 card: extraLarge shape, tonal surface, no outline.
+        // iOS grouped card: large radius, plain surface, no outline.
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.extraLarge,
@@ -1902,6 +1895,7 @@ M3Switch(checked = checked)
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(20.dp)
+                    .graphicsLayer { scaleX = scale; scaleY = scale }
                     .clip(FalcatePillShape)
                     .background(color, FalcatePillShape)
             ) {
@@ -2106,11 +2100,11 @@ M3Switch(checked = checked)
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = FalcatePillShape,
-            color = scheme.surfaceContainerLow,
+            color = scheme.secondaryContainer,
             contentColor = scheme.onSurface
         ) {
             Row(
-                modifier = Modifier.padding(4.dp),
+                modifier = Modifier.padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 HomeSegment(
@@ -2160,7 +2154,9 @@ M3Switch(checked = checked)
                     onClick()
                 },
             shape = FalcatePillShape,
-            color = if (selected) scheme.surface else Color.Transparent,
+            color = if (selected) {
+                if (CouiTheme.isDark) scheme.surfaceContainerHigh else scheme.surface
+            } else Color.Transparent,
             contentColor = scheme.onSurface
         ) {
             Column(
@@ -2218,7 +2214,7 @@ M3Switch(checked = checked)
             leadingContent = {
                 Box(
                     modifier = Modifier.size(36.dp)
-                        .background(iconContainer ?: scheme.primary, RoundedCornerShape(9.dp)),
+                        .background(iconContainer ?: scheme.primary, RoundedCornerShape(10.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     AppIcon(icon, null, Modifier.size(20.dp), tint = iconTint ?: Color.White)
@@ -2295,8 +2291,8 @@ M3Switch(checked = checked)
                                 val selected = choice == manager
                                 Surface(
                                     shape = MaterialTheme.shapes.extraLarge,
-                                    color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerHigh,
-                                    contentColor = if (selected) scheme.onSecondaryContainer else scheme.onSurface,
+                                    color = if (selected) scheme.primary.copy(alpha = 0.12f) else scheme.surface,
+                                    contentColor = scheme.onSurface,
                                     modifier = Modifier.weight(1f).fillMaxHeight().m3Tonal()
                                 ) {
                                     Column(
@@ -2308,7 +2304,7 @@ M3Switch(checked = checked)
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Spacer(Modifier.weight(1f))
                                             if (selected) {
-                                                AppIcon(Icons.Filled.Check, null, Modifier.size(24.dp), tint = scheme.secondary)
+                                                AppIcon(Icons.Filled.Check, null, Modifier.size(24.dp), tint = scheme.primary)
                                             }
                                         }
                                         M3Text(
@@ -2354,7 +2350,7 @@ M3Switch(checked = checked)
             onDismissRequest = { showPreflight = false },
             sheetState = rememberModalBottomSheetState(),
             shape = RoundedCornerShape(28.dp),
-            containerColor = scheme.surfaceContainerHigh,
+            containerColor = scheme.surface,
             contentColor = scheme.onSurface
         ) {
             Column(
@@ -2516,7 +2512,7 @@ M3Switch(checked = checked)
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
                 shape = MaterialTheme.shapes.large,
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                containerColor = MaterialTheme.colorScheme.surface,
             ) {
                 values.forEach { value ->
                     DropdownMenuItem(
@@ -2534,8 +2530,9 @@ M3Switch(checked = checked)
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                             .clip(MaterialTheme.shapes.medium)
                             .background(
-                                if (value == selected) MaterialTheme.colorScheme.secondaryContainer
-                                else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                if (value == selected) {
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                                } else Color.Transparent,
                                 MaterialTheme.shapes.medium
                             )
                     )

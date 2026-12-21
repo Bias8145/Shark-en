@@ -28,7 +28,8 @@ import androidx.compose.ui.unit.sp
  * #2C2C2E), bright blue accent (#0A84FF). Monet, when enabled, only tints
  * the accent; the iOS surfaces stay. Shape: iOS Liquid Glass radii
  * 8/12/16/22/28. Type: iOS-like scale, system sans. Separation is the
- * grouped background only; no border, hairline, or edge anywhere.
+ * grouped background plus inset hairline separators between grouped
+ * rows; no border or edge around any panel.
  */
 
 fun falcateUseDynamicColor(monetEnabled: Boolean, sdkInt: Int): Boolean =
@@ -57,7 +58,7 @@ val FalcateDarkColorScheme: ColorScheme = darkColorScheme(
 val FalcateLightColorScheme: ColorScheme = lightColorScheme(
     primary = Color(0xFF007AFF), onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFE8F2FF), onPrimaryContainer = Color(0xFF0040DD),
-    secondary = Color(0xFF8E8E93), onSecondary = Color(0xFFFFFFFF),
+    secondary = Color(0xFF6E6E73), onSecondary = Color(0xFFFFFFFF),
     secondaryContainer = Color(0xFFE9E9EB), onSecondaryContainer = Color(0xFF000000),
     tertiary = Color(0xFF34C759), onTertiary = Color(0xFFFFFFFF),
     tertiaryContainer = Color(0xFFE6F7EC), onTertiaryContainer = Color(0xFF14532D),
@@ -65,7 +66,7 @@ val FalcateLightColorScheme: ColorScheme = lightColorScheme(
     errorContainer = Color(0xFFFFE5E3), onErrorContainer = Color(0xFF7A0C07),
     background = Color(0xFFF2F2F7), onBackground = Color(0xFF000000),
     surface = Color(0xFFFFFFFF), onSurface = Color(0xFF000000),
-    surfaceVariant = Color(0xFFE9E9EB), onSurfaceVariant = Color(0xFF8E8E93),
+    surfaceVariant = Color(0xFFE9E9EB), onSurfaceVariant = Color(0xFF6E6E73),
     outline = Color(0xFFC6C6C8), outlineVariant = Color(0xFFE5E5EA),
     surfaceContainerLowest = Color(0xFFFFFFFF), surfaceContainerLow = Color(0xFFFFFFFF),
     surfaceContainer = Color(0xFFF2F2F7), surfaceContainerHigh = Color(0xFFE9E9EB),
@@ -78,29 +79,29 @@ fun falcateFallbackColorScheme(darkTheme: Boolean): ColorScheme =
     if (darkTheme) FalcateDarkColorScheme else FalcateLightColorScheme
 
 val FalcateShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(22.dp),
-    extraLarge = RoundedCornerShape(28.dp),
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(26.dp),
+    extraLarge = RoundedCornerShape(32.dp),
 )
 
 val FalcateTypography = Typography(
-    displayLarge = TextStyle(fontWeight = FontWeight.Normal, fontSize = 57.sp, lineHeight = 64.sp, letterSpacing = (-0.25).sp),
-    displayMedium = TextStyle(fontWeight = FontWeight.Normal, fontSize = 45.sp, lineHeight = 52.sp),
-    displaySmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 36.sp, lineHeight = 44.sp),
-    headlineLarge = TextStyle(fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 41.sp),
-    headlineMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 28.sp, lineHeight = 36.sp),
-    headlineSmall = TextStyle(fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 34.sp),
-    titleLarge = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 25.sp),
-    titleMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.15.sp),
-    titleSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.1.sp),
-    bodyLarge = TextStyle(fontWeight = FontWeight.Normal, fontSize = 17.sp, lineHeight = 22.sp),
-    bodyMedium = TextStyle(fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 20.sp),
-    bodySmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
-    labelLarge = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.1.sp),
-    labelMedium = TextStyle(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
-    labelSmall = TextStyle(fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 13.sp),
+    displayLarge = TextStyle(fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 41.sp, letterSpacing = (-0.4).sp),
+    displayMedium = TextStyle(fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.35).sp),
+    displaySmall = TextStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.3).sp),
+    headlineLarge = TextStyle(fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 41.sp, letterSpacing = (-0.4).sp),
+    headlineMedium = TextStyle(fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.35).sp),
+    headlineSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.3).sp),
+    titleLarge = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 25.sp, letterSpacing = (-0.25).sp),
+    titleMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.25).sp),
+    titleSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, letterSpacing = (-0.2).sp),
+    bodyLarge = TextStyle(fontWeight = FontWeight.Normal, fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.25).sp),
+    bodyMedium = TextStyle(fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 20.sp, letterSpacing = (-0.2).sp),
+    bodySmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp, letterSpacing = (-0.1).sp),
+    labelLarge = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, letterSpacing = (-0.2).sp),
+    labelMedium = TextStyle(fontWeight = FontWeight.Medium, fontSize = 13.sp, lineHeight = 18.sp, letterSpacing = (-0.1).sp),
+    labelSmall = TextStyle(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
 )
 
 data class FalcateHeroColors(
@@ -123,8 +124,8 @@ fun falcateHeroColors(scheme: ColorScheme): FalcateHeroColors {
     return FalcateHeroColors(
         container = container, content = content,
         fin = lerp(container, content, 0.06f),
-        statusContainer = scheme.primaryContainer,
-        onStatusContainer = scheme.onPrimaryContainer,
+        statusContainer = scheme.surfaceContainerLow,
+        onStatusContainer = scheme.onSurface,
         key = scheme.primary,
         managerContainer = scheme.surfaceContainerLow,
     )
