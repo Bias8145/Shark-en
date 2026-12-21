@@ -1699,7 +1699,7 @@ class MainActivity : ComponentActivity() {
                                         busy -> stringResource(R.string.running)
                                         granted -> stringResource(
                                             R.string.backend_connected, backendName
-                                        )
+                                        ) + " · " + stringResource(R.string.profile_match)
                                         else -> stringResource(
                                             R.string.not_connected, backendName
                                         )
@@ -1721,24 +1721,11 @@ class MainActivity : ComponentActivity() {
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
-                            M3Text(
-                                text = if (granted) {
-                                    manager.fullLabel + " · " + managerInstalledLabel(manager)
-                                } else {
-                                    stringResource(R.string.not_connected, backendName)
-                                },
-                                style = MaterialTheme.typography.bodyLarge,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
                         }
-                        Surface(
-                            shape = RoundedCornerShape(28.dp),
-                            color = scheme.tertiaryContainer,
-                            contentColor = scheme.onTertiaryContainer,
-                            modifier = Modifier.size(64.dp)
+                        Box(
+                            modifier = Modifier.size(64.dp),
+                            contentAlignment = Alignment.Center
                         ) {
-                          Box(contentAlignment = Alignment.Center) {
                             FalcateLottie(
                                 anim = when {
                                     unsupported -> FalcateAnim.FAIL
@@ -1749,44 +1736,40 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier.size(64.dp),
                                 contentDescription = null,
                                 reduceMotion = uiSettings.reduceAnimation,
-                                bodyTint = scheme.onTertiaryContainer,
-                                innerTint = scheme.tertiaryContainer,
+                                bodyTint = scheme.primary,
+                                innerTint = container,
                                 accentTint = scheme.tertiary,
                             )
-                          }
                         }
                     }
                 }
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(content.copy(alpha = 0.10f))
+                        .clickable { showManager = true }
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(999.dp),
-                        color = scheme.secondaryContainer,
-                        contentColor = scheme.onSecondaryContainer
-                    ) {
-                        M3Text(
-                            text = stringResource(R.string.profile_match),
-                            style = MaterialTheme.typography.labelLarge,
-                            maxLines = 1,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
-                        )
-                    }
-                    Surface(
-                        shape = RoundedCornerShape(999.dp),
-                        color = scheme.tertiaryContainer,
-                        contentColor = scheme.onTertiaryContainer
-                    ) {
-                        M3Text(
-                            text = stringResource(
-                                R.string.history_attempts, historyEntries.size
-                            ),
-                            style = MaterialTheme.typography.labelLarge,
-                            maxLines = 1,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
-                        )
-                    }
+                    AppIcon(
+                        Icons.Filled.VpnKey, null, Modifier.size(20.dp),
+                        tint = scheme.primary
+                    )
+                    M3Text(
+                        text = manager.fullLabel + " · " +
+                            managerInstalledLabel(manager) + " · " +
+                            stringResource(R.string.history_attempts, historyEntries.size),
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AppIcon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
+                        Modifier.size(20.dp), tint = content.copy(alpha = 0.7f)
+                    )
                 }
             }
           }
@@ -1951,24 +1934,21 @@ class MainActivity : ComponentActivity() {
                     icon = Icons.Filled.VpnKey,
                     title = stringResource(R.string.root_manager),
                     summary = "${manager.fullLabel} · $installed",
-                    iconContainer = scheme.primaryContainer,
-                    iconTint = scheme.onPrimaryContainer,
+                    iconTint = scheme.primary,
                     onClick = { showManager = true }
                 )
                 HomePanelRow(
                     icon = Icons.Filled.Tune,
                     title = stringResource(R.string.extras),
                     summary = stringResource(R.string.extras_summary),
-                    iconContainer = scheme.secondaryContainer,
-                    iconTint = scheme.onSecondaryContainer,
+                    iconTint = scheme.secondary,
                     onClick = { showExtras = true }
                 )
                 HomePanelRow(
                     icon = Icons.Filled.MenuBook,
                     title = stringResource(R.string.manual),
                     summary = stringResource(R.string.manual_summary),
-                    iconContainer = scheme.tertiaryContainer,
-                    iconTint = scheme.onTertiaryContainer,
+                    iconTint = scheme.tertiary,
                     onClick = { showManual = true }
                 )
             }
@@ -2004,19 +1984,14 @@ class MainActivity : ComponentActivity() {
                 )
             },
             leadingContent = {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = iconContainer ?: scheme.secondaryContainer
+                Box(
+                    modifier = Modifier.size(32.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Box(
-                        modifier = Modifier.size(44.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        AppIcon(
-                            icon, null, Modifier.size(22.dp),
-                            tint = iconTint ?: scheme.onSecondaryContainer
-                        )
-                    }
+                    AppIcon(
+                        icon, null, Modifier.size(24.dp),
+                        tint = iconTint ?: scheme.secondary
+                    )
                 }
             },
             trailingContent = {
@@ -2078,12 +2053,22 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
-            items(managerChoices()) { choice ->
+            item {
+              Surface(
+                shape = RoundedCornerShape(32.dp),
+                color = scheme.surfaceContainerLow,
+                modifier = Modifier.fillMaxWidth()
+              ) {
+                Column(
+                    modifier = Modifier.padding(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                  managerChoices().forEach { choice ->
                 val selected = choice == manager
                 Surface(
-                    shape = RoundedCornerShape(if (selected) 28.dp else 20.dp),
-                    color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerLow,
-                    contentColor = if (selected) scheme.onSecondaryContainer else scheme.onSurface,
+                    shape = RoundedCornerShape(20.dp),
+                    color = if (selected) scheme.primaryContainer else scheme.surfaceContainerLow,
+                    contentColor = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     ListItem(
@@ -2104,14 +2089,33 @@ class MainActivity : ComponentActivity() {
                             )
                         },
                         leadingContent = {
-                            RadioButton(selected = selected, onClick = { selectManager(choice) })
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                RadioButton(
+                                    selected = selected,
+                                    onClick = { selectManager(choice) }
+                                )
+                                AppIcon(
+                                    Icons.Filled.VpnKey, null, Modifier.size(22.dp),
+                                    tint = when (choice.ordinal % 3) {
+                                        0 -> scheme.primary
+                                        1 -> scheme.secondary
+                                        else -> scheme.tertiary
+                                    }
+                                )
+                            }
                         },
                         colors = ListItemDefaults.colors(
-                            containerColor = if (selected) scheme.secondaryContainer else scheme.surfaceContainerLow
+                            containerColor = if (selected) scheme.primaryContainer else scheme.surfaceContainerLow
                         ),
                         modifier = Modifier.clickable { selectManager(choice) }
                     )
                 }
+                  }
+                }
+              }
             }
         }
     }
