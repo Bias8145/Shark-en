@@ -106,6 +106,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
@@ -203,6 +204,7 @@ import androidx.compose.material3.Scaffold as M3Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Snackbar
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch as M3Switch
 import androidx.compose.material3.Text as M3Text
@@ -216,6 +218,7 @@ import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.RadioButton
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -423,6 +426,7 @@ class MainActivity : ComponentActivity() {
     internal var showPreflight by mutableStateOf(false)
     internal var uiSettings by mutableStateOf(FalcateUiSettings())
     internal val hazeState = HazeState()
+    internal var previousManager by mutableStateOf<ManagerKind?>(null)
 
     override fun attachBaseContext(newBase: Context) {
         val lang = loadFalcateUiSettings(
@@ -755,42 +759,24 @@ class MainActivity : ComponentActivity() {
                 tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES -> aboutPage = AboutPage.HOME
             }
         }
-        M3Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            containerColor = MaterialTheme.colorScheme.background,
-            topBar = {
-                when {
-                    showManager -> AppTopBar(stringResource(R.string.root_manager), onBack = { showManager = false })
-                    showExtras -> AppTopBar(stringResource(R.string.extras), onBack = { showExtras = false })
-                    showManual -> AppTopBar(stringResource(R.string.manual), onBack = { showManual = false })
-                    tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES ->
-                        AppTopBar(stringResource(R.string.licenses), onBack = { aboutPage = AboutPage.HOME })
-                    else -> AppTopBar(
-                        title = if (tab == AppTab.HOME) stringResource(R.string.app_name) else stringResource(tab.labelRes),
-                        large = tab == AppTab.HOME,
-                        actions = if (tab == AppTab.LOGS) {
-                            {
-                                val label = stringResource(R.string.export_log)
-                                IconButton(onClick = { shareCurrentLog() }) {
-                                    AppIcon(Icons.Filled.Share, label, Modifier.size(24.dp))
-                                }
-                            }
-                        } else {
-                            null
-                        }
-                    )
-                }
-            },
-            bottomBar = {
-                if (!overlayVisible) {
-                    AppBottomBar(selected = tab, onSelect = { tab = it })
-                }
-            }
-        ) { inner ->
+        // Overlay chrome: header/nav float ABOVE the content (hazeSource),
+        // so backdrop blur has real content behind it. In a Scaffold slot
+        // the bars sit outside the content area and blur samples nothing.
+        val density = LocalDensity.current
+        var headerHeightPx by remember { mutableStateOf(0) }
+        var navHeightPx by remember { mutableStateOf(0) }
+        val inner = PaddingValues(
+            top = with(density) { headerHeightPx.toDp() },
+            bottom = with(density) { navHeightPx.toDp() }
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+        ) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background)
                     .hazeSource(state = hazeState)
             ) {
                 AnimatedContent(
@@ -851,6 +837,77 @@ class MainActivity : ComponentActivity() {
                     ) {
                         ManagerScreen(inner)
                     }
+                }
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .onSizeChanged { headerHeightPx = it.height }
+            ) {
+                when {
+                    showManager -> AppTopBar(stringResource(R.string.root_manager), onBack = { showManager = false })
+                    showExtras -> AppTopBar(stringResource(R.string.extras), onBack = { showExtras = false })
+                    showManual -> AppTopBar(stringResource(R.string.manual), onBack = { showManual = false })
+                    tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES ->
+                        AppTopBar(stringResource(R.string.licenses), onBack = { aboutPage = AboutPage.HOME })
+                    else -> AppTopBar(
+                        title = if (tab == AppTab.HOME) stringResource(R.string.app_name) else stringResource(tab.labelRes),
+                        large = tab == AppTab.HOME,
+                        actions = if (tab == AppTab.LOGS) {
+                            {
+                                val label = stringResource(R.string.export_log)
+                                IconButton(onClick = { shareCurrentLog() }) {
+                                    AppIcon(Icons.Filled.Share, label, Modifier.size(24.dp))
+                                }
+                            }
+                        } else {
+                            null
+                        }
+                    )
+                }
+            }
+            if (!overlayVisible) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .onSizeChanged { navHeightPx = it.height }
+                ) {
+                    AppBottomBar(selected = tab, onSelect = { tab = it })
+                }
+            }
+            // Snackbar undo for manager choice (official M3 pattern).
+            previousManager?.let { prev ->
+                Snackbar(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(
+                            start = 16.dp, end = 16.dp,
+                            bottom = with(density) { navHeightPx.toDp() } + 12.dp
+                        ),
+                    shape = RoundedCornerShape(16.dp),
+                    action = {
+                        androidx.compose.material3.TextButton(onClick = {
+                            val restore = prev
+                            previousManager = null
+                            selectManager(restore)
+                            previousManager = null
+                        }) {
+                            M3Text(stringResource(R.string.undo))
+                        }
+                    },
+                    dismissAction = {
+                        IconButton(onClick = { previousManager = null }) {
+                            AppIcon(Icons.Filled.Close, stringResource(R.string.dismiss), Modifier.size(20.dp))
+                        }
+                    }
+                ) {
+                    M3Text(
+                        stringResource(R.string.manager_selected, manager.fullLabel),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
         }
@@ -1596,6 +1653,9 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.size(84.dp),
                             contentDescription = null,
                             reduceMotion = uiSettings.reduceAnimation,
+                            bodyTint = content,
+                            innerTint = container,
+                            accentTint = scheme.tertiaryContainer,
                         )
                     }
                 }
@@ -1774,6 +1834,8 @@ class MainActivity : ComponentActivity() {
                     icon = Icons.Filled.Shield,
                     title = stringResource(R.string.root_manager),
                     summary = "${manager.fullLabel} · $installed",
+                    iconContainer = scheme.primaryContainer,
+                    iconTint = scheme.onPrimaryContainer,
                     onClick = { showManager = true }
                 )
                 HomePanelRow(
@@ -1797,6 +1859,8 @@ class MainActivity : ComponentActivity() {
         icon: ImageVector,
         title: String,
         summary: String,
+        iconContainer: Color? = null,
+        iconTint: Color? = null,
         onClick: () -> Unit,
     ) {
         val scheme = MaterialTheme.colorScheme
@@ -1819,12 +1883,18 @@ class MainActivity : ComponentActivity() {
                 )
             },
             leadingContent = {
-                Surface(shape = RoundedCornerShape(16.dp), color = scheme.secondaryContainer) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = iconContainer ?: scheme.secondaryContainer
+                ) {
                     Box(
                         modifier = Modifier.size(44.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        AppIcon(icon, null, Modifier.size(22.dp), tint = scheme.onSecondaryContainer)
+                        AppIcon(
+                            icon, null, Modifier.size(22.dp),
+                            tint = iconTint ?: scheme.onSecondaryContainer
+                        )
                     }
                 }
             },
@@ -2399,6 +2469,7 @@ class MainActivity : ComponentActivity() {
     }
 
     internal fun selectManager(kind: ManagerKind) {
+        if (kind != manager) previousManager = manager
         manager = kind
         dynamicSwitching = kind == ManagerKind.DYNAMIC
         if (dynamicSwitching) {

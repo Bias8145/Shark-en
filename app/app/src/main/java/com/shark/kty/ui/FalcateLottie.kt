@@ -18,9 +18,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import com.airbnb.lottie.LottieProperty
 import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieDynamicProperty
+import com.airbnb.lottie.compose.rememberLottieDynamicProperties
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.animateLottieCompositionAsState
@@ -72,6 +77,11 @@ fun FalcateLottie(
     iterations: Int = LottieConstants.IterateForever,
     contentDescription: String? = null,
     reduceMotion: Boolean = false,
+    // Theme-token tints for the shield layers (body/check/ring vs inner),
+    // so it stays high-contrast on any container, Monet included.
+    bodyTint: Color? = null,
+    innerTint: Color? = null,
+    accentTint: Color? = null,
 ) {
     val context = LocalContext.current
     val systemReduceMotion = remember {
@@ -98,10 +108,26 @@ fun FalcateLottie(
                 iterations = if (still) 1 else iterations,
                 isPlaying = !still,
             )
+            val dynamicProperties = if (bodyTint != null && innerTint != null) {
+                rememberLottieDynamicProperties(
+                    LottieDynamicProperty(LottieProperty.COLOR, bodyTint.toArgb(), "body", "**"),
+                    LottieDynamicProperty(LottieProperty.COLOR, bodyTint.toArgb(), "check", "**"),
+                    LottieDynamicProperty(LottieProperty.COLOR, bodyTint.toArgb(), "ring", "**"),
+                    LottieDynamicProperty(LottieProperty.COLOR, innerTint.toArgb(), "inner", "**"),
+                    LottieDynamicProperty(
+                        LottieProperty.COLOR,
+                        (accentTint ?: bodyTint).toArgb(),
+                        "accent", "**"
+                    ),
+                )
+            } else {
+                null
+            }
             LottieAnimation(
                 composition = composition,
                 progress = { if (still) 0.35f else progress },
                 modifier = Modifier.matchParentSize(),
+                dynamicProperties = dynamicProperties,
             )
         }
     }

@@ -34,18 +34,18 @@ data class FalcateUiSettings(
 
     /** Base blur radius in dp per style; Morph animates between [morphBlurRadius] bounds. */
     fun blurRadiusDp(): Float = when (blurStyle) {
-        FalcateBlurStyle.FROST -> 28f
-        FalcateBlurStyle.GLASS -> 14f
+        FalcateBlurStyle.FROST -> 32f
+        FalcateBlurStyle.GLASS -> 18f
         FalcateBlurStyle.IPHONE -> 22f
         FalcateBlurStyle.MORPH -> 20f
     }
 
     /** Tint alpha over the blurred backdrop; high enough to keep text contrast safe. */
     fun blurTintAlpha(): Float = when (blurStyle) {
-        FalcateBlurStyle.FROST -> 0.78f
-        FalcateBlurStyle.GLASS -> 0.55f
-        FalcateBlurStyle.IPHONE -> 0.68f
-        FalcateBlurStyle.MORPH -> 0.70f
+        FalcateBlurStyle.FROST -> 0.55f
+        FalcateBlurStyle.GLASS -> 0.32f
+        FalcateBlurStyle.IPHONE -> 0.45f
+        FalcateBlurStyle.MORPH -> 0.48f
     }
 
     fun noiseFactor(): Float = when (blurStyle) {

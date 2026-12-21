@@ -245,4 +245,7 @@
     <string name="density">Display density</string>
     <string name="density_comfortable">Comfortable</string>
     <string name="density_compact">Compact</string>
+    <string name="undo">Undo</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="manager_selected">%1$s selected</string>
 </resources>

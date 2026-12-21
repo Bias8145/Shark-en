@@ -60,4 +60,7 @@
     <string name="root_with_manager">Root dengan %1$s</string>
     <string name="preflight_profile">Profil</string>
     <string name="preflight_backend">Backend</string>
+    <string name="undo">Urungkan</string>
+    <string name="dismiss">Tutup</string>
+    <string name="manager_selected">%1$s dipilih</string>
 </resources>

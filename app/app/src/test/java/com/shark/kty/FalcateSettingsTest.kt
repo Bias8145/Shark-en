@@ -36,8 +36,18 @@ class FalcateSettingsTest {
         assertEquals(radii.size, radii.toSet().size)
         FalcateBlurStyle.entries.forEach {
             val alpha = FalcateUiSettings(blurStyle = it).blurTintAlpha()
-            assertTrue(alpha in 0.5f..0.85f)
+            assertTrue(alpha in 0.3f..0.6f)
         }
+    }
+
+    @Test
+    fun blurDefaultOnAndVisible() {
+        val d = FalcateUiSettings()
+        assertTrue(d.blurEnabled)
+        assertEquals(FalcateBlurStyle.FROST, d.blurStyle)
+        assertTrue(d.effectiveBlur(sdkInt = 35))
+        assertTrue(d.blurRadiusDp() >= 24f)
+        assertTrue(d.blurTintAlpha() <= 0.6f)
     }
 
     @Test

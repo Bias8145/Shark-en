@@ -186,6 +186,8 @@ import com.itos.coui.theme.LocalCouiContentColor
 import android.content.Context
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -213,6 +215,8 @@ import com.shark.kty.ui.FalcateAnim
 import com.shark.kty.ui.FalcateLogo
 import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.SearchBar
+import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -659,20 +663,34 @@ import com.shark.kty.ui.theme.FalcateTheme
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TextField(
-                        value = query,
-                        onValueChange = { query = it },
-                        placeholder = { M3Text(stringResource(R.string.search_logs)) },
-                        singleLine = true,
-                        shape = RoundedCornerShape(28.dp),
-                        colors = TextFieldDefaults.colors(
-                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            focusedIndicatorColor = Color.Transparent,
-                            unfocusedIndicatorColor = Color.Transparent
-                        ),
+                    // Official M3 search bar (m3.material.io search).
+                    SearchBar(
+                        inputField = {
+                            SearchBarDefaults.InputField(
+                                query = query,
+                                onQueryChange = { query = it },
+                                onSearch = { },
+                                expanded = false,
+                                onExpandedChange = { },
+                                placeholder = { M3Text(stringResource(R.string.search_logs)) },
+                                leadingIcon = {
+                                    AppIcon(Icons.Filled.Search, null, Modifier.size(22.dp))
+                                },
+                                trailingIcon = if (query.isNotEmpty()) {
+                                    {
+                                        IconButton(onClick = { query = "" }) {
+                                            AppIcon(Icons.Filled.Close, null, Modifier.size(20.dp))
+                                        }
+                                    }
+                                } else {
+                                    null
+                                }
+                            )
+                        },
+                        expanded = false,
+                        onExpandedChange = { },
                         modifier = Modifier.fillMaxWidth()
-                    )
+                    ) { }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(
                             "all" to R.string.filter_all,
