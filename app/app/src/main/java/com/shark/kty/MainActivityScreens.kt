@@ -706,7 +706,8 @@ M3Group {
                     style = logStyle,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 4.dp, vertical = 3.dp)
+                        .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.large)
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
                 )
             }
         }
@@ -777,21 +778,31 @@ M3Group {
                         }
                     }
                 }
-                items(filteredEntries) { e ->
-                    HistoryEntryCard(
-                        entry = e,
-                        onClick = {
-                            val name = e.fileName
-                            lifecycleScope.launch(Dispatchers.IO) {
-                                val text = HistoryStore.read(applicationContext, name)
-                                withContext(Dispatchers.Main) {
-                                    historyDetailText = text
-                                    historyDetail = e
-                                }
+                items(filteredEntries.chunked(2)) { rowEntries ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        rowEntries.forEach { e ->
+                            Box(modifier = Modifier.weight(1f)) {
+                                HistoryEntryCard(
+                                    entry = e,
+                                    onClick = {
+                                        val name = e.fileName
+                                        lifecycleScope.launch(Dispatchers.IO) {
+                                            val text = HistoryStore.read(applicationContext, name)
+                                            withContext(Dispatchers.Main) {
+                                                historyDetailText = text
+                                                historyDetail = e
+                                            }
+                                        }
+                                    },
+                                    onExport = { shareHistory(e) }
+                                )
                             }
-                        },
-                        onExport = { shareHistory(e) }
-                    )
+                        }
+                        if (rowEntries.size == 1) Spacer(Modifier.weight(1f))
+                    }
                 }
             }
         }

@@ -1447,7 +1447,7 @@ M3Switch(checked = checked)
                 PrimaryActionCard()
             }
             item {
-                HomePanelCard()
+                HomeBentoGrid()
             }
             item {
                 DeviceOverviewCard()
@@ -1878,79 +1878,27 @@ M3Switch(checked = checked)
                         }
                         Spacer(Modifier.weight(1f))
                     }
-                    // Manager row: tonal M3 block, clear text, forward arrow
-                    // only (no manager icon).
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 68.dp)
+                    // Bento hero: backend + profile mini tiles under status.
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Surface(
-                            modifier = Modifier.matchParentSize()
-                                .m3Tonal(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.large),
-                            shape = MaterialTheme.shapes.large,
-                            color = hero.managerContainer,
-                            contentColor = content
-                        ) {}
-                        Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 68.dp)
-                            .clip(MaterialTheme.shapes.large)
-                            .clickable { showManager = true }
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            M3Text(
-                                text = manager.fullLabel,
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            // Meta each in its own small tonal-stack
-                            // panel: installed state and attempt count.
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                listOf(
-                                    managerInstalledLabel(manager),
-                                    stringResource(
-                                        R.string.history_attempts, historyEntries.size
-                                    )
-                                ).forEach { meta ->
-                                    Surface(
-                                        modifier = Modifier.m3Tonal(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.small),
-                                        shape = MaterialTheme.shapes.small,
-                                        color = scheme.tertiaryContainer,
-                                        contentColor = scheme.onTertiaryContainer
-                                    ) {
-                                        M3Text(
-                                            text = meta,
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = scheme.onTertiaryContainer,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier.padding(
-                                                horizontal = 8.dp, vertical = 4.dp
-                                            )
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        AppIcon(
-                            Icons.AutoMirrored.Filled.ArrowForward, null,
-                            Modifier.size(24.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        HeroCell(
+                            label = stringResource(R.string.preflight_backend),
+                            value = backendName,
+                            cellColor = hero.managerContainer,
+                            modifier = Modifier.weight(1f)
                         )
-                        }
+                        HeroCell(
+                            label = stringResource(R.string.preflight_profile),
+                            value = if (unsupported) {
+                                stringResource(R.string.home_unsupported)
+                            } else {
+                                stringResource(R.string.profile_match)
+                            },
+                            cellColor = hero.managerContainer,
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
             }
@@ -2074,6 +2022,173 @@ M3Switch(checked = checked)
                         textAlign = TextAlign.Center
                     )
                 }
+            }
+        }
+    }
+
+
+    /** Bento tile: M3 extraLarge tonal surface, icon chip, arrow. */
+    @Composable
+    internal fun BentoTile(
+        icon: ImageVector?,
+        title: String,
+        summary: String,
+        container: Color,
+        content: Color,
+        modifier: Modifier = Modifier,
+        onClick: (() -> Unit)? = null
+    ) {
+        Surface(
+            modifier = modifier.heightIn(min = 112.dp).m3Tonal(),
+            shape = MaterialTheme.shapes.extraLarge,
+            color = container,
+            contentColor = content
+        ) {
+            Column(
+                modifier = Modifier
+                    .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (icon != null) {
+                        Box(
+                            modifier = Modifier.size(44.dp)
+                                .background(MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.35f), RoundedCornerShape(50)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            AppIcon(icon, null, Modifier.size(24.dp), tint = content)
+                        }
+                    }
+                    Spacer(Modifier.weight(1f))
+                    if (onClick != null) {
+                        AppIcon(
+                            Icons.AutoMirrored.Filled.ArrowForward, null,
+                            Modifier.size(24.dp), tint = content
+                        )
+                    }
+                }
+                M3Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                M3Text(
+                    text = summary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+
+    /** Bento dashboard grid: manager wide, then paired tiles. */
+    @Composable
+    internal fun HomeBentoGrid() {
+        val scheme = MaterialTheme.colorScheme
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Manager wide tile, text only (no manager icon).
+            Surface(
+                modifier = Modifier.fillMaxWidth().m3Tonal(),
+                shape = MaterialTheme.shapes.extraLarge,
+                color = scheme.secondaryContainer,
+                contentColor = scheme.onSecondaryContainer
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clickable { showManager = true }
+                        .padding(horizontal = 16.dp, vertical = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        M3Text(
+                            text = manager.fullLabel,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            listOf(
+                                managerInstalledLabel(manager),
+                                stringResource(R.string.history_attempts, historyEntries.size)
+                            ).forEach { meta ->
+                                Surface(
+                                    shape = MaterialTheme.shapes.small,
+                                    color = scheme.tertiaryContainer,
+                                    contentColor = scheme.onTertiaryContainer
+                                ) {
+                                    M3Text(
+                                        text = meta,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    AppIcon(
+                        Icons.AutoMirrored.Filled.ArrowForward, null,
+                        Modifier.size(24.dp), tint = scheme.onSecondaryContainer
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                BentoTile(
+                    icon = Icons.Filled.Tune,
+                    title = stringResource(R.string.extras),
+                    summary = stringResource(R.string.extras_summary),
+                    container = scheme.tertiaryContainer,
+                    content = scheme.onTertiaryContainer,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                    onClick = { showExtras = true }
+                )
+                BentoTile(
+                    icon = Icons.Filled.MenuBook,
+                    title = stringResource(R.string.manual),
+                    summary = stringResource(R.string.manual_summary),
+                    container = scheme.surfaceContainerHigh,
+                    content = scheme.onSurface,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                    onClick = { showManual = true }
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                BentoTile(
+                    icon = Icons.Filled.Info,
+                    title = "Android ${Build.VERSION.RELEASE}",
+                    summary = selinuxText.ifBlank { getString(R.string.unknown) },
+                    container = scheme.surfaceContainerHigh,
+                    content = scheme.onSurface,
+                    modifier = Modifier.weight(1f).fillMaxHeight()
+                )
+                BentoTile(
+                    icon = Icons.Filled.CheckBox,
+                    title = if (exploit == ExploitKind.UNSUPPORTED) {
+                        stringResource(R.string.home_unsupported)
+                    } else {
+                        stringResource(R.string.profile_match)
+                    },
+                    summary = exploit.fullLabel,
+                    container = scheme.primaryContainer,
+                    content = scheme.onPrimaryContainer,
+                    modifier = Modifier.weight(1f).fillMaxHeight()
+                )
             }
         }
     }
@@ -2208,75 +2323,52 @@ M3Switch(checked = checked)
                 }
             }
             item {
-              Surface(
-                shape = MaterialTheme.shapes.extraLarge,
-                color = scheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth().m3Tonal()
-              ) {
-                Column(
-                    modifier = Modifier.padding(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                  managerChoices().forEach { choice ->
-                val selected = choice == manager
-                Surface(
-                    shape = MaterialTheme.shapes.large,
-                    color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerHigh,
-                    contentColor = if (selected) scheme.secondary else scheme.onSurface,
-                    modifier = Modifier.fillMaxWidth().m3Tonal(
-                        if (selected) scheme.secondary else scheme.outlineVariant,
-                        scheme.surfaceContainerLowest,
-                        MaterialTheme.shapes.large
-                    )
-                ) {
-                    ListItem(
-                        headlineContent = {
-                            M3Text(
-                                text = choice.fullLabel,
-                                style = MaterialTheme.typography.titleMedium,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        supportingContent = {
-                            M3Text(
-                                text = managerInstalledLabel(choice),
-                                style = MaterialTheme.typography.bodyMedium,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        leadingContent = {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(24.dp)
-                                        .background(
-                                            if (selected) scheme.secondary else Color.Transparent,
-                                            RoundedCornerShape(8.dp)
-                                        )
-                                        .border(1.dp, if (selected) scheme.secondary else scheme.outline, RoundedCornerShape(8.dp))
-                                        .clickable { selectManager(choice) },
-                                    contentAlignment = Alignment.Center
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    managerChoices().chunked(2).forEach { rowChoices ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            rowChoices.forEach { choice ->
+                                val selected = choice == manager
+                                Surface(
+                                    shape = MaterialTheme.shapes.extraLarge,
+                                    color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerHigh,
+                                    contentColor = if (selected) scheme.onSecondaryContainer else scheme.onSurface,
+                                    modifier = Modifier.weight(1f).fillMaxHeight().m3Tonal()
                                 ) {
-                                    if (selected) {
-                                        AppIcon(Icons.Filled.Check, null, Modifier.size(16.dp), tint = scheme.onSecondary)
+                                    Column(
+                                        modifier = Modifier
+                                            .clickable { selectManager(choice) }
+                                            .padding(16.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Spacer(Modifier.weight(1f))
+                                            if (selected) {
+                                                AppIcon(Icons.Filled.Check, null, Modifier.size(24.dp), tint = scheme.secondary)
+                                            }
+                                        }
+                                        M3Text(
+                                            text = choice.fullLabel,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        M3Text(
+                                            text = managerInstalledLabel(choice),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
                                     }
                                 }
                             }
-                        },
-                        colors = ListItemDefaults.colors(
-                            containerColor = Color.Transparent
-                        ),
-                        modifier = Modifier.clip(MaterialTheme.shapes.large).clickable { selectManager(choice) }
-                    )
+                            if (rowChoices.size == 1) Spacer(Modifier.weight(1f))
+                        }
+                    }
                 }
-                  }
-                }
-              }
             }
         }
     }
