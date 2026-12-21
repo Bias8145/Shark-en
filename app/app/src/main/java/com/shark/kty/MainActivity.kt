@@ -1680,6 +1680,47 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
+                    // Status pill on top: thin transparent, breathing dot inside.
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(hero.managerContainer.copy(alpha = 0.45f))
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
+                        BreathingDot(
+                            color = when {
+                                unsupported -> scheme.error
+                                busy -> scheme.primary
+                                granted -> Color(0xFF4CAF50)
+                                else -> keyTint
+                            },
+                            periodMs = when {
+                                unsupported -> 1600
+                                busy -> 550
+                                granted -> 1400
+                                else -> 800
+                            },
+                            reduceMotion = uiSettings.reduceAnimation
+                        )
+                        M3Text(
+                            text = when {
+                                unsupported -> stringResource(R.string.home_unsupported)
+                                busy -> stringResource(R.string.running)
+                                granted -> stringResource(
+                                    R.string.backend_connected, backendName
+                                ) + " \u00b7 " + stringResource(R.string.profile_match)
+                                else -> stringResource(
+                                    R.string.backend_not_connected, backendName
+                                )
+                            },
+                            style = MaterialTheme.typography.labelLarge,
+                            color = content,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -1700,49 +1741,6 @@ class MainActivity : ComponentActivity() {
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
-                            // Status in a thin transparent panel, same
-                            // family as the manager row below.
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(hero.managerContainer.copy(alpha = 0.45f))
-                                    .padding(horizontal = 12.dp, vertical = 8.dp)
-                            ) {
-                                BreathingDot(
-                                    color = when {
-                                        unsupported -> scheme.error
-                                        busy -> scheme.primary
-                                        granted -> Color(0xFF4CAF50)
-                                        else -> keyTint
-                                    },
-                                    periodMs = when {
-                                        unsupported -> 1600
-                                        busy -> 550
-                                        granted -> 1400
-                                        else -> 800
-                                    },
-                                    reduceMotion = uiSettings.reduceAnimation
-                                )
-                                M3Text(
-                                    text = when {
-                                        unsupported -> stringResource(R.string.home_unsupported)
-                                        busy -> stringResource(R.string.running)
-                                        granted -> stringResource(
-                                            R.string.backend_connected, backendName
-                                        ) + " \u00b7 " + stringResource(R.string.profile_match)
-                                        else -> stringResource(
-                                            R.string.backend_not_connected, backendName
-                                        )
-                                    },
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = content,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
                         }
                         // Bare key with a soft tonal shadow: no container
                         // shape, no pulse circle. The small breathing dot
