@@ -67,4 +67,6 @@
     <string name="app_icon_monet_summary">Ikon launcher berwarna bersifat statis. Aktifkan ikon bertema di launcher (Android 13+) dan sistem mewarnai hiu monochrome dari wallpaper.</string>
     <string name="app_icon_normal">Biasa</string>
     <string name="app_icon_themed">Bertema (Monet)</string>
+    <string name="backend_connected">%1$s terhubung</string>
+    <string name="profile_match">profil cocok</string>
 </resources>

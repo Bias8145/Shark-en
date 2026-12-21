@@ -1625,6 +1625,46 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(FalcateSpacing.chipGap)
                         ) {
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = container.copy(alpha = 0.55f),
+                                contentColor = content
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(
+                                        horizontal = 12.dp, vertical = 6.dp
+                                    ),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(8.dp)
+                                            .clip(RoundedCornerShape(999.dp))
+                                            .background(
+                                                if (granted) {
+                                                    Color(0xFF4CAF50)
+                                                } else {
+                                                    scheme.tertiary
+                                                }
+                                            )
+                                    )
+                                    M3Text(
+                                        text = if (granted) {
+                                            stringResource(
+                                                R.string.backend_connected, backendName
+                                            )
+                                        } else {
+                                            stringResource(
+                                                R.string.not_connected, backendName
+                                            )
+                                        },
+                                        style = MaterialTheme.typography.labelMedium,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
                             M3Text(
                                 text = stringResource(
                                     when {
@@ -1639,7 +1679,8 @@ class MainActivity : ComponentActivity() {
                             )
                             M3Text(
                                 text = if (granted) {
-                                    stringResource(R.string.connected_ready, backendName)
+                                    manager.fullLabel + " · " +
+                                        stringResource(R.string.profile_match)
                                 } else {
                                     stringResource(R.string.not_connected, backendName)
                                 },
@@ -1648,20 +1689,39 @@ class MainActivity : ComponentActivity() {
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        FalcateLottie(
-                            anim = when {
-                                unsupported -> FalcateAnim.FAIL
-                                busy -> FalcateAnim.GEAR
-                                granted -> FalcateAnim.KEY
-                                else -> FalcateAnim.PULSE
-                            },
-                            modifier = Modifier.size(84.dp),
-                            contentDescription = null,
-                            reduceMotion = uiSettings.reduceAnimation,
-                            bodyTint = scheme.primary,
-                            innerTint = container,
-                            accentTint = scheme.tertiary,
-                        )
+                        Box(modifier = Modifier.size(88.dp)) {
+                            FalcateLottie(
+                                anim = when {
+                                    unsupported -> FalcateAnim.FAIL
+                                    busy -> FalcateAnim.GEAR
+                                    granted -> FalcateAnim.KEY
+                                    else -> FalcateAnim.PULSE
+                                },
+                                modifier = Modifier.size(88.dp),
+                                contentDescription = null,
+                                reduceMotion = uiSettings.reduceAnimation,
+                                bodyTint = scheme.primary,
+                                innerTint = container,
+                                accentTint = scheme.tertiary,
+                            )
+                            if (granted && !busy) {
+                                Surface(
+                                    shape = RoundedCornerShape(999.dp),
+                                    color = scheme.primary,
+                                    contentColor = scheme.onPrimary,
+                                    modifier = Modifier
+                                        .align(Alignment.BottomEnd)
+                                        .size(28.dp)
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        AppIcon(
+                                            Icons.Filled.Check, null,
+                                            Modifier.size(16.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
                 // Root-domain cells only: device/kernel live in the
@@ -1765,7 +1825,10 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .weight(1.4f)
                         .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = RoundedCornerShape(999.dp),
+                    shape = RoundedCornerShape(
+                        topStart = 20.dp, bottomStart = 20.dp,
+                        topEnd = 8.dp, bottomEnd = 8.dp
+                    ),
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     if (busy) {
@@ -1784,14 +1847,6 @@ class MainActivity : ComponentActivity() {
                         textAlign = TextAlign.Center
                     )
                 }
-                Box(
-                    modifier = Modifier
-                        .width(2.dp)
-                        .height(36.dp)
-                        .clip(RoundedCornerShape(999.dp))
-                        .background(
-                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
-                        )
                 )
                 FilledTonalButton(
                     onClick = { startWirelessAdbPairing() },
@@ -1799,7 +1854,10 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = RoundedCornerShape(999.dp),
+                    shape = RoundedCornerShape(
+                        topStart = 8.dp, bottomStart = 8.dp,
+                        topEnd = 20.dp, bottomEnd = 20.dp
+                    ),
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
