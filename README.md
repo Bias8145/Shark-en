@@ -49,6 +49,18 @@
 > a failed attempt; cold-reboot first. Use only on hardware you own
 > and can lose.
 
+> [!WARNING]
+> **Known instability — OnePlus 13 (CPH2649) 17.0.2.300**
+>
+> The `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` profile
+> (in main; not in the 2.6.4 release) was tested on a converted
+> CPH2649 with the 20608 build: 5 of 6 clean-boot attempts succeeded;
+> run1 auto-rebooted during the `fake_uid` stage and runs2–6 succeeded.
+> The owner accepted this aggregate result on 2026-12-21. This is not a
+> clean 3/3 validation and stability is not guaranteed. Do not retry in
+> the same boot after a failed attempt; cold-reboot first. Use only on
+> hardware you own and can lose.
+
 <p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.4.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
@@ -126,7 +138,7 @@ kernel profile.
 | --- | --- | --- | --- |
 | OnePlus | OnePlus 12 (CPH2573) | ColorOS 17 | `6.1.157-android14-11-o-g3d5d51510424` — 3/3 clean-boot verified ([notes](ports/op12-61157/README.md)); BakaSU manager option added to main (3/3 app-UI, not in the 2.6.4 release) |
 | OnePlus | OnePlus 12 (PJD110, CN) | ColorOS 17 | `6.1.157-android14-11-o-ge6e1b4945763` — same profile as CPH2573; all derived offsets/sites/symbols match; mapped in 2.5.25, 3/3 pending |
-| OnePlus | OnePlus 13 (CPH2649, CPH2653) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — verified on-device ([notes](ports/op13-66118/README.md))<br>`6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` (17.0.2.300) — profile available (CVE66118); 20608 on converted device: 5/6 clean-boot successes (run1 auto-rebooted; runs2–6 succeeded); 3/3 pending |
+| OnePlus | OnePlus 13 (CPH2649, CPH2653) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — verified on-device ([notes](ports/op13-66118/README.md))<br>`6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` (17.0.2.300) — profile available (CVE66118); owner accepted 2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean 3/3 result) |
 | OnePlus | OnePlus 13 (PJZ110, CN) | ColorOS 17 | `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` (17.0.1.202) — **3/3 verified with official 2.6.4** (KernelSU 3.3.1, Shizuku; 2026-12-20)<br>`6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` (17.0.2.300) — profile available (CVE66118); owner accepted 2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean 3/3 result) |
 | OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — **verified 3/3, stable** |
 | OnePlus | OnePlus 15 (PLK110, CPH2745, CPH2747 GLO/EU) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.58-android16-6-g925a103d123c-ab15898589-4k` — profile available; 3/3 pending |
@@ -630,7 +642,6 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
 
 
 

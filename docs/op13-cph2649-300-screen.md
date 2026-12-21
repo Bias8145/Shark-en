@@ -1,8 +1,9 @@
 # CPH2649 17.0.2.300 — static profile screen (2026-12-21 JST)
 
 Status: **candidate integrated into main for the converted CPH2649 .300 build;
-combined signed test APK 20608 built.  First validation round: 5 successes /
-1 auto-reboot in 6 attempts; not clean 3/3; owner decision pending.**
+combined signed test APK 20608 built.  Owner accepted the validation result
+on 2026-12-21: 5 successes / 1 auto-reboot in 6 attempts; not clean 3/3 and
+no stability is guaranteed.**
 This build was not tested before the user supplied the OTA link on
 2026-12-21.  It has a different kernel from the supported CPH2649 g4127
 build, so it is a new profile candidate, not a repeat of the .202 test.
@@ -97,5 +98,9 @@ build, so it is a new profile candidate, not a repeat of the .202 test.
   all four relevant kernel strings (PJZ gb1422/ge106, CPH2649 gc4127/gcfe96).
   Official 2.6.4 does **not** include this profile; use the rebuilt test
   build for the converted device.
-- **No device test or flash was performed.**  On-device 3/3 clean-boot
-  validation is still pending; `3/3 pending` remains in the README.
+- Device validation on the converted CPH2649 (Shark-en 20608) was
+  performed on 2026-12-21: run1 auto-rebooted during fake_uid and
+  runs2–6 succeeded, giving 5 successes / 1 auto-reboot in 6 attempts.
+  The owner accepted this result; it is not clean 3/3 and no stability
+  is guaranteed.  Full attempts and evidence are in
+  `docs/op13-cph2649-300-validation.md`.

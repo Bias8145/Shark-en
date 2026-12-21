@@ -3652,3 +3652,23 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   rejecting the CPH2649 .300 5/6 result (same decision made for PJZ110
   .300 earlier).  Do not run further tests, promote status, or cut a
   release before that decision.
+
+### Owner acceptance: CPH2649 .300 5/6 result (2026-12-21 JST)
+
+- Owner replied **"受容で良いです"**.  The CPH2649 `.300` 20608 result —
+  5 successes / 1 automatic reboot in 6 clean-boot attempts (run1
+  auto-rebooted during fake_uid; run2–6 succeeded) — is accepted,
+  including the known intermittent auto-reboot risk.  No further tests
+  or isolated build required for this acceptance.
+- README: added **Known instability — OnePlus 13 (CPH2649) 17.0.2.300**
+  warning before the badges; CPH2649 table row now says "owner accepted
+  2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean
+  3/3 result)" and removed `3/3 pending`.
+- Updated `docs/release-notes.md` (owner accepted; not clean 3/3; no
+  stability guarantee; not in 2.6.4), `docs/op13-cph2649-300-validation.md`
+  status/interpretation and `docs/op13-cph2649-300-screen.md` status.
+- This is acceptance of an intermittent-instability result, not clean
+  3/3 validation.  No code/profile/binary changes, no new build, no
+  release/tag, and no new device operations for this acceptance update.
+  Device remains `.300`, slot A, boot_id `49f133f5…fbecdc`, Enforcing,
+  no su/kernelsu, 20608 installed, test screen settings restored.

@@ -1,9 +1,9 @@
 # CPH2649 17.0.2.300 — conversion and clean-boot validation (2026-12-21 JST)
 
-Status: **Conversion completed and tested with Shark-en 20608. Result:
-5 successes / 1 automatic reboot in 6 clean-boot attempts (run1
-auto-rebooted; runs2–6 succeeded).  This is not clean 3/3 and has not
-yet been accepted by the owner.  CPH2649 .300 remains 3/3 pending.**
+Status: **Conversion completed and tested with Shark-en 20608.  The owner
+accepted the aggregate result on 2026-12-21: 5 successes / 1 auto-reboot
+in 6 clean-boot attempts (run1 auto-rebooted; runs2–6 succeeded).  This
+is not clean 3/3 and no stability is guaranteed.**
 
 ## Device and build
 
@@ -98,5 +98,8 @@ manager KernelSU, Enforcing, no su and no kernelsu module.
   CPH2649 `.300` profile was already mapped in main to avoid
   Unsupported after conversion; it remains 3/3 pending and no stability
   guarantee is made.
-- Owner acceptance is still needed, as with the PJZ110 `.300` 5/6
-  result accepted on 2026-12-21.
+- On 2026-12-21 the owner accepted this aggregate 5/6 result, including
+  the one auto-reboot, without requiring further tests.  README (row and
+  warning), release notes and workqueue record this as an
+  owner-accepted intermittent-instability result, not clean 3/3 and not
+  a stability guarantee.
