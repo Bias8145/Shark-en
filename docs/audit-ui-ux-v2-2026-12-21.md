@@ -136,3 +136,59 @@ Acuan Google: m3.material.io + Android Developers, `MaterialExpressiveTheme` den
 | Navigasi | Navigation bar; floating toolbar hanya kontekstual | Tidak tampil bersamaan dengan navigation bar |
 
 Connected button group resmi hanya dipakai bila benar-benar kompak (mis. filter Logs 3 opsi); untuk 7 root manager, segmented 3 baris diganti satu panel Home + halaman Root manager sendiri karena memakan ruang dan detail status/versi butuh ruang.
+
+## Revisi 2026-12-21 11:44 — anti-overlap + Lottie fungsional dari sumber lain
+
+Masukan pengguna: "Usahakan jangan ada overlap. Lalu lottie animasi ambil dari sumber lain yang relevan dengan fungsi, jadi logo tidak redudan". Bagian ini **menggantikan** pemetaan Lottie hiu di atas: hiu hanya logo (header, splash, launcher, About), bukan animasi hero/proses/empty state. Implementasi menunggu persetujuan; kode aplikasi belum diubah pada revisi ini.
+
+### Temuan overlap (mockup + kode v2 commit 1dbd808)
+
+| Layar | Temuan | Bukti |
+| --- | --- | --- |
+| Home hero (mockup) | Animasi `position:absolute; right:10px; top:14px` (86px + label) melayang di atas headline, substatus, dan baris data; gerak swim `translateX(-14px)` makin masuk ke teks; `overflow:hidden` hero memotong animasi di tepi radius | `.lottie` + `.hero` di mockup lama |
+| Home hero (kode) | `Row` teks `weight(1f)` + `FalcateLottie` 116×72dp tanpa spacer: headline/substatus terdesak dan wrap sempit, memburuk pada font scaling besar dan bahasa dengan kata panjang | `StatusCard()` di `MainActivity.kt` baris ±1375–1406 |
+| Home data | Nilai label–nilai tanpa `min-width:0`/truncasi: kernel/build panjang menabrak label; di kode label tetap 92dp + nilai ellipsis 2 baris (sudah lebih baik, pertahankan) | `.data b` mockup; `HeroInfoRow()` kode |
+| Panel Home / manager | Teks baris tanpa `min-width:0` bisa mendorong chevron/chip status `nowrap` keluar; chip "Terpasang/Terpilih" bersaing ruang dengan nama + versi | `.navrow`, `.mrow`, `.status` |
+| Logs/History | Baris chip filter tidak wrap: 4 chip (Semua/Info/Peringatan/Error) overflow di lebar sempit/font besar; teks log monospace tanpa `overflow-wrap` menembus kartu | `.chips`, `.log` |
+| Preflight sheet | Sheet menempel di aliran layar tanpa jarak aman bawah; CTA/Batal dekat tepi bawah dan bottom nav | mockup preflight; implementasi wajib `navigationBarsPadding`/inset sheet |
+| CTA + bottom nav | Konten Home panjang (hero + CTA + tonal + panel) berdesakan dengan navigation bar; di kode sudah benar memakai `contentPadding` dari scaffold + 24dp bawah — pertahankan, jangan kurangi | `HomeScreen()`/`ManagerScreen()` `contentPadding` |
+| Empty state | Tag label animasi menempel di bawah animasi yang bergerak (jump/sink) sehingga terasa bertabrakan; empty state tidak punya slot animasi tetap | `.empty`, `.tag` |
+| Extras | Baris switch + teks panjang tanpa `min-width:0`; titik seed Monet ukuran tetap bisa overflow di layar sempit | `.row`, `.seeds` |
+| Splash | `padding-top` tetap 150px: di layar pendek logo + wordmark terdorong ke bawah/berdesakan | mockup splash |
+
+### Aturan anti-overlap yang dikunci
+
+1. **Tidak ada elemen absolut di atas teks.** Animasi selalu di aliran layout dengan slot tetap (hero 76–88dp persegi, empty state 96dp, proses/berhasil/gagal 120dp) dan jarak minimal 16dp dari teks. Di Compose: `Row` dengan `Spacer(16.dp)` atau `Arrangement.spacedBy(16.dp)`, teks `weight(1f)`, animasi `size` tetap — bukan `Box` bertumpuk/`offset`.
+2. **Teks boleh menyusut, kontrol tidak.** Setiap kolom teks di baris flex/`Row` memakai `min-width:0` (web) / `weight(1f)` (Compose); chip status, chevron, switch, radio ukurannya tetap dan tidak pernah terdorong keluar.
+3. **Truncasi jujur.** Headline maks 2 baris, substatus 2 baris, nilai data (kernel/profil) ellipsis 1–2 baris + tombol salin untuk nilai penuh; label data lebar tetap 84–92dp.
+4. **Chip dan seed membungkus.** Filter chip `flex-wrap`/flow layout; tidak ada baris chip yang overflow.
+5. **Safe area selalu.** Konten scroll memakai inset scaffold + minimal 24dp di bawah; sheet preflight memakai inset navigasi; CTA tidak pernah di bawah navigation bar.
+6. **Font scaling diuji** pada hero, panel, halaman manager, dan sheet pada skala 1,0 / 1,3 / 2,0: layout harus tumbuh vertikal (scroll), bukan tumpang tindih.
+7. **Animasi tidak keluar slotnya.** Gerak Lottie/CSS dibatasi di dalam slot; tidak ada translasi yang masuk ke area teks; reduce motion = frame statis di slot yang sama.
+
+### Lottie fungsional per keadaan (sumber lain, logo tidak redundan)
+
+Semua kandidat halaman sumbernya terverifikasi 2026-12-21 bertuliskan "Free to use under the Lottie Simple License" (boleh komersial, boleh dimodifikasi, atribusi tidak wajib tapi dianjurkan — tetap dikreditkan di About). Premium/IconScout tidak dipakai. Warna akhir dipetakan ke token M3/Monet via dynamic properties; bila warna aset tidak bisa dipetakan bersih, aset diganti kandidat cadangan atau dibuat orisinal sederhana, bukan dipaksa.
+
+| Keadaan | Fungsi animasi | Kandidat | Kreator | Lisensi | URL sumber |
+| --- | --- | --- | --- | --- | --- |
+| Hero siap/root | Shield + check: aman, terverifikasi, siap | Shield check | Louie | Lottie Simple License | https://lottiefiles.com/free-animation/shield-check-WfGBOiZIDy |
+| Menunggu backend | Pulse koneksi: mencari/menunggu sambungan | Connection Pulse | Tcharles Coutinho | Lottie Simple License | https://lottiefiles.com/free-animation/connection-pulse-HZhXBMIrV7 |
+| Proses root | Gear berputar + wavy progress resmi M3 + langkah jujur | Gear Loading | Tony | Lottie Simple License | https://lottiefiles.com/free-animation/gear-loading-eCqWfWLyC8 |
+| Berhasil | Checkmark lingkaran sekali jalan | Success Checkmark Circle Icon | Tiana | Lottie Simple License | https://lottiefiles.com/free-animation/success-checkmark-circle-icon-rltKzUBbxq |
+| Gagal | Lingkaran error/fail, `errorContainer`, tanpa animasi meriah | Simple circle error or fail | Luis Pérez | Lottie Simple License | https://lottiefiles.com/free-animation/simple-circle-error-or-fail-ecULF4AbyT |
+| Empty Logs / tidak ada hasil | Dokumen + kaca pembesar: pencarian log kosong | Search and Empty | Sokaina Baouch | Lottie Simple License | https://lottiefiles.com/free-animation/search-and-empty-animation-fCdrOtuzn2 |
+| Empty History | Riwayat + jam: belum ada percobaan | History | Cyril | Lottie Simple License | https://lottiefiles.com/free-animation/history-9dCXF2tH81 |
+| Extras/Monet | Palet warna: pratinjau tema Monet | Color palette | Houssem Ismail | Lottie Simple License | https://lottiefiles.com/free-animation/color-palette-6K6nG5DNb8 |
+| Splash/header/launcher | Logo hiu utuh multiwarna (statis) | Fluent Emoji Flat shark | Microsoft | MIT | — (aset logo yang sudah dipakai) |
+
+Cadangan terverifikasi lisensi sama bila kandidat utama tidak cocok gaya/warna: shield "Secured Shield" oleh Shahariar Arifin Imran (https://lottiefiles.com/free-animation/secured-shield-66CsbnvZ0x), pulse wifi oleh salmanaziz0311+lottiefiles (https://lottiefiles.com/free-animation/smooth-animated-wifi-icon-3yUKRRW6oG), gear "Rotating Gears" oleh Creator (https://lottiefiles.com/free-animation/rotating-gears-loading-fRRTPbcT8a), checkmark oleh Dheerendra (https://lottiefiles.com/free-animation/success-checkmark-ihfL5K7TfI), warning oleh Luis Pérez (https://lottiefiles.com/free-animation/simple-circle-alert-or-warning-r6EYMvE0T8), dokumen kosong oleh Kazi (https://lottiefiles.com/free-animation/empty-file-or-document-CyPZwxu5SN), jam oleh Siterror (https://lottiefiles.com/free-animation/clock-JBxpebTS1o), palet oleh Aravind Chowdary (https://lottiefiles.com/free-animation/color-palette-SOYWOlBBPy).
+
+Atribusi About (satu baris ringkas + daftar di lisensi): "Animasi: Louie, Tcharles Coutinho, Tony, Tiana, Luis Pérez, Sokaina Baouch, Cyril, Houssem Ismail — Lottie Simple License." Salinan lisensi + URL sumber disimpan di repo saat aset diunduh untuk implementasi.
+
+### Dampak implementasi (setelah persetujuan)
+
+- Ganti enam aset Lottie hiu orisinal v2 (`swim/wait/fast/success/fail/idle`) dengan aset fungsional di atas; enum keadaan dipertahankan, isinya diganti. Fallback gagal muat = ikon Material Symbols sesuai fungsi (shield/wifi/gear/check/warning/search/history/palette), bukan logo hiu.
+- Hero: slot animasi tetap 76–88dp + spacer 16dp, headline/substatus `weight(1f)` maks 2 baris ellipsis.
+- Chip filter Logs/History menjadi flow/wrap; teks log `overflow-wrap:anywhere`.
+- Uji font scaling 1,3 dan 2,0 + layar sempit sebelum rilis; tidak ada `Box` bertumpuk untuk animasi di atas teks.
