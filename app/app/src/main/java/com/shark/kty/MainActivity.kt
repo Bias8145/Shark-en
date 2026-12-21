@@ -1888,7 +1888,6 @@ class MainActivity : ComponentActivity() {
                         textAlign = TextAlign.Center
                     )
                 }
-                )
                 FilledTonalButton(
                     onClick = { startWirelessAdbPairing() },
                     enabled = !busy,
