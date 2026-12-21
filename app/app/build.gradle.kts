@@ -122,14 +122,8 @@ dependencies {
     implementation("org.bouncycastle:bcpkix-jdk18on:1.80")
 }
 
-
-
-
-
-
-
-
-
-
-
-
+// CI runs assembleDebug only (workflow cannot be edited from here);
+// hook unit tests into it so they run in CI without a workflow change.
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    dependsOn("testDebugUnitTest")
+}

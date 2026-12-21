@@ -2,6 +2,13 @@
 
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
+## Selach — kernel root, precisely.
+
+Selach is the UI/UX redesign and rebrand of Shark-en by Khaliq (developer · mod & rebrand). Root function, payloads and kernel profiles come from the Shark-en project and its contributors, under their respective licenses.
+
+<p align="center"><img src="docs/images/selach-home.svg" width="360" alt="Selach home screen, iOS-style interface"></p>
+
+
 > [!IMPORTANT]
 > **New device support requests are closed.**
 >

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="720" height="1280" rx="64" fill="#F2F2F7"/>
+  <text x="48" y="130" font-size="64" font-weight="800" fill="#111111">Selach</text>
+  <text x="50" y="172" font-size="22" letter-spacing="3" fill="#8E8E93">KERNEL ROOT, PRECISELY.</text>
+  <rect x="48" y="220" width="520" height="72" rx="36" fill="#FFFFFF"/>
+  <circle cx="92" cy="256" r="11" fill="#34C759"/>
+  <text x="122" y="266" font-size="27" font-weight="700" fill="#111111">Stellar terhubung · profil cocok</text>
+  <rect x="48" y="332" width="624" height="84" rx="42" fill="#E5E5EA"/>
+  <rect x="58" y="342" width="200" height="64" rx="32" fill="#FFFFFF"/>
+  <text x="158" y="383" font-size="24" font-weight="700" text-anchor="middle" fill="#111111">SukiSU Nova</text>
+  <text x="366" y="383" font-size="24" font-weight="700" text-anchor="middle" fill="#111111">Extras</text>
+  <text x="570" y="383" font-size="24" font-weight="700" text-anchor="middle" fill="#111111">Manual</text>
+  <rect x="48" y="456" width="304" height="96" rx="48" fill="#007AFF"/>
+  <text x="200" y="514" font-size="25" font-weight="700" text-anchor="middle" fill="#FFFFFF">Verifikasi / root lagi</text>
+  <rect x="368" y="456" width="304" height="96" rx="48" fill="#FFFFFF"/>
+  <text x="520" y="514" font-size="25" font-weight="700" text-anchor="middle" fill="#007AFF">Wireless ADB</text>
+  <text x="48" y="640" font-size="22" font-weight="700" letter-spacing="3" fill="#8E8E93">PERANGKAT DAN SISTEM</text>
+  <rect x="48" y="668" width="624" height="330" rx="48" fill="#FFFFFF"/>
+  <text x="84" y="738" font-size="30" font-weight="700" fill="#111111">moto g67 power 5G</text>
+  <text x="84" y="776" font-size="23" fill="#8E8E93">Perangkat</text>
+  <text x="628" y="752" font-size="36" fill="#C7C7CC">›</text>
+  <line x1="84" y1="806" x2="672" y2="806" stroke="#F2F2F7" stroke-width="2"/>
+  <text x="84" y="862" font-size="30" font-weight="700" fill="#111111">Android 16</text>
+  <text x="84" y="900" font-size="23" fill="#8E8E93">SELinux Enforcing</text>
+  <line x1="84" y1="930" x2="672" y2="930" stroke="#F2F2F7" stroke-width="2"/>
+  <text x="84" y="968" font-size="30" font-weight="700" fill="#111111">Profil cocok</text>
+  <rect x="48" y="1108" width="624" height="88" rx="44" fill="#FFFFFF"/>
+  <text x="140" y="1162" font-size="24" font-weight="700" text-anchor="middle" fill="#007AFF">Beranda</text>
+  <text x="300" y="1162" font-size="24" font-weight="600" text-anchor="middle" fill="#111111">Log</text>
+  <text x="460" y="1162" font-size="24" font-weight="600" text-anchor="middle" fill="#111111">Riwayat</text>
+  <text x="600" y="1162" font-size="24" font-weight="600" text-anchor="middle" fill="#111111">Tentang</text>
+</svg>

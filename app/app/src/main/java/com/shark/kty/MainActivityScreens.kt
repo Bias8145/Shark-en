@@ -1297,7 +1297,7 @@ M3Group {
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Falcate log ${entry.startTime}")
+                    putExtra(Intent.EXTRA_SUBJECT, "Selach log ${entry.startTime}")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 runCatching {
@@ -1333,7 +1333,7 @@ M3Group {
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Falcate live log")
+                    putExtra(Intent.EXTRA_SUBJECT, "Selach live log")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 runCatching {
