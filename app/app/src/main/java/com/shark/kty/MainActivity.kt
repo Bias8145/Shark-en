@@ -1175,15 +1175,31 @@ class MainActivity : ComponentActivity() {
         trailing: @Composable () -> Unit = {}
     ) {
         val colors = CouiPageDefaults.themeColors()
+        // Bounded tonal-stack cell per icon + caption: fixed centered icon
+        // slot, text truncates inside the cell, never overlaps.
+        Surface(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            tonalElevation = 1.dp,
+            shadowElevation = 2.dp
+        ) {
         Item(
-            modifier = modifier,
             icon = {
-                AppIcon(
-                    icon,
-                    null,
-                    Modifier.size(44.dp),
-                    tint = if (enabled) MaterialTheme.colorScheme.primary else colors.disabled
-                )
+                Box(
+                    modifier = Modifier.size(40.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    AppIcon(
+                        icon,
+                        null,
+                        Modifier.size(24.dp),
+                        tint = if (enabled) MaterialTheme.colorScheme.primary else colors.disabled
+                    )
+                }
             },
             summary = if (summary == null) null else {
                 {
@@ -1191,7 +1207,9 @@ class MainActivity : ComponentActivity() {
                         text = summary,
                         kind = CouiTextKind.PreferenceSummary,
                         color = colors.summary,
-                        textAlign = TextAlign.Start
+                        textAlign = TextAlign.Start,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             },
@@ -1204,8 +1222,11 @@ class MainActivity : ComponentActivity() {
                 text = title,
                 kind = CouiTextKind.PreferenceTitle,
                 color = if (enabled) colors.title else colors.disabled,
-                textAlign = TextAlign.Start
+                textAlign = TextAlign.Start,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
+        }
         }
     }
 
@@ -1391,17 +1412,17 @@ class MainActivity : ComponentActivity() {
                     tint = colors.summary
                 )
             }
-            AnimatedVisibility(visible = !expanded) {
+            AnimatedVisibility(visible = expanded) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = FalcateSpacing.cardPaddingHorizontal, end = FalcateSpacing.cardPaddingHorizontal, bottom = FalcateSpacing.cardPaddingVertical),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Column(
                         modifier = Modifier
                             .weight(1f)
+                            .fillMaxHeight()
                             .shadow(2.dp, RoundedCornerShape(20.dp))
                             .clip(RoundedCornerShape(20.dp))
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
@@ -1409,8 +1430,8 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Smartphone, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.primary)
-                        Text(text = stringResource(R.string.device_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
+                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Smartphone, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary) }
+                        Text(text = stringResource(R.string.device_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = deviceModel.ifBlank { Build.MANUFACTURER },
                             kind = CouiTextKind.PreferenceSummary,
@@ -1423,6 +1444,7 @@ class MainActivity : ComponentActivity() {
                     Column(
                         modifier = Modifier
                             .weight(1f)
+                            .fillMaxHeight()
                             .shadow(2.dp, RoundedCornerShape(20.dp))
                             .clip(RoundedCornerShape(20.dp))
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
@@ -1430,8 +1452,8 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Info, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.secondary)
-                        Text(text = stringResource(R.string.android_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
+                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Info, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.secondary) }
+                        Text(text = stringResource(R.string.android_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = "Android ${Build.VERSION.RELEASE}",
                             kind = CouiTextKind.PreferenceSummary,
@@ -1444,6 +1466,7 @@ class MainActivity : ComponentActivity() {
                     Column(
                         modifier = Modifier
                             .weight(1f)
+                            .fillMaxHeight()
                             .shadow(2.dp, RoundedCornerShape(20.dp))
                             .clip(RoundedCornerShape(20.dp))
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
@@ -1451,8 +1474,8 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        AppIcon(Icons.Filled.Security, null, Modifier.size(21.dp), tint = MaterialTheme.colorScheme.tertiary)
-                        Text(text = stringResource(R.string.selinux_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1)
+                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) { AppIcon(Icons.Filled.Security, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.tertiary) }
+                        Text(text = stringResource(R.string.selinux_label).uppercase(), kind = CouiTextKind.GroupTitle, color = colors.summary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(
                             text = selinuxText.ifBlank { getString(R.string.unknown) },
                             kind = CouiTextKind.PreferenceSummary,
@@ -1465,7 +1488,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             AnimatedVisibility(visible = expanded) {
-                Column {
+                Column(modifier = Modifier.padding(bottom = 8.dp)) {
                     SettingItem(
                         Icons.Filled.Smartphone,
                         stringResource(R.string.device_model),
@@ -1613,7 +1636,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
         Surface(
-            modifier = modifier,
+            modifier = modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = MaterialTheme.colorScheme.onSurface,
