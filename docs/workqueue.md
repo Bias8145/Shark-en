@@ -3425,3 +3425,59 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - No device test/install/flash.  Needs 3 clean-boot on-device validations
   before merge to main or any support claim.  Full record is on the branch
   in `docs/op13-cph2649-300-screen.md` and workqueue.
+
+### PJZ110 17.0.2.300 OTA update + first validation round (2026-12-21 22:10–22:31 JST)
+
+- User reconnected the PJZ110 (`7ce26aee`) and said to update and validate it
+  first.  Before update: `.202`, slot A, no su/module, official 2.6.4
+  (20604).  Verified the local 9.35GB `17.0.2.300` ZIP, pushed it to
+  `/sdcard/Download/PJZ110_17.0.2.300.zip` (device sha256 matched), and used
+  **Settings -> About device -> top card -> More options -> Local install
+  -> select ZIP -> Install**.  Installer ran 22:10–22:22, reached
+  **Restart now**; rebooted into **PJZ110_17.0.2.300(CN01)**, OTA
+  `PJZ110_11.F.11_2110_202612081718`, incremental
+  `V.5111b2a-299a98e-299a6d3`, kernel
+  `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k`, **slot B**,
+  security patch 2026-12-01, Enforcing.  Update succeeded.
+- Installed the signed test APK **20606 / `2.6.4-op13-test`**
+  (`E:\rootsec_diag\op13-pjz110-test\Shark-en_2.6.4-op13-test.apk`,
+  SHA-256 `9E1C0A9E…F07`) over official 2.6.4.  Started Shizuku 13.6.0
+  with `/data/local/tmp/rootlab-shizuku-start.sh` after every boot;
+  unlocked via `wm dismiss-keyguard` + Cancel USB dialog; launched
+  Shark-en and verified `.300` kernel, KernelSU manager, CVE66118,
+  Shizuku authorized, no su/kernelsu before each attempt.
+- **Run1** (`boot_id 4e2c9f8e…f20`, start 22:26:23,
+  BOOT_REASON=reboot,ota, uptime~187s): One-click -> **SUCCESS**, EXIT=0,
+  DURATION=3219ms; uid=0 u:r:ksu:s0, Enforcing, kernelsu 180224 1 Live;
+  KernelSU Manager Working [Jailbreak mode] v3.3.1 (32680-5) LKM.
+- **Run2** (`boot_id 16c7dedf…be63`, start 22:28:38,
+  BOOT_REASON=reboot,shell, uptime61s): **SUCCESS**, EXIT=0,
+  DURATION=3061ms, same root/Manager state.
+- **Run3** (`boot_id 488667d6…e219`, start 22:30:44,
+  BOOT_REASON=reboot,shell, uptime77s): after about 8s the device
+  disconnected and rebooted to boot_id
+  `3f4237ec-31d2-4caa-b2c1-76933bbc1132`; `ro.boot.bootreason=reboot`;
+  after reboot no su/kernelsu, History entry remains **In progress**.
+  Partial log ends 22:30:46 in **fake_uid** stage at
+  `[+] plant1 free_seen=1 burst hit=1 after 16ms`; no write/DONE/
+  RESULT.  pstore empty.
+- **Result: 2 successes / 1 auto-reboot — 3/3 NOT achieved.**  The
+  failure cutoff matches the earlier 20606 `.202` failure
+  (`op13-pjz110-202-attempt1-panic.log`, also after `burst hit=1` and
+  before reaped/write; that round was 1 success / 3 failures).  Diff from
+  `Shark-en_2.6.4` to test source `495ce8f`: OP13 only new profile entry
+  and mapping; BakaSU change is CVE61157-only.  This points to a
+  pre-existing 20606 test-build instability, not proof of a `.300`-specific
+  profile defect; still not validated.
+- Evidence renamed correctly to
+  `E:\rootsec_diag\op13-pjz110-300-run{1,2}.log`,
+  `...run3-aborted.log`, and matching `...kernelsu.png` /
+  `...run3-history-after-reboot.png` screenshots.  Full record:
+  **`docs/op13-pjz110-300-validation.md`** (created this round).
+- README + Unreleased now say: `.300`, initial 20606 test 2/3 (third
+  auto-rebooted), 3/3 pending.  Current after failure: `.300`, slot B,
+  boot_id 3f4237…, Enforcing, no su/module, Shizuku stopped, 20606
+  installed, battery 91%.  Device left unlocked at History detail.
+  **Next requires owner decision**: further clean-boot repeats to quantify
+  intermittent failure, or an isolated build/test to separate new profile
+  from 20606 flakiness.  Do not promote/merge/claim validated.
