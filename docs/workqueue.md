@@ -3572,3 +3572,33 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   build/release/tag, and no further device operations were done for this
   acceptance update.  Current device state remains `.300`, slot B,
   rebooted/unrooted, 20606 installed.
+
+### CPH2649 .300 support brought into main + combined test APK 20608 (2026-12-21 JST)
+
+- User asked that the converted CPH2649 `.300` not be rejected as
+  Unsupported, and said they will convert CPH2649 to `.300` now and
+  contact again when done.  No device operation was performed in this
+  slot.
+- At main `67b756c`, CPH2649 `.300` was not mapped.  Brought the
+  CPH2649 candidate code from `feat/op13-cph2649-300` (`8b9d3f7`) into
+  main: `K66118_plant.c` adds gcfe96 with `timer_site 0xffffffc080195d6c`,
+  `timer_low21 0x195d6c`, `K66118_FLAG_RELIABILITY`, `0x820`;
+  MainActivity maps `gcfe96e1b603c` to `CVE66118`.
+- Gate check: `isBlockedDevice()` only blocks KUNZITE (with the POCO M8
+  exception); no CPH2649 / OP5D55L1 block.  CPH2649 `.300` therefore does
+  not fall into the Unsupported path once this main build is installed.
+  Official 2.6.4 does not contain this mapping.  3/3 validation is still
+  pending for CPH2649 `.300` (no device test yet).
+- Rebuilt Cargo release from integrated main: `libk66118.so` 451,872
+  bytes, SHA-256 `17F37539C7135F84176B6770C7B99B139B9BFDDBD11D86BE06B14920C6E08CB4`;
+  contains all four strings PJZ gb1422/ge106 and CPH2649 gc4127/gcfe96.
+- Built signed combined test APK: **20608 / `2.6.4-300-test`**
+  at `E:\rootsec_diag\Shark-en_2.6.4-300-test.apk`, 32,802,778 bytes,
+  SHA-256 `BF53450E146AFA7853EA6E13E18C338555FF1ED7996A0B9A72772836479173F5`.
+  V2 signer matches official release cert `6FDCE1B1…9F36`; APK contains
+  the 451,872-byte four-kernel lib.  This is the build to use after
+  CPH2649 conversion; it also contains the accepted PJZ110 `.300`
+  profile.
+- Docs: CPH2649 table row + Unreleased profile entry; 
+  `docs/op13-cph2649-300-screen.md` status updated to integrated/main
+  and combined-test-build, still 3/3 pending.  No release/tag yet.
