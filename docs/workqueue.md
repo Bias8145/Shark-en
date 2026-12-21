@@ -3481,3 +3481,39 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   **Next requires owner decision**: further clean-boot repeats to quantify
   intermittent failure, or an isolated build/test to separate new profile
   from 20606 flakiness.  Do not promote/merge/claim validated.
+
+### 22:00 JST patrol (live checked 22:34–22:35 JST)
+
+- Scope: since the previous patrol at 21:00 JST through 2026-12-21 22:35
+  JST.  The live list (not a fixed list) was used.  At entry: open Issues
+  11, open PR 0.  After actions: **open Issues 10, open PR 0, 47 comments
+  on open Issues**.
+- In-period updated items: **4** (#210, #214, #215, #216); new Issues 3;
+  closed 1 (#214).  Normal comments in period 5 (including maintainer
+  replies); review comments 0, reviews 0 (no open or updated PRs).
+- **#214 Redmi note 10s** (new-device request, kernel 4.14.186): after
+  an earlier user comment, posted the short policy refusal and closed
+  with reason **NOT_PLANNED**; no labels added.  Comment
+  `https://github.com/kpgc10kai/Shark-en/issues/214#issuecomment-7913774733`.
+- **#215 Xiaomi 17t pro success report 3/3**: user reports Shark-en
+  2.6.3 / Android 17 / HyperOS 4.0.7.0 / kernel
+  `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k`.  Replied that this
+  is recorded as a user report only and does not change supported-device
+  or validation status; left open, no labels.  Comment
+  `https://github.com/kpgc10kai/Shark-en/issues/215#issuecomment-7913775952`.
+- **#216 Mi 15 global eux not working**: existing-device bug report
+  (HyperOS 4.0.8.0.XOCEUXM.D02, kernel g0908354dac1b); kernel string is
+  present but required details are missing.  Added **needs-info** and
+  requested ro.product.device/model/fingerprint, Shark-en
+  versionName/versionCode, manager/backend, and full clean-boot log;
+  told not to run One-click on an unsupported kernel or flash.  Comment
+  `https://github.com/kpgc10kai/Shark-en/issues/216#issuecomment-7913777369`.
+- **#210** received a new author comment at 12:08:18Z: they will do the
+  remaining tests after work and share the requested build/log details.
+  No new request from them; still open/bug awaiting those inputs.
+- All open issue threads were re-read from body through all comments
+  (export `E:\rootsec_diag\shark-open-issues-2200.txt`); no other issue
+  changed after 12:00Z and no correction to our earlier comments was
+  needed.  Unresolved: #210 (waiting author's remaining clean-boot data),
+  #215 (unverified user success report, not promoted), #216 (needs-info),
+  plus the older open items awaiting their stated inputs.
