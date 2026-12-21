@@ -16,6 +16,8 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -573,6 +575,7 @@ class MainActivity : ComponentActivity() {
     internal var showManual by mutableStateOf(false)
     internal var showExtras by mutableStateOf(false)
     internal var showManager by mutableStateOf(false)
+    internal var showManagerSheet by mutableStateOf(false)
     internal var historyEntries by mutableStateOf(listOf<HistoryEntry>())
     internal var historyDetail by mutableStateOf<HistoryEntry?>(null)
     internal var historyDetailText by mutableStateOf("")
@@ -883,7 +886,7 @@ class MainActivity : ComponentActivity() {
             val density = Density(
                 density = baseDensity.density *
                     if (uiSettings.density == FalcateDensity.COMPACT) 0.92f else 1f,
-                fontScale = baseDensity.fontScale * uiSettings.textScale,
+                fontScale = (baseDensity.fontScale * uiSettings.textScale).coerceIn(0.85f, 1.6f),
             )
             CompositionLocalProvider(LocalDensity provides density) {
             FalcateTheme(
@@ -945,7 +948,7 @@ class MainActivity : ComponentActivity() {
         // the bars sit outside the content area and blur samples nothing.
         val density = LocalDensity.current
         var headerHeightPx by remember { mutableStateOf(0) }
-        var navHeightPx by remember { mutableStateOf(0) }
+        var navHeightPx by remember { mutableStateOf(with(density) { 104.dp.roundToPx() }) }
         val inner = PaddingValues(
             top = with(density) { headerHeightPx.toDp() },
             bottom = with(density) { navHeightPx.toDp() }
@@ -964,8 +967,10 @@ class MainActivity : ComponentActivity() {
                     targetState = tab,
                     transitionSpec = {
                         val dir = if (targetState.ordinal >= initialState.ordinal) 1 else -1
-                        (slideInHorizontally(tween(160, easing = M3Easing)) { it / 4 * dir } + fadeIn(tween(160, easing = M3Easing))) togetherWith
-                            (slideOutHorizontally(tween(160, easing = M3Easing)) { -it / 4 * dir } + fadeOut(tween(160, easing = M3Easing)))
+                        // iOS push: incoming page slides over, outgoing
+                        // parallaxes a third of the width and dims.
+                        (slideInHorizontally(tween(320, easing = M3Easing)) { it * dir } + fadeIn(tween(200, easing = M3Easing))) togetherWith
+                            (slideOutHorizontally(tween(320, easing = M3Easing)) { -it / 3 * dir } + fadeOut(tween(320, easing = M3Easing)))
                     },
                     label = "tab",
                     modifier = Modifier.fillMaxSize()
@@ -979,8 +984,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showManual,
-                    enter = slideInHorizontally(tween(160, easing = M3Easing)) { it } + fadeIn(tween(160, easing = M3Easing)),
-                    exit = slideOutHorizontally(tween(160, easing = M3Easing)) { it } + fadeOut(tween(160, easing = M3Easing))
+                    enter = slideInHorizontally(tween(320, easing = M3Easing)) { it } + fadeIn(tween(200, easing = M3Easing)),
+                    exit = slideOutHorizontally(tween(320, easing = M3Easing)) { it } + fadeOut(tween(320, easing = M3Easing))
                 ) {
                     Box(
                         modifier = Modifier
@@ -993,8 +998,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showExtras,
-                    enter = slideInHorizontally(tween(160, easing = M3Easing)) { it } + fadeIn(tween(160, easing = M3Easing)),
-                    exit = slideOutHorizontally(tween(160, easing = M3Easing)) { it } + fadeOut(tween(160, easing = M3Easing))
+                    enter = slideInHorizontally(tween(320, easing = M3Easing)) { it } + fadeIn(tween(200, easing = M3Easing)),
+                    exit = slideOutHorizontally(tween(320, easing = M3Easing)) { it } + fadeOut(tween(320, easing = M3Easing))
                 ) {
                     Box(
                         modifier = Modifier
@@ -1007,8 +1012,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showManager,
-                    enter = slideInHorizontally(tween(160, easing = M3Easing)) { it } + fadeIn(tween(160, easing = M3Easing)),
-                    exit = slideOutHorizontally(tween(160, easing = M3Easing)) { it } + fadeOut(tween(160, easing = M3Easing))
+                    enter = slideInHorizontally(tween(320, easing = M3Easing)) { it } + fadeIn(tween(200, easing = M3Easing)),
+                    exit = slideOutHorizontally(tween(320, easing = M3Easing)) { it } + fadeOut(tween(320, easing = M3Easing))
                 ) {
                     Box(
                         modifier = Modifier
@@ -1081,9 +1086,9 @@ class MainActivity : ComponentActivity() {
                         .m3Tonal()
                         .padding(
                             start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
-                            bottom = with(density) { navHeightPx.toDp() } + 12.dp
+                            bottom = with(density) { navHeightPx.toDp() } + 16.dp
                         ),
-                    shape = MaterialTheme.shapes.medium,
+                    shape = FalcatePillShape,
                     containerColor = MaterialTheme.colorScheme.inverseSurface,
                     contentColor = MaterialTheme.colorScheme.inverseOnSurface,
                     actionContentColor = MaterialTheme.colorScheme.inversePrimary,
@@ -1117,6 +1122,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        ManagerSheet()
         PreflightSheet()
         UpdateDialog()
         DroidspacesDialog()
@@ -1669,6 +1675,33 @@ M3Switch(checked = checked)
                     color = colors.title,
                     modifier = Modifier.weight(1f)
                 )
+                // One-tap copy of the whole device summary.
+                IconButton(
+                    onClick = {
+                        val info = listOf(
+                            deviceModel.ifBlank { Build.MANUFACTURER },
+                            "Android ${Build.VERSION.RELEASE}",
+                            getString(R.string.selinux_label) + " " +
+                                selinuxText.ifBlank { getString(R.string.unknown) },
+                            exploit.fullLabel,
+                            kernelVersion,
+                            Build.DEVICE,
+                            Build.DISPLAY.ifBlank { Build.ID },
+                            Build.FINGERPRINT
+                        ).joinToString("\n")
+                        val cm = getSystemService(ClipboardManager::class.java)
+                        cm?.setPrimaryClip(ClipData.newPlainText("device", info))
+                        Toast.makeText(this@MainActivity, R.string.copied, Toast.LENGTH_SHORT).show()
+                    },
+                    modifier = Modifier.size(40.dp).clip(FalcateChipShape)
+                ) {
+                    AppIcon(
+                        Icons.Filled.ContentCopy,
+                        stringResource(R.string.device_system),
+                        Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
                 AppIcon(
                     Icons.Filled.KeyboardArrowRight,
                     null,
@@ -1870,13 +1903,10 @@ M3Switch(checked = checked)
     internal enum class StatusMarkKind { READY, NEEDS_AUTH, UNSUPPORTED, RUNNING }
 
     /**
-     * SF Symbols style status mark (checkmark.circle.fill and friends):
-     * one filled semantic circle with a bold white glyph drawn dead
-     * center, instead of a small Material icon floating inside a
-     * shrinking dot. Ready is a thick rounded check, needs-auth a
-     * question mark, unsupported a cross, all in the same circle at
-     * the same weight; running is an iOS activity spinner. Breathing
-     * is a barely-there scale so the glyph never looks deformed.
+     * iOS status dot: one plain semantic dot, no glyph. Green ready,
+     * orange needs authorization, red unsupported; running is an iOS
+     * activity spinner. The pill text carries the words, the dot only
+     * carries the state color, breathing gently unless reduced motion.
      */
     @Composable
     internal fun BreathingDot(
@@ -1887,7 +1917,7 @@ M3Switch(checked = checked)
     ) {
         val transition = rememberInfiniteTransition(label = "breathingDot")
         val pulse by transition.animateFloat(
-            initialValue = 0.96f,
+            initialValue = 0.82f,
             targetValue = 1f,
             animationSpec = infiniteRepeatable(
                 animation = tween(periodMs),
@@ -1907,7 +1937,7 @@ M3Switch(checked = checked)
         val scale = if (reduceMotion || kind == StatusMarkKind.RUNNING) 1f else pulse
         Canvas(
             modifier = Modifier
-                .size(22.dp)
+                .size(if (kind == StatusMarkKind.RUNNING) 18.dp else 12.dp)
                 .graphicsLayer {
                     scaleX = scale
                     scaleY = scale
@@ -1918,11 +1948,6 @@ M3Switch(checked = checked)
         ) {
             val w = size.width
             val h = size.height
-            val glyph = Stroke(
-                width = w * 0.115f,
-                cap = StrokeCap.Round,
-                join = StrokeJoin.Round
-            )
             if (kind == StatusMarkKind.RUNNING) {
                 // iOS activity indicator: eight spokes, fading tail.
                 for (i in 0 until 8) {
@@ -1940,66 +1965,13 @@ M3Switch(checked = checked)
                 return@Canvas
             }
             drawCircle(color = color, radius = w / 2f)
-            when (kind) {
-                StatusMarkKind.READY -> {
-                    val check = Path().apply {
-                        moveTo(w * 0.295f, h * 0.515f)
-                        lineTo(w * 0.445f, h * 0.665f)
-                        lineTo(w * 0.715f, h * 0.355f)
-                    }
-                    drawPath(check, Color.White, style = glyph)
-                }
-                StatusMarkKind.NEEDS_AUTH -> {
-                    val r = w * 0.155f
-                    val cx = w * 0.5f
-                    val cy = h * 0.405f
-                    drawArc(
-                        color = Color.White,
-                        startAngle = 170f,
-                        sweepAngle = 230f,
-                        useCenter = false,
-                        topLeft = Offset(cx - r, cy - r),
-                        size = Size(r * 2, r * 2),
-                        style = glyph
-                    )
-                    drawLine(
-                        color = Color.White,
-                        start = Offset(cx + r * 0.77f, cy + r * 0.64f),
-                        end = Offset(cx, h * 0.60f),
-                        strokeWidth = glyph.width,
-                        cap = StrokeCap.Round
-                    )
-                    drawCircle(
-                        color = Color.White,
-                        radius = glyph.width * 0.62f,
-                        center = Offset(cx, h * 0.735f)
-                    )
-                }
-                StatusMarkKind.UNSUPPORTED -> {
-                    drawLine(
-                        color = Color.White,
-                        start = Offset(w * 0.355f, h * 0.355f),
-                        end = Offset(w * 0.645f, h * 0.645f),
-                        strokeWidth = glyph.width,
-                        cap = StrokeCap.Round
-                    )
-                    drawLine(
-                        color = Color.White,
-                        start = Offset(w * 0.645f, h * 0.355f),
-                        end = Offset(w * 0.355f, h * 0.645f),
-                        strokeWidth = glyph.width,
-                        cap = StrokeCap.Round
-                    )
-                }
-                StatusMarkKind.RUNNING -> Unit
-            }
         }
     }
 
     /**
-     * Status pill only (no wide ready panel): breathing symbol mark
-     * (check ready, question needs authorization, cross unsupported,
-     * refresh while running) plus one status line, hugging its content
+     * Status pill only (no wide ready panel): breathing status dot
+     * (green ready, orange needs authorization, red unsupported,
+     * spinner while running) plus one status line, hugging its content
      * at the top of Home. Screen readers get the full status text.
      */
     @Composable
@@ -2080,8 +2052,9 @@ M3Switch(checked = checked)
                         },
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                 }
             }
@@ -2101,6 +2074,24 @@ M3Switch(checked = checked)
         }
         val primaryPress = remember { MutableInteractionSource() }
         val wirelessPress = remember { MutableInteractionSource() }
+        // iOS button press: quick scale-down spring, no ripple emphasis.
+        val primaryPressed by primaryPress.collectIsPressedAsState()
+        val wirelessPressed by wirelessPress.collectIsPressedAsState()
+        val pressSpec = if (uiSettings.reduceAnimation) {
+            tween<Float>(0)
+        } else {
+            spring<Float>(dampingRatio = 0.72f, stiffness = 520f)
+        }
+        val primaryScale by animateFloatAsState(
+            targetValue = if (primaryPressed) 0.965f else 1f,
+            animationSpec = pressSpec,
+            label = "primaryPressScale"
+        )
+        val wirelessScale by animateFloatAsState(
+            targetValue = if (wirelessPressed) 0.965f else 1f,
+            animationSpec = pressSpec,
+            label = "wirelessPressScale"
+        )
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Side by side: primary action wider, Wireless ADB tonal beside
             // it, same height, so the pair takes one row of space.
@@ -2125,6 +2116,10 @@ M3Switch(checked = checked)
                     interactionSource = primaryPress,
                     modifier = Modifier
                         .weight(1.4f)
+                        .graphicsLayer {
+                            scaleX = primaryScale
+                            scaleY = primaryScale
+                        }
                         .heightIn(min = FalcateSpacing.ctaHeight),
                     shape = FalcatePillShape,
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
@@ -2152,6 +2147,10 @@ M3Switch(checked = checked)
                     interactionSource = wirelessPress,
                     modifier = Modifier
                         .weight(1f)
+                        .graphicsLayer {
+                            scaleX = wirelessScale
+                            scaleY = wirelessScale
+                        }
                         .heightIn(min = FalcateSpacing.ctaHeight),
                     shape = FalcatePillShape,
                     colors = ButtonDefaults.filledTonalButtonColors(),
@@ -2193,7 +2192,15 @@ M3Switch(checked = checked)
             contentColor = scheme.onSurface
         ) {
             Row(
-                modifier = Modifier.padding(3.dp),
+                modifier = Modifier
+                    .padding(3.dp)
+                    .animateContentSize(
+                        animationSpec = if (uiSettings.reduceAnimation) {
+                            tween(0)
+                        } else {
+                            spring(dampingRatio = 0.82f, stiffness = 380f)
+                        }
+                    ),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 HomeSegment(
@@ -2203,7 +2210,7 @@ M3Switch(checked = checked)
                     ),
                     selected = true,
                     modifier = Modifier.weight(1.4f),
-                    onClick = { showManager = true }
+                    onClick = { showManagerSheet = true }
                 )
                 HomeSegment(
                     title = stringResource(R.string.extras),
@@ -2233,8 +2240,40 @@ M3Switch(checked = checked)
     ) {
         val scheme = MaterialTheme.colorScheme
         val segmentHaptics = LocalHapticFeedback.current
+        // Morph: the selected segment eases its fill, label color and
+        // scale with an iOS-like spring instead of snapping.
+        val morphSpec = if (uiSettings.reduceAnimation) {
+            tween<Color>(0)
+        } else {
+            tween<Color>(280)
+        }
+        val segmentColor by animateColorAsState(
+            targetValue = if (selected) {
+                if (CouiTheme.isDark) scheme.surfaceContainerHigh else scheme.surface
+            } else Color.Transparent,
+            animationSpec = morphSpec,
+            label = "segmentMorphColor"
+        )
+        val segmentScale by animateFloatAsState(
+            targetValue = if (selected) 1f else 0.97f,
+            animationSpec = if (uiSettings.reduceAnimation) {
+                tween(0)
+            } else {
+                spring(dampingRatio = 0.78f, stiffness = 420f)
+            },
+            label = "segmentMorphScale"
+        )
+        val segmentTitleColor by animateColorAsState(
+            targetValue = if (selected) scheme.primary else scheme.onSurface,
+            animationSpec = morphSpec,
+            label = "segmentMorphTitle"
+        )
         Surface(
             modifier = modifier
+                .graphicsLayer {
+                    scaleX = segmentScale
+                    scaleY = segmentScale
+                }
                 .clip(FalcatePillShape)
                 .clickable {
                     if (uiSettings.haptics) {
@@ -2243,9 +2282,7 @@ M3Switch(checked = checked)
                     onClick()
                 },
             shape = FalcatePillShape,
-            color = if (selected) {
-                if (CouiTheme.isDark) scheme.surfaceContainerHigh else scheme.surface
-            } else Color.Transparent,
+            color = segmentColor,
             contentColor = scheme.onSurface
         ) {
             Column(
@@ -2256,8 +2293,8 @@ M3Switch(checked = checked)
                     text = title,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = if (selected) scheme.primary else scheme.onSurface,
-                    maxLines = 1,
+                    color = segmentTitleColor,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 M3Text(
@@ -2323,10 +2360,12 @@ M3Switch(checked = checked)
         )
     }
 
+    internal fun managerVersion(kind: ManagerKind): String? = runCatching {
+        packageManager.getPackageInfo(kind.pkg, 0).versionName
+    }.getOrNull()?.takeIf { it.isNotBlank() }
+
     internal fun managerInstalledLabel(kind: ManagerKind): String {
-        val version = runCatching {
-            packageManager.getPackageInfo(kind.pkg, 0).versionName
-        }.getOrNull()
+        val version = managerVersion(kind)
         return if (version.isNullOrBlank()) {
             getString(R.string.manager_not_installed)
         } else {
@@ -2403,12 +2442,7 @@ M3Switch(checked = checked)
                                             maxLines = 2,
                                             overflow = TextOverflow.Ellipsis
                                         )
-                                        M3Text(
-                                            text = managerInstalledLabel(choice),
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            maxLines = 2,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
+                                        ManagerInstalledBadge(choice)
                                     }
                                 }
                             }
@@ -2416,6 +2450,151 @@ M3Switch(checked = checked)
                         }
                     }
                 }
+            }
+        }
+    }
+
+
+    /** Neat iOS badge: green tint when installed, gray when not. */
+    @Composable
+    internal fun ManagerInstalledBadge(kind: ManagerKind) {
+        val scheme = MaterialTheme.colorScheme
+        val version = managerVersion(kind)
+        val installed = version != null
+        val darkSurface = scheme.background.luminance() < 0.5f
+        Surface(
+            shape = FalcatePillShape,
+            color = if (installed) {
+                if (darkSurface) Color(0xFF30D158).copy(alpha = 0.18f)
+                else Color(0xFF34C759).copy(alpha = 0.14f)
+            } else {
+                scheme.surfaceContainerHigh
+            },
+            contentColor = if (installed) {
+                if (darkSurface) Color(0xFF30D158) else Color(0xFF248A3D)
+            } else {
+                scheme.onSurfaceVariant
+            }
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(7.dp)
+                        .background(
+                            if (installed) {
+                                if (darkSurface) Color(0xFF30D158) else Color(0xFF34C759)
+                            } else {
+                                scheme.onSurfaceVariant.copy(alpha = 0.55f)
+                            },
+                            FalcatePillShape
+                        )
+                )
+                M3Text(
+                    text = managerInstalledLabel(kind),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+
+    /**
+     * iOS sheet for choosing the root manager: grouped rows with the
+     * installed badge and a blue check on the current choice. Selecting
+     * only stores the choice (same selectManager path, undo toast kept).
+     */
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Composable
+    internal fun ManagerSheet() {
+        if (!showManagerSheet) return
+        val scheme = MaterialTheme.colorScheme
+        ModalBottomSheet(
+            onDismissRequest = { showManagerSheet = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            containerColor = scheme.surface,
+            contentColor = scheme.onSurface,
+            dragHandle = {
+                Box(
+                    modifier = Modifier
+                        .padding(top = 10.dp, bottom = 4.dp)
+                        .size(width = 40.dp, height = 5.dp)
+                        .background(
+                            scheme.onSurfaceVariant.copy(alpha = 0.35f),
+                            FalcatePillShape
+                        )
+                )
+            }
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = FalcateSpacing.screenInset)
+                    .padding(bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                M3Text(
+                    text = stringResource(R.string.root_manager),
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.extraLarge,
+                    color = scheme.surfaceContainerLow,
+                    contentColor = scheme.onSurface
+                ) {
+                    Column {
+                        managerChoices().forEachIndexed { index, choice ->
+                            if (index > 0) GroupedHairline()
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        selectManager(choice)
+                                        showManagerSheet = false
+                                    }
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    M3Text(
+                                        text = choice.fullLabel,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    ManagerInstalledBadge(choice)
+                                }
+                                if (choice == manager) {
+                                    AppIcon(
+                                        Icons.Filled.Check,
+                                        null,
+                                        Modifier.size(22.dp),
+                                        tint = scheme.primary
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                M3Text(
+                    text = stringResource(R.string.manager_change_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant
+                )
             }
         }
     }
@@ -2435,16 +2614,42 @@ M3Switch(checked = checked)
             if (susfsSupport) add(getString(R.string.susfs_support))
             if (vfsSupport) add(getString(R.string.vfs_support))
         }
+        // iOS sheet entrance: content rises and fades in with a soft
+        // spring after the sheet itself slides up.
+        val entrance = remember { Animatable(if (uiSettings.reduceAnimation) 1f else 0f) }
+        LaunchedEffect(Unit) {
+            if (!uiSettings.reduceAnimation) {
+                entrance.animateTo(
+                    1f,
+                    spring(dampingRatio = 0.82f, stiffness = 260f)
+                )
+            }
+        }
         ModalBottomSheet(
             onDismissRequest = { showPreflight = false },
-            sheetState = rememberModalBottomSheetState(),
-            shape = RoundedCornerShape(28.dp),
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
             containerColor = scheme.surface,
-            contentColor = scheme.onSurface
+            contentColor = scheme.onSurface,
+            dragHandle = {
+                Box(
+                    modifier = Modifier
+                        .padding(top = 10.dp, bottom = 4.dp)
+                        .size(width = 40.dp, height = 5.dp)
+                        .background(
+                            scheme.onSurfaceVariant.copy(alpha = 0.35f),
+                            FalcatePillShape
+                        )
+                )
+            }
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .graphicsLayer {
+                        alpha = entrance.value
+                        translationY = (1f - entrance.value) * 36f
+                    }
                     .navigationBarsPadding()
                     .padding(horizontal = 24.dp)
                     .padding(bottom = 32.dp),

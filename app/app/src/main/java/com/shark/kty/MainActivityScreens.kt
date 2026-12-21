@@ -598,6 +598,25 @@ M3Group {
                 }
         }
 
+
+    /** Best-effort parse of a history start time for the boot summary. */
+    internal fun parseHistoryTimeMs(value: String): Long? {
+        val patterns = listOf(
+            "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy/MM/dd HH:mm:ss",
+            "dd MMM yyyy HH:mm:ss", "dd MMM yyyy HH:mm", "MMM dd, yyyy HH:mm:ss",
+            "yyyy-MM-dd'T'HH:mm:ss"
+        )
+        for (pattern in patterns) {
+            val parsed = runCatching {
+                java.text.SimpleDateFormat(pattern, java.util.Locale.US)
+                    .apply { isLenient = false }
+                    .parse(value.trim())?.time
+            }.getOrNull()
+            if (parsed != null) return parsed
+        }
+        return value.trim().toLongOrNull()?.takeIf { it > 1_000_000_000_000L }
+    }
+
     internal fun filterHistoryEntries(entries: List<HistoryEntry>, result: String): List<HistoryEntry> =
         if (result == "all") entries else entries.filter { it.result == result }
 
@@ -665,38 +684,50 @@ M3Group {
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)) {
-                    // Official M3 SearchBar: full shape, surfaceContainer.
-                    SearchBar(
-                        inputField = {
-                            SearchBarDefaults.InputField(
-                                query = query,
-                                onQueryChange = { query = it },
-                                onSearch = { },
-                                expanded = false,
-                                onExpandedChange = { },
-                                placeholder = { M3Text(stringResource(R.string.search_logs)) },
-                                leadingIcon = {
-                                    AppIcon(Icons.Filled.Search, null, Modifier.size(24.dp))
-                                },
-                                trailingIcon = if (query.isNotEmpty()) {
-                                    {
-                                        IconButton(onClick = { query = "" }, modifier = Modifier.clip(FalcateChipShape)) {
-                                            AppIcon(Icons.Filled.Close, null, Modifier.size(24.dp))
-                                        }
-                                    }
-                                } else {
-                                    null
-                                }
+                    // iOS search field: gray rounded rect, magnifier,
+                    // clear button while typing. No border, no shadow.
+                    TextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                        placeholder = {
+                            M3Text(
+                                stringResource(R.string.search_logs),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         },
-                        expanded = false,
-                        onExpandedChange = { },
-                        shape = FalcatePillShape,
-                        colors = SearchBarDefaults.colors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        leadingIcon = {
+                            AppIcon(
+                                Icons.Filled.Search, null, Modifier.size(20.dp),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        },
+                        trailingIcon = if (query.isNotEmpty()) {
+                            {
+                                IconButton(
+                                    onClick = { query = "" },
+                                    modifier = Modifier.size(32.dp).clip(FalcateChipShape)
+                                ) {
+                                    AppIcon(
+                                        Icons.Filled.Close, null, Modifier.size(18.dp),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        } else {
+                            null
+                        },
+                        colors = TextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent,
+                            disabledIndicatorColor = Color.Transparent,
+                            cursorColor = MaterialTheme.colorScheme.primary
                         ),
-                        modifier = Modifier.fillMaxWidth().m3Tonal()
-                    ) { }
+                        modifier = Modifier.fillMaxWidth()
+                    )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(
                             "all" to R.string.filter_all,
@@ -887,6 +918,65 @@ M3Group {
                     bottom = inner.calculateBottomPadding() + FalcateSpacing.screenBottomExtra
                 )
             ) {
+                item {
+                    // This-boot summary: attempts since the device booted,
+                    // from entry start times vs elapsed realtime.
+                    val bootTimeMs = System.currentTimeMillis() -
+                        android.os.SystemClock.elapsedRealtime()
+                    val bootEntries = entries.filter { e ->
+                        val parsed = parseHistoryTimeMs(e.startTime)
+                        parsed != null && parsed >= bootTimeMs
+                    }
+                    val bootSuccess = bootEntries.count { it.result == "SUCCESS" }
+                    val bootFail = bootEntries.count { it.result == "FAIL" }
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.extraLarge,
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(10.dp)
+                                        .background(
+                                            when {
+                                                bootSuccess > 0 -> Color(0xFF34C759)
+                                                bootFail > 0 -> Color(0xFFFF3B30)
+                                                else -> MaterialTheme.colorScheme.onSurfaceVariant
+                                            },
+                                            FalcatePillShape
+                                        )
+                                )
+                                M3Text(
+                                    text = stringResource(R.string.tab_history),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            M3Text(
+                                text = stringResource(
+                                    R.string.history_attempts, bootEntries.size
+                                ) + " \u00b7 " + stringResource(R.string.success) +
+                                    " " + bootSuccess + " \u00b7 " +
+                                    stringResource(R.string.failure) + " " + bootFail,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
                 item {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
