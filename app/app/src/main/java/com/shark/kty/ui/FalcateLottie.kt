@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.airbnb.lottie.LottieProperty
+import com.airbnb.lottie.model.KeyPath
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieDynamicProperty
 import com.airbnb.lottie.compose.rememberLottieDynamicProperties
@@ -110,15 +111,21 @@ fun FalcateLottie(
             )
             val dynamicProperties = if (bodyTint != null && innerTint != null) {
                 rememberLottieDynamicProperties(
-                    LottieDynamicProperty(LottieProperty.COLOR, bodyTint.toArgb(), "body", "**"),
-                    LottieDynamicProperty(LottieProperty.COLOR, bodyTint.toArgb(), "check", "**"),
-                    LottieDynamicProperty(LottieProperty.COLOR, bodyTint.toArgb(), "ring", "**"),
-                    LottieDynamicProperty(LottieProperty.COLOR, innerTint.toArgb(), "inner", "**"),
-                    LottieDynamicProperty(
-                        LottieProperty.COLOR,
-                        (accentTint ?: bodyTint).toArgb(),
-                        "accent", "**"
-                    ),
+                    LottieDynamicProperty(LottieProperty.COLOR, KeyPath("body", "**")) {
+                        bodyTint.toArgb()
+                    },
+                    LottieDynamicProperty(LottieProperty.COLOR, KeyPath("check", "**")) {
+                        bodyTint.toArgb()
+                    },
+                    LottieDynamicProperty(LottieProperty.COLOR, KeyPath("ring", "**")) {
+                        bodyTint.toArgb()
+                    },
+                    LottieDynamicProperty(LottieProperty.COLOR, KeyPath("inner", "**")) {
+                        innerTint.toArgb()
+                    },
+                    LottieDynamicProperty(LottieProperty.COLOR, KeyPath("accent", "**")) {
+                        (accentTint ?: bodyTint).toArgb()
+                    },
                 )
             } else {
                 null
