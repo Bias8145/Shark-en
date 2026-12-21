@@ -1901,30 +1901,54 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     }
+                    // Manager pill: large full-width tonal stack, big
+                    // clear text, chevron only (no manager icon).
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .shadow(3.dp, RoundedCornerShape(16.dp))
-                            .clip(RoundedCornerShape(16.dp))
+                            .heightIn(min = 68.dp)
+                            .shadow(6.dp, RoundedCornerShape(999.dp))
+                            .clip(RoundedCornerShape(999.dp))
                             .background(hero.managerContainer)
                             .clickable { showManager = true }
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            .padding(horizontal = 20.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        M3Text(
-                            text = manager.fullLabel + " \u00b7 " +
-                                managerInstalledLabel(manager) + " \u00b7 " +
-                                stringResource(R.string.history_attempts, historyEntries.size),
-                            style = MaterialTheme.typography.titleSmall,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
-                        )
-                        AppIcon(
-                            Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
-                            Modifier.size(20.dp), tint = content.copy(alpha = 0.7f)
-                        )
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            M3Text(
+                                text = manager.fullLabel,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            M3Text(
+                                text = managerInstalledLabel(manager) + " \u00b7 " +
+                                    stringResource(
+                                        R.string.history_attempts, historyEntries.size
+                                    ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = content.copy(alpha = 0.85f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(content.copy(alpha = 0.14f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            AppIcon(
+                                Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
+                                Modifier.size(26.dp), tint = content
+                            )
+                        }
                     }
                 }
             }
