@@ -280,8 +280,8 @@ internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 /** Discrete 4-step easing: motion jumps like a 2-bit sprite, never glides. */
 internal val PixelSteps = androidx.compose.animation.core.Easing { fraction -> (fraction * 4f).toInt() / 4f }
 
-internal val FalcatePillShape = PixelSteppedShape(7.dp)
-internal val FalcateChipShape = PixelSteppedShape(6.dp)
+internal val FalcatePillShape = PixelSteppedShape(6.dp)
+internal val FalcateChipShape = PixelSteppedShape(5.dp)
 internal val FalcatePillShadow = 0.dp
 internal val FalcatePillTonalElevation = 0.dp
 
@@ -358,6 +358,31 @@ internal fun Modifier.pixelFrame(border: Color, shadow: Color, shape: Shape = Fa
                     color = border,
                     style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
                 )
+                // Fantasy-HUD double frame: a fine inset line inside the
+                // border plus square corner rivets, on panels only —
+                // small chips/cells keep a single clean frame.
+                if (size.width > 96.dp.toPx() && size.height > 56.dp.toPx()) {
+                    val inset = 5.dp.toPx()
+                    drawRect(
+                        color = border.copy(alpha = 0.30f),
+                        topLeft = Offset(inset, inset),
+                        size = androidx.compose.ui.geometry.Size(
+                            size.width - inset * 2, size.height - inset * 2
+                        ),
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
+                    )
+                    val rivet = 4.dp.toPx()
+                    val ro = 8.dp.toPx()
+                    listOf(
+                        Offset(ro, ro),
+                        Offset(size.width - ro - rivet, ro),
+                        Offset(ro, size.height - ro - rivet),
+                        Offset(size.width - ro - rivet, size.height - ro - rivet),
+                    ).forEach { pos ->
+                        drawRect(color = border.copy(alpha = 0.55f), topLeft = pos,
+                            size = androidx.compose.ui.geometry.Size(rivet, rivet))
+                    }
+                }
             }
         }
         .border(2.dp, border, shape)
@@ -410,7 +435,7 @@ internal fun PixelDialog(
         containerColor = scheme.surfaceContainer,
         titleContentColor = scheme.onSurface,
         textContentColor = scheme.onSurface,
-        title = { M3Text(title.uppercase(), style = MaterialTheme.typography.titleLarge) },
+        title = { M3Text("■ " + title.uppercase(), style = MaterialTheme.typography.titleLarge, color = scheme.secondary) },
         text = { content() },
         confirmButton = {
             Button(
@@ -446,11 +471,24 @@ internal fun PixelStarfield(modifier: Modifier = Modifier) {
         )
         stars.forEachIndexed { i, (x, y) ->
             val px = if (i % 3 == 0) 6.dp.toPx() else 4.dp.toPx()
+            val c = if (i % 3 == 0) scheme.secondary else scheme.tertiary.copy(alpha = 0.55f)
             drawRect(
-                color = if (i % 3 == 0) scheme.secondary else scheme.tertiary.copy(alpha = 0.55f),
+                color = c,
                 topLeft = Offset(size.width * x, size.height * y),
                 size = androidx.compose.ui.geometry.Size(px, px),
             )
+            // Pixel sparkle: hard plus arms on every fourth star.
+            if (i % 4 == 0) {
+                val cx = size.width * x + px / 2
+                val cy = size.height * y + px / 2
+                val arm = 7.dp.toPx()
+                drawRect(color = c.copy(alpha = 0.8f),
+                    topLeft = Offset(cx - arm, cy - 1.dp.toPx()),
+                    size = androidx.compose.ui.geometry.Size(arm * 2, 2.dp.toPx()))
+                drawRect(color = c.copy(alpha = 0.8f),
+                    topLeft = Offset(cx - 1.dp.toPx(), cy - arm),
+                    size = androidx.compose.ui.geometry.Size(2.dp.toPx(), arm * 2))
+            }
         }
     }
 }
@@ -1239,13 +1277,26 @@ class MainActivity : ComponentActivity() {
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    M3Text(
-                        text = stringResource(R.string.app_descriptor),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.72f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        // HUD resource pips beside the descriptor.
+                        listOf(
+                            MaterialTheme.colorScheme.primary,
+                            MaterialTheme.colorScheme.secondary,
+                            MaterialTheme.colorScheme.tertiary
+                        ).forEach { pip ->
+                            Box(modifier = Modifier.size(8.dp).background(pip))
+                        }
+                        M3Text(
+                            text = stringResource(R.string.app_descriptor),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.72f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
                 actions?.invoke(this)
             }
@@ -1318,10 +1369,10 @@ class MainActivity : ComponentActivity() {
                             // secondary container, square radius.
                             Surface(
                                 modifier = Modifier.matchParentSize()
-                                    .pixelFrame(scheme.secondary, scheme.surfaceContainerLowest, FalcatePillShape),
+                                    .pixelFrame(scheme.outline, Color(0xFFB97E00), FalcatePillShape),
                                 shape = FalcatePillShape,
-                                color = scheme.secondaryContainer,
-                                contentColor = scheme.secondary
+                                color = scheme.primary,
+                                contentColor = scheme.onPrimary
                             ) {}
                         }
                         Column(
@@ -1350,7 +1401,7 @@ class MainActivity : ComponentActivity() {
                             AppIcon(
                                 entry.icon, null, Modifier.size(28.dp),
                                 tint = if (isSelected) {
-                                    scheme.secondary
+                                    scheme.onPrimary
                                 } else {
                                     scheme.onBackground.copy(alpha = 0.72f)
                                 }
@@ -1365,7 +1416,7 @@ class MainActivity : ComponentActivity() {
                                 FontWeight.Medium
                             },
                             color = if (isSelected) {
-                                scheme.secondary
+                                scheme.onPrimary
                             } else {
                                 scheme.onBackground.copy(alpha = 0.72f)
                             },
@@ -1467,15 +1518,19 @@ class MainActivity : ComponentActivity() {
         ) {
         Item(
             icon = {
+                // HUD icon slot: inset plate behind the glyph.
                 Box(
-                    modifier = Modifier.size(48.dp),
+                    modifier = Modifier
+                        .size(44.dp)
+                        .background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.medium)
+                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium),
                     contentAlignment = Alignment.Center
                 ) {
                     AppIcon(
                         icon,
                         null,
-                        Modifier.size(30.dp),
-                        tint = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else colors.disabled
+                        Modifier.size(28.dp),
+                        tint = if (enabled) MaterialTheme.colorScheme.onSecondaryContainer else colors.disabled
                     )
                 }
             },
@@ -1529,20 +1584,29 @@ PixelSwitch(checked = checked)
 
     @Composable
     internal fun CouiProgressBar(progress: Float) {
-        val scheme = CouiTheme.colorScheme
-        Box(
+        // Retro segmented meter: hard cells fill one by one, no smooth bar.
+        val cells = 16
+        val filled = (progress.coerceIn(0f, 1f) * cells).toInt()
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(10.dp)
-                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, PixelSteppedShape(4.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, PixelSteppedShape(4.dp))
+                .height(14.dp)
+                .border(2.dp, MaterialTheme.colorScheme.outline, PixelSteppedShape(3.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh, PixelSteppedShape(3.dp))
+                .padding(2.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(progress.coerceIn(0f, 1f))
-                    .fillMaxHeight()
-                    .background(MaterialTheme.colorScheme.primary, PixelSteppedShape(4.dp))
-            )
+            repeat(cells) { i ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .background(
+                            if (i < filled) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.surfaceContainerHighest
+                        )
+                )
+            }
         }
     }
 
@@ -1920,16 +1984,45 @@ PixelSwitch(checked = checked)
      */
     @Composable
     internal fun PanelTitle(text: String, modifier: Modifier = Modifier) {
-        M3Text(
-            text = "■ " + text.uppercase(),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.secondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+        // Fantasy-HUD title plate: navy plate, gold tracked label,
+        // trailing pixel rule of hard dashes to the card edge.
+        val scheme = MaterialTheme.colorScheme
+        Row(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(start = 4.dp, top = 8.dp, bottom = 4.dp)
-        )
+                .padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Surface(
+                modifier = Modifier.pixelFrame(scheme.outline, scheme.surfaceContainerLowest, MaterialTheme.shapes.small),
+                shape = MaterialTheme.shapes.small,
+                color = scheme.background,
+                contentColor = scheme.primary
+            ) {
+                M3Text(
+                    text = "■ " + text.uppercase(),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = scheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                )
+            }
+            Row(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                repeat(6) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(3.dp)
+                            .background(scheme.outlineVariant.copy(alpha = 0.7f))
+                    )
+                }
+            }
+        }
     }
 
     @Composable
@@ -2054,7 +2147,11 @@ PixelSwitch(checked = checked)
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.weight(1f, fill = false)
+                            modifier = Modifier
+                                .weight(1f, fill = false)
+                                .background(hero.statusContainer, MaterialTheme.shapes.medium)
+                                .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
                         ) {
                             BreathingDot(
                                 color = statusColor,
@@ -2090,7 +2187,7 @@ PixelSwitch(checked = checked)
                                     )
                                 },
                                 style = MaterialTheme.typography.labelLarge,
-                                color = content,
+                                color = hero.onStatusContainer,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -2376,11 +2473,14 @@ PixelSwitch(checked = checked)
             },
             leadingContent = {
                 Box(
-                    modifier = Modifier.size(40.dp),
+                    modifier = Modifier
+                        .size(44.dp)
+                        .background(scheme.secondaryContainer, MaterialTheme.shapes.medium)
+                        .pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest, MaterialTheme.shapes.medium),
                     contentAlignment = Alignment.Center
                 ) {
                     AppIcon(
-                        icon, null, Modifier.size(30.dp),
+                        icon, null, Modifier.size(28.dp),
                         tint = iconTint ?: scheme.secondary
                     )
                 }
@@ -2537,7 +2637,7 @@ PixelSwitch(checked = checked)
         ModalBottomSheet(
             onDismissRequest = { showPreflight = false },
             sheetState = rememberModalBottomSheetState(),
-            shape = PixelSteppedShape(8.dp),
+            shape = PixelSteppedShape(7.dp),
             containerColor = scheme.surfaceContainer,
             contentColor = scheme.onSurface
         ) {

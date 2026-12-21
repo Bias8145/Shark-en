@@ -418,7 +418,8 @@ import com.shark.kty.ui.theme.FalcateTheme
             modifier = Modifier
                 .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)
                 .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.medium)
+                .background(MaterialTheme.colorScheme.background, MaterialTheme.shapes.medium)
+                .pixelFrame(MaterialTheme.colorScheme.outline, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -432,7 +433,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             Text(
                 text = text,
                 kind = CouiTextKind.GroupTitle,
-                color = if (CouiTheme.isDark) accent.copy(alpha = 0.95f) else colors.title,
+                color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Start
             )
         }

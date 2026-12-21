@@ -45,9 +45,15 @@ import androidx.compose.ui.unit.sp
  * Monet keeps only the accent roles (gold/cyan/lilac follow the wallpaper
  * seed when enabled); the navy/cream pixel base never changes.
  *
+ * Codédex design system (Jackie Liu) as restraint reference: pixel
+ * display type for headings/labels, clean sans body text, semantic
+ * light/dark palette, one reusable pixel border for cards, modals and
+ * containers — pixel accents used sparingly, never on every glyph.
  * Style references only (no assets copied): Figma PixelPop UI Kit
- * (pixel windows/buttons/cards), Free Responsive Retro UI Kit
- * Smooth+Pixel Art by Enkaria (CC BY 4.0), 2D Game UI Kit (CC BY 4.0).
+ * (pixel windows/buttons/cards), Fantasy Game UI & HUD Kit by Enkaria
+ * (CC BY 4.0; double-framed HUD panels, title plates, corner rivets,
+ * resource badges), Retro UI Kit by Enkaria (CC BY 4.0; segmented
+ * meters, plate headers), 2D Game UI Kit (CC BY 4.0).
  *
  * 3D card palette on every panel: navy background, white card face,
  * golden-yellow primary, blue secondary action, cyan active/status,
@@ -82,8 +88,8 @@ val FalcateDarkColorScheme: ColorScheme = darkColorScheme(
     onSurface = Color(0xFF141A2E),
     surfaceVariant = Color(0xFFF4F6FB),
     onSurfaceVariant = Color(0xFF5B6B82),
-    outline = Color(0xFF7C8DA6),
-    outlineVariant = Color(0xFFA8B6C8),
+    outline = Color(0xFF54677F),
+    outlineVariant = Color(0xFF93A7BF),
     surfaceContainerLowest = Color(0xFF8FA3BC),
     surfaceContainerLow = Color(0xFFFFFFFF),
     surfaceContainer = Color(0xFFFFFFFF),
@@ -118,8 +124,8 @@ val FalcateLightColorScheme: ColorScheme = lightColorScheme(
     onSurface = Color(0xFF141A2E),
     surfaceVariant = Color(0xFFF4F6FB),
     onSurfaceVariant = Color(0xFF5B6B82),
-    outline = Color(0xFF7C8DA6),
-    outlineVariant = Color(0xFFA8B6C8),
+    outline = Color(0xFF54677F),
+    outlineVariant = Color(0xFF93A7BF),
     surfaceContainerLowest = Color(0xFF8FA3BC),
     surfaceContainerLow = Color(0xFFFFFFFF),
     surfaceContainer = Color(0xFFFFFFFF),
@@ -135,14 +141,14 @@ fun falcateFallbackColorScheme(darkTheme: Boolean): ColorScheme =
 
 /**
  * Rounded 2-bit pixel corners, like the Codédex signup card/buttons:
- * each corner rounds off in four blunt square steps (a pixel staircase
- * approximating a radius) — never a sharp box, a pointed tip, or a
- * smooth diagonal cut. [step] is the total corner cut; the staircase
- * unit is a quarter of it, so bigger shapes round more.
+ * each corner rounds off in four small blunt square steps (a fine pixel
+ * staircase approximating a modest radius) — subtle and proportional,
+ * never exaggerated, never a sharp box or a pointed tip. [step] is the
+ * total corner cut itself, so cards round only slightly more than chips.
  */
 class PixelSteppedShape(private val step: Dp) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val cut = (with(density) { step.toPx() } * 2.5f)
+        val cut = with(density) { step.toPx() }
             .coerceAtMost(minOf(size.width, size.height) / 2f)
             .coerceAtLeast(0f)
         val u = cut / 4f
@@ -177,28 +183,34 @@ class PixelSteppedShape(private val step: Dp) : Shape {
 
 /** Pixel shape scale: stepped corners everywhere, bigger step on cards. */
 val FalcateShapes = Shapes(
-    extraSmall = PixelSteppedShape(4.dp),
-    small = PixelSteppedShape(5.dp),
-    medium = PixelSteppedShape(6.dp),
-    large = PixelSteppedShape(7.dp),
-    extraLarge = PixelSteppedShape(8.dp),
+    extraSmall = PixelSteppedShape(3.dp),
+    small = PixelSteppedShape(4.dp),
+    medium = PixelSteppedShape(5.dp),
+    large = PixelSteppedShape(6.dp),
+    extraLarge = PixelSteppedShape(7.dp),
 )
 
-private fun pixelStyle(weight: FontWeight, size: Int, line: Int, spacing: Float = 0f) = TextStyle(
-    fontFamily = FontFamily.Monospace,
+private fun pixelStyle(
+    weight: FontWeight, size: Int, line: Int, spacing: Float = 0f,
+    pixel: Boolean = true,
+) = TextStyle(
+    // Pixel Grid-style display face for headings/labels; clean sans
+    // (Mulish-like) for body copy, per the Codédex design system.
+    fontFamily = if (pixel) FontFamily.Monospace else FontFamily.SansSerif,
     fontWeight = weight,
     fontSize = size.sp,
     lineHeight = line.sp,
     letterSpacing = spacing.sp,
     // Hard stepped 3D pixel shadow, no blur: glyphs read as sprites.
-    shadow = Shadow(
+    // Sprite shadow only on pixel display type; body stays clean.
+    shadow = if (pixel) Shadow(
         color = Color(0xFF8FA3BC),
         offset = Offset(2f, 2f),
         blurRadius = 0f,
-    ),
+    ) else null,
 )
 
-/** Pixel type: monospace everywhere, bold headings, wide-tracked labels. */
+/** Pixel display headings + wide-tracked labels, clean sans body. */
 val FalcateTypography = Typography(
     displayLarge = pixelStyle(FontWeight.Black, 40, 48, 0.6f),
     displayMedium = pixelStyle(FontWeight.Black, 34, 42, 0.6f),
@@ -209,9 +221,9 @@ val FalcateTypography = Typography(
     titleLarge = pixelStyle(FontWeight.Bold, 18, 24, 0.6f),
     titleMedium = pixelStyle(FontWeight.Bold, 15, 21, 0.6f),
     titleSmall = pixelStyle(FontWeight.Bold, 13, 18, 0.8f),
-    bodyLarge = pixelStyle(FontWeight.Bold, 15, 22, 0.6f),
-    bodyMedium = pixelStyle(FontWeight.Bold, 13, 19, 0.6f),
-    bodySmall = pixelStyle(FontWeight.Bold, 12, 17, 0.6f),
+    bodyLarge = pixelStyle(FontWeight.SemiBold, 15, 22, 0f, pixel = false),
+    bodyMedium = pixelStyle(FontWeight.Normal, 13, 19, 0f, pixel = false),
+    bodySmall = pixelStyle(FontWeight.Normal, 12, 17, 0f, pixel = false),
     labelLarge = pixelStyle(FontWeight.Bold, 13, 18, 0.8f),
     labelMedium = pixelStyle(FontWeight.Bold, 11, 15, 1.2f),
     labelSmall = pixelStyle(FontWeight.Bold, 10, 14, 1.4f),

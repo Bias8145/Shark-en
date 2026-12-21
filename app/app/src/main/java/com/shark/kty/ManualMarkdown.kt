@@ -2,6 +2,7 @@ package com.shark.kty
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -218,7 +219,19 @@ private fun MdHeading(block: MdBlock.Heading, codeBackground: Color) {
                 color = scheme.onSurface
             )
             Spacer(Modifier.height(8.dp))
-            Divider(startIndent = 0.dp, endIndent = 0.dp, color = scheme.onSurface.copy(alpha = 0.15f))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                repeat(8) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(3.dp)
+                            .background(scheme.accent.copy(alpha = 0.55f))
+                    )
+                }
+            }
         }
     } else {
         MdText(
