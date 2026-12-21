@@ -323,7 +323,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                 }
             }
             item {
-                Group {
+                PixelGroup {
                     SettingItem(
                         icon = Icons.Filled.Code,
                         title = stringResource(R.string.view_source),
@@ -418,15 +418,15 @@ import com.shark.kty.ui.theme.FalcateTheme
             modifier = Modifier
                 .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)
                 .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.medium)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
                     .size(width = 8.dp, height = 8.dp)
-                    .clip(PixelSteppedShape(3.dp))
-                    .background(accent)
+                    .clip(PixelSteppedShape(4.dp))
+                    .background(accent, PixelSteppedShape(4.dp))
             )
             Spacer(Modifier.width(9.dp))
             Text(
@@ -444,7 +444,8 @@ import com.shark.kty.ui.theme.FalcateTheme
         Box(
             modifier = Modifier
                 .clip(MaterialTheme.shapes.medium)
-                .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.20f else 0.13f))
+                .background(scheme.accent.copy(alpha = if (CouiTheme.isDark) 0.20f else 0.13f), MaterialTheme.shapes.medium)
+                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
                 .padding(horizontal = 11.dp, vertical = 6.dp)
         ) {
             Text(text = text, kind = CouiTextKind.Category, color = scheme.accent)
@@ -455,7 +456,14 @@ import com.shark.kty.ui.theme.FalcateTheme
     internal fun MainActivity.LicenseCard(item: LicenseItem, onClick: () -> Unit) {
         val colors = CouiPageDefaults.themeColors()
         val hasSummary = !item.author.isNullOrBlank() || item.licenses.isNotEmpty()
-        Group(colors = colors.copy(card = MaterialTheme.colorScheme.surfaceContainer)) {
+        PixelGroup {
+          Box(
+            modifier = Modifier
+                .padding(horizontal = 8.dp, vertical = 3.dp)
+                .clip(MaterialTheme.shapes.large)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+          ) {
             Item(
                 onClick = onClick,
                 summary = if (!hasSummary) null else {
@@ -495,5 +503,6 @@ import com.shark.kty.ui.theme.FalcateTheme
                     textAlign = TextAlign.Start
                 )
             }
+          }
         }
     }

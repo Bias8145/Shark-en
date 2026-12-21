@@ -28,7 +28,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.itos.coui.layout.Divider
-import com.itos.coui.shape.CouiShape
+import com.shark.kty.ui.theme.PixelSteppedShape
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.rememberCouiTextStyle
 import com.itos.coui.theme.CouiTheme
@@ -243,15 +243,15 @@ private fun MdCallout(block: MdBlock.Callout, codeBackground: Color) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(CouiShape(12.dp, 2f))
-            .background(accent.copy(alpha = 0.08f))
+            .clip(PixelSteppedShape(7.dp))
+            .background(accent.copy(alpha = 0.08f), PixelSteppedShape(7.dp))
             .height(IntrinsicSize.Min)
     ) {
         Box(
             modifier = Modifier
                 .width(3.dp)
                 .fillMaxHeight()
-                .background(accent)
+                .background(accent, PixelSteppedShape(4.dp))
         )
         MdText(
             text = markdownInline(block.text, codeBackground),
@@ -276,8 +276,8 @@ private fun MdCode(block: MdBlock.Code) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(CouiShape(12.dp, 2f))
-            .background(scheme.onSurface.copy(alpha = 0.06f))
+            .clip(PixelSteppedShape(7.dp))
+            .background(scheme.onSurface.copy(alpha = 0.06f), PixelSteppedShape(7.dp))
     ) {
         Box(
             modifier = Modifier
@@ -305,14 +305,14 @@ private fun MdTable(block: MdBlock.Table, codeBackground: Color) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(CouiShape(12.dp, 2f))
-            .background(scheme.onSurface.copy(alpha = 0.03f))
+            .clip(PixelSteppedShape(7.dp))
+            .background(scheme.onSurface.copy(alpha = 0.03f), PixelSteppedShape(7.dp))
     ) {
         if (block.headers.isNotEmpty()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(scheme.onSurface.copy(alpha = 0.05f))
+                    .background(scheme.onSurface.copy(alpha = 0.05f), PixelSteppedShape(5.dp))
             ) {
                 block.headers.forEachIndexed { column, header ->
                     MdText(

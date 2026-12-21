@@ -3,7 +3,7 @@ package com.shark.kty.ui
 import android.provider.Settings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Palette
@@ -59,7 +59,7 @@ private fun fallbackIcon(anim: FalcateAnim): ImageVector = when (anim) {
     FalcateAnim.KEY -> Icons.Filled.VpnKey
     FalcateAnim.PULSE -> Icons.Filled.Wifi
     FalcateAnim.GEAR -> Icons.Filled.Settings
-    FalcateAnim.SUCCESS -> Icons.Filled.CheckCircle
+    FalcateAnim.SUCCESS -> Icons.Filled.CheckBox
     FalcateAnim.FAIL -> Icons.Filled.Error
     FalcateAnim.SEARCH -> Icons.Filled.Search
     FalcateAnim.HISTORY -> Icons.Filled.History

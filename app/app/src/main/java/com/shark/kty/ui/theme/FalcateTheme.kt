@@ -131,7 +131,7 @@ fun falcateFallbackColorScheme(darkTheme: Boolean): ColorScheme =
  */
 class PixelSteppedShape(private val step: Dp) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val cut = (with(density) { step.toPx() } * 2f)
+        val cut = (with(density) { step.toPx() } * 2.5f)
             .coerceAtMost(minOf(size.width, size.height) / 2f)
             .coerceAtLeast(0f)
         val u = cut / 4f
@@ -166,11 +166,11 @@ class PixelSteppedShape(private val step: Dp) : Shape {
 
 /** Pixel shape scale: stepped corners everywhere, bigger step on cards. */
 val FalcateShapes = Shapes(
-    extraSmall = PixelSteppedShape(3.dp),
-    small = PixelSteppedShape(4.dp),
-    medium = PixelSteppedShape(5.dp),
-    large = PixelSteppedShape(6.dp),
-    extraLarge = PixelSteppedShape(7.dp),
+    extraSmall = PixelSteppedShape(4.dp),
+    small = PixelSteppedShape(5.dp),
+    medium = PixelSteppedShape(6.dp),
+    large = PixelSteppedShape(7.dp),
+    extraLarge = PixelSteppedShape(8.dp),
 )
 
 private fun pixelStyle(weight: FontWeight, size: Int, line: Int, spacing: Float = 0f) = TextStyle(

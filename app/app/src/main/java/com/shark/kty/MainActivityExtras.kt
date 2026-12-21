@@ -275,9 +275,12 @@ internal fun SettingsSwitchRow(
             M3Text(summary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         },
         trailingContent = { PixelSwitch(checked = checked, onCheckedChange = onCheckedChange) },
-        colors = ListItemDefaults.colors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer
-        )
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        modifier = Modifier
+            .padding(horizontal = 8.dp, vertical = 3.dp)
+            .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+            .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
     )
 }
 
@@ -310,11 +313,7 @@ internal fun SettingsSwitchRow(
             )
         ) {
             item {
-                Group(
-                    colors = colors.copy(
-                        card = MaterialTheme.colorScheme.surfaceContainer
-                    )
-                ) {
+PixelGroup {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -355,9 +354,12 @@ internal fun SettingsSwitchRow(
                             trailingContent = {
                                 PixelSwitch(checked = monetEnabled, onCheckedChange = { updateMonetEnabled(it) })
                             },
-                            colors = ListItemDefaults.colors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer
-                            )
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                            modifier = Modifier
+                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                                .clip(MaterialTheme.shapes.large)
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+                                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
                         )
                         Row(
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
@@ -374,6 +376,7 @@ internal fun SettingsSwitchRow(
                                     shape = FalcatePillShape,
                                     color = color,
                                     modifier = Modifier.size(36.dp)
+                                        .border(2.dp, MaterialTheme.colorScheme.outlineVariant, FalcatePillShape)
                                 ) {}
                             }
                             FalcateLottie(
@@ -521,7 +524,7 @@ internal fun SettingsSwitchRow(
                                     .padding(horizontal = 20.dp, vertical = 8.dp)
                                     .fillMaxWidth()
                                     .clip(MaterialTheme.shapes.extraLarge)
-                                    .background(MaterialTheme.colorScheme.primaryContainer)
+                                    .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.extraLarge)
                                     .padding(12.dp),
                                 contentAlignment = Alignment.Center
                             ) {
@@ -601,7 +604,7 @@ internal fun SettingsSwitchRow(
                 }
             }
             item {
-                Group(colors = colors.copy(card = MaterialTheme.colorScheme.surfaceContainer)) {
+                PixelGroup {
                     if (exploit != ExploitKind.UNSUPPORTED) {
                         if (!hidesOplusOnlyOptions()) {
                             SettingSwitchItem(

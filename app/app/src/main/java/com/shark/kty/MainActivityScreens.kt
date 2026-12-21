@@ -233,41 +233,38 @@ import com.shark.kty.ui.theme.FalcateTheme
         val scheme = CouiTheme.colorScheme
         val accent = scheme.accent
         val confirm = when {
-            droidspacesDownloading -> CouiDialogAction(
+            droidspacesDownloading -> PixelDialogAction(
                 text = stringResource(R.string.droidspaces_downloading, (droidspacesProgress * 100).toInt()),
                 onClick = {},
                 enabled = false
             )
-            droidspacesLoading -> CouiDialogAction(
+            droidspacesLoading -> PixelDialogAction(
                 text = stringResource(R.string.close),
                 onClick = { droidspacesDialogVisible = false }
             )
-            release == null -> CouiDialogAction(
+            release == null -> PixelDialogAction(
                 text = stringResource(R.string.retry),
-                onClick = { loadDroidspacesRelease() },
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
+                onClick = { loadDroidspacesRelease() } ,
+                primary = true
             )
-            savedPath != null -> CouiDialogAction(
+            savedPath != null -> PixelDialogAction(
                 text = stringResource(R.string.open_kernelsu),
                 onClick = {
                     droidspacesDialogVisible = false
                     launchManager()
-                },
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
+                } ,
+                primary = true
             )
-            else -> CouiDialogAction(
+            else -> PixelDialogAction(
                 text = stringResource(R.string.download),
-                onClick = { downloadDroidspacesModule() },
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
+                onClick = { downloadDroidspacesModule() } ,
+                primary = true
             )
         }
         val dismiss = if (droidspacesDownloading || droidspacesLoading) null else {
-            CouiDialogAction(text = stringResource(R.string.close), onClick = { droidspacesDialogVisible = false })
+            PixelDialogAction(text = stringResource(R.string.close), onClick = { droidspacesDialogVisible = false })
         }
-        Dialog(
+        PixelDialog(
             onDismissRequest = { if (!droidspacesDownloading) droidspacesDialogVisible = false },
             title = stringResource(R.string.droidspaces_module),
             confirmAction = confirm,
@@ -277,7 +274,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = CouiDialogDefaults.contentPadding)
+                    
             ) {
                 when {
                     droidspacesLoading -> Text(
@@ -369,10 +366,10 @@ import com.shark.kty.ui.theme.FalcateTheme
         val uriHandler = LocalUriHandler.current
         val scheme = CouiTheme.colorScheme
         val accent = scheme.accent
-        Dialog(
+        PixelDialog(
             onDismissRequest = { if (!updateDownloading) updateDialogVisible = false },
             title = stringResource(R.string.update_found, info.version),
-            confirmAction = CouiDialogAction(
+            confirmAction = PixelDialogAction(
                 text = when {
                     updateDownloading -> stringResource(R.string.update_downloading, (updateProgress * 100).toInt())
                     pendingApk != null -> stringResource(R.string.install)
@@ -405,11 +402,10 @@ import com.shark.kty.ui.theme.FalcateTheme
                         }
                     }
                 },
-                enabled = !updateDownloading,
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
+                enabled = !updateDownloading ,
+                primary = true
             ),
-            dismissAction = CouiDialogAction(
+            dismissAction = PixelDialogAction(
                 text = stringResource(R.string.later),
                 onClick = { updateDialogVisible = false },
                 enabled = !updateDownloading
@@ -419,7 +415,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = CouiDialogDefaults.contentPadding)
+                    
             ) {
                 Text(
                     text = stringResource(R.string.version_source, BuildConfig.VERSION_NAME, info.source),
@@ -473,21 +469,20 @@ import com.shark.kty.ui.theme.FalcateTheme
                 license to body
             }
         }
-        Dialog(
+        PixelDialog(
             onDismissRequest = { aboutLicense = null },
             title = item.name,
-            confirmAction = CouiDialogAction(
+            confirmAction = PixelDialogAction(
                 text = stringResource(R.string.close),
-                onClick = { aboutLicense = null },
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(accent)
+                onClick = { aboutLicense = null } ,
+                primary = true
             ),
             visible = true
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = CouiDialogDefaults.contentPadding)
+                    
             ) {
                 if (item.licenses.isNotEmpty()) {
                     Row(
@@ -560,11 +555,7 @@ import com.shark.kty.ui.theme.FalcateTheme
             verticalArrangement = Arrangement.spacedBy(FalcateSpacing.sectionGap)
         ) {
             item {
-                Group(
-                    colors = CouiPageDefaults.themeColors().copy(
-                        card = MaterialTheme.colorScheme.surfaceContainer
-                    )
-                ) {
+PixelGroup {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -674,7 +665,7 @@ import com.shark.kty.ui.theme.FalcateTheme
                                 },
                                 trailingIcon = if (query.isNotEmpty()) {
                                     {
-                                        IconButton(onClick = { query = "" }) {
+                                        IconButton(onClick = { query = "" }, modifier = Modifier.clip(FalcateChipShape)) {
                                             AppIcon(Icons.Filled.Close, null, Modifier.size(24.dp))
                                         }
                                     }
@@ -857,8 +848,8 @@ import com.shark.kty.ui.theme.FalcateTheme
                             .align(Alignment.CenterEnd)
                             .width(88.dp)
                             .fillMaxHeight()
-                            .clip(CouiPageDefaults.shape)
-                            .background(scheme.accent)
+                            .clip(PixelSteppedShape(7.dp))
+                            .background(scheme.accent, PixelSteppedShape(7.dp))
                             .clickable {
                                 scope.launch { offset.animateTo(0f, tween(160, easing = PixelSteps)) }
                                 onExport()
@@ -874,8 +865,8 @@ import com.shark.kty.ui.theme.FalcateTheme
                     .fillMaxWidth()
                     .graphicsLayer { translationX = offset.value }
                     .pixelFrame()
-                    .clip(PixelSteppedShape(6.dp))
-                    .background(historySurface)
+                    .clip(PixelSteppedShape(7.dp))
+                    .background(historySurface, PixelSteppedShape(7.dp))
                     .couiButtonFeedback(dark, source, list = true)
                     .clickable {
                         if (offset.value < -1f) {
@@ -970,7 +961,8 @@ import com.shark.kty.ui.theme.FalcateTheme
         Box(
             modifier = Modifier
                 .clip(MaterialTheme.shapes.small)
-                .background(backgroundColor)
+                .background(backgroundColor, MaterialTheme.shapes.small)
+                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small)
                 .padding(horizontal = 8.dp, vertical = 4.dp)
         ) {
             Text(
@@ -994,22 +986,21 @@ import com.shark.kty.ui.theme.FalcateTheme
         var lastEntry by remember { mutableStateOf(entry) }
         if (entry != null) lastEntry = entry
         val displayEntry = lastEntry ?: return
-        Dialog(
+        PixelDialog(
             onDismissRequest = onDismiss,
             title = "${displayEntry.startTime}  ${displayEntry.manager}",
-            confirmAction = CouiDialogAction(
+            confirmAction = PixelDialogAction(
                 text = stringResource(R.string.ok),
-                onClick = onDismiss,
-                style = CouiDialogActionStyle.Primary,
-                colors = CouiDialogDefaults.primaryActionColors(scheme.accent)
+                onClick = onDismiss ,
+                primary = true
             ),
-            dismissAction = CouiDialogAction(text = stringResource(R.string.delete), onClick = onDelete),
+            dismissAction = PixelDialogAction(text = stringResource(R.string.delete), onClick = onDelete),
             visible = entry != null
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = CouiDialogDefaults.contentPadding)
+                    
             ) {
                 DialogBody(
                     text = if (text.isEmpty()) stringResource(R.string.no_logs) else text,

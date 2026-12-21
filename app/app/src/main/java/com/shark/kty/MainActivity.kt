@@ -95,7 +95,7 @@ import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -195,7 +195,10 @@ import com.itos.coui.theme.LocalCouiContentColor
 import android.content.Context
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -275,8 +278,8 @@ internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
 /** Discrete 4-step easing: motion jumps like a 2-bit sprite, never glides. */
 internal val PixelSteps = androidx.compose.animation.core.Easing { fraction -> (fraction * 4f).toInt() / 4f }
 
-internal val FalcatePillShape = PixelSteppedShape(6.dp)
-internal val FalcateChipShape = PixelSteppedShape(4.dp)
+internal val FalcatePillShape = PixelSteppedShape(7.dp)
+internal val FalcateChipShape = PixelSteppedShape(6.dp)
 internal val FalcatePillShadow = 0.dp
 internal val FalcatePillTonalElevation = 0.dp
 
@@ -303,6 +306,72 @@ internal fun Modifier.pixelFrame(border: Color, shadow: Color, shape: Shape = Fa
 internal fun Modifier.pixelFrame(): Modifier {
     val scheme = MaterialTheme.colorScheme
     return pixelFrame(scheme.outlineVariant, scheme.surfaceContainerLowest)
+}
+
+/**
+ * Outer pixel panel replacing COUI Group: same blunt stepped corners as
+ * the base panel, proportional extraLarge radius, hard offset edge.
+ * Inner rows carry their own stepped inner panel (see SettingItem).
+ */
+@Composable
+internal fun PixelGroup(content: @Composable () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth().pixelFrame(),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        contentColor = MaterialTheme.colorScheme.onSurface
+    ) {
+        Column(modifier = Modifier.padding(vertical = 8.dp)) { content() }
+    }
+}
+
+internal data class PixelDialogAction(
+    val text: String,
+    val onClick: () -> Unit,
+    val enabled: Boolean = true,
+    val primary: Boolean = false,
+)
+
+/** Dialog panel with the same rounded blunt stepped corners as every panel. */
+@Composable
+internal fun PixelDialog(
+    onDismissRequest: () -> Unit,
+    title: String,
+    confirmAction: PixelDialogAction,
+    dismissAction: PixelDialogAction? = null,
+    visible: Boolean = true,
+    content: @Composable () -> Unit,
+) {
+    if (!visible) return
+    val scheme = MaterialTheme.colorScheme
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        shape = MaterialTheme.shapes.extraLarge,
+        containerColor = scheme.surfaceContainer,
+        titleContentColor = scheme.onSurface,
+        textContentColor = scheme.onSurface,
+        title = { M3Text(title.uppercase(), style = MaterialTheme.typography.titleLarge) },
+        text = { content() },
+        confirmButton = {
+            Button(
+                onClick = confirmAction.onClick,
+                enabled = confirmAction.enabled,
+                shape = FalcateChipShape,
+                border = BorderStroke(2.dp, scheme.outline),
+                elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp)
+            ) { M3Text(confirmAction.text) }
+        },
+        dismissButton = dismissAction?.let { action ->
+            {
+                TextButton(
+                    onClick = action.onClick,
+                    enabled = action.enabled,
+                    shape = FalcateChipShape,
+                    border = BorderStroke(2.dp, scheme.outlineVariant)
+                ) { M3Text(action.text) }
+            }
+        }
+    )
 }
 
 /** Navy pixel-star backdrop, like the Codédex signup page sky. */
@@ -356,8 +425,8 @@ internal fun PixelSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?
     Box(
         modifier = Modifier
             .size(width = 56.dp, height = 32.dp)
-            .background(if (checked) scheme.secondary else scheme.surfaceContainerHigh, PixelSteppedShape(3.dp))
-            .border(2.dp, scheme.outline, PixelSteppedShape(3.dp))
+            .background(if (checked) scheme.secondary else scheme.surfaceContainerHigh, PixelSteppedShape(4.dp))
+            .border(2.dp, scheme.outline, PixelSteppedShape(4.dp))
             .then(
                 if (onCheckedChange != null) {
                     Modifier.clickable { onCheckedChange(!checked) }
@@ -371,7 +440,7 @@ internal fun PixelSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?
         Box(
             modifier = Modifier
                 .size(20.dp)
-                .background(if (checked) scheme.onSecondary else scheme.onSurfaceVariant, PixelSteppedShape(3.dp))
+                .background(if (checked) scheme.onSecondary else scheme.onSurfaceVariant, PixelSteppedShape(4.dp))
         )
     }
 }
@@ -981,7 +1050,7 @@ class MainActivity : ComponentActivity() {
                         actions = if (tab == AppTab.LOGS) {
                             {
                                 val label = stringResource(R.string.export_log)
-                                IconButton(onClick = { shareCurrentLog() }) {
+                                IconButton(onClick = { shareCurrentLog() }, modifier = Modifier.clip(FalcateChipShape)) {
                                     AppIcon(Icons.Filled.Share, label, Modifier.size(28.dp))
                                 }
                             }
@@ -1045,7 +1114,7 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                     dismissAction = {
-                        IconButton(onClick = { previousManager = null }) {
+                        IconButton(onClick = { previousManager = null }, modifier = Modifier.clip(FalcateChipShape)) {
                             AppIcon(Icons.Filled.Close, stringResource(R.string.dismiss), Modifier.size(24.dp))
                         }
                     }
@@ -1094,7 +1163,7 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .blurSurface(PixelSteppedShape(3.dp))
+                    .blurSurface(PixelSteppedShape(4.dp))
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -1123,7 +1192,7 @@ class MainActivity : ComponentActivity() {
         } else {
             M3TopAppBar(
                 modifier = Modifier.blurSurface(
-                    PixelSteppedShape(3.dp)
+                    PixelSteppedShape(4.dp)
                 ),
                 title = {
                     M3Text(
@@ -1135,7 +1204,7 @@ class MainActivity : ComponentActivity() {
                 },
                 navigationIcon = {
                     if (onBack != null) {
-                        IconButton(onClick = onBack) {
+                        IconButton(onClick = onBack, modifier = Modifier.clip(FalcateChipShape)) {
                             AppIcon(
                                 Icons.AutoMirrored.Filled.ArrowBack,
                                 stringResource(R.string.back),
@@ -1256,7 +1325,7 @@ class MainActivity : ComponentActivity() {
                     .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(modifier = Modifier.pixelFrame().blurSurface(PixelSteppedShape(6.dp))) {
+                Box(modifier = Modifier.pixelFrame().blurSurface(PixelSteppedShape(7.dp))) {
                     bar()
                 }
             }
@@ -1264,7 +1333,7 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .blurSurface(PixelSteppedShape(6.dp))
+                    .blurSurface(PixelSteppedShape(7.dp))
             ) {
                 bar()
             }
@@ -1326,9 +1395,17 @@ class MainActivity : ComponentActivity() {
         trailing: @Composable () -> Unit = {}
     ) {
         val colors = CouiPageDefaults.themeColors()
-        // Plain pixel list row inside its section container: fixed centered icon slot, text truncates, no nested
-        // card per row.
-        Box(modifier = modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
+        // Panel-in-panel: every menu/detail row is its own inner panel
+        // with the same rounded blunt stepped corners as the base panel,
+        // large radius proportional to the row height.
+        Box(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 3.dp)
+                .clip(MaterialTheme.shapes.large)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+        ) {
         Item(
             icon = {
                 Box(
@@ -1398,14 +1475,14 @@ PixelSwitch(checked = checked)
             modifier = Modifier
                 .fillMaxWidth()
                 .height(10.dp)
-                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, PixelSteppedShape(3.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .border(2.dp, MaterialTheme.colorScheme.outlineVariant, PixelSteppedShape(4.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh, PixelSteppedShape(4.dp))
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(progress.coerceIn(0f, 1f))
                     .fillMaxHeight()
-                    .background(MaterialTheme.colorScheme.primary)
+                    .background(MaterialTheme.colorScheme.primary, PixelSteppedShape(4.dp))
             )
         }
     }
@@ -1426,7 +1503,7 @@ PixelSwitch(checked = checked)
                     .fillMaxWidth()
                     .heightIn(max = maxHeight)
                     .clip(MaterialTheme.shapes.large)
-                    .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.06f))
+                    .background(scheme.onSurface.copy(alpha = if (CouiTheme.isDark) 0.10f else 0.06f), MaterialTheme.shapes.large)
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp)
             ) {
@@ -1448,7 +1525,7 @@ PixelSwitch(checked = checked)
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(MaterialTheme.shapes.large)
-                .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.18f else 0.12f))
+                .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.18f else 0.12f), MaterialTheme.shapes.large)
                 .clickable(onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 13.dp)
         )
@@ -1526,7 +1603,10 @@ PixelSwitch(checked = checked)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp)
                     .clip(MaterialTheme.shapes.large)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+                    .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
                     .clickable { expanded = !expanded }
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -1558,7 +1638,7 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .fillMaxHeight()
                             .clip(MaterialTheme.shapes.large)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                             .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1580,7 +1660,7 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .fillMaxHeight()
                             .clip(MaterialTheme.shapes.large)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                             .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1602,7 +1682,7 @@ PixelSwitch(checked = checked)
                             .weight(1f)
                             .fillMaxHeight()
                             .clip(MaterialTheme.shapes.large)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
                             .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
                             .padding(horizontal = FalcateSpacing.labelGap, vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1649,7 +1729,7 @@ PixelSwitch(checked = checked)
                     }
                 )
                 SettingItem(
-                    Icons.Filled.CheckCircle,
+                    Icons.Filled.CheckBox,
                     stringResource(R.string.preflight_profile),
                     summary = if (exploit == ExploitKind.UNSUPPORTED) {
                         stringResource(R.string.home_unsupported)
@@ -1676,7 +1756,7 @@ PixelSwitch(checked = checked)
                         summary = Build.FINGERPRINT
                     )
                     SettingItem(
-                        Icons.Filled.CheckCircle,
+                        Icons.Filled.CheckBox,
                         stringResource(R.string.system_diagnostics),
                         summary = when {
                             backendReady && wirelessReady -> "Wireless ADB connected • Backend ready"
@@ -1734,7 +1814,7 @@ PixelSwitch(checked = checked)
                 summary = if (authorized) "Authorized" else "Not authorized"
             )
             SettingItem(
-                Icons.Filled.CheckCircle,
+                Icons.Filled.CheckBox,
                 stringResource(R.string.privileged_backend),
                 summary = if (backendReady) "Ready" else "Waiting for connection or authorization"
             )
@@ -1746,11 +1826,25 @@ PixelSwitch(checked = checked)
     internal fun StatusBadge(tint: Color, modifier: Modifier = Modifier) {
         Canvas(modifier) {
             val stroke = 12.dp.toPx()
-            drawCircle(
-                color = tint,
-                radius = (size.minDimension - stroke) / 2f,
-                style = Stroke(width = stroke)
-            )
+            // Stepped square badge outline, same blunt pixel corners.
+            val inset = stroke / 2f
+            val cut = size.minDimension * 0.18f
+            val badge = Path().apply {
+                moveTo(inset + cut, inset)
+                lineTo(size.width - inset - cut, inset)
+                lineTo(size.width - inset - cut, inset + cut / 2f)
+                lineTo(size.width - inset, inset + cut)
+                lineTo(size.width - inset, size.height - inset - cut)
+                lineTo(size.width - inset - cut, size.height - inset - cut / 2f)
+                lineTo(size.width - inset - cut, size.height - inset)
+                lineTo(inset + cut, size.height - inset)
+                lineTo(inset + cut, size.height - inset - cut / 2f)
+                lineTo(inset, size.height - inset - cut)
+                lineTo(inset, inset + cut)
+                lineTo(inset + cut, inset + cut / 2f)
+                close()
+            }
+            drawPath(path = badge, color = tint, style = Stroke(width = stroke))
             val path = Path().apply {
                 moveTo(size.width * 0.27f, size.height * 0.52f)
                 lineTo(size.width * 0.43f, size.height * 0.68f)
@@ -1831,14 +1925,14 @@ PixelSwitch(checked = checked)
                     .size(26.dp)
                     .graphicsLayer { scaleX = scale; scaleY = scale }
                     .clip(FalcatePillShape)
-                    .border(2.dp, color, PixelSteppedShape(3.dp))
+                    .border(2.dp, color, PixelSteppedShape(4.dp))
             )
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(20.dp)
                     .clip(FalcatePillShape)
-                    .background(color)
+                    .background(color, FalcatePillShape)
             ) {
                 AppIcon(symbol, null, Modifier.size(12.dp), tint = symbolColor)
             }
@@ -2104,18 +2198,19 @@ PixelSwitch(checked = checked)
                     enabled = !busy,
                     modifier = Modifier
                         .weight(1.4f)
-                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFFB97E00), PixelSteppedShape(5.dp))
+                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFFB97E00), PixelSteppedShape(6.dp))
                         .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = PixelSteppedShape(5.dp),
+                    shape = PixelSteppedShape(6.dp),
                     border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
                     elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
                     contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
                 ) {
                     if (busy) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(26.dp),
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            strokeWidth = 3.dp
+                        Box(
+                            modifier = Modifier
+                                .size(22.dp)
+                                .background(MaterialTheme.colorScheme.onPrimary, PixelSteppedShape(4.dp))
+                                .border(2.dp, MaterialTheme.colorScheme.outline, PixelSteppedShape(4.dp))
                         )
                         Spacer(Modifier.width(10.dp))
                     }
@@ -2132,9 +2227,9 @@ PixelSwitch(checked = checked)
                     enabled = !busy,
                     modifier = Modifier
                         .weight(1f)
-                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFF0B6FA8), PixelSteppedShape(5.dp))
+                        .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFF0B6FA8), PixelSteppedShape(6.dp))
                         .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = PixelSteppedShape(5.dp),
+                    shape = PixelSteppedShape(6.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
                         containerColor = MaterialTheme.colorScheme.secondary,
                         contentColor = MaterialTheme.colorScheme.onSecondary
@@ -2243,7 +2338,10 @@ PixelSwitch(checked = checked)
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier
+                .padding(horizontal = 4.dp, vertical = 3.dp)
                 .clip(MaterialTheme.shapes.large)
+                .background(scheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+                .border(2.dp, scheme.outlineVariant, MaterialTheme.shapes.large)
                 .clickable { onClick() }
         )
     }
@@ -2278,8 +2376,7 @@ PixelSwitch(checked = checked)
                     modifier = Modifier.fillMaxWidth().pixelFrame(),
                     shape = MaterialTheme.shapes.large,
                     color = scheme.tertiaryContainer,
-                    contentColor = scheme.onTertiaryContainer,
-                    modifier = Modifier.fillMaxWidth()
+                    contentColor = scheme.onTertiaryContainer
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
@@ -2309,10 +2406,12 @@ PixelSwitch(checked = checked)
                 val selected = choice == manager
                 Surface(
                     shape = MaterialTheme.shapes.large,
-                    color = if (selected) scheme.secondaryContainer else Color.Transparent,
+                    color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerHigh,
                     contentColor = if (selected) scheme.secondary else scheme.onSurface,
-                    modifier = Modifier.fillMaxWidth().then(
-                        if (selected) Modifier.border(2.dp, scheme.secondary, MaterialTheme.shapes.large) else Modifier
+                    modifier = Modifier.fillMaxWidth().border(
+                        2.dp,
+                        if (selected) scheme.secondary else scheme.outlineVariant,
+                        MaterialTheme.shapes.large
                     )
                 ) {
                     ListItem(
@@ -2342,9 +2441,9 @@ PixelSwitch(checked = checked)
                                         .size(24.dp)
                                         .background(
                                             if (selected) scheme.secondary else Color.Transparent,
-                                            PixelSteppedShape(3.dp)
+                                            PixelSteppedShape(4.dp)
                                         )
-                                        .border(2.dp, if (selected) scheme.secondary else scheme.outline, PixelSteppedShape(3.dp))
+                                        .border(2.dp, if (selected) scheme.secondary else scheme.outline, PixelSteppedShape(4.dp))
                                         .clickable { selectManager(choice) },
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -2355,9 +2454,9 @@ PixelSwitch(checked = checked)
                             }
                         },
                         colors = ListItemDefaults.colors(
-                            containerColor = if (selected) scheme.secondaryContainer else Color.Transparent
+                            containerColor = Color.Transparent
                         ),
-                        modifier = Modifier.clickable { selectManager(choice) }
+                        modifier = Modifier.clip(MaterialTheme.shapes.large).clickable { selectManager(choice) }
                     )
                 }
                   }
@@ -2384,7 +2483,7 @@ PixelSwitch(checked = checked)
         ModalBottomSheet(
             onDismissRequest = { showPreflight = false },
             sheetState = rememberModalBottomSheetState(),
-            shape = PixelSteppedShape(7.dp),
+            shape = PixelSteppedShape(8.dp),
             containerColor = scheme.surfaceContainer,
             contentColor = scheme.onSurface
         ) {
@@ -2526,7 +2625,7 @@ PixelSwitch(checked = checked)
                         Box(
                             modifier = Modifier
                                 .clip(MaterialTheme.shapes.small)
-                                .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.10f))
+                                .background(CouiTheme.colorScheme.accent.copy(alpha = if (CouiTheme.isDark) 0.16f else 0.10f), MaterialTheme.shapes.small)
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
@@ -2542,16 +2641,36 @@ PixelSwitch(checked = checked)
                 },
                 onClick = { anchor.open { expanded = true } }
             )
-            Menu(
+            DropdownMenu(
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
-                items = values.map { CouiMenuItem(value = it, text = label(it), selected = it == selected) },
-                onItemClick = { item ->
-                    onSelect(item.value)
-                    expanded = false
-                },
-                anchor = anchor
-            )
+                shape = MaterialTheme.shapes.large,
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                values.forEach { value ->
+                    DropdownMenuItem(
+                        text = { M3Text(label(value)) },
+                        leadingIcon = if (value == selected) {
+                            { AppIcon(Icons.Filled.Check, null, Modifier.size(20.dp)) }
+                        } else {
+                            null
+                        },
+                        onClick = {
+                            onSelect(value)
+                            expanded = false
+                        },
+                        modifier = Modifier
+                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                            .clip(MaterialTheme.shapes.medium)
+                            .background(
+                                if (value == selected) MaterialTheme.colorScheme.secondaryContainer
+                                else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                MaterialTheme.shapes.medium
+                            )
+                    )
+                }
+            }
         }
     }
 
@@ -2587,7 +2706,7 @@ PixelSwitch(checked = checked)
             }
         }
         if (exploit == ExploitKind.CVE99491_X300PRO) {
-            Group {
+            PixelGroup {
                 SettingItem(
                     Icons.Filled.Warning,
                     stringResource(R.string.v2502w_chain_warning_title),
