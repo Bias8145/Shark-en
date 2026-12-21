@@ -256,7 +256,7 @@
     <string name="app_icon_monet_summary">The colored launcher icon is static. Enable themed icons in your launcher (Android 13+) and the system tints the monochrome chip from your wallpaper.</string>
     <string name="app_icon_normal">Normal</string>
     <string name="app_icon_themed">Themed (Monet)</string>
-    <string name="monet_preview">Ready panel preview in the selected theme</string>
+    <string name="monet_preview">Live preview</string>
     <string name="app_icon_themed_steps">To turn it on: long-press the home screen, open Wallpaper &amp; style (or launcher settings), then enable Themed icons. If your launcher has no such option, the normal icon stays.</string>
     <string name="backend_connected">%1$s connected</string>
     <string name="profile_match">profile matches</string>
@@ -271,4 +271,10 @@
     <string name="selinux_label">SELinux</string>
     <string name="android_version">Android version</string>
     <string name="home_menu">Menu</string>
+    <string name="root_running_elapsed">Rooting… %1$ds · keep the app open</string>
+    <string name="root_success_title">Root successful</string>
+    <string name="root_success_summary">%1$s is active · %2$ds</string>
+    <string name="root_failed_title">Root failed</string>
+    <string name="root_failed_summary">%1$s was not activated · %2$ds. Check the log, then cold reboot before retrying.</string>
+    <string name="view_log">View log</string>
 </resources>

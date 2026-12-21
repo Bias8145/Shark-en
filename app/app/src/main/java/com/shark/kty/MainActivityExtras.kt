@@ -384,55 +384,140 @@ M3Group {
                                 reduceMotion = uiSettings.reduceAnimation
                             )
                         }
-                        // Live ready-panel preview in the selected theme:
-                        // same role colors as Home, updates with Monet and
-                        // dark/light/system immediately.
+                        // Live iOS preview: mini Home (status pill,
+                        // segmented, CTA, floating nav) that reacts
+                        // immediately to theme, Monet, blur and nav style.
                         run {
-                            val hero = falcateHeroColors(MaterialTheme.colorScheme)
+                            val scheme = MaterialTheme.colorScheme
                             Surface(
                                 shape = MaterialTheme.shapes.extraLarge,
-                                color = hero.container,
-                                contentColor = hero.content,
+                                color = scheme.background,
+                                contentColor = scheme.onSurface,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(horizontal = 20.dp, vertical = 6.dp)
-                                    .m3Tonal()
                             ) {
-                                Row(
-                                    modifier = Modifier.padding(
-                                        horizontal = 16.dp, vertical = 14.dp
-                                    ),
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                    verticalAlignment = Alignment.CenterVertically
+                                Column(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp)
                                 ) {
-                                    Column(
-                                        modifier = Modifier.weight(1f),
-                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    Surface(
+                                        shape = FalcatePillShape,
+                                        color = scheme.surface,
+                                        contentColor = scheme.onSurface
                                     ) {
-                                        Surface(
-                                            shape = FalcatePillShape,
-                                            color = hero.managerContainer,
-                                            contentColor = hero.content,
-                                            modifier = Modifier.m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, FalcatePillShape)
+                                        Row(
+                                            modifier = Modifier.padding(
+                                                horizontal = 14.dp, vertical = 9.dp
+                                            ),
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                            verticalAlignment = Alignment.CenterVertically
                                         ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(10.dp)
+                                                    .background(
+                                                        Color(0xFF34C759),
+                                                        FalcatePillShape
+                                                    )
+                                            )
                                             M3Text(
-                                                text = stringResource(R.string.home_ready),
+                                                text = stringResource(R.string.monet_preview),
                                                 style = MaterialTheme.typography.labelMedium,
-                                                modifier = Modifier.padding(
-                                                    horizontal = 10.dp, vertical = 4.dp
-                                                )
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
                                             )
                                         }
+                                    }
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .background(
+                                                scheme.surfaceContainerHigh,
+                                                FalcatePillShape
+                                            )
+                                            .padding(4.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        listOf(
+                                            manager.fullLabel,
+                                            stringResource(R.string.extras),
+                                            stringResource(R.string.manual)
+                                        ).forEachIndexed { index, label ->
+                                            Surface(
+                                                shape = FalcatePillShape,
+                                                color = if (index == 0) scheme.surface
+                                                else Color.Transparent,
+                                                contentColor = scheme.onSurface,
+                                                modifier = Modifier.weight(1f)
+                                            ) {
+                                                M3Text(
+                                                    text = label,
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    textAlign = TextAlign.Center,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis,
+                                                    modifier = Modifier.padding(
+                                                        horizontal = 6.dp, vertical = 8.dp
+                                                    )
+                                                )
+                                            }
+                                        }
+                                    }
+                                    Surface(
+                                        shape = FalcatePillShape,
+                                        color = scheme.primary,
+                                        contentColor = scheme.onPrimary,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
                                         M3Text(
-                                            text = stringResource(R.string.monet_preview),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = hero.content.copy(alpha = 0.85f)
+                                            text = stringResource(
+                                                R.string.root_with_manager,
+                                                manager.fullLabel
+                                            ),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            textAlign = TextAlign.Center,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.padding(vertical = 13.dp)
                                         )
                                     }
-                                    AppIcon(
-                                        Icons.Filled.VpnKey, null,
-                                        Modifier.size(34.dp), tint = hero.key
-                                    )
+                                    Surface(
+                                        shape = if (uiSettings.navStyle ==
+                                            FalcateNavStyle.FLOATING
+                                        ) FalcatePillShape else MaterialTheme.shapes.large,
+                                        color = scheme.surface.copy(
+                                            alpha = if (uiSettings.blurEnabled) 0.72f else 1f
+                                        ),
+                                        contentColor = scheme.onSurface,
+                                        shadowElevation = if (uiSettings.navStyle ==
+                                            FalcateNavStyle.FLOATING
+                                        ) 6.dp else 0.dp,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(
+                                                horizontal = 16.dp, vertical = 10.dp
+                                            ),
+                                            horizontalArrangement =
+                                                Arrangement.SpaceBetween
+                                        ) {
+                                            listOf(
+                                                R.string.tab_home,
+                                                R.string.tab_logs,
+                                                R.string.tab_history,
+                                                R.string.tab_about
+                                            ).forEachIndexed { index, labelRes ->
+                                                M3Text(
+                                                    text = stringResource(labelRes),
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = if (index == 0) scheme.primary
+                                                    else scheme.onSurfaceVariant,
+                                                    maxLines = 1
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }

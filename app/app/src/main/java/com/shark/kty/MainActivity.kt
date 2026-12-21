@@ -607,6 +607,10 @@ class MainActivity : ComponentActivity() {
     internal var backendChecking by mutableStateOf(true)
     internal var backendRefreshing by mutableStateOf(false)
     internal var successHapticTick by mutableStateOf(0)
+    // Root process/result presentation only; the flow itself is untouched.
+    internal var rootStartedAtMs by mutableStateOf(0L)
+    internal var rootResult by mutableStateOf<Boolean?>(null)
+    internal var rootResultSeconds by mutableStateOf(0L)
 
     override fun attachBaseContext(newBase: Context) {
         val lang = loadFalcateUiSettings(
@@ -969,8 +973,13 @@ class MainActivity : ComponentActivity() {
                         val dir = if (targetState.ordinal >= initialState.ordinal) 1 else -1
                         // iOS push: incoming page slides over, outgoing
                         // parallaxes a third of the width and dims.
-                        (slideInHorizontally(tween(320, easing = M3Easing)) { it * dir } + fadeIn(tween(200, easing = M3Easing))) togetherWith
-                            (slideOutHorizontally(tween(320, easing = M3Easing)) { -it / 3 * dir } + fadeOut(tween(320, easing = M3Easing)))
+                        if (uiSettings.reduceAnimation) {
+                            fadeIn(tween(160, easing = M3Easing)) togetherWith
+                                fadeOut(tween(160, easing = M3Easing))
+                        } else {
+                            (slideInHorizontally(spring(dampingRatio = 0.92f, stiffness = 380f)) { it * dir } + fadeIn(tween(200, easing = M3Easing))) togetherWith
+                                (slideOutHorizontally(spring(dampingRatio = 0.92f, stiffness = 380f)) { -it / 3 * dir } + fadeOut(tween(280, easing = M3Easing)))
+                        }
                     },
                     label = "tab",
                     modifier = Modifier.fillMaxSize()
@@ -984,8 +993,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showManual,
-                    enter = slideInHorizontally(tween(320, easing = M3Easing)) { it } + fadeIn(tween(200, easing = M3Easing)),
-                    exit = slideOutHorizontally(tween(320, easing = M3Easing)) { it } + fadeOut(tween(320, easing = M3Easing))
+                    enter = slideInHorizontally(spring(dampingRatio = 0.92f, stiffness = 380f)) { it } + fadeIn(tween(200, easing = M3Easing)),
+                    exit = slideOutHorizontally(spring(dampingRatio = 0.92f, stiffness = 380f)) { it } + fadeOut(tween(280, easing = M3Easing))
                 ) {
                     Box(
                         modifier = Modifier
@@ -998,8 +1007,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showExtras,
-                    enter = slideInHorizontally(tween(320, easing = M3Easing)) { it } + fadeIn(tween(200, easing = M3Easing)),
-                    exit = slideOutHorizontally(tween(320, easing = M3Easing)) { it } + fadeOut(tween(320, easing = M3Easing))
+                    enter = slideInHorizontally(spring(dampingRatio = 0.92f, stiffness = 380f)) { it } + fadeIn(tween(200, easing = M3Easing)),
+                    exit = slideOutHorizontally(spring(dampingRatio = 0.92f, stiffness = 380f)) { it } + fadeOut(tween(280, easing = M3Easing))
                 ) {
                     Box(
                         modifier = Modifier
@@ -1012,8 +1021,8 @@ class MainActivity : ComponentActivity() {
                 }
                 AnimatedVisibility(
                     visible = showManager,
-                    enter = slideInHorizontally(tween(320, easing = M3Easing)) { it } + fadeIn(tween(200, easing = M3Easing)),
-                    exit = slideOutHorizontally(tween(320, easing = M3Easing)) { it } + fadeOut(tween(320, easing = M3Easing))
+                    enter = slideInHorizontally(spring(dampingRatio = 0.92f, stiffness = 380f)) { it } + fadeIn(tween(200, easing = M3Easing)),
+                    exit = slideOutHorizontally(spring(dampingRatio = 0.92f, stiffness = 380f)) { it } + fadeOut(tween(280, easing = M3Easing))
                 ) {
                     Box(
                         modifier = Modifier
@@ -1122,8 +1131,61 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        if (busy) {
+            // iOS process pill: floating glass above the tab bar with the
+            // activity spinner and elapsed time; never covers the nav.
+            var elapsedSec by remember { mutableStateOf(0L) }
+            LaunchedEffect(rootStartedAtMs) {
+                while (true) {
+                    elapsedSec = ((System.currentTimeMillis() - rootStartedAtMs) / 1000L)
+                        .coerceAtLeast(0L)
+                    delay(500)
+                }
+            }
+            Box(
+                modifier = Modifier.fillMaxSize().navigationBarsPadding(),
+                contentAlignment = Alignment.BottomCenter
+            ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
+                        bottom = with(density) { navHeightPx.toDp() } + 16.dp
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Surface(
+                    shape = FalcatePillShape,
+                    color = Color.Transparent,
+                    shadowElevation = 8.dp,
+                    modifier = Modifier.blurSurface(FalcatePillShape)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        BreathingDot(
+                            color = MaterialTheme.colorScheme.primary,
+                            kind = StatusMarkKind.RUNNING,
+                            periodMs = 900,
+                            reduceMotion = uiSettings.reduceAnimation
+                        )
+                        M3Text(
+                            text = stringResource(R.string.root_running_elapsed, elapsedSec),
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+            }
+        }
         ManagerSheet()
         PreflightSheet()
+        RootResultSheet()
         UpdateDialog()
         DroidspacesDialog()
         LicenseDetailDialog()
@@ -1164,7 +1226,7 @@ class MainActivity : ComponentActivity() {
         val radius = if (uiSettings.blurStyle == FalcateBlurStyle.MORPH) {
             morphBlurRadiusDp(morph)
         } else {
-            24f
+            uiSettings.blurRadiusDp()
         }
         return this.clip(shape).hazeEffect(
             state = hazeState,
@@ -1172,7 +1234,7 @@ class MainActivity : ComponentActivity() {
                 backgroundColor = scheme.surface,
                 tints = listOf(HazeTint(glass)),
                 blurRadius = radius.dp,
-                noiseFactor = 0.02f,
+                noiseFactor = 0.01f,
                 fallbackTint = HazeTint(scheme.surface),
             ),
         )
@@ -1198,7 +1260,7 @@ class MainActivity : ComponentActivity() {
                 animationSpec = if (uiSettings.reduceAnimation) {
                     androidx.compose.animation.core.snap()
                 } else {
-                    tween(180, easing = M3Easing)
+                    spring(dampingRatio = 0.9f, stiffness = 420f)
                 },
                 label = "largeTitleCollapse",
             )
@@ -2629,7 +2691,7 @@ M3Switch(checked = checked)
             onDismissRequest = { showPreflight = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            containerColor = scheme.surface,
+            containerColor = scheme.background,
             contentColor = scheme.onSurface,
             dragHandle = {
                 Box(
@@ -2651,54 +2713,71 @@ M3Switch(checked = checked)
                         translationY = (1f - entrance.value) * 36f
                     }
                     .navigationBarsPadding()
-                    .padding(horizontal = 24.dp)
-                    .padding(bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                    .padding(horizontal = FalcateSpacing.screenInset)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                M3Text(
-                    text = stringResource(R.string.preflight_title),
-                    style = MaterialTheme.typography.headlineMedium
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PreflightRow(R.string.preflight_device, deviceModel.ifBlank { Build.MANUFACTURER })
-                    PreflightRow(R.string.preflight_kernel, kernelVersion)
-                    PreflightRow(R.string.preflight_profile, exploit.fullLabel)
-                    PreflightRow(R.string.preflight_manager, manager.fullLabel)
-                    PreflightRow(
-                        R.string.preflight_backend,
-                        if (authorized) {
-                            stringResource(R.string.backend_authorized, backendName)
-                        } else {
-                            stringResource(R.string.backend_not_authorized, backendName)
-                        }
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    M3Text(
+                        text = stringResource(R.string.preflight_title),
+                        style = MaterialTheme.typography.headlineSmall
                     )
-                    PreflightRow(
-                        R.string.preflight_extras,
-                        if (activeExtras.isEmpty()) {
-                            stringResource(R.string.preflight_none)
-                        } else {
-                            activeExtras.joinToString(", ")
-                        }
+                    M3Text(
+                        text = deviceModel.ifBlank { Build.MANUFACTURER } +
+                            " \u00b7 " + kernelVersion,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
+                // Compact iOS grouped list: one white/dark group, hairline
+                // separators inset to the text, no card per row.
                 Surface(
-                    modifier = Modifier.fillMaxWidth().m3Tonal(),
                     shape = MaterialTheme.shapes.large,
-                    color = scheme.tertiaryContainer,
-                    contentColor = scheme.onTertiaryContainer
+                    color = scheme.surface,
+                    contentColor = scheme.onSurface,
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = FalcateSpacing.cardPaddingHorizontal, vertical = FalcateSpacing.cardPaddingVertical),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        AppIcon(Icons.Filled.Warning, null, Modifier.size(24.dp))
-                        M3Text(
-                            text = stringResource(R.string.preflight_warning),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f)
+                    Column {
+                        PreflightRow(R.string.preflight_manager, manager.fullLabel)
+                        PreflightSeparator()
+                        PreflightRow(
+                            R.string.preflight_backend,
+                            if (authorized) {
+                                stringResource(R.string.backend_authorized, backendName)
+                            } else {
+                                stringResource(R.string.backend_not_authorized, backendName)
+                            }
+                        )
+                        PreflightSeparator()
+                        PreflightRow(R.string.preflight_profile, exploit.fullLabel)
+                        PreflightSeparator()
+                        PreflightRow(
+                            R.string.preflight_extras,
+                            if (activeExtras.isEmpty()) {
+                                stringResource(R.string.preflight_none)
+                            } else {
+                                activeExtras.joinToString(", ")
+                            }
                         )
                     }
+                }
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                ) {
+                    AppIcon(
+                        Icons.Filled.Warning, null, Modifier.size(18.dp),
+                        tint = Color(0xFFFF9500)
+                    )
+                    M3Text(
+                        text = stringResource(R.string.preflight_warning),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f)
+                    )
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -2736,30 +2815,149 @@ M3Switch(checked = checked)
     }
 
     @Composable
+    internal fun PreflightSeparator() {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp)
+                .height(0.5.dp)
+                .background(MaterialTheme.colorScheme.outlineVariant)
+        )
+    }
+
+    @Composable
     internal fun PreflightRow(labelRes: Int, value: String) {
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.fillMaxWidth().m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            M3Text(
+                text = stringResource(labelRes),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            M3Text(
+                text = value,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.End,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+
+    /**
+     * iOS result sheet after a manual root run: semantic status dot,
+     * manager + duration, view-log and close actions. Presentation
+     * only; shown from the existing runFlow completion.
+     */
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Composable
+    internal fun RootResultSheet() {
+        val result = rootResult ?: return
+        val scheme = MaterialTheme.colorScheme
+        val dark = CouiTheme.isDark
+        val accent = if (result) {
+            if (dark) Color(0xFF30D158) else Color(0xFF34C759)
+        } else {
+            if (dark) Color(0xFFFF453A) else Color(0xFFFF3B30)
+        }
+        ModalBottomSheet(
+            onDismissRequest = { rootResult = null },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            containerColor = scheme.background,
+            contentColor = scheme.onSurface,
+            dragHandle = {
+                Box(
+                    modifier = Modifier
+                        .padding(top = 10.dp, bottom = 4.dp)
+                        .size(width = 40.dp, height = 5.dp)
+                        .background(
+                            scheme.onSurfaceVariant.copy(alpha = 0.35f),
+                            FalcatePillShape
+                        )
+                )
+            }
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = FalcateSpacing.screenInset)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                M3Text(
-                    text = stringResource(labelRes),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                M3Text(
-                    text = value,
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .background(accent.copy(alpha = 0.14f), FalcatePillShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    BreathingDot(
+                        color = accent,
+                        kind = if (result) StatusMarkKind.READY
+                        else StatusMarkKind.UNSUPPORTED,
+                        periodMs = 1600,
+                        reduceMotion = true
+                    )
+                }
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    M3Text(
+                        text = stringResource(
+                            if (result) R.string.root_success_title
+                            else R.string.root_failed_title
+                        ),
+                        style = MaterialTheme.typography.headlineSmall,
+                        textAlign = TextAlign.Center
+                    )
+                    M3Text(
+                        text = stringResource(
+                            if (result) R.string.root_success_summary
+                            else R.string.root_failed_summary,
+                            manager.fullLabel, rootResultSeconds
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = scheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextButton(
+                        onClick = {
+                            rootResult = null
+                            tab = AppTab.LOGS
+                        },
+                        modifier = Modifier.heightIn(min = 52.dp)
+                    ) {
+                        M3Text(text = stringResource(R.string.view_log))
+                    }
+                    Button(
+                        onClick = { rootResult = null },
+                        modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                        shape = FalcatePillShape
+                    ) {
+                        M3Text(
+                            text = stringResource(R.string.close),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+                }
             }
         }
     }
@@ -2919,7 +3117,7 @@ M3Switch(checked = checked)
         if (!binderReady || !authorized) return
         autoRootRequested = false
         addLog("Auto root on boot: running")
-        runFlow()
+        runFlow(showResultSheet = false)
     }
 
     internal fun refreshKsuAsync(onComplete: () -> Unit = {}) {
@@ -3307,8 +3505,10 @@ M3Switch(checked = checked)
             .onFailure { addLog("Failed to open manager: $it") }
     }
 
-    internal fun runFlow() {
+    internal fun runFlow(showResultSheet: Boolean = true) {
         busy = true
+        rootResult = null
+        rootStartedAtMs = System.currentTimeMillis()
         val softReboot = softRebootAfter
         val startedAt = System.currentTimeMillis()
         HistoryStore.start(applicationContext, manager.fullLabel, exploit.fullLabel, kernelVersion, deviceModel)
@@ -3474,6 +3674,11 @@ M3Switch(checked = checked)
                 withContext(Dispatchers.Main) {
                     busy = false
                     if (success) successHapticTick++
+                    if (showResultSheet) {
+                        rootResultSeconds =
+                            ((System.currentTimeMillis() - startedAt) / 1000L).coerceAtLeast(0L)
+                        rootResult = success
+                    }
                 }
             }
         }
