@@ -80,7 +80,6 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.NotificationsOff
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RemoveModerator
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Wifi
@@ -118,6 +117,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
@@ -235,7 +235,6 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Help
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -264,6 +263,7 @@ import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -1866,22 +1866,28 @@ M3Switch(checked = checked)
         }
     }
 
+    /** States carried by the status pill mark. */
+    internal enum class StatusMarkKind { READY, NEEDS_AUTH, UNSUPPORTED, RUNNING }
+
     /**
-     * Breathing status mark: a filled circle carrying the state symbol
-     * (check ready, question needs authorization, cross unsupported,
-     * refresh while running). Color and tempo follow the real app state.
+     * SF Symbols style status mark (checkmark.circle.fill and friends):
+     * one filled semantic circle with a bold white glyph drawn dead
+     * center, instead of a small Material icon floating inside a
+     * shrinking dot. Ready is a thick rounded check, needs-auth a
+     * question mark, unsupported a cross, all in the same circle at
+     * the same weight; running is an iOS activity spinner. Breathing
+     * is a barely-there scale so the glyph never looks deformed.
      */
     @Composable
     internal fun BreathingDot(
         color: Color,
-        symbol: androidx.compose.ui.graphics.vector.ImageVector,
-        symbolColor: Color,
+        kind: StatusMarkKind,
         periodMs: Int,
         reduceMotion: Boolean
     ) {
         val transition = rememberInfiniteTransition(label = "breathingDot")
         val pulse by transition.animateFloat(
-            initialValue = 0.72f,
+            initialValue = 0.96f,
             targetValue = 1f,
             animationSpec = infiniteRepeatable(
                 animation = tween(periodMs),
@@ -1889,17 +1895,103 @@ M3Switch(checked = checked)
             ),
             label = "breathingDotPulse"
         )
-        val scale = if (reduceMotion) 0.9f else pulse
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(24.dp)) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(20.dp)
-                    .graphicsLayer { scaleX = scale; scaleY = scale }
-                    .clip(FalcatePillShape)
-                    .background(color, FalcatePillShape)
-            ) {
-                AppIcon(symbol, null, Modifier.size(12.dp), tint = symbolColor)
+        val spin by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(900, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "statusMarkSpin"
+        )
+        val scale = if (reduceMotion || kind == StatusMarkKind.RUNNING) 1f else pulse
+        Canvas(
+            modifier = Modifier
+                .size(22.dp)
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                    if (kind == StatusMarkKind.RUNNING && !reduceMotion) {
+                        rotationZ = spin
+                    }
+                }
+        ) {
+            val w = size.width
+            val h = size.height
+            val glyph = Stroke(
+                width = w * 0.115f,
+                cap = StrokeCap.Round,
+                join = StrokeJoin.Round
+            )
+            if (kind == StatusMarkKind.RUNNING) {
+                // iOS activity indicator: eight spokes, fading tail.
+                for (i in 0 until 8) {
+                    val angle = Math.toRadians(i * 45.0 - 90.0)
+                    val cos = kotlin.math.cos(angle).toFloat()
+                    val sin = kotlin.math.sin(angle).toFloat()
+                    drawLine(
+                        color = color.copy(alpha = 0.25f + 0.75f * i / 7f),
+                        start = Offset(w / 2 + cos * w * 0.20f, h / 2 + sin * h * 0.20f),
+                        end = Offset(w / 2 + cos * w * 0.42f, h / 2 + sin * h * 0.42f),
+                        strokeWidth = w * 0.11f,
+                        cap = StrokeCap.Round
+                    )
+                }
+                return@Canvas
+            }
+            drawCircle(color = color, radius = w / 2f)
+            when (kind) {
+                StatusMarkKind.READY -> {
+                    val check = Path().apply {
+                        moveTo(w * 0.295f, h * 0.515f)
+                        lineTo(w * 0.445f, h * 0.665f)
+                        lineTo(w * 0.715f, h * 0.355f)
+                    }
+                    drawPath(check, Color.White, style = glyph)
+                }
+                StatusMarkKind.NEEDS_AUTH -> {
+                    val r = w * 0.155f
+                    val cx = w * 0.5f
+                    val cy = h * 0.405f
+                    drawArc(
+                        color = Color.White,
+                        startAngle = 170f,
+                        sweepAngle = 230f,
+                        useCenter = false,
+                        topLeft = Offset(cx - r, cy - r),
+                        size = Size(r * 2, r * 2),
+                        style = glyph
+                    )
+                    drawLine(
+                        color = Color.White,
+                        start = Offset(cx + r * 0.77f, cy + r * 0.64f),
+                        end = Offset(cx, h * 0.60f),
+                        strokeWidth = glyph.width,
+                        cap = StrokeCap.Round
+                    )
+                    drawCircle(
+                        color = Color.White,
+                        radius = glyph.width * 0.62f,
+                        center = Offset(cx, h * 0.735f)
+                    )
+                }
+                StatusMarkKind.UNSUPPORTED -> {
+                    drawLine(
+                        color = Color.White,
+                        start = Offset(w * 0.355f, h * 0.355f),
+                        end = Offset(w * 0.645f, h * 0.645f),
+                        strokeWidth = glyph.width,
+                        cap = StrokeCap.Round
+                    )
+                    drawLine(
+                        color = Color.White,
+                        start = Offset(w * 0.645f, h * 0.355f),
+                        end = Offset(w * 0.355f, h * 0.645f),
+                        strokeWidth = glyph.width,
+                        cap = StrokeCap.Round
+                    )
+                }
+                StatusMarkKind.RUNNING -> Unit
             }
         }
     }
@@ -1928,11 +2020,14 @@ M3Switch(checked = checked)
             else -> stringResource(R.string.home_needs_backend) + " \u00b7 " +
                 stringResource(R.string.backend_not_connected, backendName)
         }
+        // Fixed iOS semantic colors so ready always reads green and
+        // unsupported always red, whatever the Monet seed is.
+        val darkSurface = scheme.background.luminance() < 0.5f
         val statusColor = when {
-            unsupported -> scheme.error
+            unsupported -> if (darkSurface) Color(0xFFFF453A) else Color(0xFFFF3B30)
             busy -> scheme.primary
-            granted -> scheme.tertiary
-            else -> Color(0xFFFF9500)
+            granted -> if (darkSurface) Color(0xFF30D158) else Color(0xFF34C759)
+            else -> if (darkSurface) Color(0xFFFF9F0A) else Color(0xFFFF9500)
         }
         Row(modifier = Modifier.fillMaxWidth()) {
             Surface(
@@ -1958,17 +2053,11 @@ M3Switch(checked = checked)
                 ) {
                     BreathingDot(
                         color = statusColor,
-                        symbol = when {
-                            unsupported -> Icons.Filled.Close
-                            busy -> Icons.Filled.Refresh
-                            granted -> Icons.Filled.Check
-                            else -> Icons.Filled.Help
-                        },
-                        symbolColor = when {
-                            unsupported -> scheme.onError
-                            busy -> scheme.onPrimary
-                            granted -> Color.White
-                            else -> Color.White
+                        kind = when {
+                            unsupported -> StatusMarkKind.UNSUPPORTED
+                            busy -> StatusMarkKind.RUNNING
+                            granted -> StatusMarkKind.READY
+                            else -> StatusMarkKind.NEEDS_AUTH
                         },
                         periodMs = when {
                             unsupported -> 1600
