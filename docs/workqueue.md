@@ -3373,3 +3373,32 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   #148), open PR 0, total open comments 41, no open needs-info.
 - #210 is still `bug`, open, last comment 2026-12-20T18:47:25Z (author
   waiting for official release/compatibility confirmation), unchanged.
+
+### CPH2649 17.0.2.300 discovery + static profile screen (2026-12-21 21:15 JST)
+
+- Owner asked whether CPH2649 .300 had been tested and supplied the official
+  OTA URL.  Rechecked all docs/logs/sessions: no CPH2649 .300 test existed;
+  only CPH2649 .202 and separate PJZ110/CPH2841 .300 records.  Downloaded the
+  user-supplied OTA with a Range-GET check (HEAD is not valid for this
+  OSS pre-signed URL) and verified it.
+- OTA metadata: **CPH2649_17.0.2.300(EX01)**, OTA ID
+  **CPH2649_11.H.10_3100_202612081707**, post-build
+  `V.R4T3.456e089-1df6ee4-1df6c34`, patch 2026-12-01.  ZIP 8,968,678,359
+  bytes, MD5 `47be82faccfaa93c46a403defb1886e3` matches header, SHA-256
+  `61E601A6E826F904EA25C4F03F29236D0934994FD47727560FD6CCE6E9E3CC4A`.
+  54 payload partitions; artifacts under
+  `E:\rootsec_diag\op13-cph2649-ota-300\`.
+- New boot SHA-256 `17D8D5FA…E2712`; kernel
+  **`6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k`** (raw image SHA
+  `4B190249…18FC`).  This kernel is **not present in current Shark-en main**;
+  CPH2649 only maps g4127, so .300 has no profile mapping yet.
+- `shark-port pipeline` vs `k66118-cph2653.json`: engine k66118,
+  **same-layout**, only `timer_site` `0xffffffc080195d48` ->
+  `0xffffffc080195d6c` and `timer_low21` `0x195d48` -> `0x195d6c` differ;
+  copy_low21 0xab93c, selinux_state, panic_on_warn, task_cred, k_itimer_it
+  and other BTF fields are unchanged.  Existing g4127 CPH2649 profile uses
+  K66118_FLAG_RELIABILITY.
+- Wrote static note **`docs/op13-cph2649-300-screen.md`**.  No code/native/APK
+  change and no device test/flash.  This new kernel needs its own candidate
+  entry and on-device 3/3 validation; prior CPH2649 .202 result was
+  incomplete (20624 1/3; 2.6.1 baseline 3 successes + one unexplained timeout).
