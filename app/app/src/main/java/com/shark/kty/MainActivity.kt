@@ -270,6 +270,35 @@ internal val FalcatePillShape = RoundedCornerShape(999.dp)
 internal val FalcatePillShadow = 6.dp
 internal val FalcatePillTonalElevation = 1.dp
 
+/**
+ * Style B tonal-stack colors for filter/choice chips: unselected chips sit
+ * one tonal step above their panel, the selected chip uses the same Monet
+ * manager container as the manager pill and selected navbar pill.
+ */
+@Composable
+internal fun falcatePillChipColors(): SelectableChipColors {
+    val scheme = MaterialTheme.colorScheme
+    val hero = falcateHeroColors(scheme)
+    return FilterChipDefaults.filterChipColors(
+        containerColor = scheme.surfaceContainerHigh,
+        labelColor = scheme.onSurfaceVariant,
+        iconColor = scheme.onSurfaceVariant,
+        selectedContainerColor = hero.managerContainer,
+        selectedLabelColor = scheme.onPrimaryContainer,
+        selectedLeadingIconColor = scheme.onPrimaryContainer,
+        selectedTrailingIconColor = scheme.onPrimaryContainer
+    )
+}
+
+/** Style B tonal-stack elevation for filter/choice chips. */
+@Composable
+internal fun falcatePillChipElevation(): SelectableChipElevation =
+    FilterChipDefaults.filterChipElevation(
+        elevation = FalcatePillTonalElevation,
+        pressedElevation = FalcatePillShadow,
+        disabledElevation = 0.dp
+    )
+
 internal data class LicenseText(
     val name: String,
     val url: String?,
