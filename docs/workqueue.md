@@ -3274,3 +3274,23 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   user comments/reviews, one admin comment, one closure.  After actions:
   open issues 8 (#210, #204, #186, #185, #184, #162, #152, #148), total
   open comments 41.  No device access.
+
+### 11:30 JST (Dec 21) own-side check: duplicate klee success report #212 closed
+
+- New issue **#212** by h9render (created 2026-12-21T02:14:38Z) reports one
+  clean-boot success for Redmi Turbo 5 / POCO X8 Pro (`klee`) on
+  `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`, using a local
+  2.6.4-tag build with `SHARK_ALLOW_EXPERIMENTAL=true` and a self-signed
+  key; it says not maintainer-verified, includes a full history log
+  (5855 ms, uid=0, Enforcing) and asks for promotion/consideration.
+- It is the same unsupported device request as #211 (closed NOT_PLANNED).
+  The profile-triage trace is present, but a generic existing profile and
+  a local experimental-flag build do not change the README policy for new
+  devices; no maintainer verification and no 3/3 stable claim.
+- Commented and closed #212 as **NOT_PLANNED**, no labels:
+  https://github.com/kpgc10kai/Shark-en/issues/212#issuecomment-7899654190
+  ("same klee new-device request as #211 ... local build with
+  SHARK_ALLOW_EXPERIMENTAL=true succeeding once does not change the
+  new-device policy ... no support is promised.")
+- After closure: open issues 8, open PR 0, open-issue comments 41
+  (#212 is closed with one admin comment).  No device access.
