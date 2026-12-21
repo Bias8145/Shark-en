@@ -3602,3 +3602,45 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Docs: CPH2649 table row + Unreleased profile entry;
   `docs/op13-cph2649-300-screen.md` status updated to integrated/main
   and combined-test-build, still 3/3 pending.  No release/tag yet.
+
+### CPH2649 .300 post-conversion validation (2026-12-21 23:24–23:38 JST)
+
+- User reported conversion ready.  Device serial `7ce26aee`, product
+  `CPH2649IN` / `OP5D55L1`, model `CPH2649`, build
+  `CPH2649_17.0.2.300(EX01)`, kernel
+  `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k`, slot A, Enforcing.
+  First boot boot_id `f1fca54c…e812`, BOOT_REASON=reboot,factory_reset;
+  conversion wiped the user apps.
+- Installed **20608 / 2.6.4-300-test** (the combined build containing
+  accepted PJZ110 .300 + CPH2649 .300), KernelSU v3.3.1 (32680), and
+  Shizuku 13.6.0.  Shizuku initially hit ColorOS "The permission of adb
+  is limited"; the owner set the permission-monitoring workaround
+  ("設定したよ") and Shizuku then showed authorized.  Test settings:
+  screen timeout 30 min, stay_on_while_plugged_in=2.  Restarted Shizuku
+  with `/data/local/tmp/rootlab-shizuku-start.sh` each boot.
+- The converted device **did not show Unsupported**: Shark-en displayed
+  Kernel version gcfe96… and Exploit CVE-2026-98260-6.6.118 before
+  every run, confirming the main mapping works.
+- Results, all with no su/kernelsu and Enforcing beforehand (new
+  boot_id each run):
+  - run1 boot `f1fca54c…e812`, start 23:29:00: **auto-reboot** in
+    fake_uid after `burst hit=1 after 5ms`; after reboot boot_id
+    `f864bd89…c837`, boot reason reboot, no root/kernelsu; History
+    **In progress**.  Partial log SHA-256 `469FE293…9ED9`.
+  - run2 boot `a5140b7d…f757`, start 23:31:18: **SUCCESS**, 2689ms.
+  - run3 boot `00ed209b…67ab`, start 23:32:48: **SUCCESS**, 2872ms.
+  - run4 boot `b58cb659…d364`, start 23:34:23: **SUCCESS**, 2806ms.
+  - run5 boot `5ecce1e3…575e`, start 23:35:56: **SUCCESS**, 2909ms.
+  - run6 boot `faebeba3…8c55`, start 23:37:26: **SUCCESS**, 3190ms.
+  All five successes: uid=0 (u:r:ksu:s0), Enforcing,
+  kernelsu 180224 1 - Live, KernelSU Manager
+  Working [Jailbreak mode] / v3.3.1 (32680-5) / LKM.
+- **Sequence F S S S S S = 5 successes / 1 auto-reboot in 6 attempts**
+  (run2–6 five consecutive successes).  Not a clean 3/3 result; CPH2649
+  .300 stays 3/3 pending.  Owner acceptance is still needed (same
+  decision as the PJZ110 .300 5/6 accepted earlier).
+- Rebooted after run6: final boot_id `49f133f5…fbecdc`, uptime16s,
+  `.300`, slot A, Enforcing, **no su/kernelsu**, Shizuku stopped, 20608
+  installed.  Evidence logs/screenshots names and SHA-256 are in new
+  **`docs/op13-cph2649-300-validation.md`**; README CPH2649 row and
+  Unreleased notes now carry the 5/6 result and pending status.

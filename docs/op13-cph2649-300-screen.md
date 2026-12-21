@@ -1,7 +1,8 @@
 # CPH2649 17.0.2.300 — static profile screen (2026-12-21 JST)
 
 Status: **candidate integrated into main for the converted CPH2649 .300 build;
-combined signed test APK 20608 built; no device test yet.**
+combined signed test APK 20608 built.  First validation round: 5 successes /
+1 auto-reboot in 6 attempts; not clean 3/3; owner decision pending.**
 This build was not tested before the user supplied the OTA link on
 2026-12-21.  It has a different kernel from the supported CPH2649 g4127
 build, so it is a new profile candidate, not a repeat of the .202 test.

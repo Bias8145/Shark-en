@@ -28,9 +28,13 @@ one of the versions below **exactly**; anything else is rejected.
 - OnePlus 13 (CPH2649, IN) / ColorOS 17.0.2.300(EX01): add the
   `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` profile
   (`k66118`, same BTF layout as the older CPH2649 build; timer_site moved
-  to `0xffffffc080195d6c`).  Profile available; on-device 3/3 validation
-  is still pending (the profile is mapped so the converted build is not
-  classified as Unsupported).  Not in the 2.6.4 release.
+  to `0xffffffc080195d6c`).  Profile available and mapped so the
+  converted build is not classified as Unsupported.  On the converted
+  device with the combined 20608 build, run1 auto-rebooted in the
+  fake_uid stage and runs2–6 succeeded: 5 successes and one auto-reboot
+  in six clean-boot attempts.  This is not clean 3/3, has not yet been
+  accepted by the owner, and no stability is guaranteed.  Not in the
+  2.6.4 release.
 - OnePlus 13 (PJZ110, CN) / 17.0.1.202: the `gb1422e39c313` profile passed
   3/3 clean-boot app-UI validation with the official Shark-en 2.6.4
   (KernelSU 3.3.1, Shizuku 13.6.0; 2026-12-20).  The 17.0.2.300 profile
@@ -719,5 +723,4 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
