@@ -157,6 +157,7 @@ import roro.stellar.Stellar
 import roro.stellar.manager.StellarSettings
 import roro.stellar.manager.adb.AdbPairingService
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.selection.selectable
@@ -459,35 +460,176 @@ internal fun PixelDialog(
     )
 }
 
-/** Navy pixel-star backdrop, like the Codédex signup page sky. */
+/** Navy backdrop: small pixel stars only. */
 @Composable
-internal fun PixelStarfield(modifier: Modifier = Modifier) {
+internal fun PixelStarfield(reduceMotion: Boolean = false, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
+    val transition = rememberInfiniteTransition(label = "pixelStars")
+    val phase by transition.animateFloat(
+        initialValue = 0f, targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1600, easing = PixelSteps),
+            repeatMode = RepeatMode.Reverse
+        ), label = "pixelStarsPhase"
+    )
+    val step = if (reduceMotion) 2 else (phase * 4f).toInt().coerceIn(0, 3)
     Canvas(modifier = modifier.fillMaxSize()) {
         val stars = listOf(
             0.08f to 0.06f, 0.22f to 0.14f, 0.86f to 0.09f, 0.94f to 0.22f,
             0.14f to 0.34f, 0.90f to 0.42f, 0.06f to 0.58f, 0.96f to 0.66f,
             0.18f to 0.82f, 0.82f to 0.88f, 0.55f to 0.05f, 0.40f to 0.95f,
+            0.34f to 0.24f, 0.68f to 0.30f, 0.28f to 0.52f, 0.74f to 0.58f,
+            0.48f to 0.72f, 0.12f to 0.94f, 0.62f to 0.92f, 0.98f to 0.36f,
         )
         stars.forEachIndexed { i, (x, y) ->
-            val px = if (i % 3 == 0) 6.dp.toPx() else 4.dp.toPx()
-            val c = if (i % 3 == 0) scheme.secondary else scheme.tertiary.copy(alpha = 0.55f)
+            val px = if (i % 3 == 0) 5.dp.toPx() else 3.dp.toPx()
+            val base = if (i % 3 == 0) scheme.secondary else scheme.tertiary
+            // Discrete twinkle: alpha jumps in 4 hard steps, offset per star.
+            val alpha = 0.35f + ((i + step) % 4) * 0.18f
             drawRect(
-                color = c,
+                color = base.copy(alpha = alpha),
                 topLeft = Offset(size.width * x, size.height * y),
                 size = androidx.compose.ui.geometry.Size(px, px),
             )
-            // Pixel sparkle: hard plus arms on every fourth star.
-            if (i % 4 == 0) {
-                val cx = size.width * x + px / 2
-                val cy = size.height * y + px / 2
-                val arm = 7.dp.toPx()
-                drawRect(color = c.copy(alpha = 0.8f),
-                    topLeft = Offset(cx - arm, cy - 1.dp.toPx()),
-                    size = androidx.compose.ui.geometry.Size(arm * 2, 2.dp.toPx()))
-                drawRect(color = c.copy(alpha = 0.8f),
-                    topLeft = Offset(cx - 1.dp.toPx(), cy - arm),
-                    size = androidx.compose.ui.geometry.Size(2.dp.toPx(), arm * 2))
+        }
+    }
+}
+
+/** Small relevant pixel illustration (kernel chip / log / history), not a brand logo. */
+internal enum class PixelArtKind { CHIP, LOG, HISTORY }
+
+@Composable
+internal fun PixelIllustration(kind: PixelArtKind, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val rows = when (kind) {
+        PixelArtKind.CHIP -> listOf(
+            "..a....a..",
+            "..a....a..",
+            ".bbbbbbbb.",
+            "abccbbccba",
+            "abccccccba",
+            "abccddccba",
+            "abccccccba",
+            ".bbbbbbbb.",
+            "..a....a..",
+            "..a....a..",
+        )
+        PixelArtKind.LOG -> listOf(
+            ".bbbbbb...",
+            ".bcccccbb.",
+            ".bcddcccb.",
+            ".bcccccbc.",
+            ".bcddcccb.",
+            ".bcccccbc.",
+            ".bbbbbbcc.",
+            "......cccc",
+            ".......cc.",
+            "..........",
+        )
+        PixelArtKind.HISTORY -> listOf(
+            "...bbbb...",
+            ".bbccccbb.",
+            ".bccddccb.",
+            "bccdddcccb",
+            "bccddccccb",
+            "bccddccccb",
+            "bccccccccc",
+            ".bccddccb.",
+            ".bbccccbb.",
+            "...bbbb...",
+        )
+    }
+    Canvas(modifier = modifier) {
+        val cols = rows.maxOf { it.length }
+        val cell = minOf(size.width / cols, size.height / rows.size)
+        val ox = (size.width - cell * cols) / 2f
+        val oy = (size.height - cell * rows.size) / 2f
+        rows.forEachIndexed { r, row ->
+            row.forEachIndexed { c, ch ->
+                val color = when (ch) {
+                    'a' -> scheme.secondary
+                    'b' -> scheme.outline
+                    'c' -> scheme.primary
+                    'd' -> scheme.tertiary
+                    else -> null
+                }
+                if (color != null) {
+                    drawRect(
+                        color = color,
+                        topLeft = Offset(ox + c * cell, oy + r * cell),
+                        size = androidx.compose.ui.geometry.Size(cell, cell),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** True pixel glyphs for common icons, drawn on an 8x8 grid. */
+internal fun pixelGlyphRows(name: String): List<String>? = when {
+    name.contains("Home", true) -> listOf("...aa...","..aaaa..",".aaaaaa.","aaaaaaaa","aa.aa.aa","aa.aa.aa","aa....aa","aa....aa")
+    name.contains("History", true) || name.contains("Schedule", true) -> listOf("..aaaa..",".aa..aa.","aa.a..aa","aa.aa.aa","aa..a.aa","aa....aa",".aa..aa.","..aaaa..")
+    name.contains("Search", true) -> listOf(".aaaa...","aa..aa..","aa..aa..",".aaaa...","...aa...","....aa..",".....aa.","......aa")
+    name.contains("Close", true) -> listOf("aa....aa",".aa..aa.","..aaaa..","...aa...","...aa...","..aaaa..",".aa..aa.","aa....aa")
+    name.contains("Check", true) -> listOf(".......a","......aa",".....aa.","a...aa..","aa.aa...",".aaa....","..a.....","........")
+    name.contains("Wifi", true) -> listOf(".aaaaaa.","aa....aa","..aaaa..",".aa..aa.","...aa...","...aa...","........","...aa...")
+    name.contains("Tune", true) || name.contains("Extension", true) -> listOf("aa..aa..","aa..aa..","aaaaaaaa","aa..aa..","..aa..aa","..aa..aa","aaaaaaaa","..aa..aa")
+    name.contains("MenuBook", true) || name.contains("Notes", true) -> listOf(".aaaaaa.","aa....aa","aa.aa.aa","aa....aa","aa.aa.aa","aa....aa","aa....aa",".aaaaaa.")
+    name.contains("Smartphone", true) -> listOf("..aaaa..","..a..a..","..a..a..","..a..a..","..a..a..","..a..a..","..aaaa..","...aa...")
+    name.contains("Security", true) || name.contains("Shield", true) -> listOf(".aaaaaa.","aa....aa","aa.aa.aa","aa.aa.aa",".aa..aa.",".aa..aa.","..aaaa..","...aa...")
+    name.contains("Share", true) -> listOf(".....aa.","....aaaa","...aa...","aaaaaaaa","aaaaaaaa","...aa...","....aaaa",".....aa.")
+    name.contains("ArrowBack", true) -> listOf("...aa...","..aa....",".aa.....","aaaaaaaa","aaaaaaaa",".aa.....","..aa....","...aa...")
+    name.contains("KeyboardArrowRight", true) -> listOf("...aa...","....aa..",".....aa.","aaaaaaaa","aaaaaaaa",".....aa.","....aa..","...aa...")
+    name.contains("Warning", true) || name.contains("Help", true) -> listOf("...aa...","..aaaa..","..a..a..",".aa..aa.",".aaaaaa.","aaaaaaaa","...aa...","........")
+    name.contains("Refresh", true) || name.contains("Restart", true) -> listOf("..aaaaa.",".aa...aa","aa....a.","......aa","..aa....",".aa.....","aa...aa.",".aaaaa..")
+    name.contains("Info", true) -> listOf("..aaaa..",".aa..aa.","aa.aa.aa","aa....aa","aa.aa.aa","aa.aa.aa",".aa..aa.","..aaaa..")
+    name.contains("ContentCopy", true) || name.contains("Copy", true) -> listOf("..aaaaaa","..a....a","..a.aaaa","..a.a..a","aaaaa..a","a...a..a","a...aaaa","aaaaa...")
+    name.contains("Download", true) -> listOf("...aa...","...aa...","...aa...",".aaaaaa.","..aaaa..","...aa...","aaaaaaaa","aaaaaaaa")
+    else -> null
+}
+
+/** 3D press: face drops in hard steps while pressed, depth collapses. */
+@Composable
+internal fun Modifier.pixelPress(source: MutableInteractionSource): Modifier {
+    val pressed by source.collectIsPressedAsState()
+    val drop by animateFloatAsState(
+        targetValue = if (pressed) 1f else 0f,
+        animationSpec = tween(120, easing = PixelSteps),
+        label = "pixelPress"
+    )
+    return this.offset(y = (drop * 5).dp)
+}
+
+/** Pixel wipe: navy blocks sweep across in discrete columns on tab change. */
+@Composable
+internal fun PixelWipeOverlay(tab: AppTab, reduceMotion: Boolean) {
+    if (reduceMotion) return
+    val scheme = MaterialTheme.colorScheme
+    var first by remember { mutableStateOf(true) }
+    val progress = remember { Animatable(1f) }
+    LaunchedEffect(tab) {
+        if (first) { first = false; return@LaunchedEffect }
+        progress.snapTo(0f)
+        progress.animateTo(1f, tween(280, easing = PixelSteps))
+    }
+    if (progress.value >= 1f) return
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        val cols = 8
+        val colW = size.width / cols
+        for (i in 0 until cols) {
+            val local = ((progress.value * (cols + 2)) - i).coerceIn(0f, 1f)
+            val h = size.height * (1f - local)
+            if (h > 0f) {
+                drawRect(
+                    color = scheme.background,
+                    topLeft = Offset(i * colW, 0f),
+                    size = androidx.compose.ui.geometry.Size(colW, h),
+                )
+                drawRect(
+                    color = scheme.secondary,
+                    topLeft = Offset(i * colW, h - 6.dp.toPx()),
+                    size = androidx.compose.ui.geometry.Size(colW, 6.dp.toPx()),
+                )
             }
         }
     }
@@ -1064,7 +1206,7 @@ class MainActivity : ComponentActivity() {
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
         ) {
-            PixelStarfield()
+            PixelStarfield(reduceMotion = uiSettings.reduceAnimation)
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -1087,6 +1229,7 @@ class MainActivity : ComponentActivity() {
                         AppTab.ABOUT -> AboutScreen(inner)
                     }
                 }
+                PixelWipeOverlay(tab, uiSettings.reduceAnimation)
                 AnimatedVisibility(
                     visible = showManual,
                     enter = slideInHorizontally(tween(160, easing = PixelSteps)) { it } + fadeIn(tween(160, easing = PixelSteps)),
@@ -1298,6 +1441,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 }
+                PixelIllustration(PixelArtKind.CHIP, Modifier.size(44.dp))
                 actions?.invoke(this)
             }
         } else {
@@ -1463,8 +1607,44 @@ class MainActivity : ComponentActivity() {
         val color = tint.takeOrElse {
             LocalCouiContentColor.current.takeOrElse { CouiTheme.colorScheme.onSurface }
         }
-        // Blocky pixel icon: hard offset ink copy behind the glyph,
-        // like a 2-bit sprite drop shadow. No smooth vector look.
+        val rows = pixelGlyphRows(icon.name)
+        if (rows != null) {
+            // True pixel icon: glyph drawn cell by cell on an 8x8 grid,
+            // hard offset ink copy behind it like a 2-bit sprite.
+            Canvas(
+                modifier = modifier
+                    .defaultMinSize(minWidth = 24.dp, minHeight = 24.dp)
+                    .then(
+                        if (contentDescription != null) {
+                            Modifier.semantics { this.contentDescription = contentDescription }
+                        } else {
+                            Modifier
+                        }
+                    )
+            ) {
+                val cell = minOf(size.width, size.height) / 8f
+                val ox = (size.width - cell * 8) / 2f
+                val oy = (size.height - cell * 8) / 2f
+                val shadow = 2.dp.toPx()
+                rows.forEachIndexed { r, row ->
+                    row.forEachIndexed { c, ch ->
+                        if (ch == 'a') {
+                            drawRect(
+                                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                                topLeft = Offset(ox + c * cell + shadow, oy + r * cell + shadow),
+                                size = androidx.compose.ui.geometry.Size(cell, cell),
+                            )
+                            drawRect(
+                                color = color,
+                                topLeft = Offset(ox + c * cell, oy + r * cell),
+                                size = androidx.compose.ui.geometry.Size(cell, cell),
+                            )
+                        }
+                    }
+                }
+            }
+            return
+        }
         Box(modifier = modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp)) {
             Image(
                 imageVector = icon,
@@ -2192,6 +2372,8 @@ PixelSwitch(checked = checked)
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
+                        Spacer(Modifier.weight(1f))
+                        PixelIllustration(PixelArtKind.CHIP, Modifier.size(40.dp))
                     }
                     // Manager panel: large boxy pixel block, big clear
                     // text, chevron only (no manager icon).
@@ -2327,6 +2509,8 @@ PixelSwitch(checked = checked)
             ksuActive -> stringResource(R.string.verify_or_reroot)
             else -> stringResource(R.string.root_with_manager, manager.fullLabel)
         }
+        val primaryPress = remember { MutableInteractionSource() }
+        val wirelessPress = remember { MutableInteractionSource() }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Side by side: primary action wider, Wireless ADB tonal beside
             // it, same height, so the pair takes one row of space.
@@ -2348,8 +2532,10 @@ PixelSwitch(checked = checked)
                         }
                     },
                     enabled = !busy,
+                    interactionSource = primaryPress,
                     modifier = Modifier
                         .weight(1.4f)
+                        .pixelPress(primaryPress)
                         .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFFB97E00), PixelSteppedShape(6.dp))
                         .heightIn(min = FalcateSpacing.ctaHeight),
                     shape = PixelSteppedShape(6.dp),
@@ -2377,8 +2563,10 @@ PixelSwitch(checked = checked)
                 FilledTonalButton(
                     onClick = { startWirelessAdbPairing() },
                     enabled = !busy,
+                    interactionSource = wirelessPress,
                     modifier = Modifier
                         .weight(1f)
+                        .pixelPress(wirelessPress)
                         .pixelFrame(MaterialTheme.colorScheme.outlineVariant, Color(0xFF0B6FA8), PixelSteppedShape(6.dp))
                         .heightIn(min = FalcateSpacing.ctaHeight),
                     shape = PixelSteppedShape(6.dp),

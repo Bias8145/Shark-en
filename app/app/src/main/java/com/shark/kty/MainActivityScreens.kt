@@ -611,6 +611,7 @@ PixelGroup {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
                 ) {
+                    PixelIllustration(PixelArtKind.LOG, Modifier.size(96.dp))
                     FalcateLottie(
                         anim = FalcateAnim.SEARCH,
                         modifier = Modifier.size(96.dp),
@@ -733,6 +734,7 @@ PixelGroup {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
                 ) {
+                    PixelIllustration(PixelArtKind.HISTORY, Modifier.size(96.dp))
                     FalcateLottie(
                         anim = FalcateAnim.HISTORY,
                         modifier = Modifier.size(96.dp),
