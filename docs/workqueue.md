@@ -3721,3 +3721,31 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   **2.6.5 / 20605** with SHA-256
   `0ed15be152d91a35d203bb9d61b4ccd0d20964e9e066fffce935abe6429c3b9d`.
   No open PRs; no issue activity since the last check.
+
+### OP16 302 on-device failure after gbl-root-hawi module patch (2026-12-22 00:00–00:30 JST)
+
+- Owner reported: after **local update to OP16 `PYB110_17.0.2.302(CN01)`**,
+  they used the **gbl-root-hawi module to patch the inactive slot** and
+  rebooted.  The device became unbootable: black screen, no visible button
+  response, no ADB and no fastboot.
+- PC USB mode checks by us (read-only): initially
+  `Qualcomm HS-USB Diagnostics 900E (COM7)`; after the owner put the phone
+  into EDL, `Qualcomm HS-USB QDLoader 9008 (COM11)`.  So 9008 is reachable,
+  but no flash/recovery attempt was performed.
+- Local materials checked: `gbl_root_hawi-1.1.28` README and toolkit; no
+  device access.  OP16 EDL flashing is reported to require authorization;
+  local OplusEDLTool archives and auth config were present but no attempt
+  was made to use them.  The owner stopped recovery (`無理無理`) after we
+  advised an authorized service.  No write/reboot/flash was issued by us.
+- Exact module menu choice, whether the update/reboot order matched the
+  upstream instructions, slot state and module logs were not captured;
+  root cause is **unconfirmed**.  This is an on-device failure of the
+  gbl-root-hawi scenario on 302, not evidence about Shark-en's WACOM path.
+- Updated **`docs/op16-302-compatibility.md`** with a new
+  `On-device failure follow-up (2026-12-22 JST)` section, changed the
+  status and bottom-line gbl-root-hawi row to **reported unbootable / do
+  not use**, so the earlier static pass is no longer presented as a safe
+  recommendation for 302.
+- No code, release/tag or device write was changed in this slot.  Do not
+  attempt further OP16 boot-chain patches on 302 without a new, tested
+  recovery path; this is a failed on-device result.

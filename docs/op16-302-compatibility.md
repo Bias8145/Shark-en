@@ -1,8 +1,37 @@
-# OP16 PYB110 17.0.2.302 — compatibility screen (2026-12-21 JST)
+# OP16 PYB110 17.0.2.302 — compatibility screen (2026-12-21) and boot-failure follow-up (2026-12-22)
 
-Status: **local static analysis complete; no device access and no flash**.
-Runtime/on-device boot validation is still pending, so these are compatibility
-findings, not a guarantee that all boot paths work on hardware.
+Status: **local static analysis complete; the first reported on-device attempt
+of gbl-root-hawi on this build ended unbootable**.  The user applied the
+module's inactive-slot patch after local update and rebooted; the device
+became unbootable (no ADB/fastboot; Qualcomm EDL 9008 is reachable).
+The exact cause is not yet identified.  Do not treat the static UefiSecApp
+patch success as evidence that this path boots on 302.
+
+## On-device failure follow-up (2026-12-22 JST)
+
+- Owner reported: after local update to `PYB110_17.0.2.302(CN01)` and
+  using the gbl-root-hawi module to patch the inactive slot, a reboot
+  left the device completely unbootable.  Screen stayed black and the
+  buttons produced no visible response.  ADB and fastboot were both
+  empty.
+- PC USB state observed: first **`Qualcomm HS-USB Diagnostics 900E
+  (COM7)`**; after the owner put it into EDL, **`Qualcomm HS-USB QDLoader
+  9008 (COM11)`**.  This confirms the device can reach EDL, not that a
+  write is authorized.
+- The exact module menu option, whether the update/boot sequence matched
+  the upstream OTA instructions, the slot state, and any module log were
+  not captured; the device is not reachable via ADB to retrieve them.
+  Root cause (changed UEFI/XBL path, slot selection, or another patch
+  step) is therefore **unconfirmed**.
+- No device write, flash, or reboot was performed by this analysis in
+  response.  Recovery via authorized EDL / service was recommended and no
+  recovery attempt was completed.  The owner stopped at that point
+  (`無理無理`).
+- Consequence for this document: all earlier statements that the patch
+  was "static compatible" remain static observations only.  The
+  gbl-root-hawi path is **not validated on 302 and must not be presented
+  as working or safe**.  Any testing of Shark-en's WACOM path on 302 is
+  also separate from this failed boot-chain patch.
 
 ## Artifact
 
@@ -91,7 +120,8 @@ supply new `qmcs` or `persist` data.
 - Changed UEFI/XBL/security firmware (`uefi`, `uefi_dtb`, `xbl`,
   `xbl_config`, `keymaster`, `tz`, etc.) means the new UEFI boot path has
   not been exercised with the patched images. **Static patch compatibility
-  passes; on-device boot validation is still required.**
+  passes only; the reported on-device attempt with the module patch
+  failed to boot.**  Do not use the static pass as a green light on 302.
 - Reminder from the upstream OTA flow: after an A/B OTA and before rebooting,
   patch the target slot's own UefiSecApp and refresh `boot.efi` from that
   slot's `android_esp`. Do not copy the old-slot UefiSecApp.
@@ -111,12 +141,13 @@ supply new `qmcs` or `persist` data.
 
 ## Bottom line
 
-All three paths pass their static compatibility screens:
+All three paths passed their static compatibility screens, but the
+gbl-root-hawi on-device follow-up failed:
 
-| Path | Static result | Still pending |
+| Path | Static result | On-device status |
 | --- | --- | --- |
 | Shark-en (`WACOM61821R`) | kernel/modules/SELinux/seccomp identical; no new gate found | clean-boot on-device validation |
-| gbl-root-hawi 1.1.28 | UefiSecApp patch generated; init/first-stage inputs unchanged | boot with changed UEFI/XBL/keymaster; apply to target slot correctly |
+| gbl-root-hawi 1.1.28 | UefiSecApp patch generated; init/first-stage inputs unchanged | **reported unbootable after module inactive-slot patch; cause unconfirmed; do not use** |
 | Skyward actual51 | carrier `vendor_boot` and module inputs unchanged | on-device boot on 302; re-apply after official OTA |
 
-No device write, reboot, or flash was performed for this screen.
+No device write, reboot, or flash was performed by this analysis.
