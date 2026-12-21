@@ -3919,3 +3919,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   string.  **Not on-device tested; not merged/released; no ETA or support
   promise.**  Next needed: clean-boot tester on CPH2691_17.0.1.200 using
   this candidate and report full History logs/outcomes.
+
+### 04:00 JST patrol: #217 tester questions answered; no new issues
+
+- Scope: after the 03:00 patrol through 04:00 JST (includes the 03:30
+  own-side candidate work).  Entry at 04:00: open Issues 11, open PR 0,
+  open-issue comments 59.  Updated: only **#217** — four comments since
+  the prior patrol: reporter supplied OTA links (18:05:37Z), we confirmed
+  the package and extracted boot (18:39:11Z), we reported static-exact
+  candidate (18:44:23Z), and reporter asked about risks (18:55:26Z).
+  New Issues 0, closed 0, reviews 0, review comments 0.
+- The reporter asked whether the candidate persists changes, risks of
+  bootloop/data loss/brick, recovery options, and whether a failed
+  attempt recovers with a normal reboot.  Replied honestly: mapping-only
+  candidate uses existing in-memory temporary-root path; no flash of
+  boot/recovery and root intended to vanish on reboot; normal app logs
+  persist.  New kernel/build is untested; kernel writes mean cannot rule
+  out panic/reboot loop/data loss/stock restore; do not recommend testing
+  on a primary daily-use phone.  On failure, do not retry in same boot;
+  cold-reboot first.  Earlier failures in this family recovered after
+  reboot but no guarantee for this kernel; no verified self-recovery if
+  it cannot boot.  No support promise or ETA.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7923220290
+- After reply: open Issues 11, PR 0, open-issue comments **60**.  Other
+  open-issue threads unchanged from previous full read.  Remaining
+  inputs: reporter's decision whether to test given the risks, #216's
+  needs-info answers, #210 original author's remaining validation.
