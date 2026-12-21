@@ -3869,3 +3869,53 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   full read; #217 label now empty, only #216 carries needs-info among
   open issues.  Remaining inputs: #216 reporter details, #217 stock
   boot.img/OTA, #210 original author's remaining validation.
+
+### 03:30–03:45 JST own-side: #217 OTA verified, CPH2691 .200 candidate built
+
+- At 03:05 JST `TNVR-HSN` added the firmware download page to #217.
+  We queried OPlus-Tracker (`tomboy_pro.py CPH2691_11.H in --anti 1 --mode
+  taste`) and got the official signed OTA: `CPH2691_17.0.1.200(EX01)`,
+  OTA ID `CPH2691_11.H.35_3350_202612080029`, patch 2026-12-01.  Downloaded
+  to `E:\rootsec_diag\op13r-ota-200\CPH2691_17.0.1.200.zip`
+  (8,555,919,816 bytes; MD5 `7bb920129447df62cc86cd1086e88193` matches
+  the fwatlas listing; SHA-256
+  `6B0B59BAAD78C020B9AB9C497125E770AC41A2B9DEC37315C322B15317B3C19B`).
+  Metadata matches the reporter's fingerprint.  Commented on #217 that
+  the package is sufficient and confirmed the exact kernel from its
+  stock boot image:
+  comment https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7922679588
+- Extracted `E:\rootsec_diag\op13r-ota-200\extracted\boot.img` with
+  verified partition hash C5026892…C59B2; kernel release
+  `6.1.157-android14-11-o-gf068d80bf43b` (raw SHA 9427772E…6A6F),
+  matching the report.  Static derivation:
+  - `shark-port inspect`: engine **k61157**;
+  - `shark-port pipeline` against `k61157-op12.json`: **exact**,
+    differences {}, suggesting `CVE61157` (generic OP12 k61157), not
+    the old ACE5 profile;
+  - new timer constants: site `0xffffffc00844bcac`, low21 `0x4bcac`,
+    copy_process low21 `0x1ec6b4`; SELinux/root/user-ns and task/cred
+    sizes equal the baseline.  These differ from the old 13R
+    `gaf313efe1149` ACE5 values; must not reuse ACE5 for this kernel.
+  - `timer-extract`: vulnerable YES; old begin_new_exec order; NULL
+    `posix_cpu_timer_del` path leaves node queued at +0x3f8bbc; task BTF
+    0x12c0/max0x16c0; SELinux cred blob 0. `timer-extract --add` failed
+    to write its scratch file; used a temporary Rust wrapper calling
+    `derive()` + `render_profile()` to get the exact constants.
+  - Caveat recorded: BTF k_itimer_it=0x78 while the OP12 baseline note
+    says 0x80; `KIT_IT_OFF` has no source usage, `ic_target.h` uses
+    fixed 0x78.  Needs device validation; no support claim yet.
+- Created **`feat/op13r-61157-gf068`** (commit **`6186204`**, pushed)
+  from main `e3e4ed3`: one mapping line in MainActivity.kt maps the new
+  kernel to **CVE61157**; no native library change; main remains
+  unchanged.  Added `docs/op13r-17.0.1.200-profile-candidate.md` on the
+  branch.  In-tree `libk61157.so` 2,579,856 bytes SHA-256
+  `335312E8B67E2EA07CCC7F6C5E0DF7C234B0C2AB0D42C3B2C13CE1008AD9D047`
+  embeds `6.1.157-android14-11` matcher prefix and `op12-6.1.157`.
+- Built signed candidate test APK
+  `E:\rootsec_diag\op13r-ota-200\Shark-en_2.6.5-op13r-test.apk`:
+  versionName 2.6.5-op13r-test / versionCode 20609, 32,802,850 bytes,
+  SHA-256 `5C5AC61E473BECD666B872E383DE6729737DFAA41487F2F0174D059AAA82D773`.
+  V2 signer matches release key `6FDCE1B1…9F36`; DEX contains new kernel
+  string.  **Not on-device tested; not merged/released; no ETA or support
+  promise.**  Next needed: clean-boot tester on CPH2691_17.0.1.200 using
+  this candidate and report full History logs/outcomes.
