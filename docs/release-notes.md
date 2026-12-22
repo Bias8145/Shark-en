@@ -8,7 +8,13 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
-## Unreleased
+## What's new in 2.6.7
+
+Shark-en 2.6.7 is the current stable release. It moves to profile-based
+access: known exact kernels are usable on untested devices or regional
+variants at the user's own risk, with an in-app warning and confirmation.
+Unknown kernel releases remain unsupported. It also adds the untested
+OnePlus 13R ColorOS 17.0.1.200 profile.
 
 ### Profile-based access — self-risk for untested devices
 
@@ -29,6 +35,12 @@ one of the versions below **exactly**; anything else is rejected.
   static match to the generic OP12 `k61157` profile; it has not been tested
   on-device and is marked as an untested self-risk device/profile.
 - New kernels/profiles and per-device validation remain closed.
+- Validation scope: the policy branch built as a signed preview
+  (`2.6.7-profile-preview` / versionCode 20611) and its Home screen was
+  smoke-tested on the existing OP12, which still matched CVE61157 without an
+  untested warning. The flagged untested-device path (warning/confirmation)
+  could not be exercised on a second device; it is covered by compilation
+  and code review only. Use at your own risk.
 
 ## What's new in 2.6.6
 

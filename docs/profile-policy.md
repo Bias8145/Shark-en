@@ -1,8 +1,6 @@
 # Profile-based access and self-risk policy
 
-Updated: 2026-12-22 (with Shark-en 2.6.6 still the current published release;
-the device-gate relaxation below is on the next feature branch and is not
-in the published APK yet).
+Updated: 2026-12-22. This policy is included in Shark-en 2.6.7.
 
 Shark-en matches the **exact full kernel release** (`uname -r`) to a known
 exploit profile. Device names are not an allowlist. The device table in the
