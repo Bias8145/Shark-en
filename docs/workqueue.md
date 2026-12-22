@@ -4921,3 +4921,42 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   technically feasible with one mapping line, but untested and still on
   owner hold.  No hold lift was given, so no #217/GitHub/main/device
   action.  Owner side question does not change the held status.
+
+### 22:45 JST profile-based self-risk policy implemented on feature branch
+
+- Owner decided to stop device-name hard gates: exact known kernel
+  profiles should be usable by untested devices/regions at self-risk,
+  including OnePlus13R #217.  Created `feat/profile-self-risk` from main
+  415bc15, merged origin/feat/op13r-61157-gf068 (merge a8af1a4 resolves
+  the same-location conflict by retaining both OP12g8d and13Rgf068
+  mappings), and pushed code/docs commit **bbfece1** to
+  origin/feat/profile-self-risk.
+- Code `MainActivity.kt`: removed the `isBlockedDevice`/`isV2562Device`
+  hard suppressions so mapped kernels no longer become Unsupported by
+  device.  Added `untestedProfile` state set for untested kunzite
+  variants, non-V2562 devices on the V2562 kernel, and new13Rgf068.
+  Home InfoCard shows a general Profile-based matching notice; flagged
+  matches also show Untested device profile and One-click goes through
+  an explicit AlertDialog risk confirmation.  auto-root-on-boot is
+  skipped for flagged matches.  Unknown kernels remain Unsupported;
+  experimental-only build flag remains unchanged.  English+Chinese
+  strings added.  device helpers renamed `isUntestedKunziteVariant`.
+- Docs: README top policy rewritten to profile-based/self-risk; section
+  `Supported devices` -> `Verified devices` (not allowlist);13Rgf068
+  profile noted statically exact but untested; kunzite EEA now unverified
+  self-risk not blocked; V2514/V2562 collision warning noted.  Added
+  `docs/profile-policy.md`; updated bundled `manual.md`; added an
+  Unreleased release-notes section; updated13R candidate doc.
+- Validation: Gradle `:app:assembleRelease` success (39s) with default
+  version; rebuilt signed preview `2.6.7-profile-preview` /20611
+  (SHA DBA15427…13D2DF), installed over the OP12 test app.  Home showed
+  kernel g8d676… as CVE-2026-98260-6.1.157 with new "Profile-based
+  matching" notice and no Untested warning (expected for verified OP12).
+  Screenshot `E:\rootsec_diag\op12-ota-300\profile-policy-preview-op12-notice.png`
+  and top `...-home.png`.  No on-device test of an untested/flagged
+  device path was possible (only OP12 available); that path is build+
+  source reviewed only.  No root attempt or reboot in this check.
+- **Not merged to main and not released**; latest published remains
+  Shark-en2.6.6.  #217/#227/#224 unchanged on GitHub.  Next input: owner
+  decision whether to release this as2.6.7 (then add main/CI/tag/release
+  and update issue responses); no promises until then.
