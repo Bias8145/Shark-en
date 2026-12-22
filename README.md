@@ -9,7 +9,7 @@
 > - Other devices or regional variants sharing a mapped kernel may be tried **at your own risk**. They are not verified or supported; crashes, reboots, data loss, or an unbootable device are possible.
 > - Known untested collisions show an **Untested device profile** warning and require confirmation before One-click root. Unknown kernel releases remain unsupported.
 > - New device families/profiles and per-device validation are not offered. New device-support requests will be closed. Requests sent via Telegram will be ignored and deleted.
-> - A report for an **already supported device family** (for example, OnePlus 12) on an unmapped kernel is not a new-device request. If the reporter is willing to test a dedicated build and provide complete clean-boot logs, a test build may be considered. No success, compatibility, support or ETA is promised.
+> - Future kernel updates and additional verification are limited to the original list: **OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**. A report for one of these families on an unmapped kernel is not a new-device request. If the reporter is willing to test a dedicated build and provide complete clean-boot logs, a test build may be considered. No success, compatibility, support or ETA is promised. No other device is added to verification.
 >
 > See [Profile-based access and self-risk policy](docs/profile-policy.md).
 

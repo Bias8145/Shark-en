@@ -87,11 +87,14 @@ name or a similar kernel string.
 ## Issue policy
 
 New device families/profiles and per-device validation are not offered. New
-device-support requests will be closed. A report for an already supported
-device family on an unmapped kernel is **not** a new-device request and must
-not be closed by that rule. If the reporter is willing to test a dedicated
-build and provide complete clean-boot logs, a test build may be considered.
-No success, compatibility, support or ETA is promised.
+device-support requests will be closed. Future kernel updates and
+additional verification are limited to the original list: **OnePlus 12,
+OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**. A report for one of
+these families on an unmapped kernel is **not** a new-device request and
+must not be closed by that rule. If the reporter is willing to test a
+dedicated build and provide complete clean-boot logs, a test build may be
+considered. No success, compatibility, support or ETA is promised. No other
+device is added to verification.
 
 A user success report for an unverified device or manager combination is a
 user report, not validation, and does not change the stable table. For an

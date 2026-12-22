@@ -5228,10 +5228,14 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   awaiting reporter's confirmation.  Images saved
   `E:\rootsec_diag\shark-issue-reports\issue233-{1,2}.jpg`.
 - Policy wording updated in README/profile-policy: new device families
-  are not accepted, but an unmapped-kernel report for an **already
-  supported device family** is not a new-device request and may be
-  considered for a dedicated test build if the reporter will test and
-  provide complete logs.  No success/support/ETA promised.
+  are not accepted.  Owner clarified the original future-update list is
+  the only set eligible for additional verification/test builds:
+  **OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, Find X9 Ultra**.
+  Reports for those families on an unmapped kernel are not new-device
+  requests and may be considered for a dedicated test build if the
+  reporter will test and provide complete logs.  No success/support/ETA
+  promised.  Other README-listed/self-risk devices are not thereby
+  verification targets; in particular Find X8 is not one.
 - New **#236** (ayyko-wewe, OP12? title OPPO Find X8, ColorOS17.0.0.120,
   version200; body pasted Telegram log managerFinaSU/OPPO FindX8/
   kernel gc4127/`RESULT=SUCCESS`6107ms, BOOT_REASON=kernel_panic).  Found
