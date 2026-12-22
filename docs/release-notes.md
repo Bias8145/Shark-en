@@ -41,6 +41,10 @@ OnePlus 13R ColorOS 17.0.1.200 profile.
   untested warning. The flagged untested-device path (warning/confirmation)
   could not be exercised on a second device; it is covered by compilation
   and code review only. Use at your own risk.
+- Stable 2.6.7 uses versionCode **20607**. If a test build with versionCode
+  20607 or higher is installed (including the 2.6.7-profile-preview /
+  20611 and the OP12 candidate 20610), uninstall it before installing
+  2.6.7.
 
 ## What's new in 2.6.6
 

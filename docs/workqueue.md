@@ -4960,3 +4960,36 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Shark-en2.6.6.  #217/#227/#224 unchanged on GitHub.  Next input: owner
   decision whether to release this as2.6.7 (then add main/CI/tag/release
   and update issue responses); no promises until then.
+
+### 22:55 JST Shark-en 2.6.7 released — profile-based self-risk policy live
+
+- Owner approved releasing the feature branch as2.6.7.  Fast-forwarded
+  main to fd73492 (includes merge a8af1a4 and code bbfece1).  Release-prep
+  commit **cd33461**: README current stable2.6.7, badge2.6.7, default
+  version2.6.7/20607, release-notes heading What's new2.6.7, policy doc
+  and13R candidate doc updated.  Main android-build run51073298989 on
+  cd33461 succeeded.  Tag **Shark-en_2.6.7** at cd33461; release workflow
+  run **51073704264** succeeded; published2026-12-22T13:51:11Z:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.7
+- Published asset `Shark-en_2.6.7.apk`: **32808478** bytes, SHA-256
+  **E55B1680E563A87E688609990D619D5043752AAFE73A9B485FF208888738161E**,
+  checksum files agree (SHA256SUMS itself716a5c4d…9bd5).  aapt2
+  versionCode20607/versionName2.6.7, package com.shark.kty; v2 signer
+  cert6fdce1b1…9f36 same as stable2.6.5/2.6.6.  DEX has OP12g8d and13R
+  gf068 mappings; libk61157.so present; resources has "Untested device
+  profile".  Downloaded to `E:\rootsec_diag\op12-ota-300\release-2.6.7\`.
+  Local signed build hash D9627827…99AA differs from CI; published asset
+  above is authoritative.  Test-builds baseline now2.6.7/e55b… and
+  release notes got the test-builds upgrade warning; release body will be
+  edited from the updated notes.
+- Policy in APK: device-name hard suppress removed; flagged untested
+  combinations require confirmation and skip auto-root-on-boot.  Prior
+  OP12 KernelSU recommendation and BakaSU caveat remain documented.
+  Validation scope unchanged: OP12 preview smoke test; untested-device
+  confirm path not exercised on hardware (compile/source only).
+- GitHub follow-up: commented #217 that2.6.7 includes13Rgf068 as untested
+  self-risk (comment7953459645), left open pending reporter decision/test.
+  #227 had been closed NOT_PLANNED under the old policy; unlocked,
+  reopened, commented (7953461779) explaining the new self-risk availability,
+  then closed **completed**.  #217 open comments11; after actions open4
+  (#148,#185,#216,#217), PR0, comments37.  No other issue changes.
