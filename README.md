@@ -45,7 +45,7 @@ Selach by Khaliq. Root function, payloads and kernel profiles are maintained in 
 > Use only on hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/Bias8145/Shark-en/releases"><img src="docs/badges/release-2.6.4.svg" alt="Release"></a>
+  <a href="../../releases"><img src="docs/badges/release-2.6.4.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -53,15 +53,8 @@ Selach by Khaliq. Root function, payloads and kernel profiles are maintained in 
   <img src="docs/badges/kernel-2.6.0.svg" alt="Kernel">
 </p>
 
-> Selach continues the work of [Yunnijian/Shark](https://github.com/Yunnijian/Shark)
-> via the Shark-en fork (see update history below); upstream removed its source
-> repository in November 2026 and now publishes binaries and update notes in
-> [Yunnijian/Shark-Releases](https://github.com/Yunnijian/Shark-Releases).
-> Selach is an independent derivative, not an official upstream build.
->
-> No warranty. Only use it on devices you own, and read
-> [Switching between the upstream and Selach](#switching-between-the-upstream-and-selach)
-> before installing.
+> Selach is developed by Khaliq. No warranty. Only use it on devices you
+> own, and read [Switching builds](#switching-builds) before installing.
 
 Selach supports OnePlus, OPPO, Realme, and other devices, with no BL unlock
 required; all you need to begin is adb shell. Through Stellar or Shizuku, the app
@@ -84,6 +77,33 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
+## Features
+
+- **100% iOS-style interface**: grouped lists with hairline separators, large
+  titles, Liquid Glass-style floating tab bar, iOS alerts and sheets, spring
+  animations, light and dark mode.
+- **Monet, opt-in**: dynamic color from your wallpaper is off by default
+  (pure iOS system blue); enable it in Settings if you want it.
+- **Adaptive / themed icon**: chip-with-toggles glyph as adaptive
+  foreground/background plus a monochrome layer, so the launcher icon follows
+  the system shape and Monet themed icons. Alternate Blue/Black/White icons
+  are available in Settings.
+- **Root status at a glance**: Dynamic Island-style process pill in-app, a
+  Live Activity-style progress notification while rooting, and a home-screen
+  widget showing status and the selected manager.
+- **One-click temporary root** with seven manager choices and manager
+  hot-switching (see [What it can do](#what-it-can-do)).
+- **Online updates** from this repository's Selach releases, with SHA-256 and
+  signature verification.
+
+## Requirements
+
+- Android 13 or newer (minSdk 33), arm64 device with a supported kernel
+  profile (see [Supported devices](#supported-devices)).
+- The root manager APK you intend to use, installed separately.
+- A backend: Stellar, Shizuku, Wireless ADB pairing, or wired ADB — no
+  bootloader unlock required.
+
 ## Current stable (2.6.4)
 
 `Selach_2.6.4` is the current stable release. Verified devices and exact
@@ -99,7 +119,7 @@ CVE-2026-98260 restoration.
 
 Stable download:
 
-<https://github.com/Bias8145/Shark-en/releases/tag/Selach_2.6.4>
+[Selach 2.6.4 release](../../releases/tag/Selach_2.6.4)
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
@@ -189,24 +209,24 @@ firmware, and profile work:
 
 | Contributor | Contribution |
 | --- | --- |
-| [@tandoelijahmiguel10-hue](https://github.com/tandoelijahmiguel10-hue) | Redmi Note 15 4G — 3/3 clean-boot verification ([#33](https://github.com/kpgc10kai/Shark-en/issues/33)) |
-| [@pppoplata-cpu](https://github.com/pppoplata-cpu) | POCO F8 Pro — 3/3 clean-boot verification ([#49](https://github.com/kpgc10kai/Shark-en/issues/49)) |
-| [@kaungpyer2026-create](https://github.com/kaungpyer2026-create) | Redmi Turbo 5 Max — 3/3 clean-boot verification ([#47](https://github.com/kpgc10kai/Shark-en/issues/47)) |
-| [@forcitadel11-bot](https://github.com/forcitadel11-bot) | POCO M8 Pro 5G — 3/3 clean-boot verification ([#30](https://github.com/kpgc10kai/Shark-en/issues/30)) |
+| [@tandoelijahmiguel10-hue](https://github.com/tandoelijahmiguel10-hue) | Redmi Note 15 4G — 3/3 clean-boot verification (#33) |
+| [@pppoplata-cpu](https://github.com/pppoplata-cpu) | POCO F8 Pro — 3/3 clean-boot verification (#49) |
+| [@kaungpyer2026-create](https://github.com/kaungpyer2026-create) | Redmi Turbo 5 Max — 3/3 clean-boot verification (#47) |
+| [@forcitadel11-bot](https://github.com/forcitadel11-bot) | POCO M8 Pro 5G — 3/3 clean-boot verification (#30) |
 | [@HieuTrungMc](https://github.com/HieuTrungMc) | vivo X300 Pro (V2502) — merged-runner retest 3/3 with logs ([gist](https://gist.github.com/HieuTrungMc/058e4846ebb160929a9b0d00feec884c)) |
-| [@spiteful-fox](https://github.com/spiteful-fox) | REDMAGIC 12 Pro — 6.18.21 profile and stock boot image ([#42](https://github.com/kpgc10kai/Shark-en/issues/42)) |
-| [@Script-jpg-commits-sucidie](https://github.com/Script-jpg-commits-sucidie) | Redmi Note 14 Pro 5G — testing and failure logs ([#41](https://github.com/kpgc10kai/Shark-en/issues/41)) |
-| [@lichtlichtlicht](https://github.com/lichtlichtlicht) | Lenovo Legion Y70 — testing and logs ([#45](https://github.com/kpgc10kai/Shark-en/issues/45)) |
-| [@vogenia](https://github.com/vogenia) | OPPO Reno 14 5G — full OTA / boot image ([#43](https://github.com/kpgc10kai/Shark-en/issues/43)) |
-| [@RAZYAHAHAHAHA](https://github.com/RAZYAHAHAHAHA) | OPPO A5 Pro 5G — firmware identifiers and report ([#50](https://github.com/kpgc10kai/Shark-en/issues/50)) |
-| [@huanhoahongso3-collab](https://github.com/huanhoahongso3-collab) | OPPO Reno15 5G — SukiSU Nova working reports ([#8](https://github.com/kpgc10kai/Shark-en/issues/8)) |
+| [@spiteful-fox](https://github.com/spiteful-fox) | REDMAGIC 12 Pro — 6.18.21 profile and stock boot image (#42) |
+| [@Script-jpg-commits-sucidie](https://github.com/Script-jpg-commits-sucidie) | Redmi Note 14 Pro 5G — testing and failure logs (#41) |
+| [@lichtlichtlicht](https://github.com/lichtlichtlicht) | Lenovo Legion Y70 — testing and logs (#45) |
+| [@vogenia](https://github.com/vogenia) | OPPO Reno 14 5G — full OTA / boot image (#43) |
+| [@RAZYAHAHAHAHA](https://github.com/RAZYAHAHAHAHA) | OPPO A5 Pro 5G — firmware identifiers and report (#50) |
+| [@huanhoahongso3-collab](https://github.com/huanhoahongso3-collab) | OPPO Reno15 5G — SukiSU Nova working reports (#8) |
 | Community report | Xiaomi 18 Pro Max — on-device verification ([notes](ports/xiaomi18promax-61821/README.md)) |
 | [@aragonesmj551-byte](https://github.com/aragonesmj551-byte) | Xiaomi Pad 8 / Realme 15 Pro — reports and testing |
-| [@dgbg-h](https://github.com/dgbg-h) | Xiaomi 14T Pro — OTA and logs ([#39](https://github.com/kpgc10kai/Shark-en/issues/39)) |
-| [@cramqin](https://github.com/cramqin) | Xiaomi 17 — testing ([#34](https://github.com/kpgc10kai/Shark-en/issues/34)) |
-| [@chunz19](https://github.com/chunz19) | iQOO 15 — device report ([#26](https://github.com/kpgc10kai/Shark-en/issues/26)) |
+| [@dgbg-h](https://github.com/dgbg-h) | Xiaomi 14T Pro — OTA and logs (#39) |
+| [@cramqin](https://github.com/cramqin) | Xiaomi 17 — testing (#34) |
+| [@chunz19](https://github.com/chunz19) | iQOO 15 — device report (#26) |
 | [@Windroid234](https://github.com/Windroid234) | HONOR 600 — on-device verification |
-| [@nestchao](https://github.com/nestchao) | Redmi Pad SE 8.7 — community verification ([#6](https://github.com/kpgc10kai/Shark-en/issues/6)) |
+| [@nestchao](https://github.com/nestchao) | Redmi Pad SE 8.7 — community verification (#6) |
 | [@nakajimegame](https://x.com/nakajimegame/status/2124641337920348587) | OPPO K15 Pro+ — working report |
 
 ## Experimental devices with partial success
@@ -217,15 +237,16 @@ firmware, and profile work:
 > reboots, hangs, or a failed root. The 3/3 clean-boot gate still applies.
 >
 > Experimental builds are published as **pre-release** assets, not stable
-> releases. Download the APK from the link below and verify the SHA-256 before
-> installing. These tags are never marked Latest.
+> releases. The recorded test-build versions and SHA-256 hashes are listed
+> below; verify the hash before installing any experimental APK. These tags
+> are never marked Latest.
 
 | Device | Kernel | Best result | Test build |
 | --- | --- | --- | --- |
-| OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 1/3 | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-9026-46888782736/Shark-en_2.5.17-exp.apk) — `2.5.17-exp` / 9026<br>`47E4F5AA668044C803D1C67FB7465FBD247A13E3715A61CFA2F5D95D7CB02464` |
-| Xiaomi Pad 8 (yupei) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 1/3 | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-1055-46192360824/Shark-en_2.5.7-exp1.apk) — `2.5.7-exp1`<br>`cbdb49ccc1c3c6fa80ee9d552e22db521a90594ff0aed9f4fdbbf9b1a0355955` |
-| OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 1/3, post-run crash | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-9016-46866432337/Shark-en_2.5.16-exp.apk) — `2.5.16-exp` / 9016<br>`E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` |
-| Xiaomi 18 Pro (M610BB) | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` | 2/3; third boot crash, closed | [APK](https://github.com/kpgc10kai/Shark-en/releases/download/exp-9027-47332238410/Shark-en_2.5.22-exp.apk) — `2.5.22-exp` / 9027<br>`F56E81966A46DCEA3A7E274B046DF518D09FF58A58411F3B87946EF5B8B6FCC8` |
+| OnePlus Pad Go 2 (OPD2504) | `6.1.157-android14-11-g0d62917f9b14` | 1/3 | Test build — `2.5.17-exp` / 9026<br>`47E4F5AA668044C803D1C67FB7465FBD247A13E3715A61CFA2F5D95D7CB02464` |
+| Xiaomi Pad 8 (yupei) | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` | 1/3 | Test build — `2.5.7-exp1`<br>`cbdb49ccc1c3c6fa80ee9d552e22db521a90594ff0aed9f4fdbbf9b1a0355955` |
+| OPPO Reno16F (CPH2859) | `6.1.157-android14-11-o-g480d2ac7ac4f` | 1/3, post-run crash | Test build — `2.5.16-exp` / 9016<br>`E811518C2F7E0FED8998423DDE4550A044458F80A321CE36F8084A6C2C962BCF` |
+| Xiaomi 18 Pro (M610BB) | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` | 2/3; third boot crash, closed | Test build — `2.5.22-exp` / 9027<br>`F56E81966A46DCEA3A7E274B046DF518D09FF58A58411F3B87946EF5B8B6FCC8` |
 | HONOR Magic7 Pro (PTP-N49) | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` | 1/3 (user report; no logs) | no test build recorded — run/SHA not provided |
 
 ### Reported successes (not verified by the maintainer)
@@ -235,9 +256,9 @@ maintainer-owned device, and the warning above applies unchanged.
 
 | Device | Kernel | Report | Version |
 | --- | --- | --- | --- |
-| HONOR Magic7 Pro (PTP-N49) | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` | 1 successful boot reported; no full Logs | [stable 2.5.22](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.22) |
-| Xiaomi 17 (pudding) | `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` | 3 successes / 14 boots; never 3 consecutive | [stable 2.5.22](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.22) |
-| Redmi Note 15 5G (kunzite) | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` | 3/3 reported with logs; not promoted under the new-request policy | [stable 2.5.23](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.23) |
+| HONOR Magic7 Pro (PTP-N49) | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` | 1 successful boot reported; no full Logs | stable 2.5.22 |
+| Xiaomi 17 (pudding) | `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` | 3 successes / 14 boots; never 3 consecutive | stable 2.5.22 |
+| Redmi Note 15 5G (kunzite) | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` | 3/3 reported with logs; not promoted under the new-request policy | stable 2.5.23 |
 
 ## Supported managers
 
@@ -380,17 +401,10 @@ The script starts `ShellServer` as the shell user through `app_process`. Selach
 detects the Shizuku-compatible binder and shows **Shizuku authorized**; the
 normal root flow then works over the wired connection.
 
-To run it manually:
-
-```bash
-APK=$(adb shell pm path com.selach.kty | sed -n 's/^package://p' | tr -d '\r')
-adb shell "CLASSPATH='$APK' setsid app_process /system/bin \
-  --nice-name=shark_shell com.selach.kty.shell.ShellServer \
-  </dev/null >/dev/null 2>&1 &"
-```
-
-The shell server is a normal shell process; it does not write partitions. The
-watchdog keeps it alive until the device reboots.
+Use the script rather than starting the server by hand: it sets the process
+name and classpath the in-app watchdog expects. The shell server is a normal
+shell process; it does not write partitions. The watchdog keeps it alive
+until the device reboots.
 
 ### Experimental builds
 
@@ -497,10 +511,10 @@ The universal KO and dual-KMI loader are built in
 [KSU-Universal](https://github.com/Yunnijian/KSU-Universal); Selach only bundles the
 compiled `libksud_universal.so`.
 
-## Switching between the upstream and Selach
+## Switching builds
 
-Selach and the upstream build share the package name (`com.selach.kty`) but use
-**different signing keys**, so Android refuses to update one over the other:
+Selach (`com.selach.kty`) is signed with its own key. Android refuses to
+update it over a build signed with a **different key**:
 
 ```
 INSTALL_FAILED_UPDATE_INCOMPATIBLE
@@ -510,9 +524,7 @@ To switch in either direction:
 
 1. Back up anything you care about.
 2. Uninstall the current build.
-3. Install the build you want from the matching releases page
-   ([Selach](https://github.com/Bias8145/Shark-en/releases) or
-   [upstream releases](https://github.com/Yunnijian/Shark-Releases)).
+3. Install the build you want from the [releases page](../../releases).
 
 Uninstalling clears the app's settings, the selected manager and extras, and the
 run history. Root is temporary anyway and disappears on reboot.
@@ -544,16 +556,13 @@ installed alongside this one, but settings and history are not migrated.
 
 ## Community and feedback
 
-- GitHub / feedback: <https://github.com/Bias8145/Shark-en>
+- Feedback: open an issue in this repository ([issues](../../issues)).
 
 ## Release
 
-- Selach: https://github.com/Bias8145/Shark-en/releases
-- Upstream releases (binaries only, no source):
-  https://github.com/Yunnijian/Shark-Releases
-- Upstream source repository was removed in November 2026. This fork continues
-  from the last synced source (v2.5.1, upstream versionCode 103) and tracks the
-  upstream releases page.
+- Selach releases: [releases page](../../releases). The in-app updater checks
+  this repository's GitHub Releases for `Selach_<version>` tags and verifies
+  the APK SHA-256 and signature before handing it to the system installer.
 
 ### Release policy
 
@@ -561,7 +570,7 @@ installed alongside this one, but settings and history are not migrated.
   Older superseded or intermediate builds may still be archived.
 - Superseded, broken or intermediate builds keep a notice page as a
   **pre-release** with the APK removed, so their old links still lead to
-  https://github.com/Bias8145/Shark-en/releases/latest
+  the [latest release](../../releases/latest)
 - `tools/archive-release.sh` refuses to archive retained tags from `2.5.1-en.6` onward.
 - Archiving is scripted: `tools/archive-release.sh v2.5.1-en.2` removes the
   assets, marks the release as a pre-release, and leaves the latest-download
@@ -569,7 +578,7 @@ installed alongside this one, but settings and history are not migrated.
 
 ### Update history
 
-| Fork release | Upstream | Changes |
+| Release | Base | Changes |
 |---|---|---|
 | `2.4.1-en.1` | 2.4 | Auto root on boot (English UI) |
 | `2.4.1-en.2` | 2.4.1 | Device table entry for Xiaomi 18 Pro |
@@ -596,9 +605,9 @@ installed alongside this one, but settings and history are not migrated.
 | `2.5.1-en.6` | 2.5.1 | YukiSU manager support (`org.rouyashiki.yukisu`); seven manager choices; YukiSU late-load and universal-switch integration |
 | `2.5.1-en.7` | 2.5.1 | HONOR 600 (VKJ-NX9) 6.6.118 profile, verified on-device; `experimental/shellserver` features promoted (YukiSU, SukiSU Nova, wireless ADB); README cleanup and line-ending normalization |
 | `2.5.1-en.8` | 2.5.1 | Xiaomi 18 Pro Max (`madrid`) `6.18.21-g73d8f0bd19e0` profile, verified end to end on-device; `sizeof(task_struct)` is now a per-profile `task_bytes` (5760 here, 5248 on the OnePlus builds) |
-| `2.5.2` | 2.5.2 | Renamed the fork to **Shark-en**; OnePlus 12 (CPH2573) `6.1.157` chain added; Telegram community link; GitHub feedback page; donation links removed |
+| `2.5.2` | 2.5.2 | OnePlus 12 (CPH2573) `6.1.157` chain added; Telegram community link; GitHub feedback page; donation links removed |
 
-Each release stamps its own `2.5-en.N` version and is signed with the fork's
+Each release stamps its own `2.5-en.N` version and is signed with the Selach
 release key. Every release ships the signed APK together with its SHA-256 file.
 
 ### Planned / not yet ported
