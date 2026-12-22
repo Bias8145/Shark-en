@@ -189,10 +189,10 @@ kernel profile.
 | vivo | vivo X300 Ultra (V2562) | OriginOS 16 / 17 | `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` (17.1.6.41) — **CVE-2026-99491 chain, verified 3/3 cold boots**<br>`6.12.58-android16-6-ga0924fec0959-ab16880834-4k` (17.1.7.6) — same chain, **verified 7/7 app-driven cold boots** ([notes](ports/v2562/README.md)) |
 | POCO | POCO F7 (onyx) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string as X7 Pro, **separate device; verified 3/3, stable** |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
-| POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable on OS4.0.8.0.XPQMIXM**; the 2.6.5 scoped gate fix restores CVE66118 classification on OS4.0.9.0.XPQMIXM for `kunzite_p_global` (brand POCO) only; `kunzite_p_eea` and other variants remain blocked. The OS4.0.9.0 build is not yet 3/3-validated ([#210](https://github.com/kpgc10kai/Shark-en/issues/210)) |
+| POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable on OS4.0.8.0.XPQMIXM**; the 2.6.5 scoped gate fix restores CVE66118 classification on OS4.0.9.0.XPQMIXM for `kunzite_p_global` (brand POCO) only; `kunzite_p_eea` and other variants remain blocked. The OS4.0.9.0 build has **user-reported 3/3 clean-boot logs** on the debug build ([#210](https://github.com/kpgc10kai/Shark-en/issues/210)) |
 | POCO | POCO M8 Pro 5G (flourite, OS3.0.308) | HyperOS 3 / Android 16 | `6.1.157-android14-11-g78a0a76cd7b7-ab15497637` — **verified 3/3, stable** ([notes](ports/flourite-308-61157/README.md)) |
 | POCO | POCO M8 Pro 5G (flourite) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g14047afecd8b-ab16012876` — **verified 3/3, stable** ([notes](ports/flourite-61157/README.md)) |
-| POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)) |
+| POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)); the app matches by kernel, not EEA/Global region ([#186](https://github.com/kpgc10kai/Shark-en/issues/186)) |
 | POCO | POCO X8 Pro Max | HyperOS 4 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same as OP13 kernel string, **separate device; experimental** ([notes](ports/pocox8max-66118/README.md)) |
 | Redmi | Redmi K80 (zorn) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g2de7246565ac-mi` — **verified 3/3, stable** (OS4.0.3.0.XOKCNXM) ([notes](ports/k80-61157/README.md)) |
 | Redmi | Redmi Note 14 4G (tanzanite) | HyperOS 3 / Android 16 | `6.12.30-android16-5-g6e872b4863d6-ab13847919-4k` — **verified 3/3, stable** (OS3.0.303.0.WOGMIXM) ([notes](ports/tanzanite-61230/README.md)) |
@@ -202,7 +202,7 @@ kernel profile.
 | Redmi | Redmi Turbo 5 Max (dash) | HyperOS 4 | `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k` — **verified 3/3, stable** (OS4.0.4.0.XPLCNXM) |
 | Xiaomi | Xiaomi 14T Pro (rothko) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g0baf70f2581d-ab15659624` — **verified 3/3, stable** |
 | Xiaomi | Xiaomi 15 (dada) | HyperOS 3 / Android 16 | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` — same kernel string as POCO C75, **separate device; verified 3/3, stable** ([notes](ports/xiaomi15-66118/README.md)) |
-| Xiaomi | Xiaomi 17T (chagall) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same kernel string as OnePlus 13, **separate device; verified on-device (1 report, OS4.0.6.0.XPTCNXM); 3/3 pending** |
+| Xiaomi | Xiaomi 17T (chagall) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — same kernel string as OnePlus 13, **separate device; user-reported 3/3 clean-boot logs, stable on OS4.0.6.0.XPTCNXM.D02** (Shark-en 2.6.1, KernelSU 3.3.2, Shizuku; [#162](https://github.com/kpgc10kai/Shark-en/issues/162)). The report also notes one earlier kernel-panic reboot and one in-boot retry; use one attempt per clean boot. |
 | Xiaomi | Xiaomi 18 Fold (lhasa) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g805aa6adea19-abogki576585092-4k` |
 | Xiaomi | Xiaomi 18 Pro (M610BB) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g1d099fcb35e0-abogki540753930-4k` |
 | Xiaomi | Xiaomi 18 Pro Max (2611FPNFAG, madrid) | HyperOS 4 / Android 17 | `6.18.21-android17-5-g73d8f0bd19e0-ab16191870-4k` — verified on-device ([notes](ports/xiaomi18promax-61821/README.md)) |
@@ -242,6 +242,10 @@ firmware, and profile work:
 | [@Windroid234](https://github.com/Windroid234) | HONOR 600 — on-device verification |
 | [@nestchao](https://github.com/nestchao) | Redmi Pad SE 8.7 — community verification ([#6](https://github.com/kpgc10kai/Shark-en/issues/6)) |
 | [@nakajimegame](https://x.com/nakajimegame/status/2124641337920348587) | OPPO K15 Pro+ — working report |
+| [@cciccicu](https://github.com/cciccicu) | Xiaomi 17T (chagall) — 3/3 clean-boot verification ([#162](https://github.com/kpgc10kai/Shark-en/issues/162)) |
+| [@LK7U](https://github.com/LK7U) | POCO M8 5G OS4.0.9.0 — 3/3 clean-boot logs ([#210](https://github.com/kpgc10kai/Shark-en/issues/210)) |
+| [@radmirrangulov30-rgb](https://github.com/radmirrangulov30-rgb) | Xiaomi 17T Pro — 3/3 user report ([#215](https://github.com/kpgc10kai/Shark-en/issues/215)) |
+| [@hanslauch325-eng](https://github.com/hanslauch325-eng) | Find X9 Ultra — SukiSU Nova working report ([#184](https://github.com/kpgc10kai/Shark-en/issues/184)) |
 
 ## Experimental devices with partial success
 
@@ -272,10 +276,17 @@ maintainer-owned device, and the warning above applies unchanged.
 | HONOR Magic7 Pro (PTP-N49) | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` | 1 successful boot reported; no full Logs | [stable 2.5.22](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.22) |
 | Xiaomi 17 (pudding) | `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` | 3 successes / 14 boots; never 3 consecutive | [stable 2.5.22](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.22) |
 | Redmi Note 15 5G (kunzite) | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` | 3/3 reported with logs; not promoted under the new-request policy | [stable 2.5.23](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.23) |
+| Xiaomi 17T Pro (warhol_global) | `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` | 3/3 user-reported with screenshot and summary durations; full logs not supplied ([#215](https://github.com/kpgc10kai/Shark-en/issues/215)) | [stable 2.6.3](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.3) |
 
 ## Supported managers
 
 Seven options are supported: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra, SukiSU Nova, YukiSU, and FinaSU.
+
+Community manager report: SukiSU Nova completed one successful root on the
+Find X9 Ultra (CPH2841) `gb1d12d482d76` build with Shark-en 2.6.2
+(uid0, Enforcing, Manager started; [#184](https://github.com/kpgc10kai/Shark-en/issues/184)).
+This is a single user report, not a 3/3 validation, and does not change
+the tested manager set for that profile.
 
 Manager APKs are not distributed with Shark-en. Normal mode uses the `ksud` inside the
 installed manager APK, so **install the manager you intend to use first**.
@@ -651,7 +662,6 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
 
 
 

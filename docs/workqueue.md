@@ -4811,3 +4811,35 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   prove the TZ/TA-verification hardening or fuse claim from available
   images.  It does not change the OP12 `.300` candidate results or the
   current BakaSU/Release decision.  No new device I/O.
+
+### 21:42 JST Shark-en 2.6.6 Stable released — OP12 .300, KernelSU recommended
+
+- Owner decided to release OP12 as Stable with KernelSU recommended after
+  the BakaSU trials failed to reach 3/3.  Merged
+  `feat/op12-61157-g8d676` into main (`89dc8e5`): one MainActivity mapping
+  line for `6.1.157-android14-11-o-g8d67660c4543` -> `CVE61157`, plus
+  the OP12 validation document.  Release-prep commit
+  `07acf0e360fc8eb4f8c0a56d04e274dd379f3c80`: README current stable
+  2.6.6 with KernelSU recommended and BakaSU not recommended (5/9,
+  four failures); `docs/release-notes.md` new2.6.6 section; default
+  versionName2.6.6/versionCode20606; badge
+  `docs/badges/release-2.6.6.svg`.
+- Main CI `android-build` run51058741510 on07acf0e completed success.
+  Pushed tag **Shark-en_2.6.6** at07acf0e.  Release workflow run
+  **51059159916** completed success; published release:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.6
+  at2026-12-22T12:39:27Z (21:39 JST), draft=false, prerelease=false.
+- Downloaded assets to
+  `E:\rootsec_diag\op12-ota-300\release-2.6.6\`: APK **32802418** bytes,
+  SHA-256 **C740AE6589057D0D33FF322A683FE7601CB47C9E6C9282036ECD3E1630DBDDCF**;
+  both published checksum files agree.  `aapt2`: package com.shark.kty,
+  versionCode20606/versionName2.6.6.  `apksigner`: v2 valid, certificate
+  DN CN=Shark-en Stable / SHA-2566fdce1b1…9f36, same as2.6.5.  DEX has
+  both old and new OP12 kernel strings; `lib/arm64-v8a/libk61157.so`
+  2579856 bytes present.  Local signed preflight build from07acf0e also
+  succeeded at20606/2.6.6 (SHA-256 CDED12E1…9F19; published artifact
+  is the authoritative hash above).
+- Post-release docs updated: `docs/test-builds.md` baseline now2.6.6
+  with published SHA; OP12 validation document status now released.
+  README reflects completed user reports and closes the relevant issues
+  in the next entry.  Existing2.6.5 warnings/profile contents remain.
