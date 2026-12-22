@@ -4263,3 +4263,21 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   "They hacked my phone" at04:52:43Z.  #221 stays closed/NOT_PLANNED,
   invalid label, locked spam.  #47 remains closed/locked resolved with
   26 comments.  No new comments were added.
+
+### 14:53 JST original-post reconstruction saved locally
+
+- Owner requested a verbatim local reproduction with nothing deleted.
+  Created `E:\rootsec_diag\issue221\original-snapshot.html` (offline,
+  English labels, all images linked locally), `original-posts-verbatim.txt`,
+  `issue47-original-thread-27-comments.json`, and `issue221-original-post.json`.
+  These keep the abusive language unmodified; they are local evidence,
+  not repository docs.
+- Restored the exact deleted #47 comment to its original chronological
+  position (comment27/27 after the prior26 live comments), so the original
+  27-comment thread can be reviewed as it stood before deletion.
+  Also downloaded the original quoted screenshot (`quote-original.jpg`,
+  the failed Redmi Turbo5Max History entry) to corroborate the quote.
+- Archived all issue221 evidence, including raw snapshots and images, at
+  `E:\rootsec_diag\shark-en-issue221-original-archive-20261222.zip`
+  (608711 bytes).  Verified27 unique comment IDs and non-empty bodies.
+  No GitHub state changed during this snapshot work.
