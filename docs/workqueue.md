@@ -4993,3 +4993,31 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   reopened, commented (7953461779) explaining the new self-risk availability,
   then closed **completed**.  #217 open comments11; after actions open4
   (#148,#185,#216,#217), PR0, comments37.  No other issue changes.
+
+### 23:00 JST patrol:2.6.7 live; #227 completed under new policy
+
+- Scope previous patrol22:00 through23:00.  At entry open4/PR0/comments36;
+  at exit **open4/PR0/comments37**.  New issue within period: #227 (EEA
+  variant request); no other new issues.  External comments:0; our normal
+  comments in period3 (#227 initial refusal, #217 release notice, #227
+  policy-update note); review comments0/reviews0.  #227 was first closed
+  NOT_PLANNED under the old policy and after the owner-approved policy
+  change was reopened, explained, and closed **completed** at13:51Z.
+  Final closed list change in period:1 (#227); #217 remains open.
+- **Shark-en2.6.7** published2026-12-22T13:51:11Z, Latest, draft=false,
+  prerelease=false.  Tag Shark-en_2.6.7 at cd33461; release workflow
+ 51073704264 success; main android-build after release notes
+ 51073298989 and post-release docs 51074548384 success.  README current
+ stable2.6.7, device table Verified devices (test records, not allowlist),
+ policy doc/release notes/manual updated; test-builds baseline2.6.7 with
+ APK SHA E55B1680…8161E, versionCode20607.  Published APK downloaded and
+ verified (size32808478, v2 cert same, OP12g8d/13Rgf068 mappings present,
+ Untested-device-profile strings present).
+- #217 received our2.6.7 availability comment (13:51:44Z) and remains
+ open for the reporter's decision/test.  #227 final state completed and
+ auto-locked by workflow.  Remaining: #148 unresolved bug, #185 unresolved
+ panics, #216 needs-info waiting reply, #217 awaiting reporter's self-risk
+ test/response.  No further own-side work available until those inputs.
+ No device access this patrol.  Device still has the20611 preview from
+ prior smoke validation; published20607 needs uninstall of higher-code
+ test build to install.
