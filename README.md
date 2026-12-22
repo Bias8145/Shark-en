@@ -3,17 +3,14 @@
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
 > [!IMPORTANT]
-> **New device support requests are closed.**
+> **Support is profile-based. New device-specific validation is closed.**
 >
-> - Due to limited availability, no new requests beyond the issues already registered will be accepted.
-> - Any new device request opened as an issue will be closed immediately.
-> - Requests sent via Telegram will be ignored and deleted.
-> - Future kernel updates will only cover the following devices:
->   - OnePlus 12
->   - OnePlus 13
->   - OnePlus 15
->   - OnePlus 16
->   - Find X9 Ultra
+> - The app matches the exact full kernel release (`uname -r`) to a known profile. The table below records tested configurations; it is **not an allowlist**.
+> - Other devices or regional variants sharing a mapped kernel may be tried **at your own risk**. They are not verified or supported; crashes, reboots, data loss, or an unbootable device are possible.
+> - Known untested collisions show an **Untested device profile** warning and require confirmation before One-click root. Unknown kernel releases remain unsupported.
+> - New kernels/profiles and per-device validation are not offered. New device-support requests will be closed. Requests sent via Telegram will be ignored and deleted.
+>
+> See [Profile-based access and self-risk policy](docs/profile-policy.md).
 
 > [!WARNING]
 > **Known instability — Find X9 Ultra 17.0.2.300 / CPH2841**
@@ -112,7 +109,7 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
 ## Current stable (2.6.6)
 
 `Shark-en_2.6.6` is the current stable release. Verified devices and exact
-kernel strings are in [Supported devices](#supported-devices); profiles marked
+kernel strings are in [Verified devices](#verified-devices); profiles marked
 3/3-verified or 4/4-verified are stable. This release adds the OnePlus 12
 (CPH2573) ColorOS 17.0.2.300 profile for
 `6.1.157-android14-11-o-g8d67660c4543`, and keeps the 2.6.5 features,
@@ -139,7 +136,13 @@ Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
 kernel profile.
 
-## Supported devices
+## Verified devices
+
+This table records tested device configurations; it is **not an allowlist**.
+Other devices or regional variants whose exact kernel matches a mapped
+profile may be attempted at their own risk. They are not verified, and
+known untested collisions show an in-app warning and confirmation. Unknown
+kernel releases remain unsupported.
 
 > Grouped by brand, then by device name within each brand.
 
@@ -149,7 +152,7 @@ kernel profile.
 | OnePlus | OnePlus 12 (PJD110, CN) | ColorOS 17 | `6.1.157-android14-11-o-ge6e1b4945763` — same profile as CPH2573; all derived offsets/sites/symbols match; mapped in 2.5.25, 3/3 pending |
 | OnePlus | OnePlus 13 (CPH2649, CPH2653) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — verified on-device ([notes](ports/op13-66118/README.md))<br>`6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` (17.0.2.300) — profile available (CVE66118); owner accepted 2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean 3/3 result) |
 | OnePlus | OnePlus 13 (PJZ110, CN) | ColorOS 17 | `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` (17.0.1.202) — **3/3 verified with official 2.6.4** (KernelSU 3.3.1, Shizuku; 2026-12-20)<br>`6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` (17.0.2.300) — profile available (CVE66118); owner accepted 2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean 3/3 result) |
-| OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — **verified 3/3, stable** |
+| OnePlus | OnePlus 13R (CPH2691) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` (17.0.0.105) — **verified 3/3, stable**<br>`6.1.157-android14-11-o-gf068d80bf43b` (17.0.1.200) — mapped to the generic OP12 `k61157` profile; **not on-device tested. Untested device profile, self-risk** ([notes](docs/op13r-17.0.1.200-profile-candidate.md)) |
 | OnePlus | OnePlus 15 (PLK110, CPH2745, CPH2747 GLO/EU) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.58-android16-6-g925a103d123c-ab15898589-4k` — profile available; 3/3 pending |
 | OnePlus | OnePlus 15T (PLZ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OnePlus | OnePlus 16 (PYB110) | ColorOS 17 | `6.18.21-android17-5-gf957accaf563-ab15926176-4k`<br>`6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k` — profile available; 3/3 pending<br>`6.18.21-android17-5-g5489049a8442-ab16881216-4k` — **verified 3/3, stable** (2.6.1) |
@@ -186,10 +189,10 @@ kernel profile.
 | HONOR | HONOR 600 (VKJ-NX9) | MagicOS 11 / Android 17 | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` |
 | vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 7 / Android 17 | `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` — **verified 3/3, stable** on the merged runner (canonical `8614b7d4…`; PD2502_A_17.1.13.6.W10) ([notes](ports/v2502/README.md)) |
 | vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 17.1.13.12 / Android 16 | `6.12.81-android16-6-g653286294e02-abogki584972954-4k` — **new in 2.6.4; 25/28 cold-boot runs**, known wacom UAF race; not 3/3-clean ([notes](docs/v2502w-17.1.13.12-manager-coldboot.md)) |
-| vivo | vivo X300 Ultra (V2562) | OriginOS 16 / 17 | `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` (17.1.6.41) — **CVE-2026-99491 chain, verified 3/3 cold boots**<br>`6.12.58-android16-6-ga0924fec0959-ab16880834-4k` (17.1.7.6) — same chain, **verified 7/7 app-driven cold boots** ([notes](ports/v2562/README.md)) |
+| vivo | vivo X300 Ultra (V2562) | OriginOS 16 / 17 | `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` (17.1.6.41) — **CVE-2026-99491 chain, verified 3/3 cold boots**<br>`6.12.58-android16-6-ga0924fec0959-ab16880834-4k` (17.1.7.6) — same chain, **verified 7/7 app-driven cold boots** ([notes](ports/v2562/README.md)); non-V2562 devices sharing this release (e.g. V2514) are unverified for this engine and get the self-risk warning |
 | POCO | POCO F7 (onyx) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string as X7 Pro, **separate device; verified 3/3, stable** |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
-| POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable on OS4.0.8.0.XPQMIXM**; the 2.6.5 scoped gate fix restores CVE66118 classification on OS4.0.9.0.XPQMIXM for `kunzite_p_global` (brand POCO) only; `kunzite_p_eea` and other variants remain blocked. The OS4.0.9.0 build has **user-reported 3/3 clean-boot logs** on the debug build ([#210](https://github.com/kpgc10kai/Shark-en/issues/210)) |
+| POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable on OS4.0.8.0.XPQMIXM**; `kunzite_p_global` (brand POCO) on OS4.0.9.0.XPQMIXM has **user-reported 3/3 clean-boot logs** on a debug build ([#210](https://github.com/kpgc10kai/Shark-en/issues/210)). Other kunzite variants, including `kunzite_p_eea`, are unverified and allowed only with the untested-profile warning at your own risk; Redmi Note 15 5G was reported to lag/reboot on this kernel. |
 | POCO | POCO M8 Pro 5G (flourite, OS3.0.308) | HyperOS 3 / Android 16 | `6.1.157-android14-11-g78a0a76cd7b7-ab15497637` — **verified 3/3, stable** ([notes](ports/flourite-308-61157/README.md)) |
 | POCO | POCO M8 Pro 5G (flourite) | HyperOS 4 / Android 17 | `6.1.157-android14-11-g14047afecd8b-ab16012876` — **verified 3/3, stable** ([notes](ports/flourite-61157/README.md)) |
 | POCO | POCO X7 Pro | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** ([notes](ports/xiaomi-hyperos4-66118/README.md)); the app matches by kernel, not EEA/Global region ([#186](https://github.com/kpgc10kai/Shark-en/issues/186)) |
@@ -662,7 +665,5 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
-
 
 

@@ -8,6 +8,28 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## Unreleased
+
+### Profile-based access — self-risk for untested devices
+
+- Known exact-kernel matches are no longer turned into `Unsupported` merely
+  because the device name or regional variant is not verified. The new
+  policy is described in `docs/profile-policy.md`; the README's device table
+  is now **Verified devices** (test records, not an allowlist).
+- Known untested collisions show **Untested device profile** on Home.
+  One-click root requires an explicit risk confirmation, and
+  auto-root-on-boot is skipped for those combinations. Unknown kernel
+  releases remain unsupported.
+- This exposes previously blocked kunzite-family variants (for example
+  `kunzite_p_eea`) and non-V2562 devices sharing the V2562 kernel release,
+  as well as the new untested OnePlus 13R profile. Known risk: crashes,
+  kernel panics, auto-reboots, data loss, or an unbootable device.
+- Adds the OnePlus 13R (CPH2691) ColorOS 17.0.1.200 kernel
+  `6.1.157-android14-11-o-gf068d80bf43b`. Its derived constants are an exact
+  static match to the generic OP12 `k61157` profile; it has not been tested
+  on-device and is marked as an untested self-risk device/profile.
+- New kernels/profiles and per-device validation remain closed.
+
 ## What's new in 2.6.6
 
 Shark-en 2.6.6 is the current stable release. It adds the OnePlus 12

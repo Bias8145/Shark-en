@@ -85,6 +85,13 @@
     <string name="v2502_chain_warning">Verified on-device through Shark, 3/3 cold boots. Loads the bundled KernelSU-Next LKM directly. One run per boot; if the plant fails, cold reboot before retrying. After root, open KernelSU Next, then soft reboot once to activate modules.</string>
     <string name="v2502w_chain_warning_title">Verified on X300 Pro</string>
     <string name="v2502w_chain_warning">Verified on OriginOS 17.1.13.12 with every supported root manager. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
+    <string name="profile_match_notice_title">Profile-based matching</string>
+    <string name="profile_match_notice">The exploit is chosen from the exact kernel release. Only device configurations listed as verified in the README are tested; other devices are at your own risk.</string>
+    <string name="untested_profile_title">Untested device profile</string>
+    <string name="untested_profile_warning">This exact kernel matches a known profile, but this device or regional variant is not verified. Crashes, auto-reboots, data loss, or an unbootable device are possible. Use one attempt per clean boot and cold-reboot after a failure. No support is promised.</string>
+    <string name="untested_profile_dialog">This device or regional variant is not verified for the matched kernel profile. Continue at your own risk? Crashes, auto-reboots, data loss, or an unbootable device are possible. No support is promised.</string>
+    <string name="untested_profile_continue">Continue at own risk</string>
+    <string name="untested_profile_cancel">Cancel</string>
     <string name="after_root_disable_popup">Disable security popups after rooting</string>
     <string name="after_root_soft_reboot">Soft reboot after rooting</string>
     <string name="after_root_unload_guard">Unload the kernel security guard after rooting</string>
