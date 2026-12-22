@@ -4507,3 +4507,44 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   and holds per owner correction.  Latest main CI: run51024963010
   success on main6e8044d.  The pushed OP12 candidate branch had no
   `gh run list --branch` entries.  No device access.
+
+### 19:25 JST OP12 17.0.2.300 candidate on-device test: 1 success, 1 self-reboot
+
+- Owner finished the OTA and asked to proceed with verification.  Read-only
+  check confirmed CPH2573 on ColorOS `17.0.2.300`, kernel
+  `6.1.157-android14-11-o-g8d67660c4543`, fingerprint suffix
+  `24c99c9_2c2976_2b7f09`, slot `_b`.  Installed the prepared signed
+  candidate over the old app (kept data; OnePlus install guide tapped
+  Install).  Installed version: `2.6.5-op12-ota300-test` /20610.
+- **Run1 success.** Clean-boot ID
+  `f18803ca-5341-433e-8258-2dee57ff10c1`; BakaSU+Shizuku13.6.0.
+  One-click root run once at19:19:31; app log:
+  `MANAGER=BakaSU`, `EXPLOIT=CVE-2026-98260-6.1.157`, new kernel,
+  `RESULT=SUCCESS`, `EXIT=0`, `DURATION=7806ms`, `exploit exit=0`.
+  `su -c id` gave uid0 context u:r:ksu:s0, Enforcing, `kernelsu 307200 1
+  Live`.  BakaSU UI Working / LKM / Jailbreak mode; Home changed to
+  Verify/root.  Log saved:
+  `E:\rootsec_diag\op12-ota-300\run1-20261222-191930.log`
+  (9991 bytes; SHA-256
+  8BC935AA91A07449BD562FE23937D7A2F72FA379EC0ACF2CECC5C45D87714A6D).
+  Screenshots under the same folder.
+- **Run2 failed by self-reboot.** `adb reboot` after run1; new boot ID
+  `9e5dd4a8-e0e8-4676-83e4-837d697e7b2c`, root absent (`which su` empty),
+  Shizuku restarted, app again showed CVE61157 and Shizuku authorized.
+  One tap only at19:23:01; ADB disconnected about6 s later, reconnected
+  after about40 s.  New boot ID `bf83627b-fcb3-4d4b-babe-129b04109d59`,
+  uptime reset; current state at19:25 root absent again.  History says
+  `12-22 19:22:59 In progress` and partial log (3,542 chars) ends at
+  19:23:01 `plant1 free_seen=0 burst hit=1 after 20ms` during
+  vr_sys_exit_funcs.  Saved as
+  `E:\rootsec_diag\op12-ota-300\run2-20261222-192259-partial.log`
+  (SHA-256 9BDD43494C04F666FA408C5E0C39D5EF761598D679D72218380819A39B8088EE).
+  Cause not established (pstore unreadable without root; bootreason only
+  says reboot).  Did not retry in the same boot and did not start a third
+  run pending owner instruction.
+- Old-kernel 12-20 BakaSU success logs also contain
+  `stage incomplete: init stage failed`, so that line is not new here.
+  This test used BakaSU + official Shizuku13.6.0, not #224's KernelSU/
+  Shizuku Next combination.  Candidate branch doc updated and pushed:
+  commit5a631ec. **1 success/1 failure is not3/3; no validation or
+  support claim.** No GitHub issue comment was posted with this result.
