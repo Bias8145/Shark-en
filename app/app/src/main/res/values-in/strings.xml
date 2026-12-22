@@ -28,7 +28,7 @@
     <string name="monet_theme">Tema Monet</string>
     <string name="monet_theme_summary">Warna mengikuti wallpaper (Android 12+)</string>
     <string name="monet_logo">Logo mengikuti Monet</string>
-    <string name="monet_logo_summary">Hiu di aplikasi memakai warna primary dan tertiary dinamis</string>
+    <string name="monet_logo_summary">Chip di aplikasi memakai warna primary dinamis</string>
     <string name="nav_blur_settings">Navigasi, blur &amp; tampilan</string>
     <string name="theme_mode">Tema</string>
     <string name="theme_system">Sistem</string>
@@ -65,7 +65,7 @@
     <string name="dismiss">Tutup</string>
     <string name="manager_selected">%1$s dipilih</string>
     <string name="app_icon_monet">Ikon aplikasi dan Monet</string>
-    <string name="app_icon_monet_summary">Ikon launcher berwarna bersifat statis. Aktifkan ikon bertema di launcher (Android 13+) dan sistem mewarnai hiu monochrome dari wallpaper.</string>
+    <string name="app_icon_monet_summary">Ikon launcher berwarna bersifat statis. Aktifkan ikon bertema di launcher (Android 13+) dan sistem mewarnai chip monochrome dari wallpaper.</string>
     <string name="app_icon_normal">Biasa</string>
     <string name="app_icon_themed">Bertema (Monet)</string>
     <string name="monet_preview">Pratinjau langsung</string>
@@ -125,12 +125,12 @@
     <string name="shell_notification_connecting">Menghubungkan shell istimewa…</string>
     <string name="shell_notification_running">Shell istimewa berjalan</string>
     <!-- Selach: terjemahan ID lengkap -->
-    <string name="about_credit_self">Shark-en (proyek ini)</string>
+    <string name="about_credit_self">Selach (proyek ini)</string>
     <string name="about_code_self">Kode proyek sendiri</string>
     <string name="about_third_party">Sumber pihak ketiga, atribusi, dan pemberitahuan</string>
     <string name="about_kernel_modules">Modul kernel yang disertakan aplikasi</string>
     <string name="about_mit_reference">Implementasi referensi berlisensi MIT</string>
-    <string name="about_credit_note">Selach adalah redesign UI/UX dan rebrand Shark-en oleh Khaliq. Fungsi root, payload, dan profil kernel berasal dari proyek Shark-en dan kontributornya, sesuai lisensi masing-masing.</string>
+    <string name="about_credit_note">Selach oleh Khaliq. Fungsi root, payload, dan profil kernel dirawat di proyek ini, sesuai lisensi masing-masing.</string>
     <string name="unknown">Tidak diketahui</string>
     <string name="download">Unduh</string>
     <string name="ok">OK</string>
@@ -156,7 +156,7 @@
     <string name="unknown_size">Ukuran tidak diketahui</string>
     <string name="current_version">Saat ini v%1$s</string>
     <string name="droidspaces_support">Dukungan Droidspaces</string>
-    <string name="droidspaces_summary">Mengunduh modul droidspaces_lkm terbaru ke Download/Shark-en, lalu flash dari manager KernelSU.</string>
+    <string name="droidspaces_summary">Mengunduh modul droidspaces_lkm terbaru ke Download/Selach, lalu flash dari manager KernelSU.</string>
     <string name="droidspaces_module">Modul Droidspaces</string>
     <string name="download_module">Unduh modul</string>
     <string name="fetching_release">Mengambil rilis terbaru…</string>
@@ -169,9 +169,9 @@
     <string name="system_fingerprint">Fingerprint sistem</string>
     <string name="selinux_status">Status SELinux</string>
     <string name="vivo_chain_warning_title">Terverifikasi di X300 Ultra</string>
-    <string name="vivo_chain_warning">Terverifikasi melalui Shark-en di OriginOS 17.1.6.41 dan 17.1.7.6. Satu kali per boot; setelah gagal, cold reboot sebelum mencoba lagi. Rantai ini masih bisa membuat kernel panic.</string>
+    <string name="vivo_chain_warning">Terverifikasi di perangkat pada OriginOS 17.1.6.41 dan 17.1.7.6. Satu kali per boot; setelah gagal, cold reboot sebelum mencoba lagi. Rantai ini masih bisa membuat kernel panic.</string>
     <string name="v2502_chain_warning_title">Terverifikasi di X300 Pro</string>
-    <string name="v2502_chain_warning">Terverifikasi di perangkat melalui Shark-en, 3/3 cold boot. Memuat LKM KernelSU-Next bawaan langsung. Satu kali per boot; bila gagal, cold reboot sebelum mencoba lagi. Setelah root, buka KernelSU Next, lalu soft reboot sekali untuk mengaktifkan modul.</string>
+    <string name="v2502_chain_warning">Terverifikasi di perangkat, 3/3 cold boot. Memuat LKM KernelSU-Next bawaan langsung. Satu kali per boot; bila gagal, cold reboot sebelum mencoba lagi. Setelah root, buka KernelSU Next, lalu soft reboot sekali untuk mengaktifkan modul.</string>
     <string name="v2502w_chain_warning_title">Terverifikasi di X300 Pro</string>
     <string name="v2502w_chain_warning">Terverifikasi di OriginOS 17.1.13.12 dengan semua root manager yang didukung. Satu kali per boot; setelah gagal, cold reboot sebelum mencoba lagi. Rantai ini masih bisa membuat kernel panic.</string>
     <string name="manager_hot_switch">Ganti manager langsung</string>
@@ -186,9 +186,9 @@
     <string name="view_source">Lihat sumber</string>
     <string name="view_source_summary">Lihat sumber di GitHub</string>
     <string name="join_community">Gabung komunitas</string>
-    <string name="join_telegram">Telegram @kpgc10kai</string>
+    <string name="join_telegram">Selach di GitHub</string>
     <string name="feedback">Masukan</string>
-    <string name="feedback_summary">Buka halaman GitHub Shark-en</string>
+    <string name="feedback_summary">Buka halaman GitHub Selach</string>
     <string name="licenses">Lisensi open-source</string>
     <string name="licenses_summary">Library open-source pihak ketiga yang dipakai aplikasi ini dan lisensinya</string>
     <string name="license_text_missing">Tidak ada teks lisensi yang dinyatakan</string>
@@ -248,9 +248,9 @@
     <string name="app_name">Selach</string>
     <string name="app_descriptor">Kernel root, precisely.</string>
     <string name="about_developer">Khaliq</string>
-    <string name="about_developer_role">Developer · mod &amp; rebrand</string>
-    <string name="about_origin">Selach adalah redesign dan rebrand Shark-en. Fungsi root, payload, dan profil kernel berasal dari proyek Shark-en dan kontributornya, sesuai lisensi masing-masing.</string>
-    <string name="about_icon_credit">Ikon: chip (dimodifikasi, retak terbelah), Material Design Icons oleh Pictogrammers, Apache 2.0.</string>
+    <string name="about_developer_role">Developer</string>
+    <string name="about_origin">Selach oleh Khaliq. Fungsi root, payload, dan profil kernel dirawat di proyek ini, sesuai lisensi masing-masing.</string>
+    <string name="about_icon_credit">Ikon: chip dengan cutout toggle, digambar untuk Selach.</string>
     <string name="about_design_credit">Desain: antarmuka gaya iOS. Animasi: Lottie fungsional (kunci root, pulse, gear, centang, error, cari, riwayat, palet).</string>
     <string name="extras_risk_antiroot">Menyembunyikan popup keamanan setelah root; aktifkan hanya bila kamu memahami peringatannya.</string>
     <string name="extras_risk_soft_reboot">Memulai ulang framework Android setelah root agar modul dapat aktif.</string>
@@ -259,4 +259,18 @@
     <string name="extras_risk_susfs">Mengaktifkan dukungan SUSFS di manager yang dimuat.</string>
     <string name="extras_risk_vfs">Mengaktifkan dukungan VFS di manager yang dimuat.</string>
     <string name="about_lottie_credit">Animasi: karya Lottie fungsional orisinal dalam palet Selach, dirancang mengikuti kandidat Lottie Simple License oleh Louie, Tcharles Coutinho, Tony, Tiana, Luis Pérez, Sokaina Baouch, Cyril, dan Houssem Ismail (lottiefiles.com). Chip hanya ikon aplikasi terinstal.</string>
+    <!-- Empty states / context menu / icon picker / root activity -->
+    <string name="no_results_title">Tidak ada hasil</string>
+    <string name="no_results_summary">Tidak ada yang cocok dengan filter saat ini.</string>
+    <string name="clear_filter">Hapus filter</string>
+    <string name="context_open_manager">Buka manager</string>
+    <string name="context_change_manager">Ganti manager</string>
+    <string name="context_copy_manager">Salin nama manager</string>
+    <string name="context_copy_device">Salin info perangkat</string>
+    <string name="icon_blue">Biru</string>
+    <string name="icon_black">Hitam</string>
+    <string name="icon_white">Putih</string>
+    <string name="root_activity_running">Root berjalan…</string>
+    <string name="root_activity_success">Root berhasil</string>
+    <string name="root_activity_failed">Root gagal</string>
 </resources>

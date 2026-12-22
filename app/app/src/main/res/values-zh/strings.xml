@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- About / credits -->
-    <string name="about_credit_self">Shark-en（本项目）</string>
+    <string name="about_credit_self">Selach（本项目）</string>
     <string name="about_code_self">项目自研代码</string>
     <string name="about_third_party">第三方来源、署名与声明</string>
     <string name="about_kernel_modules">随 App 分发的内核模块</string>
     <string name="about_mit_reference">MIT 许可的参考实现</string>
-    <string name="about_credit_note">App 图标由本项目绘制；第三方组件版权归各自作者所有，完整许可见「开放源代码许可」。</string>
+    <string name="about_credit_note">Selach 由 Khaliq 开发。Root 功能、载荷与内核配置在本项目中维护，遵循各自的许可证。</string>
 
     <!-- Common -->
     <string name="unknown">未知</string>
@@ -48,7 +48,7 @@
 
     <!-- Droidspaces -->
     <string name="droidspaces_support">Droidspaces 支持</string>
-    <string name="droidspaces_summary">下载最新的 droidspaces_lkm 模块，保存到 Download/Shark-en，之后到 KernelSU 管理器刷入。</string>
+    <string name="droidspaces_summary">下载最新的 droidspaces_lkm 模块，保存到 Download/Selach，之后到 KernelSU 管理器刷入。</string>
     <string name="droidspaces_module">Droidspaces 模块</string>
     <string name="download_module">下载模块</string>
     <string name="fetching_release">正在获取最新 release…</string>
@@ -106,9 +106,9 @@
     <string name="view_source">查看源代码</string>
     <string name="view_source_summary">在 GitHub 上查看源代码</string>
     <string name="join_community">加入社区</string>
-    <string name="join_telegram">Telegram @kpgc10kai</string>
+    <string name="join_telegram">GitHub 上的 Selach</string>
     <string name="feedback">问题反馈</string>
-    <string name="feedback_summary">打开 Shark-en 的 GitHub 页面</string>
+    <string name="feedback_summary">打开 Selach 的 GitHub 页面</string>
     <string name="licenses">开放源代码许可</string>
     <string name="licenses_summary">查看本应用所使用的第三方开源库及其许可证信息</string>
     <string name="license_text_missing">未声明许可证文本</string>
@@ -125,7 +125,7 @@
     <!-- Shell supervisor -->
     <string name="shell_channel_name">Shell 服务</string>
     <string name="shell_channel_desc">保持特权 Shell 运行</string>
-    <string name="shell_notification_title">Falcate Shell</string>
+    <string name="shell_notification_title">Selach Shell</string>
     <string name="shell_notification_connecting">正在连接特权服务…</string>
     <string name="shell_notification_running">特权 Shell 正在运行</string>    <!-- In-app pairing code -->
     <string name="pairing_code_dialog_title">输入配对码</string>
@@ -133,9 +133,24 @@
     <string name="pairing_code_hint">6 位配对码</string>
     <string name="pairing_code_pair">配对</string>
     <string name="pairing_code_cancel">取消</string>    <!-- Accessibility pairing helper -->
-    <string name="accessibility_service_label">Falcate 配对助手</string>
+    <string name="accessibility_service_label">Selach 配对助手</string>
     <string name="accessibility_service_description">从 Android 无线调试对话框读取六位配对码，免去手动输入。仅观察设置应用。</string>
     <string name="accessibility_prompt_title">启用自动配对？</string>
-    <string name="accessibility_prompt_message">Shark-en 可以从设置中自动读取配对码。请在无障碍中启用 Falcate 配对助手，以跳过手动输入。</string>
+    <string name="accessibility_prompt_message">Selach 可以从设置中自动读取配对码。请在无障碍中启用 Selach 配对助手，以跳过手动输入。</string>
     <string name="accessibility_prompt_open">打开设置</string>
-    <string name="accessibility_prompt_skip">以后再说</string></resources>
+    <string name="accessibility_prompt_skip">以后再说</string>    <!-- Empty states / context menu / icon picker / root activity -->
+    <string name="no_results_title">无结果</string>
+    <string name="no_results_summary">没有符合当前筛选条件的内容。</string>
+    <string name="clear_filter">清除筛选</string>
+    <string name="context_open_manager">打开管理器</string>
+    <string name="context_change_manager">更换管理器</string>
+    <string name="context_copy_manager">复制管理器名称</string>
+    <string name="context_copy_device">复制设备信息</string>
+    <string name="icon_blue">蓝色</string>
+    <string name="icon_black">黑色</string>
+    <string name="icon_white">白色</string>
+    <string name="root_activity_running">正在 Root…</string>
+    <string name="root_activity_success">Root 成功</string>
+    <string name="root_activity_failed">Root 失败</string>
+    <string name="about_origin">Selach，由 Khaliq 开发。Root 功能、载荷与内核配置在本项目中维护，遵循各自的许可证。</string>
+</resources>

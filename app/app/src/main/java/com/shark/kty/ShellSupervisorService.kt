@@ -22,10 +22,10 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 class ShellSupervisorService : Service() {
     companion object {
-        private const val TAG = "SharkShell"
-        private const val CHANNEL_ID = "shark_shell_quiet"
+        private const val TAG = "SelachShell"
+        private const val CHANNEL_ID = "selach_shell_quiet"
         private const val NOTIFICATION_ID = 98260
-        private const val WAKE_LOCK_TAG = "shark:shell-keeper"
+        private const val WAKE_LOCK_TAG = "selach:shell-keeper"
         private const val WAKE_LOCK_TIMEOUT_MS = 10 * 60 * 1000L
         private const val LOOP_DELAY_MS = 5_000L
         private const val MAX_WAIT_MS = 30_000L
@@ -66,7 +66,7 @@ class ShellSupervisorService : Service() {
             ).apply { acquire(WAKE_LOCK_TIMEOUT_MS) }
         }
         if (running.compareAndSet(false, true)) {
-            worker = Thread({ loop() }, "shark-supervisor").also { it.start() }
+            worker = Thread({ loop() }, "selach-supervisor").also { it.start() }
         }
         return START_STICKY
     }

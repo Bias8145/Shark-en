@@ -7,8 +7,12 @@ val keystoreProps = Properties().apply {
 }
 
 // CI supplies the release key through the environment so the keystore never
-// enters the repository.
-val envKeystore = System.getenv("SHARK_KEYSTORE")?.takeIf { it.isNotBlank() }
+// enters the repository. SELACH_* is read first, SHARK_* kept as fallback.
+fun selachEnv(name: String): String? =
+    System.getenv("SELACH_$name")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("SHARK_$name")?.takeIf { it.isNotBlank() }
+
+val envKeystore = selachEnv("KEYSTORE")
 
 plugins {
     id("com.android.application")
@@ -29,12 +33,12 @@ android {
         minSdk = 33
         targetSdk = 37
         // CI stamps the release tag so the in-app updater can compare versions.
-        versionCode = System.getenv("SHARK_VERSION_CODE")?.toIntOrNull() ?: 20604
-        versionName = System.getenv("SHARK_VERSION_NAME") ?: "2.6.4"
+        versionCode = selachEnv("VERSION_CODE")?.toIntOrNull() ?: 20604
+        versionName = selachEnv("VERSION_NAME") ?: "2.6.4"
         buildConfigField(
             "boolean",
             "ALLOW_EXPERIMENTAL_PROFILES",
-            System.getenv("SHARK_ALLOW_EXPERIMENTAL") ?: "false",
+            selachEnv("ALLOW_EXPERIMENTAL") ?: "false",
         )
         ndk {
             abiFilters.add("arm64-v8a")
@@ -53,9 +57,9 @@ android {
                 keyPassword = keystoreProps["keyPassword"] as String
             } else if (envKeystore != null) {
                 storeFile = file(envKeystore)
-                storePassword = System.getenv("SHARK_STORE_PASSWORD")
-                keyAlias = System.getenv("SHARK_KEY_ALIAS") ?: "shark"
-                keyPassword = System.getenv("SHARK_KEY_PASSWORD")
+                storePassword = selachEnv("STORE_PASSWORD")
+                keyAlias = selachEnv("KEY_ALIAS") ?: "shark"
+                keyPassword = selachEnv("KEY_PASSWORD")
             }
         }
     }

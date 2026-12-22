@@ -31,7 +31,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
@@ -62,7 +64,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -144,6 +148,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog as WindowDialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -201,7 +207,6 @@ import com.itos.coui.theme.LocalCouiContentColor
 import android.content.Context
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -245,6 +250,7 @@ import androidx.compose.material3.NavigationBarDefaults
 import android.content.ClipData
 import android.content.ClipboardManager
 import com.shark.kty.ui.theme.FalcateTheme
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.translate
@@ -278,7 +284,7 @@ import androidx.compose.ui.unit.Density
 import android.content.res.Configuration
 import java.util.Locale
 
-internal const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
+internal const val PROJECT_URL = "https://github.com/Bias8145/Selach"
 
 /**
  * iOS 27 tokens: full pill for buttons, chips and the tab indicator;
@@ -366,9 +372,18 @@ internal data class M3DialogAction(
     val onClick: () -> Unit,
     val enabled: Boolean = true,
     val primary: Boolean = false,
+    val destructive: Boolean = false,
 )
 
-/** iOS alert: grouped surface, semibold title, pill actions. */
+/**
+ * iOS alert: centered 17sp Semibold title, centered message,
+ * hairline divider, then text actions split by a vertical
+ * hairline (dismiss | confirm, equal weight; a single action
+ * spans full width). Blue text, Semibold when primary, iOS red
+ * when destructive, dimmed when disabled. Same API and
+ * visible/onDismiss semantics as before; WindowDialog avoids
+ * the COUI Dialog name clash.
+ */
 @Composable
 internal fun M3Dialog(
     onDismissRequest: () -> Unit,
@@ -380,31 +395,86 @@ internal fun M3Dialog(
 ) {
     if (!visible) return
     val scheme = MaterialTheme.colorScheme
-    AlertDialog(
+    val hairline = scheme.outlineVariant.copy(alpha = 0.55f)
+
+    @Composable
+    fun DialogActionButton(action: M3DialogAction, modifier: Modifier = Modifier) {
+        val base = if (action.destructive) Color(0xFFFF3B30) else scheme.primary
+        Box(
+            modifier = modifier
+                .heightIn(min = 44.dp)
+                .clickable(enabled = action.enabled, role = Role.Button) { action.onClick() }
+                .padding(horizontal = 12.dp, vertical = 12.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            M3Text(
+                text = action.text,
+                fontSize = 17.sp,
+                fontWeight = if (action.primary) FontWeight.SemiBold else FontWeight.Normal,
+                color = base.copy(alpha = if (action.enabled) 1f else 0.35f),
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+
+    WindowDialog(
         onDismissRequest = onDismissRequest,
-        shape = MaterialTheme.shapes.extraLarge,
-        containerColor = scheme.surface,
-        titleContentColor = scheme.onSurface,
-        textContentColor = scheme.onSurface,
-        title = { M3Text(title, style = MaterialTheme.typography.titleLarge) },
-        text = { content() },
-        confirmButton = {
-            Button(
-                onClick = confirmAction.onClick,
-                enabled = confirmAction.enabled,
-                shape = FalcatePillShape
-            ) { M3Text(confirmAction.text) }
-        },
-        dismissButton = dismissAction?.let { action ->
-            {
-                TextButton(
-                    onClick = action.onClick,
-                    enabled = action.enabled,
-                    shape = FalcatePillShape
-                ) { M3Text(action.text) }
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = scheme.surface,
+            contentColor = scheme.onSurface,
+            modifier = Modifier
+                .padding(horizontal = 24.dp)
+                .widthIn(min = 270.dp, max = 320.dp)
+        ) {
+            Column {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    M3Text(
+                        text = title,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onSurface,
+                        textAlign = TextAlign.Center
+                    )
+                    content()
+                }
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(0.5.dp)
+                        .background(hairline)
+                )
+                if (dismissAction != null) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min)
+                    ) {
+                        DialogActionButton(dismissAction, Modifier.weight(1f))
+                        Box(
+                            modifier = Modifier
+                                .width(0.5.dp)
+                                .fillMaxHeight()
+                                .background(hairline)
+                        )
+                        DialogActionButton(confirmAction, Modifier.weight(1f))
+                    }
+                } else {
+                    DialogActionButton(confirmAction, Modifier.fillMaxWidth())
+                }
             }
         }
-    )
+    }
 }
 
 /** iOS filter chip colors: plain surface, blue tint when selected. */
@@ -488,7 +558,7 @@ internal data class LocalLicense(
 
 internal val localLicenses = listOf(
     LocalLicense(
-        "Shark-en (this project)",
+        "Selach (this project)",
         "Project's own code",
         "GPL-3.0",
         "licenses/GPL-3.0.txt",
@@ -585,6 +655,9 @@ internal enum class ManagerKind(val fullLabel: String, val pkg: String, val mana
 }
 
 
+/** Which pairing prompt M3Dialog shows (replaces native AlertDialogs). */
+internal enum class PairingPrompt { NOTIFICATIONS, ACCESSIBILITY }
+
 class MainActivity : ComponentActivity() {
     internal val logs = mutableStateListOf<String>()
     internal val timeFmt = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
@@ -623,6 +696,8 @@ class MainActivity : ComponentActivity() {
     internal var showExtras by mutableStateOf(false)
     internal var showManager by mutableStateOf(false)
     internal var showManagerSheet by mutableStateOf(false)
+    internal var showManagerContext by mutableStateOf(false)
+    internal var pairingPrompt by mutableStateOf<PairingPrompt?>(null)
     internal var historyEntries by mutableStateOf(listOf<HistoryEntry>())
     internal var historyDetail by mutableStateOf<HistoryEntry?>(null)
     internal var historyDetailText by mutableStateOf("")
@@ -658,10 +733,13 @@ class MainActivity : ComponentActivity() {
     internal var backendChecking by mutableStateOf(true)
     internal var backendRefreshing by mutableStateOf(false)
     internal var successHapticTick by mutableStateOf(0)
+    internal var failureHapticTick by mutableStateOf(0)
     // Root process/result presentation only; the flow itself is untouched.
     internal var rootStartedAtMs by mutableStateOf(0L)
     internal var rootResult by mutableStateOf<Boolean?>(null)
     internal var rootResultSeconds by mutableStateOf(0L)
+    // Dynamic Island result state: null while running/idle.
+    internal var islandResult by mutableStateOf<Boolean?>(null)
 
     override fun attachBaseContext(newBase: Context) {
         val lang = loadFalcateUiSettings(
@@ -987,7 +1065,19 @@ class MainActivity : ComponentActivity() {
         }
         LaunchedEffect(successHapticTick) {
             if (successHapticTick > 0 && uiSettings.haptics) {
-                rootHaptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                rootHaptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            }
+        }
+        LaunchedEffect(failureHapticTick) {
+            if (failureHapticTick > 0 && uiSettings.haptics) {
+                rootHaptics.performHapticFeedback(HapticFeedbackType.Reject)
+            }
+        }
+        // Dynamic Island result lingers 3s, then clears itself.
+        LaunchedEffect(islandResult) {
+            if (islandResult != null) {
+                delay(3_000)
+                islandResult = null
             }
         }
         val overlayVisible = showManual || showExtras || showManager
@@ -1198,59 +1288,102 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        if (busy) {
-            // iOS process pill: floating glass above the tab bar with the
-            // activity spinner and elapsed time; never covers the nav.
+        if (busy || islandResult != null) {
+            // Dynamic Island: black capsule pinned top-center,
+            // spring-expanding with its content. Running shows the
+            // spinner + elapsed; the result shows a green check /
+            // red x for 3s and tapping it opens the Log tab.
             var elapsedSec by remember { mutableStateOf(0L) }
-            LaunchedEffect(rootStartedAtMs) {
-                while (true) {
-                    elapsedSec = ((System.currentTimeMillis() - rootStartedAtMs) / 1000L)
-                        .coerceAtLeast(0L)
-                    delay(500)
+            LaunchedEffect(rootStartedAtMs, busy) {
+                if (busy) {
+                    while (true) {
+                        elapsedSec = ((System.currentTimeMillis() - rootStartedAtMs) / 1000L)
+                            .coerceAtLeast(0L)
+                        delay(500)
+                    }
                 }
             }
             Box(
-                modifier = Modifier.fillMaxSize().navigationBarsPadding(),
-                contentAlignment = Alignment.BottomCenter
-            ) {
-            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        start = FalcateSpacing.screenInset, end = FalcateSpacing.screenInset,
-                        bottom = with(density) { navHeightPx.toDp() } + 16.dp
-                    ),
-                contentAlignment = Alignment.Center
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .padding(top = 8.dp),
+                contentAlignment = Alignment.TopCenter
             ) {
                 Surface(
                     shape = FalcatePillShape,
-                    color = Color.Transparent,
+                    color = Color.Black,
+                    contentColor = Color.White,
                     shadowElevation = 8.dp,
-                    modifier = Modifier.blurSurface(FalcatePillShape)
+                    modifier = Modifier
+                        .animateContentSize(
+                            animationSpec = spring(dampingRatio = 0.82f, stiffness = 380f)
+                        )
+                        .clickable(enabled = islandResult != null, role = Role.Button) {
+                            tab = AppTab.LOGS
+                            islandResult = null
+                        }
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        BreathingDot(
-                            color = MaterialTheme.colorScheme.primary,
-                            kind = StatusMarkKind.RUNNING,
-                            periodMs = 900,
-                            reduceMotion = uiSettings.reduceAnimation
-                        )
-                        M3Text(
-                            text = stringResource(R.string.root_running_elapsed, elapsedSec),
-                            style = MaterialTheme.typography.labelLarge,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        val result = islandResult
+                        when {
+                            busy -> {
+                                BreathingDot(
+                                    color = Color.White,
+                                    kind = StatusMarkKind.RUNNING,
+                                    periodMs = 900,
+                                    reduceMotion = uiSettings.reduceAnimation
+                                )
+                                M3Text(
+                                    text = stringResource(R.string.root_running_elapsed, elapsedSec),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = Color.White,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            result == true -> {
+                                AppIcon(
+                                    Icons.Filled.Check,
+                                    null,
+                                    Modifier.size(20.dp),
+                                    tint = Color(0xFF30D158)
+                                )
+                                M3Text(
+                                    text = stringResource(R.string.root_success_title),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = Color.White,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            else -> {
+                                AppIcon(
+                                    Icons.Filled.Close,
+                                    null,
+                                    Modifier.size(20.dp),
+                                    tint = Color(0xFFFF453A)
+                                )
+                                M3Text(
+                                    text = stringResource(R.string.root_failed_title),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = Color.White,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
                     }
                 }
             }
-            }
         }
         ManagerSheet()
+        ManagerContextSheet()
+        PairingPromptDialog()
         PreflightSheet()
         RootResultSheet()
         UpdateDialog()
@@ -1794,25 +1927,48 @@ M3Switch(checked = checked)
             label = "backendSkeletonPulse"
         )
         val alpha = if (uiSettings.reduceAnimation) 0.65f else pulse
+        // Same geometry as StatusText: 12dp dot + status bar,
+        // detail bar inset 20dp (dot + 8dp gap) below.
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { contentDescription = getString(R.string.backend_checking) },
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(3.dp)
         ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(12.dp)
+                        .clip(CircleShape)
+                        .background(
+                            scheme.surfaceContainerHigh.copy(alpha = alpha),
+                            CircleShape
+                        )
+                )
+                Box(
+                    modifier = Modifier
+                        .width(180.dp)
+                        .height(17.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(
+                            scheme.surfaceContainerHigh.copy(alpha = alpha),
+                            RoundedCornerShape(6.dp)
+                        )
+                )
+            }
             Box(
                 modifier = Modifier
-                    .width(220.dp)
-                    .height(44.dp)
-                    .clip(FalcatePillShape)
-                    .background(scheme.surfaceContainerHigh.copy(alpha = alpha), FalcatePillShape)
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(64.dp)
-                    .clip(FalcatePillShape)
-                    .background(scheme.surfaceContainer.copy(alpha = alpha), FalcatePillShape)
+                    .padding(start = 20.dp)
+                    .width(140.dp)
+                    .height(15.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(
+                        scheme.surfaceContainer.copy(alpha = alpha),
+                        RoundedCornerShape(6.dp)
+                    )
             )
         }
     }
@@ -2424,7 +2580,8 @@ M3Switch(checked = checked)
                 HomeMenuRow(
                     title = stringResource(R.string.root_manager),
                     value = manager.fullLabel,
-                    onClick = { showManagerSheet = true }
+                    onClick = { showManagerSheet = true },
+                    onLongClick = { showManagerContext = true }
                 )
                 GroupedHairline(startInset = 16.dp)
                 HomeMenuRow(
@@ -2442,20 +2599,40 @@ M3Switch(checked = checked)
         }
     }
 
+    @OptIn(ExperimentalFoundationApi::class)
     @Composable
-    internal fun HomeMenuRow(title: String, value: String?, onClick: () -> Unit) {
+    internal fun HomeMenuRow(
+        title: String,
+        value: String?,
+        onClick: () -> Unit,
+        onLongClick: (() -> Unit)? = null
+    ) {
         val scheme = MaterialTheme.colorScheme
         val rowHaptics = LocalHapticFeedback.current
+        val tap: () -> Unit = {
+            if (uiSettings.haptics) {
+                rowHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            }
+            onClick()
+        }
+        val pressModifier = if (onLongClick != null) {
+            Modifier.combinedClickable(
+                onClick = tap,
+                onLongClick = {
+                    if (uiSettings.haptics) {
+                        rowHaptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    }
+                    onLongClick()
+                }
+            )
+        } else {
+            Modifier.clickable { tap() }
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 52.dp)
-                .clickable {
-                    if (uiSettings.haptics) {
-                        rowHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    }
-                    onClick()
-                }
+                .then(pressModifier)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -2767,6 +2944,190 @@ M3Switch(checked = checked)
                     color = scheme.onSurfaceVariant
                 )
             }
+        }
+    }
+
+    /**
+     * iOS context sheet from long-pressing the Root manager row:
+     * grouped plain rows, same sheet chrome as ManagerSheet.
+     * Every action closes the sheet first.
+     */
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Composable
+    internal fun ManagerContextSheet() {
+        if (!showManagerContext) return
+        val scheme = MaterialTheme.colorScheme
+        ModalBottomSheet(
+            onDismissRequest = { showManagerContext = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            containerColor = scheme.surface,
+            contentColor = scheme.onSurface,
+            dragHandle = {
+                Box(
+                    modifier = Modifier
+                        .padding(top = 10.dp, bottom = 4.dp)
+                        .size(width = 40.dp, height = 5.dp)
+                        .background(
+                            scheme.onSurfaceVariant.copy(alpha = 0.35f),
+                            FalcatePillShape
+                        )
+                )
+            }
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = FalcateSpacing.screenInset)
+                    .padding(bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                M3Text(
+                    text = manager.fullLabel,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = FalcateGroupedShape,
+                    color = scheme.surfaceContainerLow,
+                    contentColor = scheme.onSurface
+                ) {
+                    Column {
+                        ManagerContextRow(stringResource(R.string.context_open_manager)) {
+                            showManagerContext = false
+                            launchManager()
+                        }
+                        GroupedHairline(startInset = 16.dp)
+                        ManagerContextRow(stringResource(R.string.context_change_manager)) {
+                            showManagerContext = false
+                            showManagerSheet = true
+                        }
+                        GroupedHairline(startInset = 16.dp)
+                        ManagerContextRow(stringResource(R.string.context_copy_manager)) {
+                            showManagerContext = false
+                            val cm = getSystemService(ClipboardManager::class.java)
+                            cm?.setPrimaryClip(
+                                ClipData.newPlainText(
+                                    "manager",
+                                    "${manager.fullLabel} (${manager.pkg})"
+                                )
+                            )
+                            Toast.makeText(
+                                this@MainActivity, R.string.copied, Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                        GroupedHairline(startInset = 16.dp)
+                        ManagerContextRow(stringResource(R.string.context_copy_device)) {
+                            showManagerContext = false
+                            // Same device summary as the one-tap copy
+                            // in DeviceOverviewCard.
+                            val info = listOf(
+                                deviceModel.ifBlank { Build.MANUFACTURER },
+                                "Android ${Build.VERSION.RELEASE}",
+                                getString(R.string.selinux_label) + " " +
+                                    selinuxText.ifBlank { getString(R.string.unknown) },
+                                exploit.fullLabel,
+                                kernelVersion,
+                                Build.DEVICE,
+                                Build.DISPLAY.ifBlank { Build.ID },
+                                Build.FINGERPRINT
+                            ).joinToString("\n")
+                            val cm = getSystemService(ClipboardManager::class.java)
+                            cm?.setPrimaryClip(ClipData.newPlainText("device", info))
+                            Toast.makeText(
+                                this@MainActivity, R.string.copied, Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    internal fun ManagerContextRow(title: String, onClick: () -> Unit) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onClick() }
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            M3Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+
+    /**
+     * Pairing prompts as iOS alerts (M3Dialog) instead of native
+     * AlertDialogs; same titles, messages, intents and skip.
+     * startWirelessAdbPairing only sets pairingPrompt.
+     */
+    @Composable
+    internal fun PairingPromptDialog() {
+        val scheme = MaterialTheme.colorScheme
+        when (pairingPrompt) {
+            PairingPrompt.NOTIFICATIONS -> M3Dialog(
+                onDismissRequest = { pairingPrompt = null },
+                title = stringResource(R.string.pairing_notification_required_title),
+                confirmAction = M3DialogAction(
+                    text = stringResource(R.string.pairing_notification_settings),
+                    primary = true,
+                    onClick = {
+                        pairingPrompt = null
+                        runCatching {
+                            startActivity(
+                                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                            )
+                        }
+                    }
+                ),
+                dismissAction = M3DialogAction(
+                    text = stringResource(R.string.accessibility_prompt_skip),
+                    onClick = { pairingPrompt = null }
+                )
+            ) {
+                M3Text(
+                    text = stringResource(R.string.pairing_notification_required_message),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+            }
+            PairingPrompt.ACCESSIBILITY -> M3Dialog(
+                onDismissRequest = { pairingPrompt = null },
+                title = stringResource(R.string.accessibility_prompt_title),
+                confirmAction = M3DialogAction(
+                    text = stringResource(R.string.accessibility_prompt_open),
+                    primary = true,
+                    onClick = {
+                        pairingPrompt = null
+                        runCatching {
+                            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                        }
+                    }
+                ),
+                dismissAction = M3DialogAction(
+                    text = stringResource(R.string.accessibility_prompt_skip),
+                    onClick = { pairingPrompt = null }
+                )
+            ) {
+                M3Text(
+                    text = stringResource(R.string.accessibility_prompt_message),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+            }
+            null -> Unit
         }
     }
 
@@ -3222,6 +3583,11 @@ M3Switch(checked = checked)
 
     internal fun refreshAuth() {
         authorized = PrivService.granted()
+        SelachWidgetState.update(
+            this,
+            if (binderReady && authorized) "Stellar terhubung" else "Belum terhubung",
+            manager.fullLabel
+        )
         maybeStartAutoRoot()
     }
 
@@ -3344,33 +3710,12 @@ M3Switch(checked = checked)
             alertChannel != null && alertChannel.importance == android.app.NotificationManager.IMPORTANCE_NONE
         if (!notificationsEnabled || alertChannelBlocked) {
             addLog("Pairing notifications are disabled; cannot show the code field")
-            android.app.AlertDialog.Builder(this)
-                .setTitle(R.string.pairing_notification_required_title)
-                .setMessage(R.string.pairing_notification_required_message)
-                .setPositiveButton(R.string.pairing_notification_settings) { _, _ ->
-                    runCatching {
-                        startActivity(
-                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-                        )
-                    }
-                }
-                .setNegativeButton(R.string.accessibility_prompt_skip, null)
-                .show()
+            pairingPrompt = PairingPrompt.NOTIFICATIONS
             return
         }
         if (!isPairingAccessibilityEnabled()) {
             addLog("Pairing helper is not enabled")
-            android.app.AlertDialog.Builder(this)
-                .setTitle(R.string.accessibility_prompt_title)
-                .setMessage(R.string.accessibility_prompt_message)
-                .setPositiveButton(R.string.accessibility_prompt_open) { _, _ ->
-                    runCatching {
-                        startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                    }
-                }
-                .setNegativeButton(R.string.accessibility_prompt_skip, null)
-                .show()
+            pairingPrompt = PairingPrompt.ACCESSIBILITY
             return
         }
         addLog("Wireless ADB pairing: searching for the pairing service…")
@@ -3472,6 +3817,11 @@ M3Switch(checked = checked)
             .putString("manager", kind.name)
             .putBoolean("dynamic_switching", dynamicSwitching)
             .apply()
+        SelachWidgetState.update(
+            this,
+            if (binderReady && authorized) "Stellar terhubung" else "Belum terhubung",
+            kind.fullLabel
+        )
         addLog(
             if (dynamicSwitching) "ROOT manager selected: Dynamic Switching (universal LKM, initial KernelSU)"
             else "ROOT manager selected: ${kind.fullLabel}"
@@ -3625,7 +3975,9 @@ M3Switch(checked = checked)
     internal fun runFlow(showResultSheet: Boolean = true) {
         busy = true
         rootResult = null
+        islandResult = null
         rootStartedAtMs = System.currentTimeMillis()
+        RootActivityNotifier.start(this, rootStartedAtMs)
         val softReboot = softRebootAfter
         val startedAt = System.currentTimeMillis()
         HistoryStore.start(applicationContext, manager.fullLabel, exploit.fullLabel, kernelVersion, deviceModel)
@@ -3790,7 +4142,9 @@ M3Switch(checked = checked)
                     .putBoolean(AutoRootBootReceiver.KEY_RUNNING, false).apply()
                 withContext(Dispatchers.Main) {
                     busy = false
-                    if (success) successHapticTick++
+                    islandResult = success
+                    RootActivityNotifier.finish(this@MainActivity, success)
+                    if (success) successHapticTick++ else failureHapticTick++
                     if (showResultSheet) {
                         rootResultSeconds =
                             ((System.currentTimeMillis() - startedAt) / 1000L).coerceAtLeast(0L)

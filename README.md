@@ -1,10 +1,10 @@
-<h1 align="center"><img src="docs/images/app-icon.png" width="56" height="56" align="absmiddle" alt="Shark-en"> Shark-en</h1>
+<h1 align="center"><img src="docs/images/app-icon.png" width="56" height="56" align="absmiddle" alt="Selach"> Selach</h1>
 
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
 ## Selach — kernel root, precisely.
 
-Selach is the UI/UX redesign and rebrand of Shark-en by Khaliq (developer · mod & rebrand). Root function, payloads and kernel profiles come from the Shark-en project and its contributors, under their respective licenses.
+Selach by Khaliq. Root function, payloads and kernel profiles are maintained in this project, under their respective licenses.
 
 <p align="center"><img src="docs/images/selach-home.svg" width="360" alt="Selach home screen, iOS-style interface"></p>
 
@@ -14,7 +14,7 @@ Selach is the UI/UX redesign and rebrand of Shark-en by Khaliq (developer · mod
 >
 > - Due to limited availability, no new requests beyond the issues already registered will be accepted.
 > - Any new device request opened as an issue will be closed immediately.
-> - Requests sent via Telegram will be ignored and deleted.
+> - Requests sent by direct message will be ignored and deleted.
 > - Future kernel updates will only cover the following devices:
 >   - OnePlus 12
 >   - OnePlus 13
@@ -25,7 +25,7 @@ Selach is the UI/UX redesign and rebrand of Shark-en by Khaliq (developer · mod
 > [!WARNING]
 > **Known instability — Find X9 Ultra 17.0.2.300 / CPH2841**
 >
-> Shark-en 2.6.4 includes the CPH2841 profile for kernel
+> Selach 2.6.4 includes the CPH2841 profile for kernel
 > `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` and is released as Stable,
 > but the CVE-2026-99491 path still has an intermittent, unexplained
 > full-device reboot. It reproduced with KernelSU Next, with a later 7-retry
@@ -37,7 +37,7 @@ Selach is the UI/UX redesign and rebrand of Shark-en by Khaliq (developer · mod
 > [!WARNING]
 > **Known instability — vivo X300 Pro OriginOS 17.1.13.12 / V2502W**
 >
-> Shark-en 2.6.4 adds the V2502W chain for the vivo X300 Pro on kernel
+> Selach 2.6.4 adds the V2502W chain for the vivo X300 Pro on kernel
 > `6.12.81-android16-6-g653286294e02-abogki584972954-4k` (OriginOS
 > 17.1.13.12.W10). Validation completed 25/28 cold-boot runs overall, not
 > 3/3-clean; one SukiSU Ultra attempt panicked in the wacom write race. Any
@@ -45,7 +45,7 @@ Selach is the UI/UX redesign and rebrand of Shark-en by Khaliq (developer · mod
 > Use only on hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.4.svg" alt="Release"></a>
+  <a href="https://github.com/Bias8145/Selach/releases"><img src="docs/badges/release-2.6.4.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -53,25 +53,17 @@ Selach is the UI/UX redesign and rebrand of Shark-en by Khaliq (developer · mod
   <img src="docs/badges/kernel-2.6.0.svg" alt="Kernel">
 </p>
 
-> **Unofficial English fork of [Yunnijian/Shark](https://github.com/Yunnijian/Shark).**
-> Upstream removed its source repository in November 2026 and now publishes
-> binaries and update notes in
-> [Yunnijian/Shark-Releases](https://github.com/Yunnijian/Shark-Releases)
-> (releases only, no source). This fork continues from the last synced source
-> (v2.5.1) and follows that releases page: app features and new kernel profiles
-> are ported from the published APKs, and each fork release states which
-> upstream version it tracks. Source-level sync with upstream is no longer
-> possible.
+> Selach continues the work of [Yunnijian/Shark](https://github.com/Yunnijian/Shark)
+> via the Shark-en fork (see update history below); upstream removed its source
+> repository in November 2026 and now publishes binaries and update notes in
+> [Yunnijian/Shark-Releases](https://github.com/Yunnijian/Shark-Releases).
+> Selach is an independent derivative, not an official upstream build.
 >
 > No warranty. Only use it on devices you own, and read
-> [Switching between the upstream and this fork](#switching-between-the-upstream-and-this-fork)
+> [Switching between the upstream and Selach](#switching-between-the-upstream-and-selach)
 > before installing.
->
-> **This English fork is distributed as `Shark-en` from release 2.5.2 onward.
-> The upstream project remains [Yunnijian/Shark](https://github.com/Yunnijian/Shark);
-> Shark-en is an independent derivative, not an official upstream build.**
 
-Shark-en supports OnePlus, OPPO, Realme, and other devices, with no BL unlock
+Selach supports OnePlus, OPPO, Realme, and other devices, with no BL unlock
 required; all you need to begin is adb shell. Through Stellar or Shizuku, the app
 drives the on-device exploit, gains temporary kernel privileges, then loads the LKM
 for the selected manager, ultimately providing a KernelSU, KernelSU Next, BakaSU,
@@ -94,7 +86,7 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
 
 ## Current stable (2.6.4)
 
-`Shark-en_2.6.4` is the current stable release. Verified devices and exact
+`Selach_2.6.4` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); profiles marked
 3/3-verified are stable. This release also includes the CPH2841 and V2502W
 profiles with the documented residual instability; read the warnings at the
@@ -107,7 +99,7 @@ CVE-2026-98260 restoration.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.4>
+<https://github.com/Bias8145/Selach/releases/tag/Selach_2.6.4>
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
@@ -251,7 +243,7 @@ maintainer-owned device, and the warning above applies unchanged.
 
 Seven options are supported: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra, SukiSU Nova, YukiSU, and FinaSU.
 
-Manager APKs are not distributed with Shark-en. Normal mode uses the `ksud` inside the
+Manager APKs are not distributed with Selach. Normal mode uses the `ksud` inside the
 installed manager APK, so **install the manager you intend to use first**.
 
 Custom manager additions require verifiable provenance: an official repository or
@@ -279,15 +271,15 @@ uploads and re-uploaded APKs are not accepted. See
   on the next boot.
 - **Wireless ADB pairing, no PC**: Pair over Android's Wireless debugging and run
   the root flow on the loopback ADB connection. With the optional accessibility
-  helper enabled, Shark-en reads the six-digit pairing code from Settings and
+  helper enabled, Selach reads the six-digit pairing code from Settings and
   submits it automatically; otherwise the code can be entered from the pairing
   notification.
 - **Wired ADB activation**: Connect USB and run `tools/wired-adb.sh` to start
-  the privileged shell through ADB. Shark-en detects it as the Shizuku backend, so
+  the privileged shell through ADB. Selach detects it as the Shizuku backend, so
   no Wireless debugging pairing is required.
 - **Auto root on boot**: When enabled, the one-click flow runs after boot and the
   result is shown in the log. The app asks for the "Display over other apps"
-  permission so it can start from the background; allow Shark-en to auto-start in
+  permission so it can start from the background; allow Selach to auto-start in
   your device's battery/settings screen, or it cannot run after a reboot. If the
   previous automatic attempt never finished (a reboot during the flow), the
   option disables itself to avoid a loop.
@@ -319,7 +311,7 @@ uploads and re-uploaded APKs are not accepted. See
   is found, it is downloaded in-app, its SHA-256 and APK signature are verified,
   and it is then handed to the system installer.
 - **Droidspaces support**: On 6.18, the latest `droidspaces_lkm` module can be
-  fetched with one tap and saved to `Download/Shark-en/`, after which it can be flashed
+  fetched with one tap and saved to `Download/Selach/`, after which it can be flashed
   in the KernelSU manager; the app does not bundle this module.
 
 ## Two root methods
@@ -359,13 +351,13 @@ happen on a clean boot with no KSU loaded; hot replacement is not possible once
 ### Wireless ADB pairing
 
 1. Enable **Wireless debugging** in Developer options.
-2. Tap **Wireless ADB** in Shark-en. If the accessibility prompt appears, open
-   Settings and enable **Shark-en pairing helper**.
+2. Tap **Wireless ADB** in Selach. If the accessibility prompt appears, open
+   Settings and enable **Selach pairing helper**.
 3. In Settings, tap **Pair device with pairing code** and keep the dialog open.
 4. The helper reads the six-digit code and submits it automatically. If the helper
    is off or the code cannot be read, expand the **Pairing service found**
    notification and enter the code there.
-5. Wait for Shark-en to return and show **Wireless ADB authorized**. Pairing
+5. Wait for Selach to return and show **Wireless ADB authorized**. Pairing
    notifications are cleared on success.
 
 The helper only observes `com.android.settings`; it does not read other apps or
@@ -377,14 +369,14 @@ When USB debugging is available, a PC can start the privileged shell directly;
 no Wireless debugging pairing is needed.
 
 1. Enable USB debugging and authorize the PC.
-2. Keep Shark-en installed (the app can be in the background).
+2. Keep Selach installed (the app can be in the background).
 3. From this repository, run:
 
 ```bash
 tools/wired-adb.sh
 ```
 
-The script starts `ShellServer` as the shell user through `app_process`. Shark-en
+The script starts `ShellServer` as the shell user through `app_process`. Selach
 detects the Shizuku-compatible binder and shows **Shizuku authorized**; the
 normal root flow then works over the wired connection.
 
@@ -409,10 +401,10 @@ Uninstall the experimental APK before switching to a public release.
 
 ## Project structure
 
-Shark-en consists of the Android app, the on-device exploit runner, and optional kernel modules.
+Selach consists of the Android app, the on-device exploit runner, and optional kernel modules.
 
 ```text
-Shark-en/
+Selach/
 ├── app/                         Android app (Gradle project)
 │   ├── app/src/main/java/com/shark/kty/
 │   │   ├── MainActivity.kt      Four tabs, flow control, manager and Extras state
@@ -502,12 +494,12 @@ is built from the frozen v2.6.1 wrapper in `exploit/rust-kplant-legacy`.
 6.18.21 is built separately by `rust-k61821`.
 
 The universal KO and dual-KMI loader are built in
-[KSU-Universal](https://github.com/Yunnijian/KSU-Universal); Shark-en only bundles the
+[KSU-Universal](https://github.com/Yunnijian/KSU-Universal); Selach only bundles the
 compiled `libksud_universal.so`.
 
-## Switching between the upstream and this fork
+## Switching between the upstream and Selach
 
-This fork and the upstream build share the package name (`com.shark.kty`) but use
+Selach and the upstream build share the package name (`com.shark.kty`) but use
 **different signing keys**, so Android refuses to update one over the other:
 
 ```
@@ -519,7 +511,7 @@ To switch in either direction:
 1. Back up anything you care about.
 2. Uninstall the current build.
 3. Install the build you want from the matching releases page
-   ([this fork](https://github.com/kpgc10kai/Shark-en/releases) or
+   ([Selach](https://github.com/Bias8145/Selach/releases) or
    [upstream releases](https://github.com/Yunnijian/Shark-Releases)).
 
 Uninstalling clears the app's settings, the selected manager and extras, and the
@@ -533,7 +525,7 @@ installed alongside this one, but settings and history are not migrated.
 - The first Dynamic Switching load requires a clean boot; afterward, switching
   managers does not require a reboot.
 - Normal mode requires the corresponding manager APK to be installed first; ksud is
-  not bundled with Shark-en.
+  not bundled with Selach.
 - KPM is not enabled yet.
 - CVE-2026-98260 is a race-condition UAF; any run can cause a kernel panic or reboot.
 - The X300 Ultra chain uses CVE-2026-99491, a wacom HID use-after-free; it can
@@ -542,7 +534,7 @@ installed alongside this one, but settings and history are not migrated.
 
 ## Sources and license
 
-- Shark-en's own code is GPL-3.0; see `LICENSE`. Third-party components are listed in `NOTICE`.
+- Selach's own code is GPL-3.0; see `LICENSE`. Third-party components are listed in `NOTICE`.
 - The universal KSU LKM is based on SukiSU Ultra, GPL-3.0.
 - SUSFS guard and Hybrid Mount are GPL-2.0.
 - The CVE-2026-98260 design references the public port by AzirX1337 (MIT).
@@ -552,12 +544,11 @@ installed alongside this one, but settings and history are not migrated.
 
 ## Community and feedback
 
-- Telegram: <https://t.me/kpgc10kai>
-- GitHub / feedback: <https://github.com/kpgc10kai/Shark-en>
+- GitHub / feedback: <https://github.com/Bias8145/Selach>
 
 ## Release
 
-- This fork: https://github.com/kpgc10kai/Shark-en/releases
+- Selach: https://github.com/Bias8145/Selach/releases
 - Upstream releases (binaries only, no source):
   https://github.com/Yunnijian/Shark-Releases
 - Upstream source repository was removed in November 2026. This fork continues
@@ -570,7 +561,7 @@ installed alongside this one, but settings and history are not migrated.
   Older superseded or intermediate builds may still be archived.
 - Superseded, broken or intermediate builds keep a notice page as a
   **pre-release** with the APK removed, so their old links still lead to
-  https://github.com/kpgc10kai/Shark-en/releases/latest
+  https://github.com/Bias8145/Selach/releases/latest
 - `tools/archive-release.sh` refuses to archive retained tags from `2.5.1-en.6` onward.
 - Archiving is scripted: `tools/archive-release.sh v2.5.1-en.2` removes the
   assets, marks the release as a pre-release, and leaves the latest-download

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Falcate mark: mdi:chip, Material Design Icons by Pictogrammers, Apache 2.0, modified with a cracked split. -->
+<!-- Selach notification small icon: chip-toggle silhouette, white fill. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M6 4h12v1h3v2h-3v2h3v2h-3v2h3v2h-3v2h3v2h-3v1H6v-1H3v-2h3v-2H3v-2h3v-2H3V9h3V7H3V5h3zm5 11v3h1v-3zm2 0v3h1v-3zm2 0v3h1v-3zM13.5 3L11.8 7l1.4 3-2 3.5 1.4 3.5L11 21H9.4l1.6-4-1.4-3.5 2-3.5L10.2 7l1.7-4z"/>
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+        android:pathData="M 8.889,6.667 H 15.111 A 2.222,2.222 0 0 1 17.333,8.889 V 15.111 A 2.222,2.222 0 0 1 15.111,17.333 H 8.889 A 2.222,2.222 0 0 1 6.667,15.111 V 8.889 A 2.222,2.222 0 0 1 8.889,6.667 Z M 8.444,4.667 h 1.111 v 2 h -1.111 Z M 8.444,17.333 h 1.111 v 2 h -1.111 Z M 4.667,8.444 h 2 v 1.111 h -2 Z M 17.333,8.444 h 2 v 1.111 h -2 Z M 11.444,4.667 h 1.111 v 2 h -1.111 Z M 11.444,17.333 h 1.111 v 2 h -1.111 Z M 4.667,11.444 h 2 v 1.111 h -2 Z M 17.333,11.444 h 2 v 1.111 h -2 Z M 14.444,4.667 h 1.111 v 2 h -1.111 Z M 14.444,17.333 h 1.111 v 2 h -1.111 Z M 4.667,14.444 h 2 v 1.111 h -2 Z M 17.333,14.444 h 2 v 1.111 h -2 Z M 11.793,9.889 L 14.556,9.889 A 0.556,0.556 0 0 1 14.556,11 L 11.793,11 A 1.667,1.667 0 1 1 11.793,9.889 Z M 12.207,13 A 1.667,1.667 0 1 1 12.207,14.111 L 9.444,14.111 A 0.556,0.556 0 0 1 9.444,13 Z M 9.6,10.444 A 0.622,0.622 0 1 0 10.844,10.444 A 0.622,0.622 0 1 0 9.6,10.444 Z M 13.156,13.556 A 0.622,0.622 0 1 0 14.4,13.556 A 0.622,0.622 0 1 0 13.156,13.556 Z"/>
 </vector>

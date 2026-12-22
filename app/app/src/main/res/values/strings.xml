@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- About / credits -->
-    <string name="about_credit_self">Shark-en (this project)</string>
+    <string name="about_credit_self">Selach (this project)</string>
     <string name="about_code_self">Project\'s own code</string>
     <string name="about_third_party">Third-party sources, attribution and notices</string>
     <string name="about_kernel_modules">Kernel modules shipped with the app</string>
     <string name="about_mit_reference">MIT-licensed reference implementation</string>
-    <string name="about_credit_note">Selach is a UI/UX redesign and rebrand of Shark-en by Khaliq. Root function, payloads and kernel profiles come from the Shark-en project and its contributors, under their respective licenses.</string>
+    <string name="about_credit_note">Selach by Khaliq. Root function, payloads and kernel profiles are maintained in this project, under their respective licenses.</string>
 
     <!-- Common -->
     <string name="unknown">Unknown</string>
@@ -48,7 +48,7 @@
 
     <!-- Droidspaces -->
     <string name="droidspaces_support">Droidspaces support</string>
-    <string name="droidspaces_summary">Downloads the latest droidspaces_lkm module to Download/Shark-en, then flash it from the KernelSU manager.</string>
+    <string name="droidspaces_summary">Downloads the latest droidspaces_lkm module to Download/Selach, then flash it from the KernelSU manager.</string>
     <string name="droidspaces_module">Droidspaces module</string>
     <string name="download_module">Download module</string>
     <string name="fetching_release">Fetching the latest release…</string>
@@ -81,9 +81,9 @@
     <string name="system_fingerprint">System fingerprint</string>
     <string name="selinux_status">SELinux status</string>
     <string name="vivo_chain_warning_title">Verified on X300 Ultra</string>
-    <string name="vivo_chain_warning">Verified through Shark-en on OriginOS 17.1.6.41 and 17.1.7.6. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
+    <string name="vivo_chain_warning">Verified on-device on OriginOS 17.1.6.41 and 17.1.7.6. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
     <string name="v2502_chain_warning_title">Verified on X300 Pro</string>
-    <string name="v2502_chain_warning">Verified on-device through Shark-en, 3/3 cold boots. Loads the bundled KernelSU-Next LKM directly. One run per boot; if the plant fails, cold reboot before retrying. After root, open KernelSU Next, then soft reboot once to activate modules.</string>
+    <string name="v2502_chain_warning">Verified on-device, 3/3 cold boots. Loads the bundled KernelSU-Next LKM directly. One run per boot; if the plant fails, cold reboot before retrying. After root, open KernelSU Next, then soft reboot once to activate modules.</string>
     <string name="v2502w_chain_warning_title">Verified on X300 Pro</string>
     <string name="v2502w_chain_warning">Verified on OriginOS 17.1.13.12 with every supported root manager. One run per boot; after a failed run, cold reboot before retrying. This chain can still panic the kernel.</string>
     <string name="after_root_disable_popup">Disable security popups after rooting</string>
@@ -117,9 +117,9 @@
     <string name="view_source">View source</string>
     <string name="view_source_summary">View the source on GitHub</string>
     <string name="join_community">Join the community</string>
-    <string name="join_telegram">Telegram @kpgc10kai</string>
+    <string name="join_telegram">Selach on GitHub</string>
     <string name="feedback">Feedback</string>
-    <string name="feedback_summary">Open the Shark-en GitHub page</string>
+    <string name="feedback_summary">Open the Selach GitHub page</string>
     <string name="licenses">Open-source licenses</string>
     <string name="licenses_summary">Third-party open-source libraries used by this app and their licenses</string>
     <string name="license_text_missing">No license text declared</string>
@@ -184,9 +184,9 @@
     <string name="app_name">Selach</string>
     <string name="app_descriptor">Kernel root, precisely.</string>
     <string name="about_developer">Khaliq</string>
-    <string name="about_developer_role">Developer · mod &amp; rebrand</string>
-    <string name="about_origin">Selach is a redesign and rebrand of Shark-en. Root function, payloads and kernel profiles come from the Shark-en project and its contributors, under their respective licenses.</string>
-    <string name="about_icon_credit">Icon: chip (modified, cracked split), Material Design Icons by Pictogrammers, Apache 2.0.</string>
+    <string name="about_developer_role">Developer</string>
+    <string name="about_origin">Selach by Khaliq. Root function, payloads and kernel profiles are maintained in this project, under their respective licenses.</string>
+    <string name="about_icon_credit">Icon: chip with toggle cutouts, drawn for Selach.</string>
     <string name="about_design_credit">Design: iOS-style interface. Animation: functional Lottie (root key, pulse, gear, check, error, search, history, palette).</string>
     <string name="appearance">Appearance</string>
     <string name="monet_theme">Monet theme</string>
@@ -278,4 +278,18 @@
     <string name="root_failed_title">Root failed</string>
     <string name="root_failed_summary">%1$s was not activated · %2$ds. Check the log, then cold reboot before retrying.</string>
     <string name="view_log">View log</string>
+    <!-- Empty states / context menu / icon picker / root activity -->
+    <string name="no_results_title">No results</string>
+    <string name="no_results_summary">Nothing matches the current filter.</string>
+    <string name="clear_filter">Clear filter</string>
+    <string name="context_open_manager">Open manager</string>
+    <string name="context_change_manager">Change manager</string>
+    <string name="context_copy_manager">Copy manager name</string>
+    <string name="context_copy_device">Copy device info</string>
+    <string name="icon_blue">Blue</string>
+    <string name="icon_black">Black</string>
+    <string name="icon_white">White</string>
+    <string name="root_activity_running">Rooting…</string>
+    <string name="root_activity_success">Root successful</string>
+    <string name="root_activity_failed">Root failed</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.shark.kty
 
 import android.Manifest
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
@@ -67,6 +68,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountTree
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Copyright
@@ -595,6 +597,107 @@ M3Group {
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                        }
+                        // Alternate launcher icons (activity-aliases). The chosen
+                        // alias is enabled first, then the others are disabled,
+                        // so the launcher never loses the entry.
+                        run {
+                            val iconContext = LocalContext.current
+                            val aliases = listOf(
+                                Triple("MainActivityIconBlue", R.string.icon_blue, true),
+                                Triple("MainActivityIconBlack", R.string.icon_black, false),
+                                Triple("MainActivityIconWhite", R.string.icon_white, false)
+                            )
+                            fun component(name: String) = ComponentName(
+                                iconContext.packageName,
+                                "${iconContext.packageName}.$name"
+                            )
+                            fun isEnabled(name: String, default: Boolean): Boolean =
+                                when (
+                                    iconContext.packageManager
+                                        .getComponentEnabledSetting(component(name))
+                                ) {
+                                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+                                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED -> false
+                                    else -> default
+                                }
+                            var selectedIcon by remember {
+                                mutableStateOf(
+                                    aliases.firstOrNull { (name, _, default) ->
+                                        isEnabled(name, default)
+                                    }?.first ?: "MainActivityIconBlue"
+                                )
+                            }
+                            aliases.forEach { (name, labelRes, _) ->
+                                val swatch = when (name) {
+                                    "MainActivityIconBlack" -> Color.Black
+                                    "MainActivityIconWhite" -> Color.White
+                                    else -> Color(0xFF007AFF)
+                                }
+                                ListItem(
+                                    headlineContent = {
+                                        M3Text(stringResource(labelRes))
+                                    },
+                                    leadingContent = {
+                                        Box(
+                                            modifier = Modifier.size(29.dp)
+                                                .background(swatch, RoundedCornerShape(7.dp))
+                                                .border(
+                                                    0.5.dp,
+                                                    MaterialTheme.colorScheme.outlineVariant,
+                                                    RoundedCornerShape(7.dp)
+                                                ),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Image(
+                                                painter = painterResource(
+                                                    if (name == "MainActivityIconWhite") {
+                                                        R.drawable.ic_launcher_foreground_black
+                                                    } else {
+                                                        R.drawable.ic_launcher_foreground_white
+                                                    }
+                                                ),
+                                                contentDescription = null,
+                                                modifier = Modifier.size(29.dp)
+                                            )
+                                        }
+                                    },
+                                    trailingContent = if (selectedIcon == name) {
+                                        {
+                                            AppIcon(
+                                                Icons.Filled.Check, null,
+                                                Modifier.size(20.dp),
+                                                tint = MaterialTheme.colorScheme.primary
+                                            )
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    colors = ListItemDefaults.colors(
+                                        containerColor = Color.Transparent
+                                    ),
+                                    modifier = Modifier.padding(horizontal = 8.dp)
+                                        .clickable {
+                                            val pm = iconContext.packageManager
+                                            pm.setComponentEnabledSetting(
+                                                component(name),
+                                                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                                                PackageManager.DONT_KILL_APP
+                                            )
+                                            aliases.forEach { (other, _, _) ->
+                                                if (other != name) {
+                                                    pm.setComponentEnabledSetting(
+                                                        component(other),
+                                                        PackageManager
+                                                            .COMPONENT_ENABLED_STATE_DISABLED,
+                                                        PackageManager.DONT_KILL_APP
+                                                    )
+                                                }
+                                            }
+                                            selectedIcon = name
+                                        }
+                                )
+                            }
                         }
                     }
                 }

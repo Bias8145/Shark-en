@@ -618,6 +618,57 @@ M3Group {
         return value.trim().toLongOrNull()?.takeIf { it > 1_000_000_000_000L }
     }
 
+    /**
+     * iOS ContentUnavailable-style empty state: plain centered content,
+     * no card or background. Optional blue text action (e.g. clear filter).
+     */
+    @Composable
+    internal fun MainActivity.IosEmptyState(
+        anim: FalcateAnim,
+        title: String,
+        summary: String,
+        actionLabel: String? = null,
+        onAction: (() -> Unit)? = null
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            FalcateLottie(
+                anim = anim,
+                modifier = Modifier.size(52.dp),
+                contentDescription = null,
+                reduceMotion = uiSettings.reduceAnimation
+            )
+            Spacer(Modifier.height(6.dp))
+            M3Text(
+                text = title,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center
+            )
+            M3Text(
+                text = summary,
+                fontSize = 15.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            if (actionLabel != null && onAction != null) {
+                TextButton(onClick = onAction) {
+                    M3Text(
+                        text = actionLabel,
+                        fontSize = 15.sp,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+        }
+    }
+
     internal fun filterHistoryEntries(entries: List<HistoryEntry>, result: String): List<HistoryEntry> =
         if (result == "all") entries else entries.filter { it.result == result }
 
@@ -631,29 +682,11 @@ M3Group {
                 modifier = Modifier.fillMaxSize().padding(28.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth()
-                        .m3Tonal()
-                        .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
-                        .padding(horizontal = 24.dp, vertical = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
-                ) {
-                    FalcateLottie(
-                        anim = FalcateAnim.SEARCH,
-                        modifier = Modifier.size(96.dp),
-                        contentDescription = null,
-                        reduceMotion = uiSettings.reduceAnimation
-                    )
-                    Text(text = stringResource(R.string.no_logs), kind = CouiTextKind.SectionTitle,
-                        color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
-                    M3Text(
-                        text = stringResource(R.string.no_logs_summary),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
-                }
+                IosEmptyState(
+                    anim = FalcateAnim.SEARCH,
+                    title = stringResource(R.string.no_logs),
+                    summary = stringResource(R.string.no_logs_summary)
+                )
             }
             return
         }
@@ -765,29 +798,16 @@ M3Group {
             }
             if (filtered.isEmpty()) {
                 item {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
-                            .padding(horizontal = 24.dp, vertical = 32.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
-                    ) {
-                        FalcateLottie(
-                            anim = FalcateAnim.SEARCH,
-                            modifier = Modifier.size(96.dp),
-                            contentDescription = null,
-                            reduceMotion = uiSettings.reduceAnimation
-                        )
-                        Text(text = stringResource(R.string.no_logs), kind = CouiTextKind.SectionTitle,
-                            color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
-                        M3Text(
-                            text = stringResource(R.string.no_logs_summary),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center
-                        )
-                    }
+                    IosEmptyState(
+                        anim = FalcateAnim.SEARCH,
+                        title = stringResource(R.string.no_results_title),
+                        summary = stringResource(R.string.no_results_summary),
+                        actionLabel = stringResource(R.string.clear_filter),
+                        onAction = {
+                            query = ""
+                            level = "all"
+                        }
+                    )
                 }
             }
             items(filtered) { line ->
@@ -894,29 +914,11 @@ M3Group {
                 modifier = Modifier.fillMaxSize().padding(28.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth()
-                        .m3Tonal()
-                        .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
-                        .padding(horizontal = 24.dp, vertical = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
-                ) {
-                    FalcateLottie(
-                        anim = FalcateAnim.HISTORY,
-                        modifier = Modifier.size(96.dp),
-                        contentDescription = null,
-                        reduceMotion = uiSettings.reduceAnimation
-                    )
-                    Text(text = stringResource(R.string.no_history), kind = CouiTextKind.SectionTitle,
-                        color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
-                    M3Text(
-                        text = stringResource(R.string.no_history_summary),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
-                }
+                IosEmptyState(
+                    anim = FalcateAnim.HISTORY,
+                    title = stringResource(R.string.no_history),
+                    summary = stringResource(R.string.no_history_summary)
+                )
             }
         } else {
             var resultFilter by remember { mutableStateOf("all") }
@@ -1007,29 +1009,13 @@ M3Group {
                 }
                 if (filteredEntries.isEmpty()) {
                     item {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.extraLarge)
-                                .padding(horizontal = 24.dp, vertical = 32.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)
-                        ) {
-                            FalcateLottie(
-                                anim = FalcateAnim.HISTORY,
-                                modifier = Modifier.size(96.dp),
-                                contentDescription = null,
-                                reduceMotion = uiSettings.reduceAnimation
-                            )
-                            Text(text = stringResource(R.string.no_history), kind = CouiTextKind.SectionTitle,
-                                color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
-                            M3Text(
-                                text = stringResource(R.string.no_history_summary),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                textAlign = TextAlign.Center
-                            )
-                        }
+                        IosEmptyState(
+                            anim = FalcateAnim.HISTORY,
+                            title = stringResource(R.string.no_results_title),
+                            summary = stringResource(R.string.no_results_summary),
+                            actionLabel = stringResource(R.string.clear_filter),
+                            onAction = { resultFilter = "all" }
+                        )
                     }
                 }
                 items(filteredEntries.chunked(2)) { rowEntries ->
@@ -1258,7 +1244,11 @@ M3Group {
                 onClick = onDismiss ,
                 primary = true
             ),
-            dismissAction = M3DialogAction(text = stringResource(R.string.delete), onClick = onDelete),
+            dismissAction = M3DialogAction(
+                text = stringResource(R.string.delete),
+                onClick = onDelete,
+                destructive = true
+            ),
             visible = entry != null
         ) {
             Column(
@@ -1322,7 +1312,7 @@ M3Group {
         }
         lifecycleScope.launch(Dispatchers.IO) {
             val dir = File(cacheDir, "export").apply { mkdirs() }
-            val out = File(dir, "shark-en-live-log-${System.currentTimeMillis()}.txt")
+            val out = File(dir, "selach-live-log-${System.currentTimeMillis()}.txt")
             out.writeText(text)
             val uri = runCatching {
                 FileProvider.getUriForFile(
