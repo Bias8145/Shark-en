@@ -4569,3 +4569,47 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   (run2)**.  Still not3/3 validated, no support/release claim; no retry in
   a failed boot.  Candidate branch doc updated/pushed commit0a8274e.
   No GitHub issue comment was posted.
+
+### 19:53 JST #224-condition revalidation: KernelSU + Shizuku-Next, 3/3 success
+
+- Owner said to redo because the earlier tests used BakaSU instead of
+  #224's KernelSU.  Backed up official Shizuku13.6.0 (path
+  `Shizuku-official-13.6.0-base.apk`), uninstalled it (different signing
+  key), and installed official GitHub release Shizuku-Next
+  `v14.0.47-next` (`Shizuku-Next-v14.0.47-next.apk`, 7,770,026 bytes,
+  SHA-256 4430A6EC863222243968698D2C4B33E92D607E40F2E94AB4E34E2F8BF6CE7196,
+  package moe.shizuku.privileged.api, versionCode2329).  Needed nearby-
+  devices permission and `WRITE_SECURE_SETTINGS` (granted via adb as the
+  app instructed); automatic wireless-debugging pairing made it Running
+  with shell UID2000 over adb.  Fresh reboot at19:44 gave boot ID
+  91affb9d-95fb-4474-9982-92c06404003e.
+- Changed Shark-en Root manager from BakaSU to **KernelSU** (installed
+  v3.3.1 /32680-5) using the app UI; backend is now Shizuku-Next
+  14.0.47-next.  Candidate 2.6.5-op12-ota300-test /20610 unchanged on
+  new kernel.  Conditions now match #224's reported manager/backend.
+- **KernelSU-condition runs: 3/3 consecutive clean-boot SUCCESS.**
+  - KSU1 boot ID 91affb9d…: start19:48:28, tap19:48:29, `RESULT=SUCCESS`,
+    EXIT0, DURATION6392ms.  `su -c id` uid0/context u:r:ksu:s0,
+    Enforcing, `kernelsu 225280 1 - Live`.  Log
+    `kernelsu-run1-20261222-194828.log`, SHA-256
+    3453D284A092E44D222518620CE7DF26462224560302946D5810F2209B81E122.
+  - KSU2 new boot ID cf770379…: start19:50:14, one tap19:50:16,
+    SUCCESS/EXIT0/DURATION6695ms, same root/enforcing/Live checks.  Log
+    `kernelsu-run2-20261222-195014.log`, SHA-256
+    7EFFFBAC071E2CCE5724DB163F63CD12360FB73D00B68DFD5E7B496403A4700D.
+  - KSU3 new boot ID56c030cb…: start19:51:42, one tap19:51:43,
+    SUCCESS/EXIT0/DURATION38219ms, same root checks.  Log
+    `kernelsu-run3-20261222-195142.log`, SHA-256
+    2BB004E075148DDB8120F43A5FF300180F1C0FE7816A997E8BCB8B98BBFFA4AC.
+    All logs MANAGER=KernelSU, EXPLOIT=CVE-2026-98260-6.1.157, new
+    kernel, `KernelSU module loaded`, `exploit exit=0`.
+- The earlier BakaSU series (2 success/1 self-reboot) was exploratory
+  and is NOT counted toward #224-condition validation.  Candidate branch
+  doc updated/pushed commitb8e8603, status says KernelSU+Shizuku-Next
+  3/3 passed, BakaSU exploratory excluded; branch still not merged or
+  released.  Posted a concise English validation comment:
+  https://github.com/kpgc10kai/Shark-en/issues/224#issuecomment-7947924637
+  #224 remains open (comments4); no ETA/support promise.  After comment:
+  open11, PR0, comments68.  Device currently has temporary root active
+  from KSU3 (boot ID56c030cb…); root disappears on reboot.  No main code
+  changed/merged.
