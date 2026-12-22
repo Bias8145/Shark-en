@@ -4613,3 +4613,26 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   open11, PR0, comments68.  Device currently has temporary root active
   from KSU3 (boot ID56c030cb…); root disappears on reboot.  No main code
   changed/merged.
+
+### 20:01 JST OP12 candidate additional run4: SUCCESS (now 4/4)
+
+- Owner asked to try one more.  Rebooted; new boot ID
+  **3edcebf6-ad94-4a83-af6d-6e99ce838751**, uptime~25s, no root,
+  Shizuku-Next stopped.  Unlocked, started Shizuku-Next at its UI Start;
+  launched Shark-en: Shizuku authorized, Root manager KernelSU, new
+  kernel/CVE61157.  One tap only at20:00:41.
+- BakaSU/KernelSU conditions unchanged: KernelSU v3.3.1, Shizuku-Next
+  14.0.47-next, candidate2.6.5-op12-ota300-test/20610, slot_b.
+  KernelSU manager came to foreground in ~8s on the **same boot ID**;
+  `su -c id` uid0 context u:r:ksu:s0, Enforcing, `kernelsu 225280 1
+  - Live`.  Log `20261222-200039.log`: MANAGER=KernelSU,
+  RESULT=SUCCESS, EXIT=0, DURATION=6643ms, exploit exit=0.  Saved at
+  `E:\rootsec_diag\op12-ota-300\kernelsu-run4-20261222-200039.log`
+  (180 lines, SHA-256
+  E648636CA6601EA117B32347715BFFDF444BDF3CBDC5ED5F9CBF5F9B17905B9C).
+- KernelSU+Shizuku-Next condition now **4/4 consecutive clean-boot
+  successes** (earlier 3/3 remains).  Candidate branch doc updated and
+  pushed commit2e7b4be.  Not merged/released.  No new #224 comment
+  posted for run4; the earlier3/3 validation comment already stands.
+  Device currently has temporary root active from run4; disappears on
+  reboot.
