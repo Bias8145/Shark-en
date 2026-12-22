@@ -4281,3 +4281,33 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   `E:\rootsec_diag\shark-en-issue221-original-archive-20261222.zip`
   (608711 bytes).  Verified27 unique comment IDs and non-empty bodies.
   No GitHub state changed during this snapshot work.
+
+### 15:00 JST patrol: #222 duplicate of declined #183; #183 unlocked
+
+- Scope: previous patrol14:00 JST through15:00.  Entry counts open11,
+  PR0, comments61 (the new #222 was included).  New #222 at05:41:50Z
+  by hlhaah: asks for a "disable module on root" option because a
+  problematic module auto-starts on root, crashes the system and locks
+  the user out of SukiSU Nova.  This is a feature request, not a new-device
+  request; no closure under the new-device policy.
+- Found the older same request **#183** ("disable kernel modules before
+  launch/clear them"), closed NOT_PLANNED on Dec16 (maintenance-only
+  capacity; no new feature work).  Followed duplicate policy: unlocked
+  #183, commented on #183 that #222 is a duplicate and the not-planned
+  decision stands; added `duplicate` to #222, commented linking #183,
+  closed #222 with stateReason DUPLICATE.  No new feature work or ETA
+  promised.  #183 stays closed/not_planned, now unlocked, comments2.
+  #222 is closed/duplicate with1 comment and is locked (resolved).
+  #183 comment: https://github.com/kpgc10kai/Shark-en/issues/183#issuecomment-7939127223
+  #222 comment: https://github.com/kpgc10kai/Shark-en/issues/222#issuecomment-7939128283
+- Re-read all live open Issue bodies and all61 comments (snapshot in
+  `E:\rootsec_diag\patrol-20261222-1500\all-open-issues-readable.txt`).
+  No prior maintainer comment needed correction.  #148/#185 have their
+  required details and no needs-info; #216 stays needs-info and its
+  48h deadline is 2026-12-23 22:35 JST.  #210 awaits History exports,
+  #217 awaits spare-device testing, #152 is merged and pending release.
+- Final: open Issues10, PR0, open-issue comments61.  In-period closed
+  #222; no other close/update.  New/updated issue comments: two admin
+  duplicate/moderation notes only; review comments/reviews0.
+  Latest run50985294489 (android-build) success on main fc0e192.
+  No device action.
