@@ -240,6 +240,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
 import android.content.ClipData
 import android.content.ClipboardManager
 import com.shark.kty.ui.theme.falcateHeroColors
@@ -1263,9 +1264,9 @@ class MainActivity : ComponentActivity() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .blurSurface(RoundedCornerShape(0.dp))
+                    .background(MaterialTheme.colorScheme.background)
                     .windowInsetsPadding(WindowInsets.statusBars)
-                    .padding(horizontal = FalcateSpacing.screenInset, vertical = 12.dp),
+                    .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(
@@ -1274,7 +1275,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     M3Text(
                         text = title,
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -1292,7 +1293,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         M3Text(
                             text = stringResource(R.string.app_descriptor),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -1303,7 +1304,7 @@ class MainActivity : ComponentActivity() {
             }
         } else {
             M3TopAppBar(
-                modifier = Modifier.blurSurface(RoundedCornerShape(0.dp)),
+                modifier = Modifier.background(MaterialTheme.colorScheme.background),
                 title = {
                     M3Text(
                         text = title,
@@ -1344,9 +1345,12 @@ class MainActivity : ComponentActivity() {
         // iOS 27 Liquid Glass tab bar: floating glass pill, blue selected.
         val bar: @Composable () -> Unit = {
             NavigationBar(
+                modifier = if (floating) Modifier.height(64.dp) else Modifier,
                 containerColor = if (floating) Color.Transparent else scheme.surface.copy(alpha = 0.85f),
                 contentColor = scheme.onSurface,
-                tonalElevation = 0.dp
+                tonalElevation = 0.dp,
+                windowInsets = if (floating) WindowInsets(0, 0, 0, 0)
+                else NavigationBarDefaults.windowInsets
             ) {
                 AppTab.entries.forEach { entry ->
                     val isSelected = entry == selected
@@ -1360,7 +1364,7 @@ class MainActivity : ComponentActivity() {
                         },
                         icon = {
                             AppIcon(
-                                entry.icon, null, Modifier.size(24.dp),
+                                entry.icon, null, Modifier.size(22.dp),
                                 tint = if (isSelected) scheme.primary
                                 else scheme.onSurfaceVariant
                             )
@@ -1389,7 +1393,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
-                    .padding(horizontal = FalcateSpacing.screenInset, vertical = 8.dp),
+                    .padding(horizontal = 20.dp, vertical = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Surface(
@@ -1665,7 +1669,7 @@ M3Switch(checked = checked)
             state = homeListState,
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(
-                if (uiSettings.density == FalcateDensity.COMPACT) 12.dp else 20.dp
+                if (uiSettings.density == FalcateDensity.COMPACT) 12.dp else 16.dp
             ),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
@@ -1723,7 +1727,7 @@ M3Switch(checked = checked)
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { expanded = !expanded }
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -2078,7 +2082,7 @@ M3Switch(checked = checked)
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
                 ) {
                     BreathingDot(
                         color = statusColor,
@@ -2108,7 +2112,7 @@ M3Switch(checked = checked)
                             )
                         },
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
@@ -2172,7 +2176,7 @@ M3Switch(checked = checked)
                     enabled = !busy,
                     interactionSource = primaryPress,
                     modifier = Modifier
-                        .weight(1.4f)
+                        .weight(1.25f)
                         .graphicsLayer {
                             scaleX = primaryScale
                             scaleY = primaryScale
@@ -2187,7 +2191,7 @@ M3Switch(checked = checked)
                     }
                     M3Text(
                         text = label,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.labelLarge,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center
@@ -2262,11 +2266,9 @@ M3Switch(checked = checked)
             ) {
                 HomeSegment(
                     title = manager.fullLabel,
-                    subtitle = managerInstalledLabel(manager) + " \u00b7 " + stringResource(
-                        R.string.history_attempts, historyEntries.size
-                    ),
+                    subtitle = managerInstalledLabel(manager),
                     selected = true,
-                    modifier = Modifier.weight(1.4f),
+                    modifier = Modifier.weight(1.25f),
                     onClick = { showManagerSheet = true }
                 )
                 HomeSegment(
@@ -2343,13 +2345,13 @@ M3Switch(checked = checked)
             contentColor = scheme.onSurface
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 9.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 M3Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = segmentTitleColor,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -2495,7 +2497,7 @@ M3Switch(checked = checked)
                                         M3Text(
                                             text = choice.fullLabel,
                                             style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
+                                            fontWeight = FontWeight.SemiBold,
                                             maxLines = 2,
                                             overflow = TextOverflow.Ellipsis
                                         )
@@ -2553,7 +2555,7 @@ M3Switch(checked = checked)
                 M3Text(
                     text = managerInstalledLabel(kind),
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -2600,7 +2602,7 @@ M3Switch(checked = checked)
                 M3Text(
                     text = stringResource(R.string.root_manager),
                     style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -2629,7 +2631,7 @@ M3Switch(checked = checked)
                                     M3Text(
                                         text = choice.fullLabel,
                                         style = MaterialTheme.typography.bodyLarge,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis
                                     )

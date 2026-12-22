@@ -11,8 +11,8 @@ import androidx.compose.ui.unit.dp
  */
 object FalcateSpacing {
     val screenInset = 16.dp
-    val screenTop = 16.dp
-    val screenBottomExtra = 40.dp
+    val screenTop = 8.dp
+    val screenBottomExtra = 16.dp
     val sectionGap = 24.dp
     val sectionGapCompact = 12.dp
     val cardPaddingHorizontal = 16.dp
@@ -24,7 +24,7 @@ object FalcateSpacing {
     val labelGap = 4.dp
     val iconBox = 40.dp
     val iconSize = 22.dp
-    val ctaHeight = 56.dp
+    val ctaHeight = 52.dp
     val ctaPaddingHorizontal = 16.dp
-    val ctaPaddingVertical = 12.dp
+    val ctaPaddingVertical = 10.dp
 }

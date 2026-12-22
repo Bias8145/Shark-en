@@ -6,9 +6,9 @@
     <string name="tab_about">Tentang</string>
     <string name="root_manager">Root manager</string>
     <string name="extras">Extras</string>
-    <string name="extras_summary">Preferensi dan opsi aplikasi</string>
+    <string name="extras_summary">Preferensi aplikasi</string>
     <string name="manual">Manual</string>
-    <string name="manual_summary">Panduan dan pemecahan masalah</string>
+    <string name="manual_summary">Panduan &amp; bantuan</string>
     <string name="home_ready">Siap untuk root</string>
     <string name="home_needs_backend">Butuh otorisasi backend</string>
     <string name="home_unsupported">Perangkat atau kernel tidak didukung</string>

@@ -957,7 +957,7 @@ M3Group {
                                 M3Text(
                                     text = stringResource(R.string.tab_history),
                                     style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
