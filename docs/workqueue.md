@@ -4435,3 +4435,48 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   owner-directed hold.
 - Latest android-build completed success: run51011222834 on main0f811a4.
   No device access.
+
+### 18:41 JST OP12 17.0.2.300 pre-update offline preparation (#224)
+
+- Owner reported installing the OTA via Firmware Studio and asked for the
+  PC-side boot.img preparation while the phone update is handled
+  separately.  I did not touch the phone during this work.
+- Located completed download
+  `D:\Users\jntm1-2\Downloads\4c5d17451ef64bcba948cfa2577c12e7.zip`
+  (8,624,356,392 bytes, SHA-256
+  `76FADC2336E279C3D5551FF663284566C18B02DB1EEEB7930694A3D62AFA3573`).
+  Its metadata confirms **CPH2573_17.0.2.300(EX01)**, OTA ID
+  `CPH2573_11.H.15_3150_202612130025`, post-build
+  `U.R4T3.24c99c9_2c2976_2b7f09`, `pre-device=OP595DL1`,
+  `product_name=CPH2573IN`, Android17/security2026-12-01.  The signed
+  link the owner supplied (Range GET, not HEAD) returned the same
+  Content-Disposition filename and total size.
+- Extracted `boot`, `init_boot`, `vendor_boot`, `dtbo`, `vbmeta`,
+  `vbmeta_system`, `vbmeta_vendor` without unpacking the whole zip, to
+  `E:\rootsec_diag\op12-ota-300\extracted\`.  boot.img 201,326,592
+  bytes, SHA-256 `3EB45B7F…86B34D1`; kernel release
+  **`6.1.157-android14-11-o-g8d67660c4543`**, raw kernel SHA-256
+  `AEBCC6B3…55BCE10` (matches #224's reported kernel).
+- `shark-port inspect`: engine **k61157**.  Pipeline against
+  `baselines/k61157-op12.json`: **classification exact, differences={}**.
+  Only one mapping line is needed (not ACE5; not Xiaomi K80).
+- Created worktree `E:\rootsec_diag\op12-ota-300\Shark-worktree` on
+  branch **feat/op12-61157-g8d676** from main4d42b4b.  Commit **c870776**
+  adds only the MainActivity mapping for the new kernel to
+  `ExploitKind.CVE61157` plus
+  `docs/op12-17.0.2.300-profile-candidate.md`.  Branch pushed; main not
+  merged/changed.  Pre-existing CRLF-only `lkm/.../sus_path.c` worktree
+  dirt and copied untracked signing files were not committed.
+- Built signed candidate APK with `SHARK_VERSION_CODE=20610` and
+  `SHARK_VERSION_NAME=2.6.5-op12-ota300-test`:
+  `E:\rootsec_diag\op12-ota-300\Shark-en_2.6.5-op12-ota300-test.apk`,
+  24,515,994 bytes, SHA-256
+  `267900DCDCFC01D133F7C67AF1245F6413493B9C76CACD1984E5075D56940E4A`.
+  aapt2 confirms versionCode20610/name; V2 cert SHA-256 starts6FDCE1B1
+  and ends9F36 (same release cert as prior candidates); DEX contains
+  the new kernel string once.  Build log and pipeline JSON are under
+  `E:\rootsec_diag\op12-ota-300\`.
+- Candidate is **not tested on hardware**.  After the OTA reboots on the
+  new kernel, a clean-boot test with this APK would be the next input;
+  one success is not3/3.  No support/fix/ETA promised.  #224 remains
+  open; device update/copy is being handled by the owner.
