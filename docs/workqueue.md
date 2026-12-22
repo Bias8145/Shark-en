@@ -4410,3 +4410,28 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   delete the candidate branch/APK, or do further support work on #217
   until the owner gives explicit instruction.  The existing README
   policy is correct and was not changed.
+
+### 18:00 JST patrol: #224 supplied required evidence; needs-info removed
+
+- Scope: previous patrol17:00 to18:00.  At entry open11, PR0, comments63.
+  Only external update: arxeus-x replied on #224 at08:41:17Z.  #223 had
+  only the automatic post-close lock (updated08:18:44Z); no human update.
+  All other open bodies/comments equal the previous full-read snapshot.
+- #224 reply: uname `6.1.157-android14-11-o-g8d67660c4543`; device
+  `OP595DL1`; model `CPH2573`; fingerprint
+  `OnePlus/CPH2573IN/OP595DL1:17/CP2A.260605.016/U.R4T3.24c99c9_2c2976_2b7f09:user/release-keys`;
+  Shark-en2.6.5 / versionCode20605; backend Shizuku Next14.0.47-next;
+  attached exported log downloaded to `E:\rootsec_diag\issue224\`:
+  32 bytes, only `10:38:43 Requested shell binder`, SHA-256
+  `4759AF5E0DEF7F74D0DB3B4F6C20D021302C70632C2524D0B5D029129C16AE37`.
+  The Home screenshot already shows KernelSU, the kernel, and
+  Unsupported device; no missing required item now.
+- Commented that evidence is complete and the kernel is not in current
+  mappings, kept open as an existing-device compatibility report, no
+  support/fix/ETA promised.  Removed needs-info (REST labels empty).
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/224#issuecomment-7944449930
+  After: open11, PR0, comments64.  needs-info only #216 (deadline
+  2026-12-23 22:35 JST).  #223 closed/locked; #217 unchanged and on
+  owner-directed hold.
+- Latest android-build completed success: run51011222834 on main0f811a4.
+  No device access.
