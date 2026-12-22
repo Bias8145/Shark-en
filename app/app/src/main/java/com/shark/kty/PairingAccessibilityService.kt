@@ -1,4 +1,4 @@
-package com.shark.kty
+package com.selach.kty
 
 import android.accessibilityservice.AccessibilityService
 import android.util.Log
@@ -12,7 +12,7 @@ import roro.stellar.manager.adb.AdbPairingService
  */
 class PairingAccessibilityService : AccessibilityService() {
     companion object {
-        private const val TAG = "SharkA11y"
+        private const val TAG = "SelachA11y"
         private const val RETRY_SAME_CODE_MS = 10_000L
     }
 

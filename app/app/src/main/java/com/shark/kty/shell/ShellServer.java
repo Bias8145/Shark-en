@@ -1,4 +1,4 @@
-package com.shark.kty.shell;
+package com.selach.kty.shell;
 
 import android.os.Looper;
 import android.os.Process;
@@ -16,9 +16,9 @@ import java.util.regex.Pattern;
  * the request file.
  */
 public final class ShellServer {
-    public static final String TAG = "SharkShell";
-    public static final String PACKAGE = "com.shark.kty";
-    public static final String EXTERNAL_DIR = "/sdcard/Android/data/com.shark.kty/files";
+    public static final String TAG = "SelachShell";
+    public static final String PACKAGE = "com.selach.kty";
+    public static final String EXTERNAL_DIR = "/sdcard/Android/data/com.selach.kty/files";
     public static final String REQUEST_FILE = "binder-request";
 
     private ShellServer() {
@@ -65,7 +65,7 @@ public final class ShellServer {
                 "  if ! pidof shark_shell >/dev/null 2>&1; then\n" +
                 "    env SHARK_WATCHDOG=1 CLASSPATH=" + shellQuote(classPath) +
                 " app_process /system/bin --nice-name=shark_shell " +
-                "com.shark.kty.shell.ShellServer </dev/null >/dev/null 2>&1\n" +
+                "com.selach.kty.shell.ShellServer </dev/null >/dev/null 2>&1\n" +
                 "  fi\n" +
                 "  sleep 2\n" +
                 "done\n";

@@ -1,4 +1,4 @@
-package com.shark.kty
+package com.selach.kty
 
 import android.content.Context
 import android.content.pm.PackageManager
@@ -34,7 +34,7 @@ sealed interface UpdateCheckResult {
 
 object UpdateChecker {
     private const val GITHUB_API =
-        "https://api.github.com/repos/Bias8145/Selach/releases/latest"
+        "https://api.github.com/repos/Bias8145/Shark-en/releases/latest"
     private const val USER_AGENT = "Selach-Updater"
 
     suspend fun check(context: Context): UpdateCheckResult = withContext(Dispatchers.IO) {
@@ -107,7 +107,7 @@ object UpdateChecker {
                 ?.let(::extractSha256)
             ?: extractSha256(releaseBody)
         val pageUrl = json.optString("html_url").ifBlank {
-            "https://github.com/Bias8145/Selach/releases/tag/$tag"
+            "https://github.com/Bias8145/Shark-en/releases/tag/$tag"
         }
         return UpdateInfo(
             version = version,

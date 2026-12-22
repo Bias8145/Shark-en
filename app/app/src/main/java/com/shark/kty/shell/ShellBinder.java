@@ -1,4 +1,4 @@
-package com.shark.kty.shell;
+package com.selach.kty.shell;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -24,7 +24,7 @@ import moe.shizuku.server.IShizukuServiceConnection;
  * Shizuku-compatible server binder, running inside the privileged shell process.
  */
 public final class ShellBinder extends IShizukuService.Stub {
-    public static final String TAG = "SharkShell";
+    public static final String TAG = "SelachShell";
     private static final int SERVER_VERSION = 13;
     private static final int PROBE_MAGIC = 0x53484b;
     public static final int TRANSACTION_PROBE = 0x5348;

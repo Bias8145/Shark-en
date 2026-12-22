@@ -107,7 +107,7 @@ without running the root chain. It is useful when reporting a device that is
 rejected during calibration:
 
 ```bash
-adb shell "cd /data/app/*/com.shark.kty-*/lib/arm64 && ./libk66118.so probe"
+adb shell "cd /data/app/*/com.selach.kty-*/lib/arm64 && ./libk66118.so probe"
 ```
 
 Use the library that matches the kernel (`libk61269.so`, `libk61258.so`,

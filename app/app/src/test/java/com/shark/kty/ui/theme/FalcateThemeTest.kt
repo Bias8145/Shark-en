@@ -1,4 +1,4 @@
-package com.shark.kty.ui.theme
+package com.selach.kty.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight

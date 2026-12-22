@@ -1,4 +1,4 @@
-package com.shark.kty
+package com.selach.kty
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -43,6 +43,6 @@ class AutoRootBootReceiver : BroadcastReceiver() {
         const val EXTRA_AUTO_ROOT = "auto_root"
         const val KEY_ENABLED = "auto_root_on_boot"
         const val KEY_RUNNING = "auto_root_in_progress"
-        private const val TAG = "SharkAutoRoot"
+        private const val TAG = "SelachAutoRoot"
     }
 }

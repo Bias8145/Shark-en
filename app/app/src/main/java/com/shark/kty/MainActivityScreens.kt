@@ -1,4 +1,4 @@
-package com.shark.kty
+package com.selach.kty
 
 import android.Manifest
 import android.content.Intent
@@ -210,10 +210,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import com.shark.kty.ui.FalcateAnim
-import com.shark.kty.ui.FalcateSpacing
+import com.selach.kty.ui.FalcateAnim
+import com.selach.kty.ui.FalcateSpacing
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.shark.kty.ui.FalcateLottie
+import com.selach.kty.ui.FalcateLottie
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
@@ -231,7 +231,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import com.shark.kty.ui.theme.FalcateTheme
+import com.selach.kty.ui.theme.FalcateTheme
 
 // Split from MainActivity.kt for maintainability; UI only, same behavior.
 

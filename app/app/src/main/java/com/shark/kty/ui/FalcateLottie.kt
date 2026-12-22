@@ -1,4 +1,4 @@
-package com.shark.kty.ui
+package com.selach.kty.ui
 
 import android.provider.Settings
 import androidx.compose.foundation.layout.Box
@@ -31,7 +31,7 @@ import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
-import com.shark.kty.R
+import com.selach.kty.R
 
 /**
  * Functional animation states, relevant to each feature. The shark stays the

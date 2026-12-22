@@ -1,4 +1,4 @@
-package com.shark.kty
+package com.selach.kty
 
 import android.Manifest
 import android.content.Intent
@@ -234,7 +234,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import com.shark.kty.ui.FalcateSpacing
+import com.selach.kty.ui.FalcateSpacing
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.ContentCopy
@@ -249,21 +249,21 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import android.content.ClipData
 import android.content.ClipboardManager
-import com.shark.kty.ui.theme.FalcateTheme
+import com.selach.kty.ui.theme.FalcateTheme
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.LayoutDirection
-import com.shark.kty.ui.FALCATE_PREFS
-import com.shark.kty.ui.FalcateBlurStyle
-import com.shark.kty.ui.FalcateDensity
-import com.shark.kty.ui.FalcateLanguage
-import com.shark.kty.ui.FalcateNavStyle
-import com.shark.kty.ui.FalcateUiSettings
-import com.shark.kty.ui.loadFalcateUiSettings
-import com.shark.kty.ui.morphBlurRadiusDp
-import com.shark.kty.ui.saveFalcateUiSettings
+import com.selach.kty.ui.FALCATE_PREFS
+import com.selach.kty.ui.FalcateBlurStyle
+import com.selach.kty.ui.FalcateDensity
+import com.selach.kty.ui.FalcateLanguage
+import com.selach.kty.ui.FalcateNavStyle
+import com.selach.kty.ui.FalcateUiSettings
+import com.selach.kty.ui.loadFalcateUiSettings
+import com.selach.kty.ui.morphBlurRadiusDp
+import com.selach.kty.ui.saveFalcateUiSettings
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
@@ -284,7 +284,7 @@ import androidx.compose.ui.unit.Density
 import android.content.res.Configuration
 import java.util.Locale
 
-internal const val PROJECT_URL = "https://github.com/Bias8145/Selach"
+internal const val PROJECT_URL = "https://github.com/Bias8145/Shark-en"
 
 /**
  * iOS 27 tokens: full pill for buttons, chips and the tab indicator;
@@ -3738,7 +3738,7 @@ M3Switch(checked = checked)
                 Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
             )
         }.getOrNull() ?: return false
-        val target = "$packageName/com.shark.kty.PairingAccessibilityService"
+        val target = "$packageName/com.selach.kty.PairingAccessibilityService"
         return enabled.split(':').any { it.equals(target, ignoreCase = true) }
     }
 

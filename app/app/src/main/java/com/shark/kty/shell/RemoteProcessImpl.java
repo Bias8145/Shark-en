@@ -1,4 +1,4 @@
-package com.shark.kty.shell;
+package com.selach.kty.shell;
 
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
@@ -13,7 +13,7 @@ import moe.shizuku.server.IRemoteProcess;
  * IRemoteProcess implementation backed by a real local Process and pipe pairs.
  */
 public final class RemoteProcessImpl extends IRemoteProcess.Stub {
-    private static final String TAG = "SharkShell";
+    private static final String TAG = "SelachShell";
     private static final int BUFFER_SIZE = 8192;
 
     private final Process process;

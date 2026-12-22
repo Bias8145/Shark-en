@@ -1,4 +1,4 @@
-package com.shark.kty
+package com.selach.kty
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

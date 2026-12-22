@@ -45,7 +45,7 @@ Selach by Khaliq. Root function, payloads and kernel profiles are maintained in 
 > Use only on hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/Bias8145/Selach/releases"><img src="docs/badges/release-2.6.4.svg" alt="Release"></a>
+  <a href="https://github.com/Bias8145/Shark-en/releases"><img src="docs/badges/release-2.6.4.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -99,7 +99,7 @@ CVE-2026-98260 restoration.
 
 Stable download:
 
-<https://github.com/Bias8145/Selach/releases/tag/Selach_2.6.4>
+<https://github.com/Bias8145/Shark-en/releases/tag/Selach_2.6.4>
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
@@ -383,9 +383,9 @@ normal root flow then works over the wired connection.
 To run it manually:
 
 ```bash
-APK=$(adb shell pm path com.shark.kty | sed -n 's/^package://p' | tr -d '\r')
+APK=$(adb shell pm path com.selach.kty | sed -n 's/^package://p' | tr -d '\r')
 adb shell "CLASSPATH='$APK' setsid app_process /system/bin \
-  --nice-name=shark_shell com.shark.kty.shell.ShellServer \
+  --nice-name=shark_shell com.selach.kty.shell.ShellServer \
   </dev/null >/dev/null 2>&1 &"
 ```
 
@@ -406,7 +406,7 @@ Selach consists of the Android app, the on-device exploit runner, and optional k
 ```text
 Selach/
 ├── app/                         Android app (Gradle project)
-│   ├── app/src/main/java/com/shark/kty/
+│   ├── app/src/main/java/com/selach/kty/
 │   │   ├── MainActivity.kt      Four tabs, flow control, manager and Extras state
 │   │   ├── UpdateChecker.kt     GitHub update checks
 │   │   ├── HistoryStore.kt      Log persistence, history records
@@ -499,7 +499,7 @@ compiled `libksud_universal.so`.
 
 ## Switching between the upstream and Selach
 
-Selach and the upstream build share the package name (`com.shark.kty`) but use
+Selach and the upstream build share the package name (`com.selach.kty`) but use
 **different signing keys**, so Android refuses to update one over the other:
 
 ```
@@ -511,7 +511,7 @@ To switch in either direction:
 1. Back up anything you care about.
 2. Uninstall the current build.
 3. Install the build you want from the matching releases page
-   ([Selach](https://github.com/Bias8145/Selach/releases) or
+   ([Selach](https://github.com/Bias8145/Shark-en/releases) or
    [upstream releases](https://github.com/Yunnijian/Shark-Releases)).
 
 Uninstalling clears the app's settings, the selected manager and extras, and the
@@ -544,11 +544,11 @@ installed alongside this one, but settings and history are not migrated.
 
 ## Community and feedback
 
-- GitHub / feedback: <https://github.com/Bias8145/Selach>
+- GitHub / feedback: <https://github.com/Bias8145/Shark-en>
 
 ## Release
 
-- Selach: https://github.com/Bias8145/Selach/releases
+- Selach: https://github.com/Bias8145/Shark-en/releases
 - Upstream releases (binaries only, no source):
   https://github.com/Yunnijian/Shark-Releases
 - Upstream source repository was removed in November 2026. This fork continues
@@ -561,7 +561,7 @@ installed alongside this one, but settings and history are not migrated.
   Older superseded or intermediate builds may still be archived.
 - Superseded, broken or intermediate builds keep a notice page as a
   **pre-release** with the APK removed, so their old links still lead to
-  https://github.com/Bias8145/Selach/releases/latest
+  https://github.com/Bias8145/Shark-en/releases/latest
 - `tools/archive-release.sh` refuses to archive retained tags from `2.5.1-en.6` onward.
 - Archiving is scripted: `tools/archive-release.sh v2.5.1-en.2` removes the
   assets, marks the release as a pre-release, and leaves the latest-download

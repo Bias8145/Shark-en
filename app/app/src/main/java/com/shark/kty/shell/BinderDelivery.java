@@ -1,4 +1,4 @@
-package com.shark.kty.shell;
+package com.selach.kty.shell;
 
 import android.content.AttributionSource;
 import android.content.IContentProvider;
@@ -14,7 +14,7 @@ import rikka.hidden.compat.ActivityManagerApis;
  * Hands the shell binder to the app's own ShizukuProvider.
  */
 public final class BinderDelivery {
-    private static final String TAG = "SharkShell";
+    private static final String TAG = "SelachShell";
     private static final String EXTRA_BINDER =
             "moe.shizuku.privileged.api.intent.extra.BINDER";
     private static final int MAX_ATTEMPTS = 30;
