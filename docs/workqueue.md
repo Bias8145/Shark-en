@@ -4135,3 +4135,19 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   code differences located so far are peripheral/string.  This is a
   negative static result, not proof that no data-only/other effect exists.
   No new device I/O or logs.  No background jobs.
+
+### 12:26 JST ARB check for OP16 301→302
+
+- Owner relayed a community report attributed to the gbl-root-hawi
+  author: after302 fake re-lock no longer works, produces black screen,
+  and ARB was mentioned; owner separately noted ARB index did not rise.
+- Parsed xbl_config with the hash-table-v8-aware `arb_parser.py` from
+  Bartixxx32/OnePlus-antirollchecker: 301 and302 both **ARB0, OEM major4,
+  minor0** — no index increase.  `koaaN/arbextract`1.0 gives37/0/3 for
+  both because it reads16 bytes early on OnePlus16 v8 layout (classic
+  record `(37,0,3,0)`, `classic+16` is `(4,0,0,0)`); do not use37/3.
+- Added the check and caveat to `docs/op16-302-brick-firmware-analysis.md`:
+  classic ARB downgrade rejection is not supported by the static data;
+  signature/enforcement or device-side fuse state not excluded.  The
+  author's on-device black-screen report remains notable external
+  evidence.  No device access; no further analysis jobs.

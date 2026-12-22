@@ -174,6 +174,28 @@ prove that no unreported state difference existed.
   actual log text (target slot, patch options, errors) and how the temp
   root was obtained.
 
+## ARB (anti-rollback) check — 2026-12-22
+
+- A community report attributed to the gbl-root-hawi author said that
+  after 302 fake re-lock stops working and produces a black screen, and
+  mentioned ARB.  This is an external report, not a primary log from this
+  phone.  The owner additionally noted that the ARB index did not rise.
+- We parsed `xbl_config.img` from both OTAs with the hash-table-v8-aware
+  parser in `Bartixxx32/OnePlus-antirollchecker` (`arb_parser.py`):
+  - 301: ARB index **0**, OEM metadata major **4**, minor **0**
+  - 302: ARB index **0**, OEM metadata major **4**, minor **0**
+- `koaaN/arbextract` 1.0 reports 37/0/3 for both because on OnePlus16's
+  v8 hash-table layout it reads 16 bytes early (the classic slot is
+  `(37,0,3,0)`; at `classic+16` the record is `(4,0,0,0)`).  The tracker
+  source explicitly documents this v8 shift.  Do not use the 37/3 output
+  as the ARB value.
+- Therefore the static OTA metadata shows **no ARB index increase from
+  301 to 302**.  A classic anti-rollback downgrade rejection is not
+  supported by this data.  This does not exclude a change in signature /
+  enforcement or a device-side fuse state that is not in the package;
+  those cannot be read without the phone.  The author's black-screen
+  report still deserves weight as an external on-device observation.
+
 ## Final boot-flow-focused assessment after owner confirmations
 
 The owner later confirmed that the same 1.1.28 and the same no-optional-
