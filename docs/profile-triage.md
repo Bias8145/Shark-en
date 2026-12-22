@@ -66,3 +66,44 @@ Similar model names are not evidence. POCO F7 is `CVE66118_F7`; it is not
 - If saying "old APK", is there an About/versionCode screenshot or log?
 - Is a hypothesis labeled as a hypothesis?
 - Is the required input (boot.img / OTA / full Logs) explicit?
+
+## Display name is not a classifier input
+
+`resolveDeviceName()` returns a user-facing market name. On OPPO/OnePlus/
+realme it prefers `ro.vendor.oplus.market.name`; otherwise it builds a
+name from manufacturer/brand/model. History logs store that display name as
+`MODEL=`. The profile resolver does **not** consume it: it uses the raw
+`Build.MODEL`, `Build.DEVICE`, and `Build.PRODUCT` values, which can be
+numeric codes such as `PKB110` / `OP5A3DL1`.
+
+Since 2026-12-23 the history header also records the raw
+`CLASSIFIER_MODEL=`, `CLASSIFIER_DEVICE=`, and `CLASSIFIER_PRODUCT=` values.
+Never copy a title, port label, screenshot display name, or old `MODEL=`
+line into the classifier-input slot.
+
+## Evidence standard after the #236 misdiagnosis
+
+On 2026-12-23 I saw an issue whose pasted log said `MODEL=OPPO Find X8`,
+read the resolver's `contains("X8")` branch, and announced a confirmed
+regression to the POCO X8 Pro Max experimental path. The reporter's raw
+values were `ro.product.model=PKB110` and `ro.product.device=OP5A3DL1`;
+the app selected the generic CVE66118 profile and the report was a
+successful untested-device run. The claim was wrong. A preview on an
+unrelated OnePlus 12 could not confirm anything about the Find X8 branch.
+
+Required practice:
+
+1. A code-path hypothesis is not a confirmed regression. Use wording such
+   as "possible" only when useful; otherwise request the missing raw
+   fields first.
+2. To say "confirmed", cite the reporter's raw `ro.product.model`,
+   `ro.product.device`, and `ro.product.product` (or `Build.*`), the
+   Shark-en versionName/versionCode, and the actual log/result. Screenshot
+   display names and a pasted `MODEL=` line are not enough.
+3. Label `needs-info` and do not change code, merge, or release on an
+   unconfirmed device-routing cause. Building or testing on a different
+   device does not confirm the target-device path.
+4. If new facts refute the diagnosis, edit the original comment promptly,
+   mark the hypothesis withdrawn, request no unnecessary user testing,
+   revert the code, remove the obsolete branch, and record the correction
+   in `docs/workqueue.md`.

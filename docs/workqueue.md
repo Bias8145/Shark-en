@@ -5103,3 +5103,233 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Remaining unresolved: #148, #185; #216 needs-info deadline still
   2026-12-23 22:34:59 JST.  Latest release2.6.7 still Latest; last CI
   success51089966682 on2851a71.  No device access.
+
+### 04:00 JST patrol: #229/#230/#231 triage
+
+- Scope03:00–04:00.  At entry open3 (#148,#185,#216), PR0, open comments
+  26.  New3: #229, #230, #231 created at18:33–18:47Z.  External comments
+  in period0; our normal comments2 (#231 and #230).  Reviews/review
+  comments0.  After actions **open3, PR0, comments26**; new3/closed3.
+- #229 Vivo X300Pro Global PD2502F_EX 17.1.19.2 (Android16) new-profile
+  request by ciastekk658: author self-closed completed at18:47:21Z with0
+  comments.  No action by us.
+- #231 by ciastekk658 immediately after #229: same Vivo Global request
+  with Android17.  Kernel `6.12.81-android16-6-gfad12d01c423-ab16892070-4k`
+  is absent from current mappings (grep found no occurrence/PD2502F);
+  needs a new profile, not allowed under policy.  Commented short English
+  explanation and closed NOT_PLANNED (comment7963782380).  No labels.
+- #230 by Leaviee, image-only "Worked on Latest Kernel of OnePlus 13R
+  Indian Varient".  Downloaded image (452505 bytes) shows KernelSU v3.3.2
+  (32767-7) Working [Jailbreak mode], OnePlus13R, kernel g...gf068...,
+  fingerprint CPH2691IN, Enforcing.  No Shark-en version/backend/History
+  attempt evidence.  Recorded as additional user report in README13R row
+  and candidate doc; replied and closed completed (comment7963784012).
+  Not counted as3/3.
+- No other updates.  Latest release2.6.7; last known CI success
+51117158322 on5847153.  No device access.  #216 needs-info remains until
+22:34:59 JST; #148/#185 unresolved.
+
+### 05:30 JST own-side: #232 FinaSU request for CVE61157_FLOURITE profile
+
+- New **#232** by Hoan-Lua at20:26:02Z: "Please support root manager
+  FinaSU".  Image downloaded to
+  `E:\rootsec_diag\shark-issue-reports\issue232-evidence.jpg`: Redmi
+  Turbo3, kernel6.1.157-android14-11-g14047afecd8b-ab16012876, exploit
+  CVE-2026-98260-6.1.157-flourite, device Redmi Turbo3, fingerprint
+  Redmi/peridot/...OS4.0.3.0.XNPCNXM, Root manager dropdown only KernelSU.
+  User wants another manager because some apps block KernelSU package.
+- Code `managerChoices()` exposes KernelSU/FinaSU/BakaSU only for the
+  generic `CVE61157` OP12 profile; other CVE61157 variants use their own
+  native runners with a hardcoded KernelSU handoff and expose only
+  KernelSU.  Adding FinaSU to flourite needs a runner/handoff
+  implementation and validation, not just UI permission.  Commented
+  current limitation/no ETA/no support promise and left open as manager
+  support request: https://github.com/kpgc10kai/Shark-en/issues/232#issuecomment-7966596326
+- README Supported managers clarified: seven managers are app-wide;
+  availability is profile-specific; flourite/peridot example added.
+  After: open4 (#148,#185,#216,#232), PR0, open comments27.  Latest
+  release2.6.7, last known CI success51143343316 on224fb6c.  No device
+  access or code support changes.
+
+### 06:45 JST untested-manager policy implemented on feat/untested-managers
+
+- Owner approved opening untested manager/profile combinations with the
+  same self-risk warning as untested devices.  Promotion rule: after
+  reports of **3 consecutive clean-boot successes** for the same
+  profile/manager with logs, manager version/backend and Shark-en
+  version, officially adopt it and remove the warning.
+- Branch `feat/untested-managers` from main c54a5ea.  Code:
+  - split old `managerChoices()` into `verifiedManagerChoices()` (the old
+    tested sets) and `managerChoices()` (all 7 real managers where native
+    handoff consumes selection; Dynamic only where supportsUniversal()).
+  - CVE61157 non-base variants and CPH2841 can now select untested
+    managers; removed forced KernelSU reset for non-base CVE61157.
+  - CVE61258_X300PRO kept Next-only (bundled Next image); Dynamic
+    Switching remains limited to supported kernels.
+  - `isUntestedManagerSelection()`; Home shows Untested manager warning;
+    requestRootRun shows manager/profile-specific risk dialog (combined
+    text if both profile and manager are untested); auto-root-on-boot
+    skipped for either untested condition.  selectManager logs warning.
+  - EN+ZH strings; README/Manual/profile-policy/release-notes Unreleased
+    updated with the rule and the manager sets.
+- Validation: local signed preview `2.6.8-manager-preview` /20612 built
+  success (SHA F5B829272E2F842A4AAC863AD0FB1FEBFBAA439F9D5498B0641B55B3755B4B7E).
+  Installed on OP12 over preview20611.  Dropdown showed all7 managers.
+  Selected untested KernelSU Next: Home showed Untested manager text.
+  Started Shizuku-Next, saw Shizuku authorized, pressed One-click once:
+  dialog `Untested manager` / "Continue at own risk?" / CANCEL appeared.
+  Pressed **CANCEL only**; no root run, `su` absent.  Selected KernelSU
+  again -> warning disappeared.  Screenshots in
+  `E:\rootsec_diag\op12-ota-300\manager-preview-*.png`.
+- Not merged to main, not released; published latest remains2.6.7.
+  Confirm-dialog Continue path and auto-root-skip were not executed on
+  hardware (intentionally no untested root attempt).  No reboot.
+
+### 07:00 JST Shark-en 2.6.8 released — untested root-manager choices live
+
+- Owner approved release.  Fast-forwarded main to384e6e1.  Release-prep
+  commit **58ab86c**: README current stable2.6.8, badge2.6.8, default
+  version2.6.8/20608, release-notes heading What's new2.6.8, profile policy
+  updated.  main android-build51179101164 success.  Tag
+  **Shark-en_2.6.8** at58ab86c; release workflow51179593504 success;
+  published2026-12-22T21:56:50Z:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.8
+- Published asset `Shark-en_2.6.8.apk`: **32812378** bytes, SHA-256
+  **3A365124C5F48C595E064BD02340045F701C627F209174F170C613BD0763B005**,
+  checksum files agree.  aapt2 versionCode20608/versionName2.6.8,
+  package com.shark.kty; v2 cert6fdce1b1…9f36 same as prior.  DEX has
+  OP12g8d and13Rgf068 mappings; resource contains Untested manager.
+  Downloaded to `E:\rootsec_diag\op12-ota-300\release-2.6.8\`.
+- Pre-release OP12 preview validation (20612) is recorded above: all7
+  dropdown, KernelSU Next warning, Shizuku authorized confirmation dialog,
+  CANCEL only/no root, warning cleared after selecting KernelSU.
+  Published artifact is from58ab86c.  Release notes/README now say stable
+  uses20608 and test-builds20608+ (previews20611/20612) must be uninstalled.
+- #232 comment after release (comment7969207358) told the reporter2.6.8
+  exposes the FinaSU option for FLOURITE as untested/self-risk and stated
+  the three-consecutive-clean-boot promotion rule; left open.  Shortly
+  after release new #233 OP12 unknown kernel6.1.118, #234 POCO X6Pro
+  kernel6.1.162, #235 duplicate Vivo Global gfad12 — each got a concise
+  English not-planned comment (7969217233,7969218554,7969219932) and was
+  closed not planned; #235 cites duplicate #231.  After: open4
+  (#148,#185,#216,#232), PR0, open comments30.  No other issue changes.
+
+### 07:05 JST owner correction: #233 reopened as OP12 test candidate; #236 X8 regression fix prepared
+
+- Owner correction: **OnePlus 12 is a supported device family; a new
+  kernel report for it is not a new-device request.**  My earlier closure
+  of **#233** (OnePlus12 CPH2581, kernel
+  `6.1.118-android14-11-o-g64180ab070e5`, Shark-en2.6.7/20607, screenshot
+  showed Unsupported) was wrong.  Edited my comment7969217233 to correct
+  the blanket statement; unlocked and reopened#233; posted comment
+  `...issues/233#issuecomment-7969371034`: if the reporter is willing to
+  test a dedicated build and provide complete clean-boot logs, we can
+  prepare one; no success/support promised.  Added label **needs-info**;
+  awaiting reporter's confirmation.  Images saved
+  `E:\rootsec_diag\shark-issue-reports\issue233-{1,2}.jpg`.
+- Policy wording updated in README/profile-policy: new device families
+  are not accepted.  Owner clarified the original future-update list is
+  the only set eligible for additional verification/test builds:
+  **OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, Find X9 Ultra**.
+  Reports for those families on an unmapped kernel are not new-device
+  requests and may be considered for a dedicated test build if the
+  reporter will test and provide complete logs.  No success/support/ETA
+  promised.  Other README-listed/self-risk devices are not thereby
+  verification targets; in particular Find X8 is not one.
+- New **#236** (ayyko-wewe, OP12? title OPPO Find X8, ColorOS17.0.0.120,
+  version200; body pasted Telegram log managerFinaSU/OPPO FindX8/
+  kernel gc4127/`RESULT=SUCCESS`6107ms, BOOT_REASON=kernel_panic).  Found
+  actual app regression: `resolveOnePlus13Variant()` matched any
+  identity containing `X8`, sending OPPO Find X8 and Find X8 Ultra
+  (generic CVE66118 kernels gc4127/g9bc) to CVE66118_X8PROMAX, which
+  stable gates to Unsupported.  v2.5.1-en.8 has generic mapping for
+  gc4127 and no such resolver.  #236 is not a new-device request; it is
+  an open bug.  Comment7969427434 explains confirmed regression, fix in
+  preparation/not released, and requests current Shark-en version,
+  ro.product.device, full fingerprint, ColorOS build, complete log.
+  Added **bug,needs-info**.
+- Branch `fix/x8-model-routing` from main8e7c9d4.  Changed resolver to
+  gate only `POCO X8 PRO MAX` or model number `2602BPC18G` to
+  X8PROMAX; other identities (including OPPO Find X8/Ultra) use generic
+  CVE66118.  Built signed preview `2.6.9-x8-route-preview`/20613
+  successfully (32812846 bytes, SHA
+  83B1E7963D8B02DAAD7E11C251B03470ACE20B1AE5EA974C39DC02E807FC0F34),
+  installed on OP12; app still maps `CVE-2026-98260-6.1.157`, KernelSU
+  selected, no unsupported/untested-manager warning.  No X8 hardware
+  available, so target-device path verified by source/build only.
+  **Merged to main at68125db on owner instruction so README reflects the
+  original five-series list; not released**.  Latest published remains2.6.8.
+- After actions: open6 (#148,#185,#216,#232,#233,#236), PR0, comments33;
+  #233/#236 both needs-info.  Latest Release2.6.8.
+
+### 07:30 JST correction: #236 was not an X8 regression; #233 tester accepted
+
+- **CORRECTION to the preceding 07:05 entry:** the claim that #236 was an
+  actual X8-routing regression was wrong and is withdrawn.  Reporter
+  ayyko-wewe supplied actual identifiers: Device OPPO Find X8 (PKB110),
+  ro.product.device=OP5A3DL1, ro.product.model=PKB110, fingerprint
+  OPPO/PKB110/OP5A3DL1:17/CP2A.260605.016/V.239ff1d_2a7f44_288ed6,
+  ColorOS PKB110_17.0.0.120(CN01), Android17, kernel
+  gc4127a25dcf3-ab15863337-4k.  Model/device do not contain X8; app
+  matched base CVE-2026-98260-6.6.118 (not X8ProMax).  Reporter used
+  Shark-en2.6.7/20607, Shizuku14.0.43-next, FinaSU2.1.1 (ksud2.1.1 uapi7);
+  pasted log was a successful run.  My earlier claim was speculation.
+  Edited comment7969427434 to retract it (then corrected an unsupported
+  field in the retraction: only model/device were supplied), posted
+  follow-up7970179875, removed bug/needs-info and closed#236 not planned
+  as out-of-scope device support.  Find X8 is not among original five
+  additional-verification families; its success is an untested-device
+  user report, not verification.  Code change based on the false premise
+  is reverted from main; original resolver restored in the follow-up
+  commit.  `fix/x8-model-routing` history only; no release carried it.
+- #233: Blaycker replied at22:08:24Z "Of course, I could accept a test
+  without any problem."  Replied22:31:04Z comment7970191223: will work on
+  dedicated test build for CPH2581 / g64180...; requested
+  `ro.product.device`, ColorOS/Android build number, matching stock
+  boot.img or official full OTA link, planned root manager/backend; keep
+  needs-info.  Searched local repo (no profile/offsets), web, and public
+  repo snowwolf725/OnePlus12-fw-repos: 172 releases, 60 CPH2581; public
+  Android16 CPH2581 boot.zip assets exist but reporter's exact build /
+  matching boot.img not yet identified.  Awaiting reporter's build
+  number/artifact.  No test build yet, no device writes.
+- After: open5 (#148,#185,#216,#232,#233), PR0, comments33; #236 closed.
+  Latest published2.6.8; main code restored to2.6.8 resolution logic.
+
+### 07:50 JST #236 misdiagnosis root cause and safeguards
+
+- Owner asked for the cause and countermeasures, and whether the mistaken
+  change reached anything.  **Root cause:** the UI/history `MODEL=` field
+  is not a classifier input.  `resolveDeviceName()` prefers the readable
+  market name from `ro.vendor.oplus.market.name`; for the reporter that
+  is `OPPO Find X8`.  The resolver instead uses raw
+  `Build.MODEL`/`Build.DEVICE`/`Build.PRODUCT`, which were
+  `PKB110`/`OP5A3DL1`/product and contain no `X8`.  I treated the
+  displayed `MODEL=OPPO Find X8` as raw `Build.MODEL`, assumed the
+  `contains("X8")` branch fired, and called it confirmed without asking
+  for raw fields or testing on the affected model.  A build passing on
+  OP12 did not test the claimed branch.  The later raw values from the
+  reporter refuted the diagnosis.
+- **Reach of the mistaken change:** never in published2.6.8 (tag and
+  assets were built at58ab86c before the change); no GitHub release.
+  It was briefly committed/merged to main, then the resolver was restored
+  exactly to2.6.8 by a9330ed (git diff tag..main for MainActivity was
+  zero then).  Local preview20613 had it and was installed only on our
+  OP12 test device; that APK was deleted and the device has now been
+  uninstalled from the preview and reinstalled from the official2.6.8
+  APK (observed versionName2.6.8/versionCode20608).  The remote/local
+  `fix/x8-model-routing` branch was deleted.  Git history retains the
+  temporary commit and its revert; no public artifact carries the change.
+  No user-facing rollback or app patch is needed for2.6.8.
+- **Safeguards implemented:** (1) `docs/profile-triage.md` now states
+  display market name != classifier input; confirmed requires raw
+  ro.product.model/device/product plus app version and actual log;
+  hypothesis/source reading is not confirmed; do not change code or
+  merge/release on it; on refutation edit the original comment, revert,
+  remove the obsolete branch, record it.  (2) History header now records
+  `CLASSIFIER_MODEL=`, `CLASSIFIER_DEVICE=`, `CLASSIFIER_PRODUCT=` from
+  raw Build values alongside display `MODEL=`; MainActivity passes them
+  to HistoryStore.start.  These raw fields are ignored by existing
+  history metadata parsing/UI, so old logs remain readable.  Built local
+  diagnostics preview `2.6.9-diagnostics-preview`/20614 successfully
+  (32812986 bytes, SHA F685A95036E7A9008E4F6EEEE7819851F4629EAA7AAC671B633E87C66D4A2B1C);
+  not installed and not released.

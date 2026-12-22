@@ -4,6 +4,8 @@ Shark-en drives the on-device 98260 exploit as shell through Stellar or Shizuku 
 
 > Shark-en matches the exact full `uname -r` to a known exploit profile. Device names are not an allowlist. The README's verified-device table records tested configurations; other devices or regional variants sharing a mapped kernel may try that profile **at their own risk**. Known untested collisions show an **Untested device profile** warning and require confirmation before One-click root. Unknown kernel releases remain unsupported. New device-specific validation is not offered.
 
+> The seven manager options are app-wide; availability is profile-specific. Where the native handoff can use the selected manager package, managers without a per-profile test record remain **selectable at your own risk**. Such a selection shows **Untested manager** on Home, requires confirmation before One-click root, and skips auto-root-on-boot. A manager/profile combination is promoted to verified only after three consecutive clean-boot successes are reported with per-boot logs, manager version/backend, and Shark-en version. The X300 Pro `CVE61258_X300PRO` chain remains bundled KernelSU-Next only; Dynamic Switching remains limited to supported kernels.
+
 ## Quick Start
 
 1. Install the ROOT manager of your choice first (KernelSU / FinaSU / KernelSU Next / BakaSU / SukiSU Ultra / SukiSU Nova / YukiSU); **KernelSU Next CI builds are not supported yet**.

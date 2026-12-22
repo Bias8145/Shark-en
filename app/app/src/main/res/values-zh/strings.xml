@@ -146,4 +146,8 @@
     <string name="untested_profile_dialog">当前设备或地区版本尚未通过此内核配置的验证。仍要风险自负地继续吗？可能导致崩溃、自动重启、数据丢失或设备无法启动。不提供任何支持承诺。</string>
     <string name="untested_profile_continue">风险自负并继续</string>
     <string name="untested_profile_cancel">取消</string>
+    <string name="untested_manager_title">未验证的 Root 管理器</string>
+    <string name="untested_manager_warning">此 Root 管理器尚未在当前内核配置上验证。可自行承担风险选择；交接可能失败、崩溃或导致设备重启。不提供任何支持承诺。只有在收到连续三次干净启动成功的日志报告后，才会提升为已验证组合。</string>
+    <string name="untested_manager_dialog">此 Root 管理器尚未在当前内核配置上验证。仍要风险自负地继续吗？交接可能失败、崩溃或导致设备重启。不提供任何支持承诺。</string>
+    <string name="untested_selection_title">未验证的设备配置与管理器组合</string>
 </resources>

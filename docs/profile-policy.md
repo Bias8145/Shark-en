@@ -1,6 +1,7 @@
 # Profile-based access and self-risk policy
 
-Updated: 2026-12-22. This policy is included in Shark-en 2.6.7.
+Updated: 2026-12-23. The device-profile policy is included since Shark-en
+2.6.7; the untested-manager expansion is included in Shark-en 2.6.8.
 
 Shark-en matches the **exact full kernel release** (`uname -r`) to a known
 exploit profile. Device names are not an allowlist. The device table in the
@@ -47,6 +48,36 @@ validation of the device-profile pair. Profiles marked experimental in the
 README remain behind the experimental build flag; this policy does not
 enable those.
 
+## Root manager selection
+
+Every real manager whose package the native handoff consumes is selectable
+on that profile, even when that manager/profile combination has not been
+tested. Where the manager is not in the verified set for the active
+profile, Home shows **Untested manager**, One-click root requires an explicit
+risk confirmation, and auto-root-on-boot is skipped. The user proceeds at
+their own risk; no support is promised.
+
+Verified manager sets at this change:
+
+- generic OnePlus 12 `CVE61157`: KernelSU, FinaSU, BakaSU;
+- other CVE61157 variants: KernelSU only (the other six real managers are
+  selectable as untested);
+- CPH2841: KernelSU, KernelSU Next;
+- `CVE61258_X300PRO`: KernelSU Next only because that chain still loads a
+  bundled KernelSU-Next image only; no other manager option is exposed.
+
+`Dynamic Switching` is not a normal manager; it uses the universal KernelSU
+LKM and remains restricted to supported kernels. Profiles that already
+expose all managers keep their existing choices.
+
+**Promotion rule:** an untested manager/profile combination becomes
+officially verified and loses its warning when a report supplies three
+consecutive clean-boot successes for the same profile and manager with
+per-boot logs, exact device/kernel, Shark-en version/versionCode, manager
+APK version, and backend. A user report that does not meet this bar does
+not change the verified set. The old per-profile lists above are the
+starting verified set.
+
 ## Unknown kernel
 
 An unknown full kernel release remains **Unsupported** because no exploit
@@ -55,9 +86,20 @@ name or a similar kernel string.
 
 ## Issue policy
 
-New kernels/profiles and per-device validation are not offered. New device
-support requests will be closed. A user success report for an unverified
-device is not a validation and does not change the stable table. Bug reports
-with the required details on verified configurations remain welcome; reports
-on unverified device-profile combinations are at the reporter's own risk
-and no fix is promised.
+New device families/profiles and per-device validation are not offered. New
+device-support requests will be closed. Future kernel updates and
+additional verification are limited to the original list: **OnePlus 12,
+OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**. A report for one of
+these families on an unmapped kernel is **not** a new-device request and
+must not be closed by that rule. If the reporter is willing to test a
+dedicated build and provide complete clean-boot logs, a test build may be
+considered. No success, compatibility, support or ETA is promised. No other
+device is added to verification.
+
+A user success report for an unverified device or manager combination is a
+user report, not validation, and does not change the stable table. For an
+untested manager/profile combination, the promotion rule above requires
+three consecutive clean-boot successes with logs. Bug reports with the
+required details on verified configurations remain welcome; reports on
+unverified combinations are at the reporter's own risk and no fix is
+promised.

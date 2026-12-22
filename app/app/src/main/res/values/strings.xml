@@ -93,6 +93,10 @@
     <string name="untested_profile_dialog">This device or regional variant is not verified for the matched kernel profile. Continue at your own risk? Crashes, auto-reboots, data loss, or an unbootable device are possible. No support is promised.</string>
     <string name="untested_profile_continue">Continue at own risk</string>
     <string name="untested_profile_cancel">Cancel</string>
+    <string name="untested_manager_title">Untested manager</string>
+    <string name="untested_manager_warning">This root manager is not verified for the matched kernel profile. It is selectable at your own risk; the handoff can fail, crash, or reboot the device. No support is promised. A manager/profile combination is promoted only after three consecutive clean-boot successes with logs are reported.</string>
+    <string name="untested_manager_dialog">This root manager is not verified for the matched kernel profile. Continue at your own risk? The handoff can fail, crash, or reboot the device. No support is promised.</string>
+    <string name="untested_selection_title">Untested profile/manager combination</string>
     <string name="after_root_disable_popup">Disable security popups after rooting</string>
     <string name="after_root_soft_reboot">Soft reboot after rooting</string>
     <string name="after_root_unload_guard">Unload the kernel security guard after rooting</string>

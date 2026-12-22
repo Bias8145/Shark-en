@@ -2,20 +2,26 @@
 
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
+> [!CAUTION]
+> ### Additional verification is limited to the original five device series
+>
+> **Future kernel updates and additional verification are limited to the original list: OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**
+
 > [!IMPORTANT]
-> **Support is profile-based. New device-specific validation is closed.**
+> **Support is profile-based. New device families are not accepted.**
 >
 > - The app matches the exact full kernel release (`uname -r`) to a known profile. The table below records tested configurations; it is **not an allowlist**.
 > - Other devices or regional variants sharing a mapped kernel may be tried **at your own risk**. They are not verified or supported; crashes, reboots, data loss, or an unbootable device are possible.
 > - Known untested collisions show an **Untested device profile** warning and require confirmation before One-click root. Unknown kernel releases remain unsupported.
-> - New kernels/profiles and per-device validation are not offered. New device-support requests will be closed. Requests sent via Telegram will be ignored and deleted.
+> - New device families/profiles and per-device validation are not offered. New device-support requests will be closed. Requests sent via Telegram will be ignored and deleted.
+> - Future kernel updates and additional verification are limited to the original list: **OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**. A report for one of these families on an unmapped kernel is not a new-device request. If the reporter is willing to test a dedicated build and provide complete clean-boot logs, a test build may be considered. No success, compatibility, support or ETA is promised. No other device is added to verification.
 >
 > See [Profile-based access and self-risk policy](docs/profile-policy.md).
 
 > [!WARNING]
 > **Known instability — Find X9 Ultra 17.0.2.300 / CPH2841**
 >
-> Shark-en 2.6.7 includes the CPH2841 profile for kernel
+> Shark-en 2.6.8 includes the CPH2841 profile for kernel
 > `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` and is released as Stable,
 > but the CVE-2026-99491 path still has an intermittent, unexplained
 > full-device reboot. It reproduced with KernelSU Next, with a later 7-retry
@@ -27,7 +33,7 @@
 > [!WARNING]
 > **Known instability — vivo X300 Pro OriginOS 17.1.13.12 / V2502W**
 >
-> Shark-en 2.6.7 includes the V2502W chain for the vivo X300 Pro on kernel
+> Shark-en 2.6.8 includes the V2502W chain for the vivo X300 Pro on kernel
 > `6.12.81-android16-6-g653286294e02-abogki584972954-4k` (OriginOS
 > 17.1.13.12.W10). Validation completed 25/28 cold-boot runs overall, not
 > 3/3-clean; one SukiSU Ultra attempt panicked in the wacom write race. Any
@@ -38,7 +44,7 @@
 > **Known instability — OnePlus 13 (PJZ110) 17.0.2.300**
 >
 > The `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` profile
-> is included in Shark-en 2.6.7. It was tested with the 20606 build:
+> is included in Shark-en 2.6.8. It was tested with the 20606 build:
 > 5 of 6 clean-boot attempts succeeded; run3 auto-rebooted during the
 > `fake_uid` stage and runs4–6 succeeded. The owner accepted this
 > aggregate result on 2026-12-21. This is not a clean 3/3 validation
@@ -50,7 +56,7 @@
 > **Known instability — OnePlus 13 (CPH2649) 17.0.2.300**
 >
 > The `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` profile
-> is included in Shark-en 2.6.7. It was tested on a converted
+> is included in Shark-en 2.6.8. It was tested on a converted
 > CPH2649 with the 20608 build: 5 of 6 clean-boot attempts succeeded;
 > run1 auto-rebooted during the `fake_uid` stage and runs2–6 succeeded.
 > The owner accepted this aggregate result on 2026-12-21. This is not a
@@ -59,7 +65,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.7.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.8.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -106,39 +112,40 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.7)
+## Current stable (2.6.8)
 
-`Shark-en_2.6.7` is the current stable release. Verified devices and exact
+`Shark-en_2.6.8` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-3/3-verified or 4/4-verified are stable. Shark-en 2.6.7 switches to
-profile-based access with self-risk for untested devices; the device table
-records verified configurations and is **not an allowlist**.
+3/3-verified or 4/4-verified are stable. Shark-en 2.6.8 extends the
+profile-based self-risk policy to root managers.
 
-- Exact `uname -r` matches a known profile. Untested devices or regional
-  variants sharing such a kernel may try it at their own risk. This includes
-  kunzite variants such as `kunzite_p_eea`, non-V2562 devices on the V2562
-  kernel release, and the new OnePlus 13R 17.0.1.200 profile.
-- Those combinations show **Untested device profile**, require confirmation
-  before One-click root, and skip auto-root-on-boot. Unknown kernel releases
-  remain unsupported, and experimental README profiles still require an
-  experimental build.
-- Adds the OnePlus 13R (CPH2691) ColorOS 17.0.1.200 kernel
-  `6.1.157-android14-11-o-gf068d80bf43b`, mapped to the generic OP12
-  `k61157` profile. It is a static exact match, has no on-device test, and is
-  an untested self-risk profile. See [its notes](docs/op13r-17.0.1.200-profile-candidate.md).
-- 2.6.6's OnePlus 12 17.0.2.300 support remains: **use KernelSU**. KernelSU
-  v3.3.1 + Shizuku-Next 14.0.47-next passed 4/4 clean-boot tests. BakaSU
-  remains selectable but is not recommended on that kernel (5 successes and
-  4 failures in nine trials). Earlier profiles, warnings and known risks
-  remain included.
+- Every real manager whose native handoff consumes the selected package is
+  selectable where available, including CVE61157-family variants such as
+  `CVE61157_FLOURITE` and CPH2841. The old verified manager sets remain the
+  verified sets.
+- An untested manager/profile combination shows **Untested manager**,
+  requires explicit confirmation before One-click root, and skips
+  auto-root-on-boot. It is at your own risk, with no support promise.
+- A manager/profile combination is officially adopted and its warning
+  removed only after **three consecutive clean-boot successes** with
+  per-boot logs, manager version/backend and Shark-en version/versionCode
+  are reported. Until then the warning stays.
+- The older `CVE61258_X300PRO` chain stays bundled-KernelSU-Next only;
+  Dynamic Switching remains limited to supported kernels. Unknown kernels
+  remain unsupported, and experimental profiles still require the
+  experimental build flag.
+- 2.6.7's device-profile self-risk policy and warnings remain. The OnePlus
+  13R profile has a first user-reported success (not 3/3); 2.6.6's OnePlus
+  12 17.0.2.300 support remains **KernelSU recommended** and BakaSU not
+  recommended for that kernel. Earlier profiles and known risks remain.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.7>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.8>
 
-If you have a test build with versionCode 20607 or higher, uninstall it
-before installing 2.6.7 (versionCode 20607). The 2.6.7 profile-policy
-preview was versionCode 20611.
+If you have a test build with versionCode 20608 or higher, uninstall it
+before installing 2.6.8 (versionCode 20608). The 2.6.8 manager-policy
+preview was versionCode 20612.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
@@ -160,7 +167,7 @@ kernel releases remain unsupported.
 | OnePlus | OnePlus 12 (PJD110, CN) | ColorOS 17 | `6.1.157-android14-11-o-ge6e1b4945763` — same profile as CPH2573; all derived offsets/sites/symbols match; mapped in 2.5.25, 3/3 pending |
 | OnePlus | OnePlus 13 (CPH2649, CPH2653) | ColorOS 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — verified on-device ([notes](ports/op13-66118/README.md))<br>`6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` (17.0.2.300) — profile available (CVE66118); owner accepted 2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean 3/3 result) |
 | OnePlus | OnePlus 13 (PJZ110, CN) | ColorOS 17 | `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` (17.0.1.202) — **3/3 verified with official 2.6.4** (KernelSU 3.3.1, Shizuku; 2026-12-20)<br>`6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` (17.0.2.300) — profile available (CVE66118); owner accepted 2026-12-21: 5/6 clean-boot successes with one auto-reboot (not a clean 3/3 result) |
-| OnePlus | OnePlus 13R (CPH2691) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` (17.0.0.105) — **verified 3/3, stable**<br>`6.1.157-android14-11-o-gf068d80bf43b` (17.0.1.200) — mapped to the generic OP12 `k61157` profile; **first user-reported success on 2.6.7: one success (10229ms) and one failed attempt (auto soft-reboot); not 3/3. Untested device profile, self-risk** ([notes](docs/op13r-17.0.1.200-profile-candidate.md), [#217](https://github.com/kpgc10kai/Shark-en/issues/217)) |
+| OnePlus | OnePlus 13R (CPH2691) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` (17.0.0.105) — **verified 3/3, stable**<br>`6.1.157-android14-11-o-gf068d80bf43b` (17.0.1.200) — mapped to the generic OP12 `k61157` profile; **first user-reported success on 2.6.7: one success (10229ms) and one failed attempt (auto soft-reboot); not 3/3. An additional user screenshot reports KernelSU Working on the same kernel. Untested device profile, self-risk** ([notes](docs/op13r-17.0.1.200-profile-candidate.md), [#217](https://github.com/kpgc10kai/Shark-en/issues/217), [#230](https://github.com/kpgc10kai/Shark-en/issues/230)) |
 | OnePlus | OnePlus 15 (PLK110, CPH2745, CPH2747 GLO/EU) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.58-android16-6-g925a103d123c-ab15898589-4k` — profile available; 3/3 pending |
 | OnePlus | OnePlus 15T (PLZ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OnePlus | OnePlus 16 (PYB110) | ColorOS 17 | `6.18.21-android17-5-gf957accaf563-ab15926176-4k`<br>`6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k` — profile available; 3/3 pending<br>`6.18.21-android17-5-g5489049a8442-ab16881216-4k` — **verified 3/3, stable** (2.6.1) |
@@ -291,7 +298,31 @@ maintainer-owned device, and the warning above applies unchanged.
 
 ## Supported managers
 
-Seven options are supported: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra, SukiSU Nova, YukiSU, and FinaSU.
+The app has seven manager options: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra,
+SukiSU Nova, YukiSU, and FinaSU. A manager can be selected wherever the native
+handoff actually consumes the selected package, including CVE61157-family
+variants such as Redmi Turbo 3 (peridot) / `CVE61157_FLOURITE`
+([#232](https://github.com/kpgc10kai/Shark-en/issues/232)) and CPH2841.
+**Verified manager sets remain narrower than the selectable set.**
+
+- Generic OnePlus 12 `CVE61157`: verified with KernelSU, FinaSU and BakaSU.
+- Other CVE61157 variants: verified with KernelSU only; the other six real
+  managers are selectable as untested.
+- CPH2841: verified with KernelSU and KernelSU Next; other real managers are
+  selectable as untested.
+- `CVE61258_X300PRO` (older X300 Pro chain): keeps the bundled KernelSU-Next
+  image only, so no other manager is offered there.
+- `Dynamic Switching` is a universal-LKM feature, not a normal manager, and
+  remains limited to kernels supported by `supportsUniversal()`.
+
+An untested manager/profile combination shows **Untested manager** on Home,
+requires explicit confirmation before One-click root, and skips
+auto-root-on-boot. It is at your own risk and no support is promised. A
+combination is officially promoted to verified (and its warning removed)
+only after **three consecutive clean-boot successes** for that
+profile/manager are reported with logs, manager version/backend and
+Shark-en version/versionCode. Until then the warning remains. This applies
+to manager verification, not to the separate device-profile policy above.
 
 Community manager report: SukiSU Nova completed one successful root on the
 Find X9 Ultra (CPH2841) `gb1d12d482d76` build with Shark-en 2.6.2
