@@ -261,6 +261,49 @@ function.  This does not disprove a check hidden in data/runtime state or
 in an unlocated code block; it leaves the claimed check unverified and
 the direct cause still unconfirmed.
 
+## Critical follow-up: TZ's TA fail-open explains the missing check
+
+The owner identified the QQ speaker as the gbl-root-hawi author.  The
+author's claim is specifically about the **UEFI-related partition being
+verified after the update**.  The missing mechanism is not an external
+digest table; it is Qualcomm TZ's own TA authentication.
+
+- `XingChenRS/qc-hawi-customloader` documents the hawi-generation TZ
+  **fail-open**: when TZ authenticates a non-PIL TA such as
+  `uefisecapp` or `keymaster`, it accepts an abnormal/modified code
+  segment as long as the TA's signed hash segment is unchanged.
+  `gbl-root-hawi`'s `hawi_ta` intentionally leaves the signed hash
+  segment untouched while changing the executable code.
+- I verified this on the actual images.  The first executable LOAD
+  segment is offset 0x1000, size 0x1abd0 for both stock images.  Its
+  SHA-384 is `723dcc6df937b3aa2414938291e71385...` and **is present in
+  the signed hash segment** of the stock TA.  After the 1.1.28 patch the
+  same segment's SHA-384 is `552cf49cd8ebfa1f578416ef4a0ad654...` and is
+  **not present** in that untouched hash segment.  301 and 302 behave
+  identically in this check.
+- A strict TZ verifier would therefore reject the patched UefiSecApp
+  while loading `qcom.tz.uefisecapp`.  This happens **before** UEFI can
+  ask UefiSecApp for the spoofed SecureBoot/BootNext variables, so the
+  BDS/boot.efi part of the boot flow is never reached.  That fits the
+  black screen and the absence of ADB/fastboot, and it also explains
+  why no new UefiSecApp digest external to the TA was found.
+- TZ changed from `...HAWI-1.180303.3` to `.5`; its main code has
+  substantial normalized differences.  The author's report says the
+  post-update check rejects the modification.  I have not yet mapped the
+  fail-open fix to a specific TZ function (TZ has no symbols; the
+  obvious hash/auth helper string references are in unchanged code
+  ranges).  The mechanism is therefore strongly supported by the author
+  report + TA hash mismatch + TZ update, but the exact patched TZ
+  instruction is not proven.
+
+**Scope correction:** earlier statements that the gbl-root-hawi path has
+no changed code compared the path after assuming the patched UefiSecApp
+loads.  They do not cover TZ's decision whether to accept the modified
+TA.  That pre-load check is now the leading explanation for the brick;
+the "no boot-flow logic difference" finding applies only after a
+successful TA load.  ARB index is unchanged (0), but this is a separate
+TA-integrity enforcement path, so it does not conflict with that value.
+
 ## Final boot-flow-focused assessment after owner confirmations
 
 The owner later confirmed that the same 1.1.28 and the same no-optional-

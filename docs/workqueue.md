@@ -4186,3 +4186,24 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Conclusion: the screenshot's specific added-check claim is not
   corroborated by these images, but not disproven (data/runtime/unlocated
   code possible).  ARB index remains0.  No device access, no heavy jobs.
+
+### 12:38 JST critical mechanism identified: TZ TA fail-open check
+
+- Owner said the QQ speaker is the gbl-root-hawi author.  The missing
+  check is the TZ fail-open for non-PIL TAs, not an external partition
+  hash table.  qc-hawi-customloader documents that TZ accepts modified
+  code if the TA's signed hash segment is unchanged; gbl-root-hawi
+  intentionally leaves that hash segment alone.
+- Verified on images: stock UefiSecApp executable LOAD seg (off0x1000,
+  size0x1abd0) SHA384 `723dcc6d…` IS in its signed hash segment.
+  After1.1.28 patch, the same segments SHA384 is`552cf49c…` and is NOT
+  in that untouched signed hash segment.  Identical on301 and302.
+  So a strict TZ verifier would reject `qcom.tz.uefisecapp` at load,
+  before UEFI variable spoof/BDS/boot.efi — explaining black screen.
+- TZ version `.3→.5` with substantial code changes supports that this
+  verification was hardened.  Exact fixed function still not mapped
+  (stripped TZ; obvious hash/auth string xrefs unchanged).  Primary
+  hypothesis is now TZ rejecting the patched TA; not yet a mapped
+  instruction-level proof.  Earlier "no boot-flow difference" conclusion
+  is explicitly scoped to after TA load in the audit doc.
+- ARB index unchanged0 is separate.  No device/log or heavy jobs.
