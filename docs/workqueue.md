@@ -4017,6 +4017,33 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   3/3-validated**.  No owner acceptance and no README/release change.
   Comment https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7931740708
 - After reply: open Issues **10**, PR 0, open-issue comments **61**
-  (#210 now 17 comments).  Previously closed #33 and #50 had only
-  `updated_at` changes at 00:25:51Z/00:17:29Z; no new comments, state,
-  lock, or timeline events.  Other open threads unchanged.
+  (#210 now 17 comments).  #33 had only an `updated_at` change at
+  00:25:51Z.  **Correction (10:00 JST):** closed #50 did receive new
+  comments at 00:17:29Z (09:17 JST, OTA details) and 00:36:53Z (09:36 JST,
+  reopen request).  The 09:30 check looked only at `/issues/50/events`
+  (which does not include comments) and missed them; `comments` was
+  5→6→7.  That was not merely a metadata update.  See 10:00 entry.
+- Other open threads unchanged.
+
+### 10:00 JST patrol: closed #50 new OTA comment; no reopen under new-device policy
+
+- Scope from the 09:30 check to 10:00 JST.  No new open Issue/PR and no
+  new comment on open issues (#210 stayed at 17 after our History-export
+  request).  Closed **#50** (OPPO A5 Pro 5G CPH2695, `device-request`
+  labels) actually got new comments: at 2026-12-22T00:17:29Z the reporter
+  `RAZYAHAHAHAHA` posted CPH2695_17.0.0.101(EX01), build
+  `CPH2695_11.H.70_3700_202612071913`, OTA filename/MD5 and an official
+  downloadCheck URL; at 00:36:53Z they asked to reopen.
+- #50 is closed **NOT_PLANNED**.  This is a new-device support request,
+  which is not accepted under the README policy.  The offered package is
+  also version **17.0.0.101**, not the exact **17.0.0.100** image/OTA the
+  earlier closure note requested.  Did not reopen, did not download or
+  analyze the OTA, and added no labels.  Replied in English: new-device
+  support requests are closed; .101 does not change that and the issue
+  will not be reopened; the earlier note asked for the exact .100
+  package; no support promise.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/50#issuecomment-7932411020
+  #50 stays CLOSED/NOT_PLANNED with 7 comments.
+- After: open Issues **10**, PR 0, open-issue comments **61**.  Latest
+  android-build is run 50935813303 at main `e786441`, completed success
+  at 2026-12-22T00:31:25Z.  Official Latest remains Shark-en_2.6.5.
