@@ -5103,3 +5103,28 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Remaining unresolved: #148, #185; #216 needs-info deadline still
   2026-12-23 22:34:59 JST.  Latest release2.6.7 still Latest; last CI
   success51089966682 on2851a71.  No device access.
+
+### 04:00 JST patrol: #229/#230/#231 triage
+
+- Scope03:00–04:00.  At entry open3 (#148,#185,#216), PR0, open comments
+  26.  New3: #229, #230, #231 created at18:33–18:47Z.  External comments
+  in period0; our normal comments2 (#231 and #230).  Reviews/review
+  comments0.  After actions **open3, PR0, comments26**; new3/closed3.
+- #229 Vivo X300Pro Global PD2502F_EX 17.1.19.2 (Android16) new-profile
+  request by ciastekk658: author self-closed completed at18:47:21Z with0
+  comments.  No action by us.
+- #231 by ciastekk658 immediately after #229: same Vivo Global request
+  with Android17.  Kernel `6.12.81-android16-6-gfad12d01c423-ab16892070-4k`
+  is absent from current mappings (grep found no occurrence/PD2502F);
+  needs a new profile, not allowed under policy.  Commented short English
+  explanation and closed NOT_PLANNED (comment7963782380).  No labels.
+- #230 by Leaviee, image-only "Worked on Latest Kernel of OnePlus 13R
+  Indian Varient".  Downloaded image (452505 bytes) shows KernelSU v3.3.2
+  (32767-7) Working [Jailbreak mode], OnePlus13R, kernel g...gf068...,
+  fingerprint CPH2691IN, Enforcing.  No Shark-en version/backend/History
+  attempt evidence.  Recorded as additional user report in README13R row
+  and candidate doc; replied and closed completed (comment7963784012).
+  Not counted as3/3.
+- No other updates.  Latest release2.6.7; last known CI success
+51117158322 on5847153.  No device access.  #216 needs-info remains until
+22:34:59 JST; #148/#185 unresolved.
