@@ -4480,3 +4480,30 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   new kernel, a clean-boot test with this APK would be the next input;
   one success is not3/3.  No support/fix/ETA promised.  #224 remains
   open; device update/copy is being handled by the owner.
+
+### 19:00 JST patrol: #225 new-device request closed; #210 needs-info again
+
+- Scope: previous patrol18:00 to19:00.  At entry open11, PR0, comments64.
+  Updates since18:00: **#210** new comment at09:29:47Z; **#224** only
+  our09:00:40Z comment; new **#225** at09:54:03Z.  All other open issues
+  unchanged by updatedAt comparison.
+- **#225** author FlyingSpike requests a verified kernel profile for
+  OnePlus Pad 2 (OPD2403), device OP5DAAL1, build
+  OPD2403_16.0.5.1302(EX01), Android16, kernel
+  `6.1.157-android14-11-o-g8c36d0738894`.  No matching open/closed issue
+  and not in README.  New-device request; posted the short README
+  policy comment and closed NOT_PLANNED, no labels/support promise.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/225#issuecomment-7946340323
+- **#210** LK7U replied that all three runs used the exact same debug
+  APK with a separate clean reboot and no instability so far, but did
+  not attach the requested full History exports/detail pages.  Added
+  `needs-info` again and commented that the confirmation alone does not
+  tie build identity/boot IDs; still three reported successes, not3/3.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7946341472
+  #210 now bug+needs-info, comments19; 48h deadline from our comment
+  (2026-12-22T10:00:39Z) is **2026-12-24 19:00:39JST**.
+- After actions: open11, PR0, open-issue comments66; needs-info #210 and
+  #216 only.  #224 remains open with evidence complete; #217 unchanged
+  and holds per owner correction.  Latest main CI: run51024963010
+  success on main6e8044d.  The pushed OP12 candidate branch had no
+  `gh run list --branch` entries.  No device access.
