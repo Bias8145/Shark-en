@@ -4614,6 +4614,33 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   from KSU3 (boot ID56c030cb…); root disappears on reboot.  No main code
   changed/merged.
 
+### 20:00 JST patrol: #210 History logs accepted; #224 validation comment
+
+- Scope: previous patrol19:00 through20:00.  At the 20:00 check open11,
+  PR0, comments68 (69 after our #210 acknowledgment).  External update
+  in the period: **#210** comment at10:51:39Z by LK7U with attachment
+  `Shark-en_History_3_tests.txt` (15,482 bytes, SHA-256
+  C72F2B4B24B9A9D82C2FF53D9FA212ADDBED2D6EEBC80033BB9DB53DC6ABD036),
+  downloaded to `E:\rootsec_diag\issue210\`.
+- The file has three full logs, all KERNEL=6.6.118-android15-8-
+  gc4127a25dcf3-ab15863337-4k, MODEL=POCO M8 5G, KernelSU/ksud3.3.2,
+  and RESULT=SUCCESS: 07:42:53 BOOT_REASON=shutdown,userrequested
+  14198ms; 20:52:31 BOOT_REASON=reboot,userrequested 13781ms; 20:58:07
+  BOOT_REASON=reboot,userrequested 13477ms.  Timestamps/durations match
+  the earlier 3-success screenshot; APK hash/commit had been verified
+  earlier.  The export lacks boot ID/build field (reporter said so), but
+  it is sufficient for the report together with prior evidence.
+  Posted acknowledgment, removed needs-info, left bug/open:
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7948191266
+  Only #216 still has needs-info.  #210 comments21.
+- **#224** had only our 10:53:03Z validation comment (3/3 KernelSU +
+  Shizuku-Next; earlier URL).  No external reply in the period.  The
+  later KSU4 success (20:01) is recorded above and was not posted to
+  the issue.  No new issues, no closures in the period, reviews0.
+  Final: open11, PR0, comments69.  #217 remains held.  Latest main
+  android-build was in progress at20:02 on eb5388e
+  (run51040644880).
+
 ### 20:01 JST OP12 candidate additional run4: SUCCESS (now 4/4)
 
 - Owner asked to try one more.  Rebooted; new boot ID
