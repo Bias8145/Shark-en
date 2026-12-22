@@ -3214,6 +3214,8 @@ class MainActivity : ComponentActivity() {
             "6.1.157-android14-11-o-ge6e1b4945763" to ExploitKind.CVE61157,
             // CPH2573_17.0.2.300: exact generic k61157 (OP12) timer profile.
             "6.1.157-android14-11-o-g8d67660c4543" to ExploitKind.CVE61157,
+            // CPH2691_17.0.1.200: exact k61157 (OP12 generic) timer profile.
+            "6.1.157-android14-11-o-gf068d80bf43b" to ExploitKind.CVE61157,
             "6.1.157-android14-11-o-g7cdd565ce1ed" to ExploitKind.CVE61157_ACE5,
             "6.1.157-android14-11-o-gaf313efe1149" to ExploitKind.CVE61157_ACE5,
             "6.1.157-android14-11-g14047afecd8b-ab16012876" to ExploitKind.CVE61157_FLOURITE,
