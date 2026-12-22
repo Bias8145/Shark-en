@@ -4663,3 +4663,40 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   posted for run4; the earlier3/3 validation comment already stands.
   Device currently has temporary root active from run4; disappears on
   reboot.
+
+### 20:30 JST BakaSU revalidation on new kernel: 2/3, Release withheld
+
+- Owner said to run three BakaSU clean boots from the current state and
+  release only with that result.  Backend stayed Shizuku-Next14.0.47-next;
+  the root manager was changed from KernelSU to BakaSU using the app UI
+  after a fresh reboot.  Candidate20610 and new kernel unchanged.
+- BakaSU run1: boot ID 0e9c169c…; root absent before; Shizuku authorized;
+  BakaSU manager in foreground ~8s after tap at20:23:05 on same boot;
+  uid0/Enforcing/`kernelsu 307200 1 - Live`; log
+  `bakasu-newkernel-run1-20261222-202303.log`:
+  MANAGER=BakaSU, `RESULT=SUCCESS`, EXIT0, **6479ms**.  BakaSU v1.0.0
+  full_version v1.0.0-5a0e8dd6@BakaSU (35341).
+- BakaSU run2: fresh boot ID aa6d8322…; same conditions; tap20:24:29,
+  manager in ~8s same boot; uid0/Enforcing/Live; log
+  `bakasu-newkernel-run2-20261222-202427.log`:
+  `RESULT=SUCCESS`, EXIT0, **6765ms**.
+- BakaSU run3: fresh boot ID b758287a…; tap20:25:55.  It **failed after
+  120s**.  History: start20:25:52, `Failed 120.2s`; final log:
+  `plant1 free_seen=1 burst hit=0 after 30001ms`,
+  `stage selinux miss; retrying`,
+  `selinux write held a zombie -- holding zombie; reboot before rerun`,
+  at120s `exploit did not exit within 120s; temp root failed`,
+  `exploit exit=-1`, `KernelSU module not loaded`, `RESULT=FAIL`,
+  EXIT=-1, **DURATION=120232ms**.  No same-boot retry.
+  Partial log saved as
+  `bakasu-newkernel-run3-20261222-202552-partial.log` (59 lines, SHA-256
+  09666f1d593bf8367e7317c8298e1ede93997b354ec586f06379928dde3d12e8).
+- After the failure the exploit process was still present; rebooted at
+  20:29:46 to clear it.  New boot ID 0750c8af…, uptime~26s, root absent.
+- **BakaSU + Shizuku-Next new-kernel: 2 successes,1 failure => 3/3 NOT
+  met.  Earlier BakaSU+officialShizuku exploratory set was also2
+  successes/1 self-reboot.**  Per the owner's condition, no Release was
+  performed: candidate remains branch-only (`11974bd` doc commit after
+  run3; no merge/release, #224 unchanged).  KernelSU+Shizuku-Next4/4
+  remains valid separately.  No GitHub issue comment posted for this
+  BakaSU result.
