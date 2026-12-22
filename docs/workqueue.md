@@ -4245,3 +4245,21 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   #221 closed/locked with1 comment; #47 comments26, locked.
   This was the only new activity since13:00.  Latest successful main build
   is still fdcaec0 / run50966102903.  No device access.
+
+### 13:52 JST local evidence preservation for #221 / #47
+
+- At owner's request, preserved the exact #221/#47 content locally under
+  `E:\rootsec_diag\issue221\` (not in this repository):
+  `issue221-local-record.md`, `incident-record.json`,
+  `deleted-comment-7937097016.json`, raw issue/comment/timeline JSON,
+  original downloaded screenshots and `deleted-comment-body.txt`.
+- The deleted #47 comment body was recovered from the pre-deletion API
+  response observed earlier in the session; GitHub's live endpoint now
+  returns404.  The recorded text is exact and still includes its expired
+  signed image URL.  Do not put the abusive body into repo docs or Git.
+- After closing/locking at04:31Z, the author renamed #221 at04:46:37Z
+  to an abusive title.  Captured the changed title in
+  `issue221-after-title-edit.json`; maintainer restored original title
+  "They hacked my phone" at04:52:43Z.  #221 stays closed/NOT_PLANNED,
+  invalid label, locked spam.  #47 remains closed/locked resolved with
+  26 comments.  No new comments were added.
