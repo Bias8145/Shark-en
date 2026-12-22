@@ -243,8 +243,6 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import android.content.ClipData
 import android.content.ClipboardManager
-import com.shark.kty.ui.theme.falcateHeroColors
-import com.shark.kty.ui.theme.falcateVivid
 import com.shark.kty.ui.theme.FalcateTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Shape
@@ -1765,7 +1763,7 @@ M3Switch(checked = checked)
                 if (backendChecking || backendRefreshing) {
                     BackendSkeleton()
                 } else {
-                    StatusPill(granted = binderReady && authorized)
+                    StatusText(granted = binderReady && authorized)
                 }
             }
             item {
@@ -2045,13 +2043,13 @@ M3Switch(checked = checked)
         }
     }
 
-    /** States carried by the status pill mark. */
+    /** States carried by the status mark. */
     internal enum class StatusMarkKind { READY, NEEDS_AUTH, UNSUPPORTED, RUNNING }
 
     /**
      * iOS status dot: one plain semantic dot, no glyph. Green ready,
      * orange needs authorization, red unsupported; running is an iOS
-     * activity spinner. The pill text carries the words, the dot only
+     * activity spinner. The status text carries the words, the dot only
      * carries the state color, breathing gently unless reduced motion.
      */
     @Composable
@@ -2115,20 +2113,19 @@ M3Switch(checked = checked)
     }
 
     /**
-     * Status pill only (no wide ready panel): breathing status dot
+     * Status option 2 (Bias, 2026-12-23): plain text under the
+     * title, no pill or card background. Semantic status dot
      * (green ready, orange needs authorization, red unsupported,
-     * spinner while running) plus one status line, hugging its content
-     * at the top of Home. Screen readers get the full status text.
+     * spinner while running) + Semibold status line, secondary
+     * detail line below, aligned with the large-title inset.
+     * State logic and copy are exactly as before; screen readers
+     * get the full status text.
      */
     @Composable
-    internal fun StatusPill(granted: Boolean) {
+    internal fun StatusText(granted: Boolean) {
         val scheme = MaterialTheme.colorScheme
         val backendName = PrivService.pick()?.label ?: "Wireless ADB"
         val unsupported = exploit == ExploitKind.UNSUPPORTED
-        // Pill follows the selected theme exactly (Monet dynamic color
-        // when on, Falcate fallback when off); role colors come from the
-        // active scheme only. No fixed brand hue is forced.
-        val hero = falcateHeroColors(scheme)
         val statusDescription = when {
             unsupported -> stringResource(R.string.home_unsupported)
             busy -> stringResource(R.string.running)
@@ -2147,62 +2144,62 @@ M3Switch(checked = checked)
             granted -> if (darkSurface) Color(0xFF30D158) else Color(0xFF34C759)
             else -> if (darkSurface) Color(0xFFFF9F0A) else Color(0xFFFF9500)
         }
-        Row(modifier = Modifier.fillMaxWidth()) {
-            Surface(
-                modifier = Modifier
-                    .m3Tonal()
-                    .semantics { contentDescription = statusDescription },
-                shape = RoundedCornerShape(50),
-                color = if (unsupported) {
-                    falcateVivid(scheme.errorContainer, 0.42f)
-                } else {
-                    hero.statusContainer
-                },
-                contentColor = if (unsupported) {
-                    scheme.onErrorContainer
-                } else {
-                    hero.onStatusContainer
-                }
+        val statusLine = when {
+            unsupported -> stringResource(R.string.home_unsupported)
+            busy -> stringResource(R.string.running)
+            granted -> stringResource(R.string.backend_connected, backendName)
+            else -> stringResource(R.string.backend_not_connected, backendName)
+        }
+        val detailLine = when {
+            granted && !busy && !unsupported -> stringResource(R.string.profile_match)
+            !granted && !busy && !unsupported -> stringResource(R.string.home_needs_backend)
+            else -> null
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = statusDescription }
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
-                ) {
-                    BreathingDot(
-                        color = statusColor,
-                        kind = when {
-                            unsupported -> StatusMarkKind.UNSUPPORTED
-                            busy -> StatusMarkKind.RUNNING
-                            granted -> StatusMarkKind.READY
-                            else -> StatusMarkKind.NEEDS_AUTH
-                        },
-                        periodMs = when {
-                            unsupported -> 1600
-                            busy -> 550
-                            granted -> 1400
-                            else -> 800
-                        },
-                        reduceMotion = uiSettings.reduceAnimation
-                    )
-                    M3Text(
-                        text = when {
-                            unsupported -> stringResource(R.string.home_unsupported)
-                            busy -> stringResource(R.string.running)
-                            granted -> stringResource(
-                                R.string.backend_connected, backendName
-                            ) + " \u00b7 " + stringResource(R.string.profile_match)
-                            else -> stringResource(
-                                R.string.backend_not_connected, backendName
-                            )
-                        },
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                }
+                BreathingDot(
+                    color = statusColor,
+                    kind = when {
+                        unsupported -> StatusMarkKind.UNSUPPORTED
+                        busy -> StatusMarkKind.RUNNING
+                        granted -> StatusMarkKind.READY
+                        else -> StatusMarkKind.NEEDS_AUTH
+                    },
+                    periodMs = when {
+                        unsupported -> 1600
+                        busy -> 550
+                        granted -> 1400
+                        else -> 800
+                    },
+                    reduceMotion = uiSettings.reduceAnimation
+                )
+                M3Text(
+                    text = statusLine,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = scheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+            }
+            if (detailLine != null) {
+                M3Text(
+                    text = detailLine,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    // Aligned with the status text: dot (12dp) + gap (8dp).
+                    modifier = Modifier.padding(start = 20.dp, top = 2.dp)
+                )
             }
         }
     }
