@@ -18,6 +18,26 @@ no post-patch module log or slot state has been captured.
 - Exact button/checkbox selections, target-slot letter, root provider, and
   full log text have not been provided.  No module log is in this repo.
 
+### Later owner confirmations
+
+- The same `gbl-root-hawi 1.1.28` had already booted successfully on 301.
+- The local update to 302 had completed, the phone was not rebooted before
+  the patch, and the owner confirmed the target was the correct slot
+  (the slot containing 302).
+- The operation was **Patch Other Slot**, with `Update qmcs` enabled.
+- The optional `first-stage` and `vendor_boot` patches were **not selected**.
+  The successful 301 configuration also had neither optional patch.
+- Temporary root for the failed attempt was **Shark-en + KernelSU**, and
+  the module showed a patch-success message.  The root provider used for
+  the earlier successful 301 run was not explicitly confirmed.
+
+These answers remove the obvious wrong-slot / update-race / differing
+optional-patch / first-time-1.1.28 explanations.  Attempting the same
+operating configuration on 302 is now the primary correlation, so a
+302-specific firmware behavior difference is the leading candidate.
+This still does not identify a particular changed function, and does not
+prove that no unreported state difference existed.
+
 ## Evidence and artifacts
 
 - Old 301 payload: `D:\...\default-workspace\op16-ota-301\payload.bin`.
@@ -121,11 +141,12 @@ no post-patch module log or slot state has been captured.
 - Therefore the evidence does **not** establish that a 302 security
   change rejected the patch.  It also does not rule out a subtle
   TZ/UEFI behavior difference.  The direct cause remains **unconfirmed**.
-- An equally plausible class is a setup/state mismatch: wrong target
-  slot, running patch after a reboot or before the local update fully
-  committed, omitting first-stage/vendor_boot patches that the prior
-  working setup used, or gbl-root-hawi 1.1.28 itself never having had a
-  successful 301 boot in the local records.  These inputs are missing.
+- The earlier setup/state-mismatch candidates were answered by the owner:
+  same 1.1.28 had booted 301, the correct target slot and completed update
+  were used, qmcs was updated, and the same absence of optional patches is
+  confirmed for the working 301 configuration.  They are therefore not
+  supported as explanations.  A 302-specific firmware difference is the
+  leading candidate, but the responsible changed function is unknown.
 
 ## Temporary-root question
 
@@ -145,17 +166,14 @@ no post-patch module log or slot state has been captured.
   actual log text (target slot, patch options, errors) and how the temp
   root was obtained.
 
-## Missing inputs needed to narrow it
+## Remaining useful inputs
 
-1. Did the same 1.1.28 build successfully boot 301 before this attempt?
-2. Exact target slot shown and whether the update had completed and no
-   reboot occurred before the patch.  Confirm the target was the slot
-   that actually contained 302.
-3. Settings used: Patch Other Slot, Update qmcs on/off, first-stage
-   on/off, vendor_boot on/off.
-4. Full module log/status text or screenshot, with target/options and
+1. Full module log/status text or screenshot, with target/options and
    `Boot files verified`/readback lines.
-5. Which temporary-root provider and manager were used.
+2. Whether the earlier successful 301 run also used Shark-en + KernelSU
+   temporary root.
+3. Any independent sign that another state change happened between the
+   working 301 boot and 302 (for example an out-of-band partition write).
 
-Without these (and with the phone unavailable for test/log retrieval),
+Without those, and with the phone unavailable for test/log retrieval,
 the direct boot-failure cause cannot be proven from firmware alone.

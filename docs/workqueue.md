@@ -4088,3 +4088,24 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Heavy Ghidra headless analysis was stopped on owner's caution; no
   leftover Java/Ghidra processes.  No further heavy jobs.  This is a
   preliminary static audit; do not state a proven brick cause.
+
+### 12:15 JST owner confirmations: baseline matched; 302-specific difference primary
+
+- The owner answered the pending questions: the same `gbl-root-hawi 1.1.28`
+  had already booted successfully on 301; the302 update was complete and
+  the phone had not been rebooted before the patch; the correct slot
+  containing302 was the target; **Patch Other Slot** with **Update qmcs**
+  was used; optional **first-stage and vendor_boot patches were not
+  selected**; temporary root was **Shark-en + KernelSU** and the module
+  showed patch-success.  Owner also confirmed the successful301 setup
+  had no optional patches either.
+- Updated `docs/op16-302-brick-firmware-analysis.md`: the previous
+  wrong-slot/update-race/differing-option/first-1.1.28-use explanations
+  are not supported.  With the same known configuration working on301,
+  a **302-specific firmware behavior difference is now the leading
+  candidate**.  We still have not identified the responsible UEFI/TZ
+  function; direct cause stays unconfirmed.  Remaining useful inputs:
+  actual module log/status text and whether the successful301 run also
+  used Shark-en + KernelSU.
+- No further heavy analysis, no device access/writes.  The file's status
+  remains preliminary and must not claim a proven mechanism.
