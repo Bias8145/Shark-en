@@ -3991,3 +3991,32 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Remaining inputs: #210 author's two remaining clean-boot runs/logs,
   #217 spare-device tester, #216 needs-info answers, other existing
   open threads.  No new self-side work is possible now.
+
+### 09:30 JST patrol: #210 author reports three successes; full exports pending
+
+- New activity since 09:00: **#210** received one comment from `LK7U`
+  at 2026-12-22T00:01:19Z (09:01 JST) saying all three tests succeeded
+  using the same debug APK with a clean boot before each, plus a
+  screenshot of the History list.  No new open Issue, no new PR.
+- Downloaded the screenshot to
+  `E:\rootsec_diag\issue210-three-successes.jpg` (SHA-256
+  `2C40F7E94997B34EEAD608A457F11CB1512E520AD4F2B7E2287E0A39C75F06B8`).
+  Visual inspection: History shows three `Success` entries for POCO M8 5G
+  / CVE-2026-98260-6.6.118: 12-21 20:58:07 (13.5s), 20:52:31 (13.8s),
+  and 07:42:53 (14.2s).  The earlier success screenshot (`E:\rootsec_diag\
+  issue210-first-success.jpg`) has status bar 07:51, consistent with the
+  07:42 entry.  The earlier screenshot also shows KernelSU v3.3.2
+  (32767-7) Working [Jailbreak mode], LKM, kernel
+  6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k, POCO M8 5G,
+  fingerprint OS4.0.9.0.XPQMIXM, SELinux Enforcing.
+- Screenshot alone does not show build identity/boot IDs or prove the
+  clean-boot sequence.  Replied asking for the full exported History logs
+  for those three runs (or detail pages with boot ID/start/exit/duration/
+  build fields) to tie all three to the same debug APK and verify clean
+  boots.  Until reviewed this is **three reported successes, not
+  3/3-validated**.  No owner acceptance and no README/release change.
+  Comment https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7931740708
+- After reply: open Issues **10**, PR 0, open-issue comments **61**
+  (#210 now 17 comments).  Previously closed #33 and #50 had only
+  `updated_at` changes at 00:25:51Z/00:17:29Z; no new comments, state,
+  lock, or timeline events.  Other open threads unchanged.
