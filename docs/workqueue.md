@@ -4700,3 +4700,38 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   run3; no merge/release, #224 unchanged).  KernelSU+Shizuku-Next4/4
   remains valid separately.  No GitHub issue comment posted for this
   BakaSU result.
+
+### 20:38 JST three additional BakaSU trials: 1/3 (cumulative BakaSU+Next 3/6)
+
+- Owner asked to run about three more.  Kept BakaSU manager and
+  Shizuku-Next14.0.47-next; each trial on a separate clean boot with no
+  root.  The post-failure boot `0750c8af…` was used for extra1 after
+  restarting Shizuku-Next and confirming BakaSU / new kernel / root absent.
+- Extra1 (file run4): start20:32:45, tap20:32:46.  ADB disconnected ~8s
+  later; rebooted to boot ID ea379d0c… (History stayed `In progress`).
+  Log recovered later, 114 lines, stops after
+  `stage fake_uid` → `plant1 free_seen=1 burst hit=1 after20ms` at
+  20:32:49, no RESULT/EXIT.  File
+  `bakasu-newkernel-run4-20261222-203245.log`, SHA-256
+  375E50A32BD37D63EC9B75A36098DD6431CCFBE4033B37CF9ADB03F90F36E984.
+- Extra2 (file run5): new boot ID ea379d0c…, start20:34:14, tap20:34:16,
+  BakaSU manager ~8s later on same boot; uid0/Enforcing/Live; log
+  `bakasu-newkernel-run5-20261222-203414.log`:
+  `MANAGER=BakaSU`, RESULT=SUCCESS, EXIT0, DURATION7102ms.  SHA-256
+  43BC9DD0CCD0BF1D6329606A24EE63C3BA97811E41E7CA14DE9C66BA19DDC29B.
+- Extra3 (file run6): explicit reboot to boot ID6e83b475…; start20:35:42,
+  tap20:35:43.  ADB disconnected ~4s later; rebooted to boot ID
+  f0b52c3f… (History `In progress`).  Partial log 59 lines stops after
+  `stage selinux` → `plant1 free_seen=0 burst hit=1 after16ms` at
+  20:35:43; no RESULT/EXIT.  File
+  `bakasu-newkernel-run6-20261222-203542-partial.log`, SHA-256
+  CCA7B081B3B440766921BF891142637BBE5B0E770D11B4B0BC1E3A1F5ACEA966.
+- Additional3 = **1 success / 2 auto-reboot failures**.  BakaSU +
+  Shizuku-Next cumulative over the two owner-requested sets = **3
+  successes / 3 failures in six trials**.  BakaSU + official Shizuku
+  exploratory set earlier = 2/3.  Failures included both burst miss
+  timeout and crash/reboot immediately after a burst hit or after hit=1
+  at the next stage; not one specific manager error.
+- **No Release/merge** (BakaSU3/3 gate unmet).  Candidate branch doc
+  updated/pushed commitb34a244; no GitHub issue comment for the BakaSU
+  trials.  Device is at boot ID f0b52c3f…, uptime>28s, root absent.
