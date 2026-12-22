@@ -224,6 +224,8 @@ import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -660,6 +662,7 @@ M3Group {
         val filtered = filterLogLines(state, query, level)
         val listState = rememberLazyListState()
         ReportLargeTitleCollapse(listState)
+        ScrollToTopOnReselect(AppTab.LOGS, listState)
         LaunchedEffect(filtered.size) {
             if (filtered.isNotEmpty()) listState.scrollToItem(filtered.lastIndex)
         }
@@ -683,50 +686,72 @@ M3Group {
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(FalcateSpacing.rowGap)) {
-                    // iOS search field: gray rounded rect, magnifier,
-                    // clear button while typing. No border, no shadow.
-                    TextField(
-                        value = query,
-                        onValueChange = { query = it },
-                        singleLine = true,
-                        shape = RoundedCornerShape(10.dp),
-                        placeholder = {
-                            M3Text(
-                                stringResource(R.string.search_logs),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        },
-                        leadingIcon = {
-                            AppIcon(
-                                Icons.Filled.Search, null, Modifier.size(20.dp),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        },
-                        trailingIcon = if (query.isNotEmpty()) {
-                            {
-                                IconButton(
-                                    onClick = { query = "" },
-                                    modifier = Modifier.size(32.dp).clip(FalcateChipShape)
-                                ) {
-                                    AppIcon(
-                                        Icons.Filled.Close, null, Modifier.size(18.dp),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
+                    // iOS search: blue Cancel while active.
+                    var searchFocused by remember { mutableStateOf(false) }
+                    val focusManager = LocalFocusManager.current
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        // iOS search field: gray rounded rect, magnifier,
+                        // clear button while typing. No border, no shadow.
+                        TextField(
+                            value = query,
+                            onValueChange = { query = it },
+                            singleLine = true,
+                            shape = RoundedCornerShape(10.dp),
+                            placeholder = {
+                                M3Text(
+                                    stringResource(R.string.search_logs),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            },
+                            leadingIcon = {
+                                AppIcon(
+                                    Icons.Filled.Search, null, Modifier.size(20.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            },
+                            trailingIcon = if (query.isNotEmpty()) {
+                                {
+                                    IconButton(
+                                        onClick = { query = "" },
+                                        modifier = Modifier.size(32.dp).clip(FalcateChipShape)
+                                    ) {
+                                        AppIcon(
+                                            Icons.Filled.Close, null, Modifier.size(18.dp),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
                                 }
+                            } else {
+                                null
+                            },
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                                disabledIndicatorColor = Color.Transparent,
+                                cursorColor = MaterialTheme.colorScheme.primary
+                            ),
+                            modifier = Modifier.weight(1f)
+                                .onFocusChanged { searchFocused = it.isFocused }
+                        )
+                        AnimatedVisibility(visible = searchFocused || query.isNotEmpty()) {
+                            TextButton(
+                                onClick = {
+                                    query = ""
+                                    focusManager.clearFocus()
+                                }
+                            ) {
+                                M3Text(
+                                    text = stringResource(R.string.search_cancel),
+                                    color = MaterialTheme.colorScheme.primary
+                                )
                             }
-                        } else {
-                            null
-                        },
-                        colors = TextFieldDefaults.colors(
-                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            focusedIndicatorColor = Color.Transparent,
-                            unfocusedIndicatorColor = Color.Transparent,
-                            disabledIndicatorColor = Color.Transparent,
-                            cursorColor = MaterialTheme.colorScheme.primary
-                        ),
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                        }
+                    }
                     IosSegmentedControl(
                         options = listOf(
                             "all" to stringResource(R.string.filter_all),
@@ -898,6 +923,7 @@ M3Group {
             val filteredEntries = filterHistoryEntries(entries, resultFilter)
             val historyListState = rememberLazyListState()
             ReportLargeTitleCollapse(historyListState)
+            ScrollToTopOnReselect(AppTab.HISTORY, historyListState)
             LazyColumn(
                 state = historyListState,
                 modifier = Modifier.fillMaxSize(),

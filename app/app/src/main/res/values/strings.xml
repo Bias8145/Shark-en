@@ -222,6 +222,7 @@
     <string name="manager_not_installed">Not installed</string>
     <string name="manager_change_note">Changing the manager only stores your choice. It does not run root.</string>
     <string name="search_logs">Search logs</string>
+    <string name="search_cancel">Cancel</string>
     <string name="filter_all">All</string>
     <string name="filter_error">Errors</string>
     <string name="filter_warning">Warnings</string>

@@ -20,6 +20,7 @@
     <string name="manager_not_installed">Belum terpasang</string>
     <string name="manager_change_note">Mengganti manager hanya menyimpan pilihanmu. Ini tidak menjalankan root.</string>
     <string name="search_logs">Cari log</string>
+    <string name="search_cancel">Batal</string>
     <string name="filter_all">Semua</string>
     <string name="filter_error">Error</string>
     <string name="filter_warning">Peringatan</string>

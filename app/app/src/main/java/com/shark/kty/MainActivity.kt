@@ -40,6 +40,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -265,6 +266,7 @@ import dev.chrisbanes.haze.hazeSource
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -611,6 +613,12 @@ class MainActivity : ComponentActivity() {
     internal var hotSwitchBusy by mutableStateOf(false)
     internal var hotSwitchError by mutableStateOf<String?>(null)
     internal var tab by mutableStateOf(AppTab.HOME)
+    // Paket A (iOS feel): unseen error-log badge for the Log tab,
+    // cleared when Log is opened; derived from existing log lines.
+    internal var unseenLogErrors by mutableStateOf(0)
+    // Re-tapping the selected tab requests scroll-to-top (iOS).
+    internal var tabReselectTick by mutableStateOf(0L)
+    internal var tabReselectTarget by mutableStateOf<AppTab?>(null)
     internal var showManual by mutableStateOf(false)
     internal var showExtras by mutableStateOf(false)
     internal var showManager by mutableStateOf(false)
@@ -973,7 +981,10 @@ class MainActivity : ComponentActivity() {
     internal fun AppRoot() {
         val dark = CouiTheme.isDark
         val rootHaptics = LocalHapticFeedback.current
-        LaunchedEffect(tab) { largeTitleCollapse = 0f }
+        LaunchedEffect(tab) {
+            largeTitleCollapse = 0f
+            if (tab == AppTab.LOGS) unseenLogErrors = 0
+        }
         LaunchedEffect(successHapticTick) {
             if (successHapticTick > 0 && uiSettings.haptics) {
                 rootHaptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -1116,7 +1127,14 @@ class MainActivity : ComponentActivity() {
                         .fillMaxWidth()
                         .onSizeChanged { navHeightPx = it.height }
                 ) {
-                    AppBottomBar(selected = tab, onSelect = { tab = it })
+                    AppBottomBar(selected = tab, onSelect = { entry ->
+                        if (entry == tab) {
+                            tabReselectTarget = entry
+                            tabReselectTick++
+                        } else {
+                            tab = entry
+                        }
+                    })
                 }
             }
             // iOS toast for manager choice: the raw Snackbar composable
@@ -1400,53 +1418,95 @@ class MainActivity : ComponentActivity() {
         // (not a small highlight behind the icon only); active icon
         // filled iOS blue, inactive gray, small labels inside the pill.
         val bar: @Composable () -> Unit = {
-            Row(
+            // Selected pill slides between tabs with an iOS spring
+            // (instant when reduce-animation is on).
+            BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(64.dp)
-                    .padding(horizontal = 6.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(horizontal = 6.dp, vertical = 6.dp)
             ) {
-                AppTab.entries.forEach { entry ->
-                    val isSelected = entry == selected
-                    val pillColor by animateColorAsState(
-                        targetValue = if (isSelected) {
+                val tabWidth = maxWidth / AppTab.entries.size
+                val pillOffset by animateDpAsState(
+                    targetValue = tabWidth * selected.ordinal,
+                    animationSpec = if (uiSettings.reduceAnimation) {
+                        tween(0)
+                    } else {
+                        spring(dampingRatio = 0.82f, stiffness = 380f)
+                    },
+                    label = "tabPillOffset"
+                )
+                Box(
+                    modifier = Modifier
+                        .offset(x = pillOffset)
+                        .width(tabWidth)
+                        .fillMaxHeight()
+                        .background(
                             if (dark) Color(0xFF636366).copy(alpha = 0.55f)
-                            else Color(0xFF767680).copy(alpha = 0.16f)
-                        } else Color.Transparent,
-                        animationSpec = if (uiSettings.reduceAnimation) tween(0) else tween(240),
-                        label = "tabPillColor"
-                    )
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .clip(FalcatePillShape)
-                            .background(pillColor, FalcatePillShape)
-                            .clickable {
-                                if (uiSettings.haptics) {
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            else Color(0xFF767680).copy(alpha = 0.16f),
+                            FalcatePillShape
+                        )
+                )
+                Row(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    AppTab.entries.forEach { entry ->
+                        val isSelected = entry == selected
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clip(FalcatePillShape)
+                                .clickable {
+                                    if (uiSettings.haptics) {
+                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    }
+                                    onSelect(entry)
                                 }
-                                onSelect(entry)
+                                .semantics { contentDescription = entry.name },
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Box {
+                                AppIcon(
+                                    entry.icon, null, Modifier.size(24.dp),
+                                    tint = if (isSelected) scheme.primary
+                                    else scheme.onSurfaceVariant
+                                )
+                                if (entry == AppTab.LOGS && unseenLogErrors > 0) {
+                                    Box(
+                                        modifier = Modifier
+                                            .align(Alignment.TopEnd)
+                                            .offset(x = 12.dp, y = (-5).dp)
+                                            .background(
+                                                if (dark) Color(0xFFFF453A) else Color(0xFFFF3B30),
+                                                FalcatePillShape
+                                            )
+                                            .padding(horizontal = 5.dp, vertical = 1.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        M3Text(
+                                            text = if (unseenLogErrors > 99) "99+"
+                                            else unseenLogErrors.toString(),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = Color.White,
+                                            maxLines = 1
+                                        )
+                                    }
+                                }
                             }
-                            .semantics { contentDescription = entry.name },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        AppIcon(
-                            entry.icon, null, Modifier.size(24.dp),
-                            tint = if (isSelected) scheme.primary
-                            else scheme.onSurfaceVariant
-                        )
-                        M3Text(
-                            text = stringResource(entry.labelRes),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
-                            color = if (isSelected) scheme.primary
-                            else scheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                            M3Text(
+                                text = stringResource(entry.labelRes),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                                color = if (isSelected) scheme.primary
+                                else scheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                 }
             }
@@ -1686,6 +1746,28 @@ M3Switch(checked = checked)
         }
     }
 
+    /**
+     * iOS re-tap behavior: tapping the already-selected tab scrolls
+     * its list back to the top. The handled tick is remembered per
+     * composition so entering a tab never triggers a stale request.
+     */
+    @Composable
+    internal fun ScrollToTopOnReselect(forTab: AppTab, listState: LazyListState) {
+        var handledTick by remember { mutableStateOf(tabReselectTick) }
+        LaunchedEffect(tabReselectTick) {
+            if (tabReselectTick != handledTick) {
+                handledTick = tabReselectTick
+                if (tabReselectTarget == forTab) {
+                    if (uiSettings.reduceAnimation) {
+                        listState.scrollToItem(0)
+                    } else {
+                        listState.animateScrollToItem(0)
+                    }
+                }
+            }
+        }
+    }
+
     /** Reports list scroll as iOS large-title collapse fraction. */
     @Composable
     internal fun ReportLargeTitleCollapse(listState: LazyListState) {
@@ -1741,6 +1823,7 @@ M3Switch(checked = checked)
         LaunchedEffect(Unit) { refreshHistory() }
         val homeListState = rememberLazyListState()
         ReportLargeTitleCollapse(homeListState)
+        ScrollToTopOnReselect(AppTab.HOME, homeListState)
         PullToRefreshBox(
             isRefreshing = backendRefreshing,
             onRefresh = { refreshBackendStatus() },
@@ -3121,6 +3204,11 @@ M3Switch(checked = checked)
         HistoryStore.append(stamped)
         runOnUiThread {
             logs.add(stamped)
+            if (tab != AppTab.LOGS &&
+                (line.contains("error", true) || line.contains("fail", true))
+            ) {
+                unseenLogErrors++
+            }
             if (logs.size > 4000) logs.removeRange(0, logs.size - 4000)
         }
     }

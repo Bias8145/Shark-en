@@ -241,7 +241,10 @@ import com.shark.kty.ui.theme.FalcateTheme
         val uriHandler = LocalUriHandler.current
         val colors = CouiPageDefaults.themeColors()
         val scheme = CouiTheme.colorScheme
+        val aboutListState = rememberLazyListState()
+        ScrollToTopOnReselect(AppTab.ABOUT, aboutListState)
         LazyColumn(
+            state = aboutListState,
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(
@@ -383,7 +386,10 @@ import com.shark.kty.ui.theme.FalcateTheme
             }
         }
         val libraryItems = remember(libs) { libs.libraries.map { it.toLicenseItem() } }
+        val licenseListState = rememberLazyListState()
+        ScrollToTopOnReselect(AppTab.ABOUT, licenseListState)
         LazyColumn(
+            state = licenseListState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = inner.calculateTopPadding() + FalcateSpacing.screenTop,
