@@ -4089,7 +4089,7 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   leftover Java/Ghidra processes.  No further heavy jobs.  This is a
   preliminary static audit; do not state a proven brick cause.
 
-### 12:15 JST owner confirmations: baseline matched; 302-specific difference primary
+### 12:02 JST owner confirmations: baseline matched; 302-specific difference primary
 
 - The owner answered the pending questions: the same `gbl-root-hawi 1.1.28`
   had already booted successfully on 301; the302 update was complete and
