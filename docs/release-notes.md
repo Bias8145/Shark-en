@@ -8,6 +8,51 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.6
+
+Shark-en 2.6.6 is the current stable release. It adds the OnePlus 12
+(CPH2573) ColorOS 17.0.2.300 profile for kernel
+`6.1.157-android14-11-o-g8d67660c4543`. **KernelSU is the recommended root
+manager for this profile.** The 2.6.5 features, profiles and documented
+warnings remain included.
+
+### OnePlus 12 (CPH2573) — ColorOS 17.0.2.300
+
+- Maps the exact new kernel to the existing generic `k61157` (OP12) timer
+  profile. It is no longer classified as Unsupported.
+- **Recommended setup: KernelSU v3.3.1 (32680-5) + Shizuku-Next
+  14.0.47-next.** It passed **4/4 consecutive clean-boot tests** on the
+  same candidate build (versionCode 20610): each attempt was on a fresh
+  boot with one One-click attempt, the boot ID stayed unchanged, and the
+  result was `RESULT=SUCCESS`, `EXIT=0`, uid0, Enforcing, with
+  `kernelsu 225280 1 - Live`. Durations were 6392 ms, 6695 ms, 38219 ms
+  and 6643 ms. The 4th success was requested as an additional check.
+- **BakaSU is selectable but not recommended for this kernel.** With
+  BakaSU v1.0.0 and Shizuku-Next 14.0.47-next, 9 clean-boot trials gave
+  5 successes and 4 failures: one 120.232 s SELinux-stage burst-miss
+  timeout, one 120.318 s fake_uid-stage burst-miss timeout, and two
+  auto-reboots after one tap (8 s and 4 s). An earlier BakaSU +
+  official-Shizuku 13.6.0 set was also 2/3 (one self-reboot). BakaSU did
+  not reach the 3/3 validation threshold on this kernel. FinaSU and
+  other managers were not tested for this new kernel.
+- **Residual exploit risk:** CVE-2026-98260 is a race/UAF. A successful
+  KernelSU log also contained a burst miss followed by a successful
+  retry. Use one attempt per clean boot; never retry in the same boot
+  after a failure, and cold-reboot first. No stability is guaranteed.
+- The older OnePlus 12 profile for `6.1.157-android14-11-o-g3d5d51510424`
+  remains included.
+
+### Existing profiles and upgrading
+
+- Carries forward the 2.6.5 OnePlus 13 `.300` profiles (with their
+  documented intermittent-auto-reboot risk) and the existing CPH2841,
+  V2502W, kunzite and other profiles. Read the README warnings before use.
+- Stable 2.6.6 uses versionCode **20606**. If a test build with
+  versionCode 20606 or higher is installed (including the tested
+  OnePlus 12 candidate 2.6.5-op12-ota300-test / 20610), uninstall it
+  before installing 2.6.6; do not rely on an in-place upgrade from those
+  test builds.
+
 ## What's new in 2.6.5
 
 Shark-en 2.6.5 is the current stable release. It adds ColorOS 17.0.2.300
