@@ -4170,3 +4170,19 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   TZ code differences are outside the visible path; signature/data-only
   enforcement or unlocated behavior remains a hypothesis, not proof.
   ARB index remains0 (not increased).  No device/log, no heavy jobs.
+
+### 12:32 JST QQ screenshot: claimed new UEFI-related partition check
+
+- Owner sent a OnePlus-QQ screenshot claiming fake re-lock modified the
+  UEFI partition, and after the update the partition has a check that
+  cannot pass.  Recorded as an external, unverified claim in the audit doc.
+- Clarified module scope: 1.1.28 writes `uefisecapp$target` plus qmcs BDS
+  / persist boot.efi, not the `uefi` partition.  xbl_config hash-table
+  body (PT_NULL seg offset0x120 size0x120) is unchanged; the99 diff bytes
+  are after it (0x251–0x2b6) in signature/certificate area.  XBL loaded
+  code unchanged.  Searched SHA1/256/384/512 prefixes (16–64 bytes) of
+  both301/302 UefiSecApp across both XBL/xbl_config/UEFI/TZ: no match.
+  No new digest entry found; existing UEFI/TZ code evidence unchanged.
+- Conclusion: the screenshot's specific added-check claim is not
+  corroborated by these images, but not disproven (data/runtime/unlocated
+  code possible).  ARB index remains0.  No device access, no heavy jobs.

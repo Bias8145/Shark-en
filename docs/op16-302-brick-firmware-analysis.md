@@ -230,6 +230,37 @@ setting and correct 302 slot, compare each component:
   unproven hypothesis; this comparison cannot identify the black-screen
   cause.
 
+## QQ screenshot claim: new verification of the modified UEFI-related partition
+
+An owner-provided screenshot (12:14, 22 Dec JST) of a OnePlus group chat
+says, in Chinese, that fake re-lock modified the UEFI partition, an update
+added a check to that partition, and the check is failing.  This is an
+external claim without a log or named check; it is not proof by itself.
+
+Checks against the firmware:
+
+- gbl-root-hawi 1.1.28 writes `uefisecapp$target` and the shared qmcs BDS
+  / persist boot.efi; it does **not** write the `uefi` partition itself.
+  The relevant altered partition is therefore UefiSecApp, not `uefi`.
+- The 99 differing bytes in `xbl_config` lie at offsets 0x251–0x2b6 of
+  its PT_NULL hash segment.  The parsed hash-table body (offset 0x120,
+  size 0x120, ending at 0x240) is **unchanged**; the 302 differences are
+  in the following signature/certificate area.  XBL's loaded segments
+  are unchanged.  There is no changed hash-table record in these images.
+- We hashed the 301 and 302 UefiSecApp images with SHA-1/SHA-256/SHA-384/
+  SHA-512 and searched for 16-, 20-, 24-, 32-, 48- and 64-byte prefixes in
+  the 301/302 XBL, xbl_config, UEFI and TZ images: **no match** appeared
+  in either version.  No new embedded UefiSecApp digest was found there.
+- No new verification-related strings appeared in UEFI/TZ strings; the
+  changed UEFI code was the Sec string-builder / data-offset set and the
+  changed TZ code was in peripheral/clock/XPU code, as documented above.
+
+Thus the screenshot's "added check" cannot be matched in these images to
+a new digest table, a new XBL code path or a new UEFI/TZ verification
+function.  This does not disprove a check hidden in data/runtime state or
+in an unlocated code block; it leaves the claimed check unverified and
+the direct cause still unconfirmed.
+
 ## Final boot-flow-focused assessment after owner confirmations
 
 The owner later confirmed that the same 1.1.28 and the same no-optional-
