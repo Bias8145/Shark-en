@@ -5256,7 +5256,8 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   83B1E7963D8B02DAAD7E11C251B03470ACE20B1AE5EA974C39DC02E807FC0F34),
   installed on OP12; app still maps `CVE-2026-98260-6.1.157`, KernelSU
   selected, no unsupported/untested-manager warning.  No X8 hardware
-  available, so target-device path verified by source/build only.  Not
-  merged/released; latest published remains2.6.8.
+  available, so target-device path verified by source/build only.
+  **Merged to main at68125db on owner instruction so README reflects the
+  original five-series list; not released**.  Latest published remains2.6.8.
 - After actions: open6 (#148,#185,#216,#232,#233,#236), PR0, comments33;
   #233/#236 both needs-info.  Latest Release2.6.8.
