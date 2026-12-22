@@ -4875,3 +4875,24 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   #185 (intermittent X7Pro panics, unresolved), #216 (needs-info, no
   response), #217 (owner hold).  After closure: **open4, openPR0,
   open-issue comments36**.  No device I/O.  Release2.6.6 remains published.
+
+### 22:00 JST patrol: post-release cleanup verified, no new external updates
+
+- Scope previous patrol21:00 through22:00.  At entry open11/PR0/open
+  comments70.  In-period external updates: none.  Actions by us: released
+  Shark-en2.6.6, updated README+docs, posted7 comments and closed7
+  completed issues (details above).  At exit **open4, PR0, open comments
+  36**.  New issues0, other external comments0, reviews0, review
+  comments0.  Closed#152/#162/#184/#186/#210/#215/#224 (all completed);
+  all seven are auto-locked by workflow.  #226 was in the prior patrol.
+- Release remains Latest: Shark-en_2.6.6 (published12:39:27Z, not draft/
+  prerelease), APK SHA c740ae…ddcf.  CI: latest `android-build` run
+ 51060380558 on main2ef809c succeeded; release workflow51059159916
+  succeeded.  #224's README/docs status now released with KernelSU
+ recommended and BakaSU not recommended.
+- Remaining: #148 (performance and failed-clean-boot report; unresolved
+  bug), #185 (intermittent X7Pro panics; unresolved), #216 (needs-info;
+  last comment2026-12-21, keep until the48h threshold), #217 (owner hold;
+  no action).  No further own-side work available now: release complete,
+  reports recorded, inputs needed are owner decision on next BakaSU
+  investigation or reporter replies.  No device access this patrol.
