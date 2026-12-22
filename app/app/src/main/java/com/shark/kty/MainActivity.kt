@@ -288,6 +288,7 @@ internal val M3Easing = androidx.compose.animation.core.CubicBezierEasing(0.32f,
 
 internal val FalcatePillShape = RoundedCornerShape(50)
 internal val FalcateChipShape = RoundedCornerShape(50)
+internal val FalcateGroupedShape = RoundedCornerShape(12.dp)
 internal val FalcatePillShadow = 0.dp
 internal val FalcatePillTonalElevation = 1.dp
 
@@ -309,11 +310,54 @@ internal fun Modifier.m3Tonal(): Modifier {
 internal fun M3Group(content: @Composable () -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
+        shape = FalcateGroupedShape,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         contentColor = MaterialTheme.colorScheme.onSurface
     ) {
-        Column(modifier = Modifier.padding(vertical = 8.dp)) { content() }
+        Column { content() }
+    }
+}
+
+/** Slim iOS segmented control: single-line labels, gray track, raised selected segment. */
+@Composable
+internal fun <T> IosSegmentedControl(
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(9.dp))
+            .padding(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        options.forEach { (value, text) ->
+            val isSelected = value == selected
+            Surface(
+                shape = RoundedCornerShape(7.dp),
+                color = if (isSelected) {
+                    if (CouiTheme.isDark) Color(0xFF636366) else MaterialTheme.colorScheme.surface
+                } else Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shadowElevation = if (isSelected) 2.dp else 0.dp,
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(7.dp))
+                    .clickable { onSelect(value) }
+            ) {
+                M3Text(
+                    text = text,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 7.dp)
+                )
+            }
+        }
     }
 }
 
@@ -409,10 +453,10 @@ internal fun M3Switch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)? = 
         checked = checked,
         onCheckedChange = onCheckedChange,
         colors = androidx.compose.material3.SwitchDefaults.colors(
-            checkedTrackColor = scheme.tertiary,
+            checkedTrackColor = if (CouiTheme.isDark) Color(0xFF30D158) else Color(0xFF34C759),
             checkedThumbColor = Color.White,
             checkedBorderColor = Color.Transparent,
-            uncheckedTrackColor = scheme.surfaceContainerHighest,
+            uncheckedTrackColor = if (CouiTheme.isDark) Color(0xFF39393D) else Color(0xFFE9E9EA),
             uncheckedThumbColor = Color.White,
             uncheckedBorderColor = Color.Transparent,
         )
@@ -591,11 +635,15 @@ class MainActivity : ComponentActivity() {
     internal var droidspacesError by mutableStateOf<String?>(null)
     internal var droidspacesSavedPath by mutableStateOf<String?>(null)
     internal var pairingHelperEnabled by mutableStateOf(false)
-    internal var monetEnabled by mutableStateOf(true)
+    internal var monetEnabled by mutableStateOf(false)
     internal var showPreflight by mutableStateOf(false)
     internal var uiSettings by mutableStateOf(FalcateUiSettings())
     internal val hazeState = HazeState()
     internal var previousManager by mutableStateOf<ManagerKind?>(null)
+    // Incremented on every manager selection that shows the undo toast;
+    // the auto-dismiss timer is keyed on this id so each selection
+    // restarts the countdown instead of inheriting a stale effect.
+    internal var managerToastEventId by mutableStateOf(0L)
     // iOS large-title collapse (0 = large, 1 = compact nav title),
     // driven by the visible list scroll; UI-only.
     internal var largeTitleCollapse by mutableStateOf(0f)
@@ -819,7 +867,9 @@ class MainActivity : ComponentActivity() {
             }
         }
         unloadGuard = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("unload_guard", true)
-        monetEnabled = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("falcate_monet", true)
+        // Monet is opt-in only: a fresh key so installs that stored the
+        // old default-on value start with Monet off until explicitly enabled.
+        monetEnabled = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("falcate_monet_v2", false)
         uiSettings = loadFalcateUiSettings(getSharedPreferences(FALCATE_PREFS, MODE_PRIVATE))
         susfsSupport = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("susfs_support", false)
         vfsSupport = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("vfs_support", false)
@@ -1071,15 +1121,18 @@ class MainActivity : ComponentActivity() {
                     AppBottomBar(selected = tab, onSelect = { tab = it })
                 }
             }
-            // Snackbar undo for manager choice (M3 pattern): inverse surface,
-            // medium shape, short duration. The raw
-            // Snackbar composable has no built-in timeout, so dismiss it
-            // explicitly: after 4s, on any navigation, or when a new
-            // selection replaces it (effect key changes).
-            LaunchedEffect(previousManager, manager) {
-                if (previousManager != null) {
-                    delay(4_000)
-                    previousManager = null
+            // iOS toast for manager choice: the raw Snackbar composable
+            // has no built-in timeout, so dismiss it explicitly. The
+            // timer is keyed on the selection event id (incremented by
+            // selectManager on every change that shows the toast), so
+            // each selection restarts the 1s countdown; keying on
+            // previousManager/manager alone let the toast persist on
+            // device. Navigation, undo and close also dismiss it.
+            LaunchedEffect(managerToastEventId) {
+                if (managerToastEventId > 0L && previousManager != null) {
+                    val eventId = managerToastEventId
+                    delay(1_000)
+                    if (managerToastEventId == eventId) previousManager = null
                 }
             }
             LaunchedEffect(tab, showManager, showExtras, showManual) {
@@ -1107,7 +1160,8 @@ class MainActivity : ComponentActivity() {
                             onClick = {
                             val restore = prev
                             previousManager = null
-                            selectManager(restore)
+                            // Undo restores silently: no new toast.
+                            selectManager(restore, showToast = false)
                             previousManager = null
                             }
                         ) {
@@ -1342,49 +1396,60 @@ class MainActivity : ComponentActivity() {
         val haptics = LocalHapticFeedback.current
         val floating = uiSettings.navStyle == FalcateNavStyle.FLOATING
         val scheme = MaterialTheme.colorScheme
-        // iOS 27 Liquid Glass tab bar: floating glass pill, blue selected.
+        val dark = CouiTheme.isDark
+        // Latest-iOS tab bar: floating Liquid Glass pill container.
+        // The selected pill FULLY covers the selected icon + label
+        // (not a small highlight behind the icon only); active icon
+        // filled iOS blue, inactive gray, small labels inside the pill.
         val bar: @Composable () -> Unit = {
-            NavigationBar(
-                modifier = if (floating) Modifier.height(64.dp) else Modifier,
-                containerColor = if (floating) Color.Transparent else scheme.surface.copy(alpha = 0.85f),
-                contentColor = scheme.onSurface,
-                tonalElevation = 0.dp,
-                windowInsets = if (floating) WindowInsets(0, 0, 0, 0)
-                else NavigationBarDefaults.windowInsets
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp)
+                    .padding(horizontal = 6.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 AppTab.entries.forEach { entry ->
                     val isSelected = entry == selected
-                    NavigationBarItem(
-                        selected = isSelected,
-                        onClick = {
-                            if (uiSettings.haptics) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            }
-                            onSelect(entry)
-                        },
-                        icon = {
-                            AppIcon(
-                                entry.icon, null, Modifier.size(22.dp),
-                                tint = if (isSelected) scheme.primary
-                                else scheme.onSurfaceVariant
-                            )
-                        },
-                        label = {
-                            M3Text(
-                                text = stringResource(entry.labelRes),
-                                style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = scheme.primary,
-                            selectedTextColor = scheme.primary,
-                            indicatorColor = scheme.primary.copy(alpha = 0.14f),
-                            unselectedIconColor = scheme.onSurfaceVariant,
-                            unselectedTextColor = scheme.onSurfaceVariant
-                        )
+                    val pillColor by animateColorAsState(
+                        targetValue = if (isSelected) {
+                            if (dark) Color(0xFF636366).copy(alpha = 0.55f)
+                            else Color(0xFF767680).copy(alpha = 0.16f)
+                        } else Color.Transparent,
+                        animationSpec = if (uiSettings.reduceAnimation) tween(0) else tween(240),
+                        label = "tabPillColor"
                     )
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clip(FalcatePillShape)
+                            .background(pillColor, FalcatePillShape)
+                            .clickable {
+                                if (uiSettings.haptics) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                }
+                                onSelect(entry)
+                            }
+                            .semantics { contentDescription = entry.name },
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        AppIcon(
+                            entry.icon, null, Modifier.size(24.dp),
+                            tint = if (isSelected) scheme.primary
+                            else scheme.onSurfaceVariant
+                        )
+                        M3Text(
+                            text = stringResource(entry.labelRes),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                            color = if (isSelected) scheme.primary
+                            else scheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
         }
@@ -1405,7 +1470,21 @@ class MainActivity : ComponentActivity() {
                 ) { bar() }
             }
         } else {
-            bar()
+            // Fixed variant: same full-cover selected pill on a plain
+            // translucent bar with an iOS hairline on top.
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(scheme.surface.copy(alpha = 0.85f))
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(0.5.dp)
+                        .background(scheme.outlineVariant.copy(alpha = 0.7f))
+                )
+                Box(modifier = Modifier.navigationBarsPadding()) { bar() }
+            }
         }
     }
 
@@ -1464,13 +1543,17 @@ class MainActivity : ComponentActivity() {
         Item(
             icon = {
                 Box(
-                    modifier = Modifier.size(32.dp)
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f), RoundedCornerShape(8.dp)),
+                    modifier = Modifier.size(29.dp)
+                        .background(
+                            if (enabled) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.surfaceContainerHighest,
+                            RoundedCornerShape(7.dp)
+                        ),
                     contentAlignment = Alignment.Center
                 ) {
                     AppIcon(
-                        icon, null, Modifier.size(19.dp),
-                        tint = if (enabled) MaterialTheme.colorScheme.primary else colors.disabled
+                        icon, null, Modifier.size(18.dp),
+                        tint = if (enabled) Color.White else colors.disabled
                     )
                 }
             },
@@ -1703,11 +1786,11 @@ M3Switch(checked = checked)
      * (aligned with row text), no border around the group itself.
      */
     @Composable
-    internal fun GroupedHairline() {
+    internal fun GroupedHairline(startInset: Dp = 72.dp) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 72.dp)
+                .padding(start = startInset)
                 .height(0.5.dp)
                 .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
         )
@@ -1730,10 +1813,12 @@ M3Switch(checked = checked)
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
+                M3Text(
                     text = stringResource(R.string.device_system),
-                    kind = CouiTextKind.PreferenceTitle,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = colors.title,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
                 // One-tap copy of the whole device summary.
@@ -1952,7 +2037,7 @@ M3Switch(checked = checked)
         // iOS grouped card: large radius, plain surface, no outline.
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.extraLarge,
+            shape = FalcateGroupedShape,
             color = cardColor,
             contentColor = MaterialTheme.colorScheme.onSurface
         ) {
@@ -2111,8 +2196,8 @@ M3Switch(checked = checked)
                                 R.string.backend_not_connected, backendName
                             )
                         },
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Medium,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
@@ -2239,50 +2324,37 @@ M3Switch(checked = checked)
 
 
     /**
-     * iOS segmented control: Manager / Extras / Manual segments in one
-     * plain pill container, no border. Tapping a segment opens its page.
-     * Manager segment carries the manager name and meta, text only.
+     * Option A: iOS grouped list (Settings style) replacing the old
+     * two-line segmented panel. One grouped card, three plain rows,
+     * no subtitles; the current manager is the gray value on the
+     * right of the Root manager row. Tap destinations unchanged:
+     * manager sheet, Extras page, Manual page.
      */
     @Composable
     internal fun HomeListCard() {
         val scheme = MaterialTheme.colorScheme
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = FalcatePillShape,
-            color = scheme.secondaryContainer,
+            shape = FalcateGroupedShape,
+            color = scheme.surfaceContainerLow,
             contentColor = scheme.onSurface
         ) {
-            Row(
-                modifier = Modifier
-                    .padding(3.dp)
-                    .animateContentSize(
-                        animationSpec = if (uiSettings.reduceAnimation) {
-                            tween(0)
-                        } else {
-                            spring(dampingRatio = 0.82f, stiffness = 380f)
-                        }
-                    ),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                HomeSegment(
-                    title = manager.fullLabel,
-                    subtitle = managerInstalledLabel(manager),
-                    selected = true,
-                    modifier = Modifier.weight(1.25f),
+            Column {
+                HomeMenuRow(
+                    title = stringResource(R.string.root_manager),
+                    value = manager.fullLabel,
                     onClick = { showManagerSheet = true }
                 )
-                HomeSegment(
+                GroupedHairline(startInset = 16.dp)
+                HomeMenuRow(
                     title = stringResource(R.string.extras),
-                    subtitle = stringResource(R.string.extras_summary),
-                    selected = false,
-                    modifier = Modifier.weight(1f),
+                    value = null,
                     onClick = { showExtras = true }
                 )
-                HomeSegment(
+                GroupedHairline(startInset = 16.dp)
+                HomeMenuRow(
                     title = stringResource(R.string.manual),
-                    subtitle = stringResource(R.string.manual_summary),
-                    selected = false,
-                    modifier = Modifier.weight(1f),
+                    value = null,
                     onClick = { showManual = true }
                 )
             }
@@ -2290,81 +2362,40 @@ M3Switch(checked = checked)
     }
 
     @Composable
-    internal fun HomeSegment(
-        title: String,
-        subtitle: String,
-        selected: Boolean,
-        modifier: Modifier = Modifier,
-        onClick: () -> Unit,
-    ) {
+    internal fun HomeMenuRow(title: String, value: String?, onClick: () -> Unit) {
         val scheme = MaterialTheme.colorScheme
-        val segmentHaptics = LocalHapticFeedback.current
-        // Morph: the selected segment eases its fill, label color and
-        // scale with an iOS-like spring instead of snapping.
-        val morphSpec = if (uiSettings.reduceAnimation) {
-            tween<Color>(0)
-        } else {
-            tween<Color>(280)
-        }
-        val segmentColor by animateColorAsState(
-            targetValue = if (selected) {
-                if (CouiTheme.isDark) scheme.surfaceContainerHigh else scheme.surface
-            } else Color.Transparent,
-            animationSpec = morphSpec,
-            label = "segmentMorphColor"
-        )
-        val segmentScale by animateFloatAsState(
-            targetValue = if (selected) 1f else 0.97f,
-            animationSpec = if (uiSettings.reduceAnimation) {
-                tween(0)
-            } else {
-                spring(dampingRatio = 0.78f, stiffness = 420f)
-            },
-            label = "segmentMorphScale"
-        )
-        val segmentTitleColor by animateColorAsState(
-            targetValue = if (selected) scheme.primary else scheme.onSurface,
-            animationSpec = morphSpec,
-            label = "segmentMorphTitle"
-        )
-        Surface(
-            modifier = modifier
-                .graphicsLayer {
-                    scaleX = segmentScale
-                    scaleY = segmentScale
-                }
-                .clip(FalcatePillShape)
+        val rowHaptics = LocalHapticFeedback.current
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 52.dp)
                 .clickable {
                     if (uiSettings.haptics) {
-                        segmentHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        rowHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     }
                     onClick()
-                },
-            shape = FalcatePillShape,
-            color = segmentColor,
-            contentColor = scheme.onSurface
+                }
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 9.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
+            M3Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            if (value != null) {
                 M3Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = segmentTitleColor,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                M3Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.labelSmall,
+                    text = value,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 2.dp)
+                    overflow = TextOverflow.Ellipsis
                 )
             }
+            ForwardArrow()
         }
     }
 
@@ -2606,7 +2637,7 @@ M3Switch(checked = checked)
                 )
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.extraLarge,
+                    shape = FalcateGroupedShape,
                     color = scheme.surfaceContainerLow,
                     contentColor = scheme.onSurface
                 ) {
@@ -3177,7 +3208,7 @@ M3Switch(checked = checked)
     internal fun updateMonetEnabled(value: Boolean) {
         monetEnabled = value
         getSharedPreferences("pyb110", MODE_PRIVATE).edit()
-            .putBoolean("falcate_monet", value).apply()
+            .putBoolean("falcate_monet_v2", value).apply()
     }
 
     internal fun updateAntiRootGuard(value: Boolean) {
@@ -3341,8 +3372,11 @@ M3Switch(checked = checked)
         addLog("VFS support: ${if (value) "on (load hybridmount ko after jailbreak)" else "off"}")
     }
 
-    internal fun selectManager(kind: ManagerKind) {
-        if (kind != manager) previousManager = manager
+    internal fun selectManager(kind: ManagerKind, showToast: Boolean = true) {
+        if (kind != manager) {
+            previousManager = if (showToast) manager else null
+            if (showToast) managerToastEventId++
+        }
         manager = kind
         dynamicSwitching = kind == ManagerKind.DYNAMIC
         if (dynamicSwitching) {

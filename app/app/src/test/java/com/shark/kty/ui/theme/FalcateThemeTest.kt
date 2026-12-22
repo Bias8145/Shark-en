@@ -1,6 +1,9 @@
 package com.shark.kty.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -78,6 +81,21 @@ class FalcateThemeTest {
         val light = falcateHighContrast(FalcateLightColorScheme, darkTheme = false)
         assertEquals(Color.Black, light.onSurface)
         assertEquals(FalcateLightColorScheme.surface, light.surface)
+    }
+
+    @Test
+    fun typographyMatchesIosScale() {
+        // 34sp large title (Bold at most), 17sp body Regular.
+        assertEquals(34.sp, FalcateTypography.headlineLarge.fontSize)
+        assertEquals(FontWeight.Bold, FalcateTypography.headlineLarge.fontWeight)
+        assertEquals(17.sp, FalcateTypography.bodyLarge.fontSize)
+        assertEquals(FontWeight.Normal, FalcateTypography.bodyLarge.fontWeight)
+        assertEquals(13.sp, FalcateTypography.labelMedium.fontSize)
+    }
+
+    @Test
+    fun shapesMatchIosGroupedRadius() {
+        assertEquals(androidx.compose.foundation.shape.RoundedCornerShape(12.dp), FalcateShapes.medium)
     }
 
     @Test

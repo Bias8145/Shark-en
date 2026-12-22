@@ -28,6 +28,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -231,6 +232,8 @@ internal fun <T> SettingsChoiceRow(
     selected: T,
     onSelect: (T) -> Unit,
 ) {
+    // Slim iOS segmented control: one line of labels, no subtitles,
+    // gray track, raised selected segment.
     Column(
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -241,20 +244,41 @@ internal fun <T> SettingsChoiceRow(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    MaterialTheme.colorScheme.surfaceContainerHigh,
+                    RoundedCornerShape(9.dp)
+                )
+                .padding(2.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             options.forEach { (value, text) ->
-                FilterChip(
-                    selected = value == selected,
-                    onClick = { onSelect(value) },
-                    label = { M3Text(text, maxLines = 1) },
-                    shape = FalcateChipShape,
-                    colors = falcatePillChipColors(),
-                    elevation = falcatePillChipElevation(),
-                    border = falcatePillChipBorder(value == selected)
-                )
+                val isSelected = value == selected
+                Surface(
+                    shape = RoundedCornerShape(7.dp),
+                    color = if (isSelected) {
+                        if (CouiTheme.isDark) Color(0xFF636366)
+                        else MaterialTheme.colorScheme.surface
+                    } else Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    shadowElevation = if (isSelected) 2.dp else 0.dp,
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(7.dp))
+                        .clickable { onSelect(value) }
+                ) {
+                    M3Text(
+                        text = text,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 7.dp)
+                    )
+                }
             }
         }
     }
@@ -276,10 +300,7 @@ internal fun SettingsSwitchRow(
         },
         trailingContent = { M3Switch(checked = checked, onCheckedChange = onCheckedChange) },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier
-            .padding(horizontal = 8.dp, vertical = 3.dp)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-            .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+        modifier = Modifier.padding(horizontal = 8.dp)
     )
 }
 
@@ -347,17 +368,23 @@ M3Group {
                                 M3Text(stringResource(R.string.monet_theme_summary))
                             },
                             leadingContent = {
-                                AppIcon(Icons.Filled.Palette, null, Modifier.size(24.dp),
-                                    tint = MaterialTheme.colorScheme.primary)
+                                Box(
+                                    modifier = Modifier.size(29.dp)
+                                        .background(
+                                            MaterialTheme.colorScheme.primary,
+                                            RoundedCornerShape(7.dp)
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    AppIcon(Icons.Filled.Palette, null, Modifier.size(18.dp),
+                                        tint = Color.White)
+                                }
                             },
                             trailingContent = {
                                 M3Switch(checked = monetEnabled, onCheckedChange = { updateMonetEnabled(it) })
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier
-                                .padding(horizontal = 8.dp, vertical = 3.dp)
-                                .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
-                                .m3Tonal(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.large)
+                            modifier = Modifier.padding(horizontal = 8.dp)
                         )
                         Row(
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
@@ -429,38 +456,44 @@ M3Group {
                                             )
                                         }
                                     }
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .background(
-                                                scheme.surfaceContainerHigh,
-                                                FalcatePillShape
-                                            )
-                                            .padding(4.dp),
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    Surface(
+                                        shape = FalcateGroupedShape,
+                                        color = scheme.surface,
+                                        contentColor = scheme.onSurface,
+                                        modifier = Modifier.fillMaxWidth()
                                     ) {
-                                        listOf(
-                                            manager.fullLabel,
-                                            stringResource(R.string.extras),
-                                            stringResource(R.string.manual)
-                                        ).forEachIndexed { index, label ->
-                                            Surface(
-                                                shape = FalcatePillShape,
-                                                color = if (index == 0) scheme.surface
-                                                else Color.Transparent,
-                                                contentColor = scheme.onSurface,
-                                                modifier = Modifier.weight(1f)
-                                            ) {
-                                                M3Text(
-                                                    text = label,
-                                                    style = MaterialTheme.typography.labelMedium,
-                                                    textAlign = TextAlign.Center,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                    modifier = Modifier.padding(
-                                                        horizontal = 6.dp, vertical = 8.dp
+                                        Column {
+                                            listOf(
+                                                stringResource(R.string.root_manager) to manager.fullLabel,
+                                                stringResource(R.string.extras) to null,
+                                                stringResource(R.string.manual) to null
+                                            ).forEachIndexed { index, (label, value) ->
+                                                if (index > 0) GroupedHairline(startInset = 16.dp)
+                                                Row(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .padding(horizontal = 16.dp, vertical = 11.dp),
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                                ) {
+                                                    M3Text(
+                                                        text = label,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                        modifier = Modifier.weight(1f)
                                                     )
-                                                )
+                                                    if (value != null) {
+                                                        M3Text(
+                                                            text = value,
+                                                            style = MaterialTheme.typography.bodyMedium,
+                                                            color = scheme.onSurfaceVariant,
+                                                            maxLines = 1,
+                                                            overflow = TextOverflow.Ellipsis
+                                                        )
+                                                    }
+                                                    ForwardArrow()
+                                                }
                                             }
                                         }
                                     }
@@ -497,10 +530,9 @@ M3Group {
                                     ) {
                                         Row(
                                             modifier = Modifier.padding(
-                                                horizontal = 16.dp, vertical = 10.dp
+                                                horizontal = 6.dp, vertical = 6.dp
                                             ),
-                                            horizontalArrangement =
-                                                Arrangement.SpaceBetween
+                                            verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             listOf(
                                                 R.string.tab_home,
@@ -508,13 +540,31 @@ M3Group {
                                                 R.string.tab_history,
                                                 R.string.tab_about
                                             ).forEachIndexed { index, labelRes ->
-                                                M3Text(
-                                                    text = stringResource(labelRes),
-                                                    style = MaterialTheme.typography.labelMedium,
-                                                    color = if (index == 0) scheme.primary
-                                                    else scheme.onSurfaceVariant,
-                                                    maxLines = 1
-                                                )
+                                                Box(
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .clip(FalcatePillShape)
+                                                        .background(
+                                                            if (index == 0) {
+                                                                if (CouiTheme.isDark) {
+                                                                    Color(0xFF636366).copy(alpha = 0.55f)
+                                                                } else {
+                                                                    Color(0xFF767680).copy(alpha = 0.16f)
+                                                                }
+                                                            } else Color.Transparent,
+                                                            FalcatePillShape
+                                                        )
+                                                        .padding(vertical = 8.dp),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    M3Text(
+                                                        text = stringResource(labelRes),
+                                                        style = MaterialTheme.typography.labelMedium,
+                                                        color = if (index == 0) scheme.primary
+                                                        else scheme.onSurfaceVariant,
+                                                        maxLines = 1
+                                                    )
+                                                }
                                             }
                                         }
                                     }

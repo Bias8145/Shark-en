@@ -689,7 +689,7 @@ M3Group {
                         value = query,
                         onValueChange = { query = it },
                         singleLine = true,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(10.dp),
                         placeholder = {
                             M3Text(
                                 stringResource(R.string.search_logs),
@@ -727,23 +727,15 @@ M3Group {
                         ),
                         modifier = Modifier.fillMaxWidth()
                     )
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(
-                            "all" to R.string.filter_all,
-                            "error" to R.string.filter_error,
-                            "warning" to R.string.filter_warning
-                        ).forEach { (value, labelRes) ->
-                            FilterChip(
-                                selected = level == value,
-                                onClick = { level = value },
-                                label = { M3Text(stringResource(labelRes)) },
-                                shape = FalcateChipShape,
-                                colors = falcatePillChipColors(),
-                                elevation = falcatePillChipElevation(),
-                                border = falcatePillChipBorder(level == value)
-                            )
-                        }
-                    }
+                    IosSegmentedControl(
+                        options = listOf(
+                            "all" to stringResource(R.string.filter_all),
+                            "error" to stringResource(R.string.filter_error),
+                            "warning" to stringResource(R.string.filter_warning)
+                        ),
+                        selected = level,
+                        onSelect = { level = it }
+                    )
                 }
             }
             if (filtered.isEmpty()) {
@@ -957,7 +949,7 @@ M3Group {
                                 M3Text(
                                     text = stringResource(R.string.tab_history),
                                     style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Medium,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -977,26 +969,15 @@ M3Group {
                     }
                 }
                 item {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        listOf(
-                            "all" to R.string.filter_all,
-                            "SUCCESS" to R.string.success,
-                            "FAIL" to R.string.failure
-                        ).forEach { (value, labelRes) ->
-                            FilterChip(
-                                selected = resultFilter == value,
-                                onClick = { resultFilter = value },
-                                label = { M3Text(stringResource(labelRes)) },
-                                shape = FalcateChipShape,
-                                colors = falcatePillChipColors(),
-                                elevation = falcatePillChipElevation(),
-                                border = falcatePillChipBorder(resultFilter == value)
-                            )
-                        }
-                    }
+                    IosSegmentedControl(
+                        options = listOf(
+                            "all" to stringResource(R.string.filter_all),
+                            "SUCCESS" to stringResource(R.string.success),
+                            "FAIL" to stringResource(R.string.failure)
+                        ),
+                        selected = resultFilter,
+                        onSelect = { resultFilter = it }
+                    )
                 }
                 if (filteredEntries.isEmpty()) {
                     item {
