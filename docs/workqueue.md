@@ -4222,3 +4222,26 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Thus fail-open-fix hypothesis remains the best explanation (author
   report + patched UefiSecApp code-hash mismatch + TZ`.3→.5`), but the
   specific TZ code change is not proven.  Avoid stating it as confirmed.
+
+### 13:30 JST patrol: #221 abuse/off-topic post closed and locked
+
+- New issue **#221** (`They hacked my phone`, author
+  `milivaleksandar-lgtm`) created 2026-12-22T04:15:05Z (13:15 JST).
+  Body only quotes two images from the older #47 thread.  Downloaded to
+  `E:\rootsec_diag\issue221\`: they show Shark-en 2.5.9 app info and a
+  Redmi Turbo 5 Max success history entry; no technical evidence of
+  unauthorized access.  At entry open Issues11, PR0, comments61.
+- At 04:30:06Z the same account posted an abusive/threatening comment
+  (id 7937097016) on the previously closed #47.  The content is not
+  reproduced here.  Deleted the comment and locked #47 (reason resolved).
+  The account had only #221 plus that comment in this repository.
+- Added `invalid` and commented on #221: it is not a Shark-en technical
+  report, the images are copies of the prior successful Redmi report,
+  and the abusive comment will not be engaged with.  Closed #221
+  NOT_PLANNED, locked it (reason spam).  No technical or security claim
+  was accepted; no reply to the abuse.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/221#issuecomment-7937118310
+- After: open Issues **10**, PR0, open-issue comments **61** (#221 removed).
+  #221 closed/locked with1 comment; #47 comments26, locked.
+  This was the only new activity since13:00.  Latest successful main build
+  is still fdcaec0 / run50966102903.  No device access.
