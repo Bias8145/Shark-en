@@ -1,6 +1,6 @@
 package com.shark.kty.ui
 
-import android.provider.Settings
+import android.provider.Settings as AndroidSettings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckBox
@@ -86,9 +86,9 @@ fun FalcateLottie(
 ) {
     val context = LocalContext.current
     val systemReduceMotion = remember {
-        Settings.Global.getFloat(
+        AndroidSettings.Global.getFloat(
             context.contentResolver,
-            Settings.Global.ANIMATOR_DURATION_SCALE,
+            AndroidSettings.Global.ANIMATOR_DURATION_SCALE,
             1f,
         ) == 0f
     }

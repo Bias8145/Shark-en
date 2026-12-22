@@ -11,9 +11,9 @@ import android.widget.RemoteViews
 /**
  * Home-screen widget: Shark-en title, current status and selected root
  * manager, read from the "pyb110" preferences. Tap opens the app.
- * Status is written through [Shark-enWidgetState.update].
+ * Status is written through [SelachWidgetState.update].
  */
-class Shark-enWidgetProvider : AppWidgetProvider() {
+class SelachWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
@@ -26,9 +26,9 @@ class Shark-enWidgetProvider : AppWidgetProvider() {
 
     companion object {
         internal fun buildViews(context: Context): RemoteViews {
-            val prefs = context.getSharedPreferences(Shark-enWidgetState.PREFS, Context.MODE_PRIVATE)
-            val status = prefs.getString(Shark-enWidgetState.KEY_STATUS, null) ?: "Shark-en"
-            val manager = prefs.getString(Shark-enWidgetState.KEY_MANAGER, null) ?: "—"
+            val prefs = context.getSharedPreferences(SelachWidgetState.PREFS, Context.MODE_PRIVATE)
+            val status = prefs.getString(SelachWidgetState.KEY_STATUS, null) ?: "Shark-en"
+            val manager = prefs.getString(SelachWidgetState.KEY_MANAGER, null) ?: "—"
             val openApp = PendingIntent.getActivity(
                 context,
                 0,
@@ -45,7 +45,7 @@ class Shark-enWidgetProvider : AppWidgetProvider() {
 }
 
 /** Writes widget status/manager and refreshes every placed widget. */
-object Shark-enWidgetState {
+object SelachWidgetState {
     internal const val PREFS = "pyb110"
     internal const val KEY_STATUS = "selach_widget_status"
     internal const val KEY_MANAGER = "selach_widget_manager"
@@ -58,9 +58,9 @@ object Shark-enWidgetState {
             .apply()
         val appWidgetManager = AppWidgetManager.getInstance(context)
         val ids = appWidgetManager.getAppWidgetIds(
-            ComponentName(context, Shark-enWidgetProvider::class.java)
+            ComponentName(context, SelachWidgetProvider::class.java)
         )
-        val views = Shark-enWidgetProvider.buildViews(context)
+        val views = SelachWidgetProvider.buildViews(context)
         ids.forEach { id -> appWidgetManager.updateAppWidget(id, views) }
     }
 }
