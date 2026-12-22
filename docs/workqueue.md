@@ -4548,3 +4548,24 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   Shizuku Next combination.  Candidate branch doc updated and pushed:
   commit5a631ec. **1 success/1 failure is not3/3; no validation or
   support claim.** No GitHub issue comment was posted with this result.
+
+### 19:41 JST OP12 candidate run3: SUCCESS (now 2 successes / 1 failure)
+
+- Owner said to try once more.  The current boot after the failed run had
+  root absent but was itself post-failure; performed a fresh `adb reboot`
+  at19:39:26, waited for boot.  Boot ID **2555ddc3-739e-4785-8faa-6e764946a4f1**,
+  uptime~26s, root absent.  Unlocked with dismiss-keyguard/swipe; Shizuku
+  started via its UI Start; Shark-en showed Shizuku authorized, BakaSU,
+  new kernel and CVE61157.  One tap of One-click root at19:40:36 only.
+- About8s later BakaSU manager came to foreground on the **same boot ID**.
+  `su -c id` returned uid0 context u:r:ksu:s0, Enforcing, `kernelsu 307200
+  1 - Live`.  History log `20261222-194034.log`:
+  `MANAGER=BakaSU`, new kernel, `RESULT=SUCCESS`, `EXIT=0`,
+  `DURATION=6429ms`, `exploit exit=0`.  Saved as
+  `E:\rootsec_diag\op12-ota-300\run3-20261222-194034.log` (203 lines,
+  SHA-256 0C1B743D4C8ECF1A685D851909F51422D76A7D7A44380485CFD08ED6A1710801).
+  Manager screenshot: candidate-run3-success-manager.png.
+- Three attempts total now **2 successes (run1, run3),1 self-reboot
+  (run2)**.  Still not3/3 validated, no support/release claim; no retry in
+  a failed boot.  Candidate branch doc updated/pushed commit0a8274e.
+  No GitHub issue comment was posted.
