@@ -4896,3 +4896,28 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   no action).  No further own-side work available now: release complete,
   reports recorded, inputs needed are owner decision on next BakaSU
   investigation or reporter replies.  No device access this patrol.
+
+### 22:30 JST own-side: #227 EEA variant request closed NOT_PLANNED
+
+- New **#227** by nazaryakivchuk3-maker at13:26:54Z: [Device Gate] Allow
+  POCO M8 5G EEA (`kunzite_p_eea`) on the existing6.6.118 profile,
+  OS4.0.1.0.XPQEUXM, same kernel string as validated global POCO M8 5G.
+  Reporter cites closed #210 and asks enable gate or scoped debug APK;
+  no One-click on blocked build yet, offers3 clean-boot tests.
+- This is the same EEA variant excluded by the scoped kunzite gate in
+  #210/README (global `kunzite_p_global` brand POCO only).  Same kernel
+  string does not establish variant validation; it is a new device/variant
+  support request.  Posted concise English policy comment and closed
+  **NOT_PLANNED**:
+  https://github.com/kpgc10kai/Shark-en/issues/227#issuecomment-7952791943
+  No labels, no code/docs change, no support promise.
+- After: open4 (#148,#185,#216,#217), PR0, open comments36; #227 has1
+  comment and closed.  CI main e3ae67f android-build51063804321 succeeded;
+  release2.6.6 remains Latest.
+- Owner asked whether #217 could use the OP12 profile.  Verified existing
+  candidate branch `feat/op13r-61157-gf068` (6186204) and APK
+  `Shark-en_2.6.5-op13r-test.apk` (20609, SHA5C5AC61E…D773) still exist;
+  new kernel gf068 was static-exact to OP12 k61157.  Told owner it is
+  technically feasible with one mapping line, but untested and still on
+  owner hold.  No hold lift was given, so no #217/GitHub/main/device
+  action.  Owner side question does not change the held status.
