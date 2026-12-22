@@ -1,8 +1,7 @@
 # Profile-based access and self-risk policy
 
-Updated: 2026-12-23. The device-profile policy is included in Shark-en 2.6.7;
-the untested-manager expansion is on the next feature branch and is not in
-the published 2.6.7 APK.
+Updated: 2026-12-23. The device-profile policy is included since Shark-en
+2.6.7; the untested-manager expansion is included in Shark-en 2.6.8.
 
 Shark-en matches the **exact full kernel release** (`uname -r`) to a known
 exploit profile. Device names are not an allowlist. The device table in the

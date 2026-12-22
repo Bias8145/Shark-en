@@ -8,7 +8,13 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
-## Unreleased
+## What's new in 2.6.8
+
+Shark-en 2.6.8 is the current stable release. It extends the profile-based
+self-risk policy to root managers: untested manager/profile combinations
+are selectable with a warning and explicit confirmation. The previously
+verified manager sets and all existing profiles, warnings and known risks
+remain unchanged.
 
 ### Untested root-manager choices
 
@@ -27,13 +33,21 @@ one of the versions below **exactly**; anything else is rejected.
 - The X300 Pro `CVE61258_X300PRO` chain remains bundled-KernelSU-Next only
   (no other manager is offered there). Dynamic Switching remains restricted
   to kernels supported by `supportsUniversal()`.
+- Validation scope: the signed preview `2.6.8-manager-preview` / versionCode
+  20612 was installed on the existing OnePlus 12. The Root manager list
+  showed all seven managers; selecting the untested KernelSU Next showed
+  **Untested manager**, and with Shizuku authorized One-click opened the
+  confirmation dialog. Only Cancel was pressed: no root was run. Selecting
+  the verified KernelSU restored the warning-free state. The optional
+  Continue path and auto-root skip for an untested manager were not
+  exercised on hardware. No device/profile gate changes were made in this
+  release.
 
 ## What's new in 2.6.7
 
-Shark-en 2.6.7 is the current stable release. It moves to profile-based
-access: known exact kernels are usable on untested devices or regional
-variants at the user's own risk, with an in-app warning and confirmation.
-Unknown kernel releases remain unsupported. It also adds the untested
+Shark-en 2.6.7 moved to profile-based access: known exact kernels became
+usable on untested devices or regional variants at the user's own risk,
+with an in-app warning and confirmation. That release also added the
 OnePlus 13R ColorOS 17.0.1.200 profile.
 
 ### Profile-based access — self-risk for untested devices

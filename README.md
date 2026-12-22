@@ -15,7 +15,7 @@
 > [!WARNING]
 > **Known instability — Find X9 Ultra 17.0.2.300 / CPH2841**
 >
-> Shark-en 2.6.7 includes the CPH2841 profile for kernel
+> Shark-en 2.6.8 includes the CPH2841 profile for kernel
 > `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` and is released as Stable,
 > but the CVE-2026-99491 path still has an intermittent, unexplained
 > full-device reboot. It reproduced with KernelSU Next, with a later 7-retry
@@ -27,7 +27,7 @@
 > [!WARNING]
 > **Known instability — vivo X300 Pro OriginOS 17.1.13.12 / V2502W**
 >
-> Shark-en 2.6.7 includes the V2502W chain for the vivo X300 Pro on kernel
+> Shark-en 2.6.8 includes the V2502W chain for the vivo X300 Pro on kernel
 > `6.12.81-android16-6-g653286294e02-abogki584972954-4k` (OriginOS
 > 17.1.13.12.W10). Validation completed 25/28 cold-boot runs overall, not
 > 3/3-clean; one SukiSU Ultra attempt panicked in the wacom write race. Any
@@ -38,7 +38,7 @@
 > **Known instability — OnePlus 13 (PJZ110) 17.0.2.300**
 >
 > The `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` profile
-> is included in Shark-en 2.6.7. It was tested with the 20606 build:
+> is included in Shark-en 2.6.8. It was tested with the 20606 build:
 > 5 of 6 clean-boot attempts succeeded; run3 auto-rebooted during the
 > `fake_uid` stage and runs4–6 succeeded. The owner accepted this
 > aggregate result on 2026-12-21. This is not a clean 3/3 validation
@@ -50,7 +50,7 @@
 > **Known instability — OnePlus 13 (CPH2649) 17.0.2.300**
 >
 > The `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` profile
-> is included in Shark-en 2.6.7. It was tested on a converted
+> is included in Shark-en 2.6.8. It was tested on a converted
 > CPH2649 with the 20608 build: 5 of 6 clean-boot attempts succeeded;
 > run1 auto-rebooted during the `fake_uid` stage and runs2–6 succeeded.
 > The owner accepted this aggregate result on 2026-12-21. This is not a
@@ -59,7 +59,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.7.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.8.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -106,39 +106,40 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.7)
+## Current stable (2.6.8)
 
-`Shark-en_2.6.7` is the current stable release. Verified devices and exact
+`Shark-en_2.6.8` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-3/3-verified or 4/4-verified are stable. Shark-en 2.6.7 switches to
-profile-based access with self-risk for untested devices; the device table
-records verified configurations and is **not an allowlist**.
+3/3-verified or 4/4-verified are stable. Shark-en 2.6.8 extends the
+profile-based self-risk policy to root managers.
 
-- Exact `uname -r` matches a known profile. Untested devices or regional
-  variants sharing such a kernel may try it at their own risk. This includes
-  kunzite variants such as `kunzite_p_eea`, non-V2562 devices on the V2562
-  kernel release, and the new OnePlus 13R 17.0.1.200 profile.
-- Those combinations show **Untested device profile**, require confirmation
-  before One-click root, and skip auto-root-on-boot. Unknown kernel releases
-  remain unsupported, and experimental README profiles still require an
-  experimental build.
-- Adds the OnePlus 13R (CPH2691) ColorOS 17.0.1.200 kernel
-  `6.1.157-android14-11-o-gf068d80bf43b`, mapped to the generic OP12
-  `k61157` profile. It is a static exact match, has no on-device test, and is
-  an untested self-risk profile. See [its notes](docs/op13r-17.0.1.200-profile-candidate.md).
-- 2.6.6's OnePlus 12 17.0.2.300 support remains: **use KernelSU**. KernelSU
-  v3.3.1 + Shizuku-Next 14.0.47-next passed 4/4 clean-boot tests. BakaSU
-  remains selectable but is not recommended on that kernel (5 successes and
-  4 failures in nine trials). Earlier profiles, warnings and known risks
-  remain included.
+- Every real manager whose native handoff consumes the selected package is
+  selectable where available, including CVE61157-family variants such as
+  `CVE61157_FLOURITE` and CPH2841. The old verified manager sets remain the
+  verified sets.
+- An untested manager/profile combination shows **Untested manager**,
+  requires explicit confirmation before One-click root, and skips
+  auto-root-on-boot. It is at your own risk, with no support promise.
+- A manager/profile combination is officially adopted and its warning
+  removed only after **three consecutive clean-boot successes** with
+  per-boot logs, manager version/backend and Shark-en version/versionCode
+  are reported. Until then the warning stays.
+- The older `CVE61258_X300PRO` chain stays bundled-KernelSU-Next only;
+  Dynamic Switching remains limited to supported kernels. Unknown kernels
+  remain unsupported, and experimental profiles still require the
+  experimental build flag.
+- 2.6.7's device-profile self-risk policy and warnings remain. The OnePlus
+  13R profile has a first user-reported success (not 3/3); 2.6.6's OnePlus
+  12 17.0.2.300 support remains **KernelSU recommended** and BakaSU not
+  recommended for that kernel. Earlier profiles and known risks remain.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.7>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.8>
 
-If you have a test build with versionCode 20607 or higher, uninstall it
-before installing 2.6.7 (versionCode 20607). The 2.6.7 profile-policy
-preview was versionCode 20611.
+If you have a test build with versionCode 20608 or higher, uninstall it
+before installing 2.6.8 (versionCode 20608). The 2.6.8 manager-policy
+preview was versionCode 20612.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
