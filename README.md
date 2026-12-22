@@ -2,6 +2,11 @@
 
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
+> [!CAUTION]
+> ### Additional verification is limited to the original five device series
+>
+> **Future kernel updates and additional verification are limited to the original list: OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**
+
 > [!IMPORTANT]
 > **Support is profile-based. New device families are not accepted.**
 >
