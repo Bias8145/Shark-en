@@ -2827,7 +2827,10 @@ class MainActivity : ComponentActivity() {
         busy = true
         val softReboot = softRebootAfter
         val startedAt = System.currentTimeMillis()
-        HistoryStore.start(applicationContext, manager.fullLabel, exploit.fullLabel, kernelVersion, deviceModel)
+        HistoryStore.start(
+            applicationContext, manager.fullLabel, exploit.fullLabel, kernelVersion, deviceModel,
+            Build.MODEL, Build.DEVICE, Build.PRODUCT
+        )
         lifecycleScope.launch(Dispatchers.IO) {
             var success = false
             var exit = -1

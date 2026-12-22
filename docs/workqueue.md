@@ -5294,3 +5294,42 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   number/artifact.  No test build yet, no device writes.
 - After: open5 (#148,#185,#216,#232,#233), PR0, comments33; #236 closed.
   Latest published2.6.8; main code restored to2.6.8 resolution logic.
+
+### 07:50 JST #236 misdiagnosis root cause and safeguards
+
+- Owner asked for the cause and countermeasures, and whether the mistaken
+  change reached anything.  **Root cause:** the UI/history `MODEL=` field
+  is not a classifier input.  `resolveDeviceName()` prefers the readable
+  market name from `ro.vendor.oplus.market.name`; for the reporter that
+  is `OPPO Find X8`.  The resolver instead uses raw
+  `Build.MODEL`/`Build.DEVICE`/`Build.PRODUCT`, which were
+  `PKB110`/`OP5A3DL1`/product and contain no `X8`.  I treated the
+  displayed `MODEL=OPPO Find X8` as raw `Build.MODEL`, assumed the
+  `contains("X8")` branch fired, and called it confirmed without asking
+  for raw fields or testing on the affected model.  A build passing on
+  OP12 did not test the claimed branch.  The later raw values from the
+  reporter refuted the diagnosis.
+- **Reach of the mistaken change:** never in published2.6.8 (tag and
+  assets were built at58ab86c before the change); no GitHub release.
+  It was briefly committed/merged to main, then the resolver was restored
+  exactly to2.6.8 by a9330ed (git diff tag..main for MainActivity was
+  zero then).  Local preview20613 had it and was installed only on our
+  OP12 test device; that APK was deleted and the device has now been
+  uninstalled from the preview and reinstalled from the official2.6.8
+  APK (observed versionName2.6.8/versionCode20608).  The remote/local
+  `fix/x8-model-routing` branch was deleted.  Git history retains the
+  temporary commit and its revert; no public artifact carries the change.
+  No user-facing rollback or app patch is needed for2.6.8.
+- **Safeguards implemented:** (1) `docs/profile-triage.md` now states
+  display market name != classifier input; confirmed requires raw
+  ro.product.model/device/product plus app version and actual log;
+  hypothesis/source reading is not confirmed; do not change code or
+  merge/release on it; on refutation edit the original comment, revert,
+  remove the obsolete branch, record it.  (2) History header now records
+  `CLASSIFIER_MODEL=`, `CLASSIFIER_DEVICE=`, `CLASSIFIER_PRODUCT=` from
+  raw Build values alongside display `MODEL=`; MainActivity passes them
+  to HistoryStore.start.  These raw fields are ignored by existing
+  history metadata parsing/UI, so old logs remain readable.  Built local
+  diagnostics preview `2.6.9-diagnostics-preview`/20614 successfully
+  (32812986 bytes, SHA F685A95036E7A9008E4F6EEEE7819851F4629EAA7AAC671B633E87C66D4A2B1C);
+  not installed and not released.
