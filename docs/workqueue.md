@@ -4786,3 +4786,28 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   commit9cf206b, **no merge/release**, #224 unchanged.  KernelSU+
   Shizuku-Next4/4 remains valid separately.  No GitHub comment for these
   BakaSU trials.
+
+### 21:25 JST owner relay: original Shark author's OP16 TZ ARB warning
+
+- Owner shared a QQ screenshot with messages labelled yesterday
+  (2026-12-21) 12:08 JST from “一加16内核超频找我”:
+  “一加16已开启 tz arb计数熔断，升级后可能修复伪回锁，无法降级，请暂时不要更新”
+  (OnePlus16 has the TZ ARB counter fuse enabled; the update may close
+  the fake-relock path and cannot be downgraded; do not update for now).
+  Owner clarified that this is the **original Shark author**, not the
+  Shark-en maintainer.  I initially searched Shark-en by mistake; correct
+  upstream is Yunnijian/Shark (source not public); releases are at
+  `Yunnijian/Shark-Releases`.
+- Checked that public upstream repo's README, releases, open/all issues
+  and comments since21Dec: no matching ARB warning found (last release
+  v2.6.35 on17Dec; last public commit24Nov).  The warning is therefore
+  owner-relayed QQ content, not independently verified from upstream
+  GitHub.  The earlier workqueue entry (today12:38) says the same QQ
+  speaker was identified by owner as the gbl-root-hawi author; record
+  both owner descriptions without claiming an independently verified
+  identity.
+- Relevance: this is OP16-specific.  Earlier today's static comparison
+  of OP16 `.301→.302` found no ARB index rise (both0) and could not
+  prove the TZ/TA-verification hardening or fuse claim from available
+  images.  It does not change the OP12 `.300` candidate results or the
+  current BakaSU/Release decision.  No new device I/O.
