@@ -4843,3 +4843,35 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   with published SHA; OP12 validation document status now released.
   README reflects completed user reports and closes the relevant issues
   in the next entry.  Existing2.6.5 warnings/profile contents remain.
+
+### 21:42 JST completed-report cleanup: README updated, seven issues closed
+
+- Owner asked to reflect completed user reports in README and close them.
+  Reviewed all open issues and comments.  README commit
+  **888d31b** (before closure):
+  - #162 Xiaomi17T chagall: changed from "3/3 pending" to
+    **user-reported3/3 clean-boot logs, stable onOS4.0.6.0.XPTCNXM.D02**
+    (Shark-en2.6.1, KernelSU3.3.2, Shizuku), with the earlier
+    kernel_panic/in-boot-retry note.
+  - #215 Xiaomi17T Pro warhol_global: added to **Reported successes
+    (not verified by maintainer)** with kernel g0a1dc…, screenshot
+    (KernelSU3.3.2, OS4.0.7.0.XPSMIXM) and summary durations; explicitly
+    says full logs were not supplied, so not in stable device table.
+  - #184 added as a community manager report: one successful SukiSU Nova
+    run on Find9Ultra CPH2841 gb1d12d482d76 with2.6.2; not3/3.
+  - #210 POCO M8 5G OS4.0.9.0: replaced "not yet3/3-validated" with
+    user-reported3/3 clean-boot logs on the debug build under the scoped
+    kunzite_p_global gate.
+  - #186 POCO X7 Pro row notes app matches kernel, not EEA/Global region.
+  - Added credits for cciccicu (#162), LK7U (#210),
+    radmirrangulov30-rgb (#215), hanslauch325-eng (#184).
+- Posted one concise English comment on each and closed seven as
+  **completed**: #162, #215, #184, #152 (BakaSU/ReSukiSU shipped in2.6.5),
+  #186 (already supported by kernel; answered), #210 (gate fixed and logs
+  accepted), #224 (OP12 support shipped in2.6.6).  No labels added;
+  #210 keeps its existing bug label.  Comment URLs are in this session
+  GitHub timeline (last comment on each,21:41 JST).
+- Left open: #148 (performance/failed clean boots, unresolved bug),
+  #185 (intermittent X7Pro panics, unresolved), #216 (needs-info, no
+  response), #217 (owner hold).  After closure: **open4, openPR0,
+  open-issue comments36**.  No device I/O.  Release2.6.6 remains published.
