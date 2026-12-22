@@ -4109,3 +4109,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   used Shark-en + KernelSU.
 - No further heavy analysis, no device access/writes.  The file's status
   remains preliminary and must not claim a proven mechanism.
+
+### 12:07 JST partition-code boot-flow recheck (no device/log)
+
+- Owner clarified the 301 success was probably permanent root and that
+  logs are no longer retrievable.  Treated root provider as unconfirmed;
+  focused only on the301/302 partition code.
+- Refined UEFI Sec TE comparison across the full `.text` (recovering after
+  undecodable data bytes): 38,972→38,971 instructions, 66 normalized
+  editops (45 replace/10 insert/11 delete) in 12 blocks, similarity
+  0.99831.  Largest block RVA0x5fa0–0x61a0 builds an ASCII string into a
+  global buffer; other diffs are build-path/date strings, pointer table,
+  padding and string-offset immediates.  No changed SecureBoot/boot-policy
+  decision identified.  Corrected earlier imprecise "21 blocks/0.99855".
+- Refined TZ main code normalized comparison: 375,808 instructions,
+  Levenshtein editops 734 (208 replace/263 insert/263 delete) in84 blocks,
+  normalized similarity0.99805 (RapidFuzz ratio99.9); raw operand87.7%
+  is address-shift noise.  Largest changes are padding/data; changed code
+  blocks reference QUP I3C IBI/I2C-hub permissions, SPI full-duplex,
+  qupv3 clocks, XPU/TZIO perms and crypto init.  No SecureBoot/AVB/
+  UefiSecApp/bootloader verification string found in changed blocks.
+- Conclusion recorded in the audit doc: **no boot-flow logic difference
+  found** in partition code.  Boot-control UEFI modules are unchanged
+  except build paths; patched UefiSecApp loaded image identical; TZ/UEFI
+  code differences located so far are peripheral/string.  This is a
+  negative static result, not proof that no data-only/other effect exists.
+  No new device I/O or logs.  No background jobs.

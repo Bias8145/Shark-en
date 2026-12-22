@@ -86,12 +86,16 @@ prove that no unreported state difference existed.
   99.9–100% normalized instruction-sequence agreement.  The remaining
   differences are at addresses where `.text` contains strings such as
   `/code/source/...` (build paths), not around their normal code flow.
-- The one real-code candidate, Sec TE, has 38,972→38,971 disassembled
-  instructions and 21 changed normalized blocks (113 added/removed
-  instructions; normalized ratio 0.99855).  Its largest changed cluster
-  around RVA 0x5fa0–0x61a0 is visibly a path/error-string builder.  No
-  clear new secure-boot check was identified, but a subtle semantic
-  change in this rebuilt module has not been ruled out.
+- Sec TE full-`.text` recheck (skip undecodable bytes and resume at the
+  next 4-byte boundary): 38,972→38,971 decoded instructions.  After
+  normalizing immediates/addresses, Levenshtein editops are 66
+  (45 replace, 10 insert, 11 delete) in 12 blocks; normalized similarity
+  0.99831.  The largest block (RVA 0x5fa0–0x61a0, 40 edits) is an
+  ASCII-string builder writing into a global buffer.  Other blocks are
+  embedded build-path/date strings, a pointer table, alignment padding,
+  and single string-offset immediates.  No changed SecureBoot or
+  boot-policy decision was identified; this is not a bit-for-bit proof
+  that every instruction is semantically identical.
 
 ## UefiSecApp and gbl-root-hawi
 
@@ -119,12 +123,16 @@ prove that no unreported state difference existed.
   loaded code segments, including the 0xa2000 and 0x77000 blocks, are
   byte-identical.
 - Capstone disassembly of the changed main code: 375,808 instructions on
-  both sides.  Raw operand text agrees 87.7%, but after normalizing
-  hexadecimal/numeric operands and addresses (to remove code-movement
-  and branch-displacement noise), RapidFuzz reports **99.9% agreement**.
-  So 302 is not a wholesale rewrite of TZ; there are only a small
-  fraction of semantic/opcode differences left.  Their function-level
-  meaning has not been identified.
+  both sides.  Raw operand text agrees 87.7% because code movement
+  changes branch/address fields.  After normalizing hexadecimal/numeric
+  operands and addresses, RapidFuzz's ratio is 99.9% and normalized
+  Levenshtein similarity is 0.99805: **734 edit operations in 84
+  blocks**.  The largest block is padding/data near the segment end.
+  Code-change blocks reference strings for QUP I3C IBI/I2C-hub
+  permissions, SPI full-duplex transfers, qupv3 clock setup (core2x,
+  S/M AHB, SE clocks), XPU/TZIO permissions, and crypto init paths.
+  No changed block referenced SecureBoot, AVB, UefiSecApp or a boot
+  loader verification path in this string-reference scan.
 
 ## What this means for the direct cause
 
@@ -165,6 +173,24 @@ prove that no unreported state difference existed.
   evidence of a boot-failure cause.  It is still necessary to check the
   actual log text (target slot, patch options, errors) and how the temp
   root was obtained.
+
+## Final boot-flow-focused assessment after owner confirmations
+
+The owner later confirmed that the same 1.1.28 and the same no-optional-
+patch configuration had worked on 301, with the correct target/update
+sequence.  The owner also said 301 was probably on permanent root, but
+logs are no longer retrievable.
+
+Across the partition images, the code that directly controls the
+UEFI→Android boot flow (BdsDxe, VariableDxe, VerifiedBootDxe, GblAvbDxe,
+GblAvfDxe, BootControlDxe and related modules) is unchanged apart from
+embedded build-path strings.  UefiSecApp loaded code and its patched
+loaded code are identical.  The UEFI Sec TE and TZ differences documented
+above are real, but their located changes are string/pointer data or
+peripheral-service code, not a UEFI boot decision path.  **I did not find
+evidence of a boot-flow logic difference that explains the 302 failure.**
+This is an evidence-based negative result, not proof that no unlocated
+effect, data-only policy/rollback change, or hardware-state issue exists.
 
 ## Remaining useful inputs
 
