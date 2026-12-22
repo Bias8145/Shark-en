@@ -5184,3 +5184,32 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Not merged to main, not released; published latest remains2.6.7.
   Confirm-dialog Continue path and auto-root-skip were not executed on
   hardware (intentionally no untested root attempt).  No reboot.
+
+### 07:00 JST Shark-en 2.6.8 released — untested root-manager choices live
+
+- Owner approved release.  Fast-forwarded main to384e6e1.  Release-prep
+  commit **58ab86c**: README current stable2.6.8, badge2.6.8, default
+  version2.6.8/20608, release-notes heading What's new2.6.8, profile policy
+  updated.  main android-build51179101164 success.  Tag
+  **Shark-en_2.6.8** at58ab86c; release workflow51179593504 success;
+  published2026-12-22T21:56:50Z:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.8
+- Published asset `Shark-en_2.6.8.apk`: **32812378** bytes, SHA-256
+  **3A365124C5F48C595E064BD02340045F701C627F209174F170C613BD0763B005**,
+  checksum files agree.  aapt2 versionCode20608/versionName2.6.8,
+  package com.shark.kty; v2 cert6fdce1b1…9f36 same as prior.  DEX has
+  OP12g8d and13Rgf068 mappings; resource contains Untested manager.
+  Downloaded to `E:\rootsec_diag\op12-ota-300\release-2.6.8\`.
+- Pre-release OP12 preview validation (20612) is recorded above: all7
+  dropdown, KernelSU Next warning, Shizuku authorized confirmation dialog,
+  CANCEL only/no root, warning cleared after selecting KernelSU.
+  Published artifact is from58ab86c.  Release notes/README now say stable
+  uses20608 and test-builds20608+ (previews20611/20612) must be uninstalled.
+- #232 comment after release (comment7969207358) told the reporter2.6.8
+  exposes the FinaSU option for FLOURITE as untested/self-risk and stated
+  the three-consecutive-clean-boot promotion rule; left open.  Shortly
+  after release new #233 OP12 unknown kernel6.1.118, #234 POCO X6Pro
+  kernel6.1.162, #235 duplicate Vivo Global gfad12 — each got a concise
+  English not-planned comment (7969217233,7969218554,7969219932) and was
+  closed not planned; #235 cites duplicate #231.  After: open4
+  (#148,#185,#216,#232), PR0, open comments30.  No other issue changes.

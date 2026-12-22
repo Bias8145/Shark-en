@@ -42,6 +42,10 @@ remain unchanged.
   Continue path and auto-root skip for an untested manager were not
   exercised on hardware. No device/profile gate changes were made in this
   release.
+- Stable 2.6.8 uses versionCode **20608**. If a test build with versionCode
+  20608 or higher is installed (including the 2.6.8-manager-preview /
+  20612 and the 2.6.7-profile-preview / 20611), uninstall it before
+  installing 2.6.8.
 
 ## What's new in 2.6.7
 
