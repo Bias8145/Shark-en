@@ -4735,3 +4735,20 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - **No Release/merge** (BakaSU3/3 gate unmet).  Candidate branch doc
   updated/pushed commitb34a244; no GitHub issue comment for the BakaSU
   trials.  Device is at boot ID f0b52c3f…, uptime>28s, root absent.
+
+### 21:00 JST patrol: #226 new-device request closed
+
+- Scope: previous patrol20:00 to21:00.  Counts at entry open12, PR0,
+  comments70.  New **#226** by a9814824-png at11:34:43Z: "Add support for
+  POCO X8 Pro RU (klee_ru)" — asks to add the device to the supported
+  list, uname6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k, HyperOS4
+  XPJRUXM.  It is a new-device request like closed #211/#212; posted the
+  short README policy comment and closed NOT_PLANNED, no labels:
+  https://github.com/kpgc10kai/Shark-en/issues/226#issuecomment-7949989788
+- #210 had a comment by LK7U at11:24:47Z thanking for the review; no
+  action needed.  #224/#216/#217 and other open issues otherwise
+  unchanged.  No external comments beyond #210 thanks; no review
+  comments/reviews; only #226 newly created and closed.
+- After actions: open11, PR0, comments70.  Latest main CI success is
+  run51047762125 on mainb2859b9.  OP12 Release remains withheld
+  (BakaSU3/3 unmet).  No device access this patrol.
