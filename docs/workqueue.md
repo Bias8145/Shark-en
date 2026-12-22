@@ -5021,3 +5021,24 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
  No device access this patrol.  Device still has the20611 preview from
  prior smoke validation; published20607 needs uninstall of higher-code
  test build to install.
+
+### 23:30 JST own-side: #228 OP12 BakaSU partial success report
+
+- At23:24 JST new **#228** by arxeus-x: "[Success] OnePlus 12 (CPH2573)
+  ColoroOS 17.0.2.300 — 6.1.157-android14-11-o-g8d67660c4543".  They report
+  Shark-en2.6.7, Shizuku Next14.0.47-next, BakaSU v1.0.0 first success
+  (1/3); follow-up at23:29 says next attempt successful.  Two screenshots
+  downloaded to `E:\rootsec_diag\shark-issue-reports\issue228-*.jpg`:
+  show device/kernel, BakaSU Working, History SUCCESS values including
+  DURATION7838ms and6926ms.  No full exported logs, boot evidence for the
+  second attempt, or versionCode were supplied; reporter says they will
+  do three more tests.
+- Replied (comment7954765713) thanking for the report, asked for one
+  attempt per fresh clean boot, full exported History logs, exact
+  versionCode, and boot evidence, and no same-boot retry.  Current
+  KernelSU recommendation and BakaSU not-recommended caveat remain; not
+  yet a clean3/3 validation.  #228 open with2 comments.  After:
+  open5 (#148,#185,#216,#217,#228), PR0, open comments39.
+- No other updates after23:00.  CI on267f331 successful (run51076249420).
+  No device access this check.  Waiting inputs: #228 reporter's remaining
+  clean boots/logs; #217 reporter's decision/test; #216 needs-info reply.
