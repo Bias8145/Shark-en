@@ -4364,3 +4364,29 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   (Issues12, PR0, comments63).  The edit does not create a new comment;
   keep the 48h deadline tied to the original comment time, 2026-12-24
   17:01:37JST, pending any actual reply.
+
+### 17:18 JST #223 closed: Zygisk Next daemon/UI failure after root
+
+- Owner asked to inspect the #223 logs and close it if it is not directly
+  a Shark-en problem.  Downloaded and extracted the attachments under
+  `E:\rootsec_diag\patrol-20261222-1700\223-ksu-bugreport` and reviewed
+  KSU sulog, bootlog, logcat/dmesg,
+  modules.json, process/mount listings, tombstones and pstore.
+- Evidence: KernelSU LKM `Live`; `ksud` executed Zygisk Next's
+  `post-fs-data.sh` and `service.sh`; `zn-daemon64`1.5.3-894-9738ac2
+  logged the exec/wait hooks, `inject success` for both zygotes
+  (31756/31744) and loaded 3 64-bit +2 32-bit Zygisk modules (COPG,
+  playintegrityfix, hma_oss_zygisk).  No SELinux denial or
+  Zygisk Next crash.  At report time `zn-daemon` is absent from
+  process.txt.  tombstone_13's `zygisk` strings belong to `lspd` of
+  `zygisk_lsposed`/libdaemon.so, NOT Zygisk Next; not causal evidence.
+  Conclusion: no identified Shark-en root failure; the
+  "Could not connect to service!" symptom is Zygisk Next daemon/UI
+  connection after a successful injection/root step (third-party scope).
+- Commented with evidence and path to reopen if another root path
+  reproduces the same issue or a Shark-en log shows the failure:
+  https://github.com/kpgc10kai/Shark-en/issues/223#issuecomment-7942973048
+  Removed needs-info, closed NOT_PLANNED.  #224 unaffected (open,
+  needs-info, deadline2026-12-24 17:01:37JST).  After closure:
+  open Issues11, PR0, open-issue comments62; #223 comments2, unlocked.
+  No device access.
