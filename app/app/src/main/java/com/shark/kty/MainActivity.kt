@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.Manifest
 import android.content.Intent
@@ -234,7 +234,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import com.selach.kty.ui.FalcateSpacing
+import com.shark.kty.ui.FalcateSpacing
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.ContentCopy
@@ -249,21 +249,21 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import android.content.ClipData
 import android.content.ClipboardManager
-import com.selach.kty.ui.theme.FalcateTheme
+import com.shark.kty.ui.theme.FalcateTheme
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.LayoutDirection
-import com.selach.kty.ui.FALCATE_PREFS
-import com.selach.kty.ui.FalcateBlurStyle
-import com.selach.kty.ui.FalcateDensity
-import com.selach.kty.ui.FalcateLanguage
-import com.selach.kty.ui.FalcateNavStyle
-import com.selach.kty.ui.FalcateUiSettings
-import com.selach.kty.ui.loadFalcateUiSettings
-import com.selach.kty.ui.morphBlurRadiusDp
-import com.selach.kty.ui.saveFalcateUiSettings
+import com.shark.kty.ui.FALCATE_PREFS
+import com.shark.kty.ui.FalcateBlurStyle
+import com.shark.kty.ui.FalcateDensity
+import com.shark.kty.ui.FalcateLanguage
+import com.shark.kty.ui.FalcateNavStyle
+import com.shark.kty.ui.FalcateUiSettings
+import com.shark.kty.ui.loadFalcateUiSettings
+import com.shark.kty.ui.morphBlurRadiusDp
+import com.shark.kty.ui.saveFalcateUiSettings
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
@@ -558,7 +558,7 @@ internal data class LocalLicense(
 
 internal val localLicenses = listOf(
     LocalLicense(
-        "Selach (this project)",
+        "Shark-en (this project)",
         "Project's own code",
         "GPL-3.0",
         "licenses/GPL-3.0.txt",
@@ -3738,7 +3738,7 @@ M3Switch(checked = checked)
                 Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
             )
         }.getOrNull() ?: return false
-        val target = "$packageName/com.selach.kty.PairingAccessibilityService"
+        val target = "$packageName/com.shark.kty.PairingAccessibilityService"
         return enabled.split(':').any { it.equals(target, ignoreCase = true) }
     }
 

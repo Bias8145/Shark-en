@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.content.Context
 import java.io.File

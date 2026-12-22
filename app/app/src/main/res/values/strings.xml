@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- About / credits -->
-    <string name="about_credit_self">Selach (this project)</string>
+    <string name="about_credit_self">Shark-en (this project)</string>
     <string name="about_code_self">Project\'s own code</string>
     <string name="about_third_party">Third-party sources, attribution and notices</string>
     <string name="about_kernel_modules">Kernel modules shipped with the app</string>
     <string name="about_mit_reference">MIT-licensed reference implementation</string>
-    <string name="about_credit_note">Selach by Khaliq. Root function, payloads and kernel profiles are maintained in this project, under their respective licenses.</string>
+    <string name="about_credit_note">Shark-en, redesign and mod by Khaliq. Root function, payloads and kernel profiles are maintained in this project, under their respective licenses.</string>
 
     <!-- Common -->
     <string name="unknown">Unknown</string>
@@ -48,7 +48,7 @@
 
     <!-- Droidspaces -->
     <string name="droidspaces_support">Droidspaces support</string>
-    <string name="droidspaces_summary">Downloads the latest droidspaces_lkm module to Download/Selach, then flash it from the KernelSU manager.</string>
+    <string name="droidspaces_summary">Downloads the latest droidspaces_lkm module to Download/Shark-en, then flash it from the KernelSU manager.</string>
     <string name="droidspaces_module">Droidspaces module</string>
     <string name="download_module">Download module</string>
     <string name="fetching_release">Fetching the latest release…</string>
@@ -117,9 +117,9 @@
     <string name="view_source">View source</string>
     <string name="view_source_summary">View the source on GitHub</string>
     <string name="join_community">Join the community</string>
-    <string name="join_telegram">Selach on GitHub</string>
+    <string name="join_telegram">Shark-en on GitHub</string>
     <string name="feedback">Feedback</string>
-    <string name="feedback_summary">Open the Selach GitHub page</string>
+    <string name="feedback_summary">Open the Shark-en GitHub page</string>
     <string name="licenses">Open-source licenses</string>
     <string name="licenses_summary">Third-party open-source libraries used by this app and their licenses</string>
     <string name="license_text_missing">No license text declared</string>
@@ -149,7 +149,7 @@
     <string name="pairing_failed_retrying">Pairing failed, retrying</string>
     <string name="please_wait_auto_return">Please wait, returning automatically…</string>
     <string name="connect_service_not_found">ADB connect service not found</string>
-    <string name="please_open_app_manually">Open Selach and try again</string>
+    <string name="please_open_app_manually">Open Shark-en and try again</string>
     <string name="stop_search">Stop</string>
     <string name="adb_retry">Retry</string>
     <string name="cannot_find_pairing">Cannot find the pairing service</string>
@@ -164,7 +164,7 @@
     <!-- Shell supervisor -->
     <string name="shell_channel_name">Shell service</string>
     <string name="shell_channel_desc">Keeps the privileged shell running</string>
-    <string name="shell_notification_title">Selach Shell</string>
+    <string name="shell_notification_title">Shark-en Shell</string>
     <string name="shell_notification_connecting">Connecting to the privileged shell…</string>
     <string name="shell_notification_running">Privileged shell is running</string>    <!-- In-app pairing code -->
     <string name="pairing_code_dialog_title">Enter pairing code</string>
@@ -172,21 +172,21 @@
     <string name="pairing_code_hint">6-digit code</string>
     <string name="pairing_code_pair">Pair</string>
     <string name="pairing_code_cancel">Cancel</string>    <!-- Accessibility pairing helper -->
-    <string name="accessibility_service_label">Selach pairing helper</string>
+    <string name="accessibility_service_label">Shark-en pairing helper</string>
     <string name="accessibility_service_description">Reads the six-digit pairing code from the Android wireless debugging dialog so you do not have to type it. Only the Settings app is observed.</string>
     <string name="accessibility_prompt_title">Enable automatic pairing?</string>
-    <string name="accessibility_prompt_message">Selach can read the pairing code from Settings automatically. Enable the Selach pairing helper under Accessibility to skip typing the code.</string>
+    <string name="accessibility_prompt_message">Shark-en can read the pairing code from Settings automatically. Enable the Shark-en pairing helper under Accessibility to skip typing the code.</string>
     <string name="accessibility_prompt_open">Open settings</string>
     <string name="accessibility_prompt_skip">Not now</string>
     <string name="pairing_notification_required_title">Notifications are off</string>
-    <string name="pairing_notification_required_message">Selach shows the pairing-code field in a notification. Enable notifications for Selach, then tap Wireless ADB again.</string>
-    <string name="pairing_notification_settings">Open notification settings</string>    <!-- Selach identity / appearance -->
-    <string name="app_name">Selach</string>
+    <string name="pairing_notification_required_message">Shark-en shows the pairing-code field in a notification. Enable notifications for Shark-en, then tap Wireless ADB again.</string>
+    <string name="pairing_notification_settings">Open notification settings</string>    <!-- Shark-en identity / appearance -->
+    <string name="app_name">Shark-en</string>
     <string name="app_descriptor">Kernel root, precisely.</string>
     <string name="about_developer">Khaliq</string>
-    <string name="about_developer_role">Developer</string>
-    <string name="about_origin">Selach by Khaliq. Root function, payloads and kernel profiles are maintained in this project, under their respective licenses.</string>
-    <string name="about_icon_credit">Icon: chip with toggle cutouts, drawn for Selach.</string>
+    <string name="about_developer_role">Developer · mod &amp; redesign</string>
+    <string name="about_origin">Shark-en, redesign and mod by Khaliq. Root function, payloads and kernel profiles are maintained in this project, under their respective licenses.</string>
+    <string name="about_icon_credit">Icon: chip with toggle cutouts, drawn for Shark-en.</string>
     <string name="about_design_credit">Design: iOS-style interface. Animation: functional Lottie (root key, pulse, gear, check, error, search, history, palette).</string>
     <string name="appearance">Appearance</string>
     <string name="monet_theme">Monet theme</string>
@@ -226,7 +226,7 @@
     <string name="filter_all">All</string>
     <string name="filter_error">Errors</string>
     <string name="filter_warning">Warnings</string>
-    <string name="about_lottie_credit">Animation: original functional Lottie artwork in the Selach palette, designed after Lottie Simple License candidates by Louie, Tcharles Coutinho, Tony, Tiana, Luis Pérez, Sokaina Baouch, Cyril and Houssem Ismail (lottiefiles.com). The chip is the installed app icon only.</string>
+    <string name="about_lottie_credit">Animation: original functional Lottie artwork in the Shark-en palette, designed after Lottie Simple License candidates by Louie, Tcharles Coutinho, Tony, Tiana, Luis Pérez, Sokaina Baouch, Cyril and Houssem Ismail (lottiefiles.com). The chip is the installed app icon only.</string>
     <string name="nav_blur_settings">Navigation, blur &amp; display</string>
     <string name="theme_mode">Theme</string>
     <string name="theme_system">System</string>

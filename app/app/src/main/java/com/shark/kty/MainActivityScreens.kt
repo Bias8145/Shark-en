@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.Manifest
 import android.content.Intent
@@ -210,10 +210,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import com.selach.kty.ui.FalcateAnim
-import com.selach.kty.ui.FalcateSpacing
+import com.shark.kty.ui.FalcateAnim
+import com.shark.kty.ui.FalcateSpacing
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.selach.kty.ui.FalcateLottie
+import com.shark.kty.ui.FalcateLottie
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
@@ -231,7 +231,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import com.selach.kty.ui.theme.FalcateTheme
+import com.shark.kty.ui.theme.FalcateTheme
 
 // Split from MainActivity.kt for maintainability; UI only, same behavior.
 
@@ -1293,7 +1293,7 @@ M3Group {
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Selach log ${entry.startTime}")
+                    putExtra(Intent.EXTRA_SUBJECT, "Shark-en log ${entry.startTime}")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 runCatching {
@@ -1312,7 +1312,7 @@ M3Group {
         }
         lifecycleScope.launch(Dispatchers.IO) {
             val dir = File(cacheDir, "export").apply { mkdirs() }
-            val out = File(dir, "selach-live-log-${System.currentTimeMillis()}.txt")
+            val out = File(dir, "shark-en-live-log-${System.currentTimeMillis()}.txt")
             out.writeText(text)
             val uri = runCatching {
                 FileProvider.getUriForFile(
@@ -1329,7 +1329,7 @@ M3Group {
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Selach live log")
+                    putExtra(Intent.EXTRA_SUBJECT, "Shark-en live log")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 runCatching {

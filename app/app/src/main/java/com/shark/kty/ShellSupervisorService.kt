@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.app.Notification
 import android.app.NotificationChannel

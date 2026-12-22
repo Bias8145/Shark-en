@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.content.Context
 import android.content.pm.PackageManager
@@ -34,8 +34,8 @@ sealed interface UpdateCheckResult {
 
 object UpdateChecker {
     private const val GITHUB_API =
-        "https://api.github.com/repos/Bias8145/Shark-en/releases/latest"
-    private const val USER_AGENT = "Selach-Updater"
+        "https://api.github.com/repos/kpgc10kai/Shark-en/releases/latest"
+    private const val USER_AGENT = "Shark-en-Updater"
 
     suspend fun check(context: Context): UpdateCheckResult = withContext(Dispatchers.IO) {
         val current = context.packageManager
@@ -67,7 +67,7 @@ object UpdateChecker {
         if (json.optBoolean("prerelease", false)) return null
 
         val tag = json.optString("tag_name").ifBlank { json.optString("name") }
-        val version = tag.removePrefix("Selach_").removePrefix("Shark-en_")
+        val version = tag.removePrefix("v").removePrefix("V").removePrefix("Shark-en_")
             .removePrefix("v").removePrefix("V")
         if (version.isBlank()) return null
 
@@ -107,7 +107,7 @@ object UpdateChecker {
                 ?.let(::extractSha256)
             ?: extractSha256(releaseBody)
         val pageUrl = json.optString("html_url").ifBlank {
-            "https://github.com/Bias8145/Shark-en/releases/tag/$tag"
+            "https://github.com/kpgc10kai/Shark-en/releases/tag/$tag"
         }
         return UpdateInfo(
             version = version,
@@ -138,7 +138,7 @@ object UpdateChecker {
         val safeName = info.apk.name
             .substringAfterLast('/')
             .substringAfterLast('\\')
-            .ifBlank { "Selach-${info.version}.apk" }
+            .ifBlank { "Shark-${info.version}.apk" }
         val target = File(dir, safeName)
 
         val conn = (URL(info.apk.url).openConnection() as HttpURLConnection).apply {
@@ -212,7 +212,7 @@ object UpdateChecker {
      * 2.5.1. Compare the upstream base version first, then the en revision.
      */
     private fun parseVersion(version: String): ForkVersion {
-        val base = version.removePrefix("Selach_").removePrefix("Shark-en_")
+        val base = version.removePrefix("Shark-en_")
             .substringBefore("-en", version).trim()
         val baseParts = Regex("\\d+").findAll(base).map { it.value.toInt() }.take(4).toList()
         val en = Regex("-en\\.(\\d+)").find(version)?.groupValues?.get(1)?.toIntOrNull() ?: 0

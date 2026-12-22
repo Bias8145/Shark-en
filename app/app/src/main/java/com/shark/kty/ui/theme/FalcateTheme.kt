@@ -1,4 +1,4 @@
-package com.selach.kty.ui.theme
+package com.shark.kty.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

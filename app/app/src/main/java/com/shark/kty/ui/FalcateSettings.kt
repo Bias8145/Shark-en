@@ -1,4 +1,4 @@
-package com.selach.kty.ui
+package com.shark.kty.ui
 
 import android.content.SharedPreferences
 import android.os.Build

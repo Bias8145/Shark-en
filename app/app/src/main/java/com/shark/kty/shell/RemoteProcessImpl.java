@@ -1,4 +1,4 @@
-package com.selach.kty.shell;
+package com.shark.kty.shell;
 
 import android.os.ParcelFileDescriptor;
 import android.util.Log;

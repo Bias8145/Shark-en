@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.Manifest
 import android.content.ComponentName
@@ -211,16 +211,16 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar as M3TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import com.selach.kty.ui.FalcateAnim
-import com.selach.kty.ui.FalcateSpacing
-import com.selach.kty.ui.FalcateLottie
-import com.selach.kty.ui.theme.FalcateTheme
-import com.selach.kty.ui.theme.falcateHeroColors
-import com.selach.kty.ui.FalcateBlurStyle
-import com.selach.kty.ui.FalcateDensity
-import com.selach.kty.ui.FalcateLanguage
-import com.selach.kty.ui.FalcateNavStyle
-import com.selach.kty.ui.FalcateThemeMode
+import com.shark.kty.ui.FalcateAnim
+import com.shark.kty.ui.FalcateSpacing
+import com.shark.kty.ui.FalcateLottie
+import com.shark.kty.ui.theme.FalcateTheme
+import com.shark.kty.ui.theme.falcateHeroColors
+import com.shark.kty.ui.FalcateBlurStyle
+import com.shark.kty.ui.FalcateDensity
+import com.shark.kty.ui.FalcateLanguage
+import com.shark.kty.ui.FalcateNavStyle
+import com.shark.kty.ui.FalcateThemeMode
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.FilterChip

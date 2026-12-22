@@ -21,7 +21,7 @@ plugins {
 }
 
 android {
-    namespace = "com.selach.kty"
+    namespace = "com.shark.kty"
     compileSdk {
         version = release(37) {
             minorApiLevel = 0
@@ -29,7 +29,7 @@ android {
     }
     buildToolsVersion = "37.0.0"
     defaultConfig {
-        applicationId = "com.selach.kty"
+        applicationId = "com.shark.kty"
         minSdk = 33
         targetSdk = 37
         // CI stamps the release tag so the in-app updater can compare versions.

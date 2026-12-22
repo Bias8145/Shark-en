@@ -1,4 +1,4 @@
-package com.selach.kty.ui
+package com.shark.kty.ui
 
 import androidx.compose.ui.unit.dp
 

@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -24,7 +24,7 @@ object RootActivityNotifier {
         if (!canPost(context)) return
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_falcate)
-            .setContentTitle("Selach")
+            .setContentTitle("Shark-en")
             .setContentText(context.getString(R.string.root_activity_running))
             .setColor(0xFF007AFF.toInt())
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
@@ -43,7 +43,7 @@ object RootActivityNotifier {
         if (!canPost(context)) return
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_falcate)
-            .setContentTitle("Selach")
+            .setContentTitle("Shark-en")
             .setContentText(
                 context.getString(
                     if (success) R.string.root_activity_success
@@ -81,7 +81,7 @@ object RootActivityNotifier {
             manager.createNotificationChannel(
                 NotificationChannel(
                     CHANNEL_ID,
-                    "Selach root activity",
+                    "Shark-en root activity",
                     NotificationManager.IMPORTANCE_LOW
                 ).apply { setShowBadge(false) }
             )

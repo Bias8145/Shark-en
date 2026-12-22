@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.accessibilityservice.AccessibilityService
 import android.util.Log

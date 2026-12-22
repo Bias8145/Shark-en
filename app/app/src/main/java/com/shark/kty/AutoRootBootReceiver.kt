@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.content.BroadcastReceiver
 import android.content.Context

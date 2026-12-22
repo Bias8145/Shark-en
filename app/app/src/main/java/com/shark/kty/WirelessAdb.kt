@@ -1,4 +1,4 @@
-package com.selach.kty
+package com.shark.kty
 
 import android.util.Log
 import roro.stellar.manager.StellarSettings

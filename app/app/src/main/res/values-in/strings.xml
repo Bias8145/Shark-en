@@ -121,16 +121,16 @@
     <string name="auto_root_on_boot">Root otomatis saat boot</string>
     <string name="susfs_support">Dukungan SUSFS</string>
     <string name="vfs_support">Dukungan VFS</string>
-    <string name="shell_notification_title">Selach Shell</string>
+    <string name="shell_notification_title">Shark-en Shell</string>
     <string name="shell_notification_connecting">Menghubungkan shell istimewa…</string>
     <string name="shell_notification_running">Shell istimewa berjalan</string>
-    <!-- Selach: terjemahan ID lengkap -->
-    <string name="about_credit_self">Selach (proyek ini)</string>
+    <!-- Shark-en: terjemahan ID lengkap -->
+    <string name="about_credit_self">Shark-en (proyek ini)</string>
     <string name="about_code_self">Kode proyek sendiri</string>
     <string name="about_third_party">Sumber pihak ketiga, atribusi, dan pemberitahuan</string>
     <string name="about_kernel_modules">Modul kernel yang disertakan aplikasi</string>
     <string name="about_mit_reference">Implementasi referensi berlisensi MIT</string>
-    <string name="about_credit_note">Selach oleh Khaliq. Fungsi root, payload, dan profil kernel dirawat di proyek ini, sesuai lisensi masing-masing.</string>
+    <string name="about_credit_note">Shark-en, redesign dan mod oleh Khaliq. Fungsi root, payload, dan profil kernel dirawat di proyek ini, sesuai lisensi masing-masing.</string>
     <string name="unknown">Tidak diketahui</string>
     <string name="download">Unduh</string>
     <string name="ok">OK</string>
@@ -156,7 +156,7 @@
     <string name="unknown_size">Ukuran tidak diketahui</string>
     <string name="current_version">Saat ini v%1$s</string>
     <string name="droidspaces_support">Dukungan Droidspaces</string>
-    <string name="droidspaces_summary">Mengunduh modul droidspaces_lkm terbaru ke Download/Selach, lalu flash dari manager KernelSU.</string>
+    <string name="droidspaces_summary">Mengunduh modul droidspaces_lkm terbaru ke Download/Shark-en, lalu flash dari manager KernelSU.</string>
     <string name="droidspaces_module">Modul Droidspaces</string>
     <string name="download_module">Unduh modul</string>
     <string name="fetching_release">Mengambil rilis terbaru…</string>
@@ -186,9 +186,9 @@
     <string name="view_source">Lihat sumber</string>
     <string name="view_source_summary">Lihat sumber di GitHub</string>
     <string name="join_community">Gabung komunitas</string>
-    <string name="join_telegram">Selach di GitHub</string>
+    <string name="join_telegram">Shark-en di GitHub</string>
     <string name="feedback">Masukan</string>
-    <string name="feedback_summary">Buka halaman GitHub Selach</string>
+    <string name="feedback_summary">Buka halaman GitHub Shark-en</string>
     <string name="licenses">Lisensi open-source</string>
     <string name="licenses_summary">Library open-source pihak ketiga yang dipakai aplikasi ini dan lisensinya</string>
     <string name="license_text_missing">Tidak ada teks lisensi yang dinyatakan</string>
@@ -217,7 +217,7 @@
     <string name="pairing_failed_retrying">Pairing gagal, mencoba lagi</string>
     <string name="please_wait_auto_return">Tunggu, kembali otomatis…</string>
     <string name="connect_service_not_found">Layanan koneksi ADB tidak ditemukan</string>
-    <string name="please_open_app_manually">Buka Selach dan coba lagi</string>
+    <string name="please_open_app_manually">Buka Shark-en dan coba lagi</string>
     <string name="stop_search">Berhenti</string>
     <string name="adb_retry">Coba lagi</string>
     <string name="cannot_find_pairing">Tidak dapat menemukan layanan pairing</string>
@@ -236,21 +236,21 @@
     <string name="pairing_code_hint">Kode 6 digit</string>
     <string name="pairing_code_pair">Pairing</string>
     <string name="pairing_code_cancel">Batal</string>
-    <string name="accessibility_service_label">Helper pairing Selach</string>
+    <string name="accessibility_service_label">Helper pairing Shark-en</string>
     <string name="accessibility_service_description">Membaca kode pairing enam digit dari dialog Wireless debugging Android agar kamu tidak perlu mengetiknya. Hanya aplikasi Pengaturan yang diamati.</string>
     <string name="accessibility_prompt_title">Aktifkan pairing otomatis?</string>
-    <string name="accessibility_prompt_message">Selach dapat membaca kode pairing dari Pengaturan secara otomatis. Aktifkan helper pairing Selach di Aksesibilitas untuk melewati pengetikan kode.</string>
+    <string name="accessibility_prompt_message">Shark-en dapat membaca kode pairing dari Pengaturan secara otomatis. Aktifkan helper pairing Shark-en di Aksesibilitas untuk melewati pengetikan kode.</string>
     <string name="accessibility_prompt_open">Buka pengaturan</string>
     <string name="accessibility_prompt_skip">Nanti saja</string>
     <string name="pairing_notification_required_title">Notifikasi nonaktif</string>
-    <string name="pairing_notification_required_message">Selach menampilkan kolom kode pairing di notifikasi. Aktifkan notifikasi untuk Selach, lalu ketuk Wireless ADB lagi.</string>
+    <string name="pairing_notification_required_message">Shark-en menampilkan kolom kode pairing di notifikasi. Aktifkan notifikasi untuk Shark-en, lalu ketuk Wireless ADB lagi.</string>
     <string name="pairing_notification_settings">Buka pengaturan notifikasi</string>
-    <string name="app_name">Selach</string>
+    <string name="app_name">Shark-en</string>
     <string name="app_descriptor">Kernel root, precisely.</string>
     <string name="about_developer">Khaliq</string>
-    <string name="about_developer_role">Developer</string>
-    <string name="about_origin">Selach oleh Khaliq. Fungsi root, payload, dan profil kernel dirawat di proyek ini, sesuai lisensi masing-masing.</string>
-    <string name="about_icon_credit">Ikon: chip dengan cutout toggle, digambar untuk Selach.</string>
+    <string name="about_developer_role">Developer · mod &amp; redesign</string>
+    <string name="about_origin">Shark-en, redesign dan mod oleh Khaliq. Fungsi root, payload, dan profil kernel dirawat di proyek ini, sesuai lisensi masing-masing.</string>
+    <string name="about_icon_credit">Ikon: chip dengan cutout toggle, digambar untuk Shark-en.</string>
     <string name="about_design_credit">Desain: antarmuka gaya iOS. Animasi: Lottie fungsional (kunci root, pulse, gear, centang, error, cari, riwayat, palet).</string>
     <string name="extras_risk_antiroot">Menyembunyikan popup keamanan setelah root; aktifkan hanya bila kamu memahami peringatannya.</string>
     <string name="extras_risk_soft_reboot">Memulai ulang framework Android setelah root agar modul dapat aktif.</string>
@@ -258,7 +258,7 @@
     <string name="extras_risk_unload_guard">Melepas penjaga keamanan kernel setelah root; mengurangi perlindungan kernel.</string>
     <string name="extras_risk_susfs">Mengaktifkan dukungan SUSFS di manager yang dimuat.</string>
     <string name="extras_risk_vfs">Mengaktifkan dukungan VFS di manager yang dimuat.</string>
-    <string name="about_lottie_credit">Animasi: karya Lottie fungsional orisinal dalam palet Selach, dirancang mengikuti kandidat Lottie Simple License oleh Louie, Tcharles Coutinho, Tony, Tiana, Luis Pérez, Sokaina Baouch, Cyril, dan Houssem Ismail (lottiefiles.com). Chip hanya ikon aplikasi terinstal.</string>
+    <string name="about_lottie_credit">Animasi: karya Lottie fungsional orisinal dalam palet Shark-en, dirancang mengikuti kandidat Lottie Simple License oleh Louie, Tcharles Coutinho, Tony, Tiana, Luis Pérez, Sokaina Baouch, Cyril, dan Houssem Ismail (lottiefiles.com). Chip hanya ikon aplikasi terinstal.</string>
     <!-- Empty states / context menu / icon picker / root activity -->
     <string name="no_results_title">Tidak ada hasil</string>
     <string name="no_results_summary">Tidak ada yang cocok dengan filter saat ini.</string>

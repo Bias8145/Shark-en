@@ -1,10 +1,10 @@
-package com.selach.kty
+package com.shark.kty
 
-import com.selach.kty.ui.FalcateBlurStyle
-import com.selach.kty.ui.FalcateThemeMode
-import com.selach.kty.ui.FalcateUiSettings
-import com.selach.kty.ui.falcateTextScale
-import com.selach.kty.ui.morphBlurRadiusDp
+import com.shark.kty.ui.FalcateBlurStyle
+import com.shark.kty.ui.FalcateThemeMode
+import com.shark.kty.ui.FalcateUiSettings
+import com.shark.kty.ui.falcateTextScale
+import com.shark.kty.ui.morphBlurRadiusDp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

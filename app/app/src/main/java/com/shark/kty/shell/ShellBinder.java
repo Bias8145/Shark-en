@@ -1,4 +1,4 @@
-package com.selach.kty.shell;
+package com.shark.kty.shell;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;
