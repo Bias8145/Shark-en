@@ -4347,3 +4347,20 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   2026-12-24 17:01:37JST.
 - No other updates; reviews0.  Latest android-build still50986476458,
   success on main2429cc5.  No device access.
+
+### 17:11 JST edit #224 needs-info comment to give commands
+
+- Owner asked that information requests provide copy-paste commands,
+  without describing the reporter as a beginner.
+- Edited existing #224 comment id7942421563 in place (new updated_at
+  08:11:39Z; no new comment added).  It now asks the reporter to run in
+  Termux or `adb shell`: `uname -r`, `getprop ro.product.device`,
+  `ro.product.model`, `ro.build.fingerprint`, and dumpsys package
+  com.shark.kty for versionName/versionCode.  Then reboot, open Shark-en,
+  connect their backend, Logs -> Share/Export the `.log`, and say whether
+  the backend is Wireless ADB or Shizuku.  Still says not to tap
+  One-click on the unsupported kernel and no support/fix/ETA promised.
+- #224 remains open/needs-info, comments1; open counts unchanged
+  (Issues12, PR0, comments63).  The edit does not create a new comment;
+  keep the 48h deadline tied to the original comment time, 2026-12-24
+  17:01:37JST, pending any actual reply.
