@@ -3115,7 +3115,13 @@ class MainActivity : ComponentActivity() {
 
     private fun resolveOnePlus13Variant(): ExploitKind {
         val identity = "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase()
-        return if (identity.contains("X8") || identity.contains("X8PRO")) {
+        // Do not match a generic "X8" substring here: OPPO Find X8 models
+        // share the gc4127 kernel string and must keep the generic CVE66118
+        // self-risk path.  Only the POCO X8 Pro Max is the experimental
+        // variant whose fake-cred test failed and which stable must gate.
+        return if (identity.contains("POCO X8 PRO MAX") ||
+            identity.contains("2602BPC18G")
+        ) {
             ExploitKind.CVE66118_X8PROMAX
         } else {
             ExploitKind.CVE66118

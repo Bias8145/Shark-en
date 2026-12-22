@@ -86,11 +86,17 @@ name or a similar kernel string.
 
 ## Issue policy
 
-New kernels/profiles and per-device validation are not offered. New device
-support requests will be closed. A user success report for an unverified
-device is a user report, not validation, and does not change the stable
-table. For an untested manager/profile combination, the promotion rule
-above requires three consecutive clean-boot successes with logs. Bug
-reports with the required details on verified configurations remain
-welcome; reports on unverified combinations are at the reporter's own risk
-and no fix is promised.
+New device families/profiles and per-device validation are not offered. New
+device-support requests will be closed. A report for an already supported
+device family on an unmapped kernel is **not** a new-device request and must
+not be closed by that rule. If the reporter is willing to test a dedicated
+build and provide complete clean-boot logs, a test build may be considered.
+No success, compatibility, support or ETA is promised.
+
+A user success report for an unverified device or manager combination is a
+user report, not validation, and does not change the stable table. For an
+untested manager/profile combination, the promotion rule above requires
+three consecutive clean-boot successes with logs. Bug reports with the
+required details on verified configurations remain welcome; reports on
+unverified combinations are at the reporter's own risk and no fix is
+promised.

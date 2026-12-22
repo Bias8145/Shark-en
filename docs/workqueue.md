@@ -5213,3 +5213,46 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   English not-planned comment (7969217233,7969218554,7969219932) and was
   closed not planned; #235 cites duplicate #231.  After: open4
   (#148,#185,#216,#232), PR0, open comments30.  No other issue changes.
+
+### 07:05 JST owner correction: #233 reopened as OP12 test candidate; #236 X8 regression fix prepared
+
+- Owner correction: **OnePlus 12 is a supported device family; a new
+  kernel report for it is not a new-device request.**  My earlier closure
+  of **#233** (OnePlus12 CPH2581, kernel
+  `6.1.118-android14-11-o-g64180ab070e5`, Shark-en2.6.7/20607, screenshot
+  showed Unsupported) was wrong.  Edited my comment7969217233 to correct
+  the blanket statement; unlocked and reopened#233; posted comment
+  `...issues/233#issuecomment-7969371034`: if the reporter is willing to
+  test a dedicated build and provide complete clean-boot logs, we can
+  prepare one; no success/support promised.  Added label **needs-info**;
+  awaiting reporter's confirmation.  Images saved
+  `E:\rootsec_diag\shark-issue-reports\issue233-{1,2}.jpg`.
+- Policy wording updated in README/profile-policy: new device families
+  are not accepted, but an unmapped-kernel report for an **already
+  supported device family** is not a new-device request and may be
+  considered for a dedicated test build if the reporter will test and
+  provide complete logs.  No success/support/ETA promised.
+- New **#236** (ayyko-wewe, OP12? title OPPO Find X8, ColorOS17.0.0.120,
+  version200; body pasted Telegram log managerFinaSU/OPPO FindX8/
+  kernel gc4127/`RESULT=SUCCESS`6107ms, BOOT_REASON=kernel_panic).  Found
+  actual app regression: `resolveOnePlus13Variant()` matched any
+  identity containing `X8`, sending OPPO Find X8 and Find X8 Ultra
+  (generic CVE66118 kernels gc4127/g9bc) to CVE66118_X8PROMAX, which
+  stable gates to Unsupported.  v2.5.1-en.8 has generic mapping for
+  gc4127 and no such resolver.  #236 is not a new-device request; it is
+  an open bug.  Comment7969427434 explains confirmed regression, fix in
+  preparation/not released, and requests current Shark-en version,
+  ro.product.device, full fingerprint, ColorOS build, complete log.
+  Added **bug,needs-info**.
+- Branch `fix/x8-model-routing` from main8e7c9d4.  Changed resolver to
+  gate only `POCO X8 PRO MAX` or model number `2602BPC18G` to
+  X8PROMAX; other identities (including OPPO Find X8/Ultra) use generic
+  CVE66118.  Built signed preview `2.6.9-x8-route-preview`/20613
+  successfully (32812846 bytes, SHA
+  83B1E7963D8B02DAAD7E11C251B03470ACE20B1AE5EA974C39DC02E807FC0F34),
+  installed on OP12; app still maps `CVE-2026-98260-6.1.157`, KernelSU
+  selected, no unsupported/untested-manager warning.  No X8 hardware
+  available, so target-device path verified by source/build only.  Not
+  merged/released; latest published remains2.6.8.
+- After actions: open6 (#148,#185,#216,#232,#233,#236), PR0, comments33;
+  #233/#236 both needs-info.  Latest Release2.6.8.

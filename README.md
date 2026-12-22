@@ -3,12 +3,13 @@
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
 > [!IMPORTANT]
-> **Support is profile-based. New device-specific validation is closed.**
+> **Support is profile-based. New device families are not accepted.**
 >
 > - The app matches the exact full kernel release (`uname -r`) to a known profile. The table below records tested configurations; it is **not an allowlist**.
 > - Other devices or regional variants sharing a mapped kernel may be tried **at your own risk**. They are not verified or supported; crashes, reboots, data loss, or an unbootable device are possible.
 > - Known untested collisions show an **Untested device profile** warning and require confirmation before One-click root. Unknown kernel releases remain unsupported.
-> - New kernels/profiles and per-device validation are not offered. New device-support requests will be closed. Requests sent via Telegram will be ignored and deleted.
+> - New device families/profiles and per-device validation are not offered. New device-support requests will be closed. Requests sent via Telegram will be ignored and deleted.
+> - A report for an **already supported device family** (for example, OnePlus 12) on an unmapped kernel is not a new-device request. If the reporter is willing to test a dedicated build and provide complete clean-boot logs, a test build may be considered. No success, compatibility, support or ETA is promised.
 >
 > See [Profile-based access and self-risk policy](docs/profile-policy.md).
 
