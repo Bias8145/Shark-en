@@ -4752,3 +4752,37 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - After actions: open11, PR0, comments70.  Latest main CI success is
   run51047762125 on mainb2859b9.  OP12 Release remains withheld
   (BakaSU3/3 unmet).  No device access this patrol.
+
+### 21:16 JST second additional BakaSU set: 2/3 success (cumulative 5/9)
+
+- Owner thought BakaSU itself may not be bad and asked for three more.
+  Conditions unchanged: candidate20610, new kernel, BakaSU, Shizuku-Next
+  14.0.47-next.  Rebooted before trial7 (latest previously used boot was
+  a clean post-failure boot but had been idle ~32min); each trial one
+  tap on a fresh boot, no same-boot retry.
+- Trial7: boot ID 80a72564…, start21:09:18, manager in ~8s on same boot,
+  uid0/Enforcing/kernelsu307200 Live.  Log
+  `bakasu-newkernel-run7-20261222-210918.log`: MANAGER=BakaSU,
+  RESULT=SUCCESS, EXIT0, **DURATION7111ms**; SHA-256
+  4A735EC0416831E2EA89BA42EFCF437E5779807E1F4DE5F3CC3B0DAC2192E9FB.
+- Trial8: fresh boot ID14213891…, start21:10:41, manager ~8s same boot,
+  root checks same.  Log `bakasu-newkernel-run8-20261222-211041.log`:
+  RESULT=SUCCESS, EXIT0, **DURATION7061ms**; SHA-256
+  8BBC18C3BB646EE86E3F18903ACD8A9A8D402F083EA47AEA75B72F8C397D5DE3.
+- Trial9: fresh boot ID4ec3b762…, start21:12:03, tap21:12:05.  No
+  manager within140s; History **Failed120.3s**.  Partial log,123 lines:
+  `plant1 free_seen=1 burst hit=0 after30001ms` (after ~7s at the
+  `stage fake_uid` attempt), burst missed, held zombie, at120s
+  `exploit did not exit within120s; temp root failed`, EXPLOIT exit-1,
+  RESULT=FAIL, EXIT=-1, **DURATION120318ms**, KernelSU module not loaded.
+  Saved `bakasu-newkernel-run9-20261222-211203-partial.log`, SHA-256
+  ede61e66329a3a86bfa320abddea3de7a0ab3534c705f8d8393d704e6d3033c4.
+  No same-boot retry.
+- After failure held process remained; rebooted at21:15:06 to clear it.
+  New boot ID06f94ae5…, uptime26s, root absent.
+- New set **2/3**.  BakaSU+Shizuku-Next cumulative **5 successes /
+  4 failures in9 trials** (sets2/3,1/3,2/3).  BakaSU+officialShizuku
+  earlier2/3.  BakaSU3/3 still unmet; candidate remains branch-only doc
+  commit9cf206b, **no merge/release**, #224 unchanged.  KernelSU+
+  Shizuku-Next4/4 remains valid separately.  No GitHub comment for these
+  BakaSU trials.
