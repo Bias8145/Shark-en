@@ -5048,9 +5048,10 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Scope previous patrol23:00 through00:00, plus in-patrol actions.
   At input: open5 (#148,#185,#216,#217,#228), PR0, open comments44.
   New #228 (23:24) was the only updated issue.  External comments in the
-  period: arxeus-x posted five follow-up comments (14:38,14:44,14:48,
-  14:49,14:53Z) with screenshots; our normal comments:2 (23:30 request,
-  then acknowledgment/close).  Review comments0/reviews0.  New close1
+  period: arxeus-x posted six comments (initial evidence at14:29:58Z plus
+  five follow-ups at14:38:50,14:44:27,14:48:47,14:49:49,14:53:40Z) with
+  screenshots; our normal comments:2 (23:30:38Z request, then
+  acknowledgment/close at15:01:09Z).  Review comments0/reviews0.  New close1
   (#228).  After actions: **open4, PR0, open comments37**.
 - #228 reports Shark-en2.6.7/versionCode20607, OP12 .300 kernel g8d,
   BakaSU v1.0.0, Shizuku-Next14.0.47-next.  Read all attached images:
