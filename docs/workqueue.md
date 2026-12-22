@@ -5128,3 +5128,25 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - No other updates.  Latest release2.6.7; last known CI success
 51117158322 on5847153.  No device access.  #216 needs-info remains until
 22:34:59 JST; #148/#185 unresolved.
+
+### 05:30 JST own-side: #232 FinaSU request for CVE61157_FLOURITE profile
+
+- New **#232** by Hoan-Lua at20:26:02Z: "Please support root manager
+  FinaSU".  Image downloaded to
+  `E:\rootsec_diag\shark-issue-reports\issue232-evidence.jpg`: Redmi
+  Turbo3, kernel6.1.157-android14-11-g14047afecd8b-ab16012876, exploit
+  CVE-2026-98260-6.1.157-flourite, device Redmi Turbo3, fingerprint
+  Redmi/peridot/...OS4.0.3.0.XNPCNXM, Root manager dropdown only KernelSU.
+  User wants another manager because some apps block KernelSU package.
+- Code `managerChoices()` exposes KernelSU/FinaSU/BakaSU only for the
+  generic `CVE61157` OP12 profile; other CVE61157 variants use their own
+  native runners with a hardcoded KernelSU handoff and expose only
+  KernelSU.  Adding FinaSU to flourite needs a runner/handoff
+  implementation and validation, not just UI permission.  Commented
+  current limitation/no ETA/no support promise and left open as manager
+  support request: https://github.com/kpgc10kai/Shark-en/issues/232#issuecomment-7966596326
+- README Supported managers clarified: seven managers are app-wide;
+  availability is profile-specific; flourite/peridot example added.
+  After: open4 (#148,#185,#216,#232), PR0, open comments27.  Latest
+  release2.6.7, last known CI success51143343316 on224fb6c.  No device
+  access or code support changes.

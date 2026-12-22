@@ -291,7 +291,14 @@ maintainer-owned device, and the warning above applies unchanged.
 
 ## Supported managers
 
-Seven options are supported: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra, SukiSU Nova, YukiSU, and FinaSU.
+The app has seven manager options: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra,
+SukiSU Nova, YukiSU, and FinaSU. **Availability is profile-specific, not seven
+options on every kernel.** The generic OnePlus 12 `CVE61157` profile offers
+KernelSU, FinaSU and BakaSU; device-specific 6.1.157 variants use their own
+native runners and currently expose KernelSU only. For example, Redmi Turbo 3
+(peridot) / `CVE61157_FLOURITE` shows only KernelSU. Adding another manager
+there needs a matching runner/handoff and validation, not merely a dropdown
+entry ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)).
 
 Community manager report: SukiSU Nova completed one successful root on the
 Find X9 Ultra (CPH2841) `gb1d12d482d76` build with Shark-en 2.6.2
