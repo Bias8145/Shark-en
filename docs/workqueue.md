@@ -4390,3 +4390,23 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   needs-info, deadline2026-12-24 17:01:37JST).  After closure:
   open Issues11, PR0, open-issue comments62; #223 comments2, unlocked.
   No device access.
+
+### 17:30 JST owner correction: #217 was outside the future-kernel policy
+
+- Owner pointed out README's stated policy: future kernel updates only
+  cover OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra.
+  OnePlus 13R (CPH2691) is not in that list, so the new OTA kernel
+  `6.1.157-android14-11-o-gf068d80bf43b` is outside the allowed future
+  kernel-update scope.
+- No owner instruction or approval to accept #217 was found in the
+  workqueue/session record.  At02:30 JST I classified it myself as an
+  existing-device compatibility regression (the scheduled "existing bug
+  reports are not new-device requests" rule does not authorize expanding
+  the supported future-kernel scope).  I then requested evidence, fetched
+  and checked the OTA, and produced the candidate branch/APK on that
+  self-classification.  This was my misapplication of policy.
+- Owner said **do not retract yet**.  No GitHub state changes were made
+  now: #217 remains open with its prior comments.  Do not close it,
+  delete the candidate branch/APK, or do further support work on #217
+  until the owner gives explicit instruction.  The existing README
+  policy is correct and was not changed.
