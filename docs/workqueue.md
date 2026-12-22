@@ -4311,3 +4311,39 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   duplicate/moderation notes only; review comments/reviews0.
   Latest run50985294489 (android-build) success on main fc0e192.
   No device action.
+
+### 17:00 JST patrol: #223 and #224 need information
+
+- Scope: previous patrol16:00 to17:00.  Entry open10 / PR0 / comments61.
+  New two issues, both zero comments:
+  - **#223** (Ajilll123, created07:34:57Z) "Zygisk Next Could not connect
+    to service on POCO C85 (dew) — jailbreak mode".  Reports Shark-en
+    jailbreak root works in KernelSU v3.3.2/jailbreak mode but Zygisk
+    Next1.5.3 says Could not connect to service; persists after
+    KernelSU soft reboot and reinstall.  Attachments downloaded to
+    `E:\rootsec_diag\patrol-20261222-1700\` (basic.txt/logcat.log/KSU
+    bugreport).  Bugreport gives dew_p_id / MODEL25078PC3EG / kernel
+    `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k`, but Shark-en
+    versionName field is an unfilled placeholder; packages table has
+    20605 (please confirm), backend missing, Shark-en log missing and
+    only soft reboot mentioned.  Added needs-info + English comment
+    asking those items and a cold clean-boot confirmation:
+    https://github.com/kpgc10kai/Shark-en/issues/223#issuecomment-7942420118
+  - **#224** (arxeus-x, created07:53:38Z) OnePlus12 CPH2573 Unsupported
+    after ColorOS17.0.2.300 OTA.  Body is one screenshot.  Downloaded
+    image shows kernel`6.1.157-android14-11-o-g8d67660c4543`, OnePlus12,
+    CPH2573IN fingerprint, KernelSU, Enforcing and Unsupported device.
+    Missing exact full uname including suffix, getprop device/model/
+    fingerprint as text, Shark-en versionName/versionCode, backend and
+    clean-boot full log.  Kernel string not found in current mappings.
+    Added needs-info + English comment, asked not to run One-click on
+    the unsupported kernel, no fix/ETA promise:
+    https://github.com/kpgc10kai/Shark-en/issues/224#issuecomment-7942421563
+- Both stay open (not new-device requests, not closed).  Old10 open
+  issues bodies/comments equal the16:00 full-read snapshot; the two new
+  bodies/comments were read in full.  After triage: open Issues12, PR0,
+  open-issue comments63.  needs-info: #216(old deadline2026-12-23
+  22:35JST), #223 deadline2026-12-24 17:01:34JST, #224 deadline
+  2026-12-24 17:01:37JST.
+- No other updates; reviews0.  Latest android-build still50986476458,
+  success on main2429cc5.  No device access.
