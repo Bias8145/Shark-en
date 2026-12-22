@@ -36,7 +36,10 @@ to panic); kunzite-family devices other than the verified POCO M8 5G global
 configuration (including `kunzite_p_eea`, and Redmi Note 15 5G with reported
 lag/reboots); and OnePlus 13R CPH2691 `17.0.1.200` / kernel
 `6.1.157-android14-11-o-gf068d80bf43b`, which statically matches the generic
-OP12 `k61157` profile but has no on-device test yet.
+OP12 `k61157` profile. It has a first user-reported success on 2.6.7
+(one success, 10229ms, after one attempt ended in an automatic soft-reboot);
+that is not a clean 3/3 validation, so it remains in the untested/self-risk
+category.
 
 When a single kernel release has several device-dependent engines, the app
 still uses device identifiers to choose among them. That heuristic is not a

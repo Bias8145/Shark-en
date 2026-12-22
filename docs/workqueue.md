@@ -5072,3 +5072,34 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   2026-12-21T13:34:59Z; 48h deadline2026-12-23 22:34:59 JST (not due).
   Remaining: #148 unresolved, #185 unresolved, #216 needs-info waiting,
   #217 awaiting reporter decision/test.  No device access.
+
+### 02:00 JST patrol: first user-reported 13R success; #217 closed complete
+
+- Scope00:00–02:00.  At entry open4 (#148,#185,#216,#217), PR0, open
+  comments37.  Only new update: **#217** comment at16:34:50Z by
+  TNVR-HSN; no new issues, PRs, reviews or other external comments.
+  After actions: **open3 (#148,#185,#216), PR0, open comments26**.
+- #217 reporter tested Shark-en2.6.7 on OnePlus13R CPH2691
+  CPH2691_17.0.1.200(EX01) / kernel6.1.157-android14-11-o-gf068d80bf43b:
+  first attempt automatically soft-rebooted near the end; second
+  succeeded in about10s.  Downloaded both attached logs to
+  `E:\rootsec_diag\issue217\`:
+  - failed first log 7650 bytes SHA9CC31E6A…036D: MANAGER=KernelSU,
+    MODEL=OnePlus13R, START22:10:41, ends22:10:49 after fake_euid
+    `burst hit=1 after18ms`, no RESULT/EXIT.
+  - success second log 9938 bytes SHAE876704D…7985: START22:16:37,
+    RESULT=SUCCESS, EXIT0, DURATION10229ms, `exploit exit=0`,
+    KernelSU module loaded, root confirmed.  Has an init-stage warning
+    (`stage incomplete: init stage failed`) like earlier successful
+    KernelSU runs, then reports success condition/handoff.
+  - Reporter also verified root and root retention after manual soft
+    reboot.  Logs have no BOOT_REASON/boot ID, and second attempt's
+    cold-boot state is not documented.  1 success/1 failure, not clean3/3.
+- Updated README13R row, docs/profile-policy.md example and
+  docs/op13r-17.0.1.200-profile-candidate.md with the first user-reported
+  success; still untested/self-risk, not stable.  Replied comment
+  7959874300 and closed **#217 completed**:
+  https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7959874300
+  Remaining unresolved: #148, #185; #216 needs-info deadline still
+  2026-12-23 22:34:59 JST.  Latest release2.6.7 still Latest; last CI
+  success51089966682 on2851a71.  No device access.
