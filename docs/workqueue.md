@@ -4047,3 +4047,44 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - After: open Issues **10**, PR 0, open-issue comments **61**.  Latest
   android-build is run 50935813303 at main `e786441`, completed success
   at 2026-12-22T00:31:25Z.  Official Latest remains Shark-en_2.6.5.
+
+### 11:30–12:00 JST own-side: OP16 302 brick firmware-change audit (no device)
+
+- GitHub at 11:57 JST: no new external activity (open Issues 10, PR 0,
+  open-issue comments 61; latest android-build 50940556838 success; Latest
+  Shark-en_2.6.5).  Owner supplied new context for the OP16 incident: the
+  inactive-slot patch after the302 update was done from **temporary root**,
+  and the module log showed a **patch-success** message.  Exact selections,
+  target slot, root provider and full log are still not available.
+- Wrote **`docs/op16-302-brick-firmware-analysis.md`** and linked it from
+  `docs/op16-302-compatibility.md`.  Direct cause remains **unconfirmed**.
+  Evidence: extracted旧301 selected images from
+  `op16-ota-301\payload.bin` and compared to302.  Large diffs are only
+  UEFI and TZ; xbl/xbl_config/keymaster/uefi_dtb/uefisecapp/etc small
+  tail metadata/signature-like changes.  UEFI: same145 blobs; after crude
+  printable-string masking only Sec TE (GUID8af0…, 198,856 bytes) has
+  non-string diffs; VariableDxe/BdsDxe/VerifiedBootDxe/GblAvb/Avf/
+  BootControl/SecRSA/Hash2Dxe/OplusSecurity/TzDxeLA/DxeCore/Pvmfw etc
+  normalized instruction agreement99.9–100%.  Sec TE 38,972→38,971 ins,
+  21 normalized blocks; no clear new secure-boot check found.
+- UefiSecApp: five LOAD segments are byte-identical301 vs302; only
+  non-loaded tail metadata differs.  `hawi_ta.exe` 1.1.28 succeeds on
+  both; old301/302 patched outputs differ only outside LOAD segments
+  (all five loaded segments identical).  So the delivered patch code is
+  the same; no evidence the patch itself changed/missed its hook on302.
+  TZ: version …180303.3→.5; main code atVA0x15669000 raw diff812,125B,
+  375,808 instructions both sides; normalized operands/addresses
+  agreement99.9% (raw87.7% mostly branch/address shifts).  No specific
+  rejection path identified; subtle TZ/UEFI change cannot be ruled out.
+- Temp-root check: `bl_flasher.sh` preflight only UID0/SoC/mounts/geom/
+  tools; no permanent-root requirement.  `hawi_write_entry` and `hawi_put`
+  verify writes by SHA-256 readback; success state is set only after
+  `hawi_run` and selected optional patches succeed.  So a genuine success
+  log makes silent write failure/temp-root-type alone unlikely; it does
+  not prove the correct target/options or bootability.  Need old301
+  1.1.28 success baseline, target-slot+options, slot/update sequencing,
+  root provider, and the full module log/screenshot.  Device remains
+  unavailable; no device I/O/flash/reboot.
+- Heavy Ghidra headless analysis was stopped on owner's caution; no
+  leftover Java/Ghidra processes.  No further heavy jobs.  This is a
+  preliminary static audit; do not state a proven brick cause.

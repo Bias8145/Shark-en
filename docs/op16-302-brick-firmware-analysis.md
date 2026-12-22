@@ -1,0 +1,161 @@
+# OP16 PYB110 17.0.2.302 boot failure — firmware-change audit (preliminary)
+
+Date: 2026-12-22 JST.  This extends
+[op16-302-compatibility.md](op16-302-compatibility.md) with a direct
+301-vs-302 binary comparison after the owner reported that a
+`gbl-root-hawi 1.1.28` inactive-slot patch left the phone unbootable.
+
+Status: **direct cause not identified**.  No device access, write, flash,
+or reboot was performed for this audit.  The phone is unreachable via
+ADB/fastboot and only the earlier 900E→9008 observation is available;
+no post-patch module log or slot state has been captured.
+
+## Owner-supplied context
+
+- The inactive-slot patch was done **after the local update to 302**,
+  from a **temporary root**, not a permanent root.
+- The module log displayed a **patch-success message**.
+- Exact button/checkbox selections, target-slot letter, root provider, and
+  full log text have not been provided.  No module log is in this repo.
+
+## Evidence and artifacts
+
+- Old 301 payload: `D:\...\default-workspace\op16-ota-301\payload.bin`.
+  Selected images extracted with per-op/hash verification to
+  `E:\rootsec_diag\op16-ota-302\extracted_301\`.
+- New 302 images: `E:\rootsec_diag\op16-ota-302\extracted\`.
+- Old/new manifests: `...\manifest_compare.json` (51 changed, 23 identical
+  of 74 partitions).
+- UEFI FV dumps and logs: `E:\rootsec_diag\op16-ota-302\uefi_compare\`.
+- TZ comparison outputs and patched UefiSecApp tests:
+  `E:\rootsec_diag\op16-ota-302\` and `...\hawi_ta_tests\`.
+
+## Partition-level differences (301 → 302)
+
+- Large functional-looking changes are concentrated in **`uefi`**
+  (2,096,055 differing bytes of 3,584,000) and **`tz`**
+  (2,324,459 differing bytes; size 4,116,480 → 4,112,384).
+- `xbl` (95 diff bytes), `xbl_config` (99), `keymaster` (101),
+  `uefi_dtb` (96), `uefisecapp` (98), `qecp` (96), `secretkeeper` (102):
+  the changes are small runs at the tail (version/signature/metadata
+  area).  They do not look like a wholesale code replacement; this is a
+  classification, not a proof that no byte carries semantics.
+- `xbl_ramdump` differs in 39,247 bytes; its only changed printable
+  strings are build date/UUID/version strings.
+- `vendor_boot`, `boot`, `vendor_dlkm`, `android_esp` are byte-identical
+  per the existing manifest comparison; `init_boot` differs only in
+  ramdisk `system/etc/ramdisk/build.prop` (167 bytes in the image;
+  `/init` is identical).  `qmcs` and `persist` are not OTA payloads.
+- TZ version string changes from `TZ.XF.6.1-00082.1-HAWI-1.180303.3`
+  to `...180303.5`; its changed strings are mostly removed QUP/SPI
+  diagnostics, with no new verification-related message found.
+
+## UEFI 301→302
+
+- FV parsing yields the same structure and the same 145 blobs on both
+  sides.  Nine blobs are byte-identical.  Of the 136 changed blobs, all
+  differing bytes fall inside printable-ASCII runs except **one**:
+  `pe_1_002.bin`, the **SECURITY_CORE / Sec** TE image
+  (GUID `8af09f13-44c5-96ec-1437-dd899cb5ee5d`, TE body 198,856 bytes).
+  This printable-string mask is a heuristic; it separates embedded
+  build paths from likely code, not a formal proof.
+- Key SecureBoot/bootpolicy modules — `VariableDxe`, `BdsDxe`,
+  `VerifiedBootDxe`, `GblAvbDxe`, `GblAvfDxe`, `BootControlDxe`,
+  `SecurityStubDxe`, `SecRSADxe`, `Hash2DxeCrypto`, `OplusSecurityDxe`,
+  `TzDxeLA`, `DxeCore`, `PvmfwDxe`, `ScmDxeCompat` — show
+  99.9–100% normalized instruction-sequence agreement.  The remaining
+  differences are at addresses where `.text` contains strings such as
+  `/code/source/...` (build paths), not around their normal code flow.
+- The one real-code candidate, Sec TE, has 38,972→38,971 disassembled
+  instructions and 21 changed normalized blocks (113 added/removed
+  instructions; normalized ratio 0.99855).  Its largest changed cluster
+  around RVA 0x5fa0–0x61a0 is visibly a path/error-string builder.  No
+  clear new secure-boot check was identified, but a subtle semantic
+  change in this rebuilt module has not been ruled out.
+
+## UefiSecApp and gbl-root-hawi
+
+- `uefisecapp.img` has five LOAD segments.  **All five loaded segments
+  are byte-identical between 301 and 302.**  The 98 differing bytes lie
+  after the last LOAD segment, in the final metadata/signature area.
+- `hawi_ta.exe` from `gbl-root-hawi 1.1.28` succeeds on both 301 and 302
+  stock inputs with the same hook=0x5a38, payload=0xdd64, 730-byte
+  payload.  Its patched outputs are
+  `E:\rootsec_diag\op16-ota-302\hawi_ta_tests\old301.uefisecapp.patched.img`
+  (SHA-256 B0EB9E9A…A33B) and
+  `...\new302.uefisecapp.patched.img` (SHA-256 3CA786BF…4E9B9).
+- The two patched files have **all five loaded segments byte-identical**;
+  only non-loaded metadata differs.  Thus the code delivered by the
+  patch is the same on 301 and 302; this audit found no evidence that
+  the patch itself generated different code or missed its hook on 302.
+
+## TZ 301→302
+
+- ELF64, 30 non-empty LOAD segments; several data segments shifted by
+  one page because one data segment shrank by 0x1000.  Matching by
+  virtual address: main code at VA 0x15669000 changed in 812,125 bytes;
+  executable VA 0xd8601000 and 0xd87a4000 changed in only 8 bytes each;
+  the first VA 0x14689000 segment has 28 differing bytes.  Most other
+  loaded code segments, including the 0xa2000 and 0x77000 blocks, are
+  byte-identical.
+- Capstone disassembly of the changed main code: 375,808 instructions on
+  both sides.  Raw operand text agrees 87.7%, but after normalizing
+  hexadecimal/numeric operands and addresses (to remove code-movement
+  and branch-displacement noise), RapidFuzz reports **99.9% agreement**.
+  So 302 is not a wholesale rewrite of TZ; there are only a small
+  fraction of semantic/opcode differences left.  Their function-level
+  meaning has not been identified.
+
+## What this means for the direct cause
+
+- The patched UefiSecApp's loaded code did not change.  The old and new
+  patched UefiSecApp are equivalent at load level.  This makes "the
+  module patched a different UefiSecApp code than it did on 301" an
+  unlikely explanation.
+- The modules that read/return UEFI SecureBoot variables (`VariableDxe`,
+  `BdsDxe`, etc.) did not gain an obvious new check.  The only UEFI
+  module with non-string code differences is Sec, and a new check was
+  not identified.  TZ changed, but its instruction stream is 99.9%
+  similar after address normalization; no specific rejection path was
+  found.
+- Therefore the evidence does **not** establish that a 302 security
+  change rejected the patch.  It also does not rule out a subtle
+  TZ/UEFI behavior difference.  The direct cause remains **unconfirmed**.
+- An equally plausible class is a setup/state mismatch: wrong target
+  slot, running patch after a reboot or before the local update fully
+  committed, omitting first-stage/vendor_boot patches that the prior
+  working setup used, or gbl-root-hawi 1.1.28 itself never having had a
+  successful 301 boot in the local records.  These inputs are missing.
+
+## Temporary-root question
+
+- In `bl_flasher.sh`, the preflight checks only UID 0, SoC/platform,
+  mounts, absence of symlinks, geometry and tool availability; there is
+  no permanent-root check and no root-type-specific branch.
+- `hawi_write_entry` hashes the written UefiSecApp and rejects a
+  readback mismatch.  `hawi_put` writes a staging file, syncs, moves it,
+  and checks source/destination hashes.  `run_flash` records success only
+  after `hawi_run` succeeds and any selected first-stage/vendor_boot
+  patch finishes without error.  A success status should therefore mean
+  the selected writes and readback checks completed; a silently failed
+  write is unlikely.
+- Temporary root disappearing on reboot is intended and does not undo
+  the already-flushed block-device writes.  Root type alone is not
+  evidence of a boot-failure cause.  It is still necessary to check the
+  actual log text (target slot, patch options, errors) and how the temp
+  root was obtained.
+
+## Missing inputs needed to narrow it
+
+1. Did the same 1.1.28 build successfully boot 301 before this attempt?
+2. Exact target slot shown and whether the update had completed and no
+   reboot occurred before the patch.  Confirm the target was the slot
+   that actually contained 302.
+3. Settings used: Patch Other Slot, Update qmcs on/off, first-stage
+   on/off, vendor_boot on/off.
+4. Full module log/status text or screenshot, with target/options and
+   `Boot files verified`/readback lines.
+5. Which temporary-root provider and manager were used.
+
+Without these (and with the phone unavailable for test/log retrieval),
+the direct boot-failure cause cannot be proven from firmware alone.
