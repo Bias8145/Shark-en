@@ -3991,3 +3991,1115 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - Remaining inputs: #210 author's two remaining clean-boot runs/logs,
   #217 spare-device tester, #216 needs-info answers, other existing
   open threads.  No new self-side work is possible now.
+
+### 09:30 JST patrol: #210 author reports three successes; full exports pending
+
+- New activity since 09:00: **#210** received one comment from `LK7U`
+  at 2026-12-22T00:01:19Z (09:01 JST) saying all three tests succeeded
+  using the same debug APK with a clean boot before each, plus a
+  screenshot of the History list.  No new open Issue, no new PR.
+- Downloaded the screenshot to
+  `E:\rootsec_diag\issue210-three-successes.jpg` (SHA-256
+  `2C40F7E94997B34EEAD608A457F11CB1512E520AD4F2B7E2287E0A39C75F06B8`).
+  Visual inspection: History shows three `Success` entries for POCO M8 5G
+  / CVE-2026-98260-6.6.118: 12-21 20:58:07 (13.5s), 20:52:31 (13.8s),
+  and 07:42:53 (14.2s).  The earlier success screenshot (`E:\rootsec_diag\
+  issue210-first-success.jpg`) has status bar 07:51, consistent with the
+  07:42 entry.  The earlier screenshot also shows KernelSU v3.3.2
+  (32767-7) Working [Jailbreak mode], LKM, kernel
+  6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k, POCO M8 5G,
+  fingerprint OS4.0.9.0.XPQMIXM, SELinux Enforcing.
+- Screenshot alone does not show build identity/boot IDs or prove the
+  clean-boot sequence.  Replied asking for the full exported History logs
+  for those three runs (or detail pages with boot ID/start/exit/duration/
+  build fields) to tie all three to the same debug APK and verify clean
+  boots.  Until reviewed this is **three reported successes, not
+  3/3-validated**.  No owner acceptance and no README/release change.
+  Comment https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7931740708
+- After reply: open Issues **10**, PR 0, open-issue comments **61**
+  (#210 now 17 comments).  #33 had only an `updated_at` change at
+  00:25:51Z.  **Correction (10:00 JST):** closed #50 did receive new
+  comments at 00:17:29Z (09:17 JST, OTA details) and 00:36:53Z (09:36 JST,
+  reopen request).  The 09:30 check looked only at `/issues/50/events`
+  (which does not include comments) and missed them; `comments` was
+  5→6→7.  That was not merely a metadata update.  See 10:00 entry.
+- Other open threads unchanged.
+
+### 10:00 JST patrol: closed #50 new OTA comment; no reopen under new-device policy
+
+- Scope from the 09:30 check to 10:00 JST.  No new open Issue/PR and no
+  new comment on open issues (#210 stayed at 17 after our History-export
+  request).  Closed **#50** (OPPO A5 Pro 5G CPH2695, `device-request`
+  labels) actually got new comments: at 2026-12-22T00:17:29Z the reporter
+  `RAZYAHAHAHAHA` posted CPH2695_17.0.0.101(EX01), build
+  `CPH2695_11.H.70_3700_202612071913`, OTA filename/MD5 and an official
+  downloadCheck URL; at 00:36:53Z they asked to reopen.
+- #50 is closed **NOT_PLANNED**.  This is a new-device support request,
+  which is not accepted under the README policy.  The offered package is
+  also version **17.0.0.101**, not the exact **17.0.0.100** image/OTA the
+  earlier closure note requested.  Did not reopen, did not download or
+  analyze the OTA, and added no labels.  Replied in English: new-device
+  support requests are closed; .101 does not change that and the issue
+  will not be reopened; the earlier note asked for the exact .100
+  package; no support promise.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/50#issuecomment-7932411020
+  #50 stays CLOSED/NOT_PLANNED with 7 comments.
+- After: open Issues **10**, PR 0, open-issue comments **61**.  Latest
+  android-build is run 50935813303 at main `e786441`, completed success
+  at 2026-12-22T00:31:25Z.  Official Latest remains Shark-en_2.6.5.
+
+### 11:30–12:00 JST own-side: OP16 302 brick firmware-change audit (no device)
+
+- GitHub at 11:57 JST: no new external activity (open Issues 10, PR 0,
+  open-issue comments 61; latest android-build 50940556838 success; Latest
+  Shark-en_2.6.5).  Owner supplied new context for the OP16 incident: the
+  inactive-slot patch after the302 update was done from **temporary root**,
+  and the module log showed a **patch-success** message.  Exact selections,
+  target slot, root provider and full log are still not available.
+- Wrote **`docs/op16-302-brick-firmware-analysis.md`** and linked it from
+  `docs/op16-302-compatibility.md`.  Direct cause remains **unconfirmed**.
+  Evidence: extracted旧301 selected images from
+  `op16-ota-301\payload.bin` and compared to302.  Large diffs are only
+  UEFI and TZ; xbl/xbl_config/keymaster/uefi_dtb/uefisecapp/etc small
+  tail metadata/signature-like changes.  UEFI: same145 blobs; after crude
+  printable-string masking only Sec TE (GUID8af0…, 198,856 bytes) has
+  non-string diffs; VariableDxe/BdsDxe/VerifiedBootDxe/GblAvb/Avf/
+  BootControl/SecRSA/Hash2Dxe/OplusSecurity/TzDxeLA/DxeCore/Pvmfw etc
+  normalized instruction agreement99.9–100%.  Sec TE 38,972→38,971 ins,
+  21 normalized blocks; no clear new secure-boot check found.
+- UefiSecApp: five LOAD segments are byte-identical301 vs302; only
+  non-loaded tail metadata differs.  `hawi_ta.exe` 1.1.28 succeeds on
+  both; old301/302 patched outputs differ only outside LOAD segments
+  (all five loaded segments identical).  So the delivered patch code is
+  the same; no evidence the patch itself changed/missed its hook on302.
+  TZ: version …180303.3→.5; main code atVA0x15669000 raw diff812,125B,
+  375,808 instructions both sides; normalized operands/addresses
+  agreement99.9% (raw87.7% mostly branch/address shifts).  No specific
+  rejection path identified; subtle TZ/UEFI change cannot be ruled out.
+- Temp-root check: `bl_flasher.sh` preflight only UID0/SoC/mounts/geom/
+  tools; no permanent-root requirement.  `hawi_write_entry` and `hawi_put`
+  verify writes by SHA-256 readback; success state is set only after
+  `hawi_run` and selected optional patches succeed.  So a genuine success
+  log makes silent write failure/temp-root-type alone unlikely; it does
+  not prove the correct target/options or bootability.  Need old301
+  1.1.28 success baseline, target-slot+options, slot/update sequencing,
+  root provider, and the full module log/screenshot.  Device remains
+  unavailable; no device I/O/flash/reboot.
+- Heavy Ghidra headless analysis was stopped on owner's caution; no
+  leftover Java/Ghidra processes.  No further heavy jobs.  This is a
+  preliminary static audit; do not state a proven brick cause.
+
+### 12:02 JST owner confirmations: baseline matched; 302-specific difference primary
+
+- The owner answered the pending questions: the same `gbl-root-hawi 1.1.28`
+  had already booted successfully on 301; the302 update was complete and
+  the phone had not been rebooted before the patch; the correct slot
+  containing302 was the target; **Patch Other Slot** with **Update qmcs**
+  was used; optional **first-stage and vendor_boot patches were not
+  selected**; temporary root was **Shark-en + KernelSU** and the module
+  showed patch-success.  Owner also confirmed the successful301 setup
+  had no optional patches either.
+- Updated `docs/op16-302-brick-firmware-analysis.md`: the previous
+  wrong-slot/update-race/differing-option/first-1.1.28-use explanations
+  are not supported.  With the same known configuration working on301,
+  a **302-specific firmware behavior difference is now the leading
+  candidate**.  We still have not identified the responsible UEFI/TZ
+  function; direct cause stays unconfirmed.  Remaining useful inputs:
+  actual module log/status text and whether the successful301 run also
+  used Shark-en + KernelSU.
+- No further heavy analysis, no device access/writes.  The file's status
+  remains preliminary and must not claim a proven mechanism.
+
+### 12:07 JST partition-code boot-flow recheck (no device/log)
+
+- Owner clarified the 301 success was probably permanent root and that
+  logs are no longer retrievable.  Treated root provider as unconfirmed;
+  focused only on the301/302 partition code.
+- Refined UEFI Sec TE comparison across the full `.text` (recovering after
+  undecodable data bytes): 38,972→38,971 instructions, 66 normalized
+  editops (45 replace/10 insert/11 delete) in 12 blocks, similarity
+  0.99831.  Largest block RVA0x5fa0–0x61a0 builds an ASCII string into a
+  global buffer; other diffs are build-path/date strings, pointer table,
+  padding and string-offset immediates.  No changed SecureBoot/boot-policy
+  decision identified.  Corrected earlier imprecise "21 blocks/0.99855".
+- Refined TZ main code normalized comparison: 375,808 instructions,
+  Levenshtein editops 734 (208 replace/263 insert/263 delete) in84 blocks,
+  normalized similarity0.99805 (RapidFuzz ratio99.9); raw operand87.7%
+  is address-shift noise.  Largest changes are padding/data; changed code
+  blocks reference QUP I3C IBI/I2C-hub permissions, SPI full-duplex,
+  qupv3 clocks, XPU/TZIO perms and crypto init.  No SecureBoot/AVB/
+  UefiSecApp/bootloader verification string found in changed blocks.
+- Conclusion recorded in the audit doc: **no boot-flow logic difference
+  found** in partition code.  Boot-control UEFI modules are unchanged
+  except build paths; patched UefiSecApp loaded image identical; TZ/UEFI
+  code differences located so far are peripheral/string.  This is a
+  negative static result, not proof that no data-only/other effect exists.
+  No new device I/O or logs.  No background jobs.
+
+### 12:26 JST ARB check for OP16 301→302
+
+- Owner relayed a community report attributed to the gbl-root-hawi
+  author: after302 fake re-lock no longer works, produces black screen,
+  and ARB was mentioned; owner separately noted ARB index did not rise.
+- Parsed xbl_config with the hash-table-v8-aware `arb_parser.py` from
+  Bartixxx32/OnePlus-antirollchecker: 301 and302 both **ARB0, OEM major4,
+  minor0** — no index increase.  `koaaN/arbextract`1.0 gives37/0/3 for
+  both because it reads16 bytes early on OnePlus16 v8 layout (classic
+  record `(37,0,3,0)`, `classic+16` is `(4,0,0,0)`); do not use37/3.
+- Added the check and caveat to `docs/op16-302-brick-firmware-analysis.md`:
+  classic ARB downgrade rejection is not supported by the static data;
+  signature/enforcement or device-side fuse state not excluded.  The
+  author's on-device black-screen report remains notable external
+  evidence.  No device access; no further analysis jobs.
+
+### 12:29 JST gbl-root-hawi path-specific 302 check (no device)
+
+- Owner asked for a deeper check of the boot flow specifically with
+  gbl-root-hawi applied.  Checked every component on that path.
+- XBL and xbl_config: all differing bytes are confined to their final
+  non-loaded PT_NULL hash segments; all loadable segments unchanged.
+  hash metadata / OEM metadata / ARB parse identically on301/302
+  (ARB0, OEM4.0).  No changed XBL execution/config path.
+- UEFI VariableDxe (qcom.tz.uefisecapp) and BdsDxe (SecureBoot, BootNext,
+  BootOrder) executable bytes unchanged; only embedded build paths differ.
+  Patched UefiSecApp loaded image identical (5/5 segments).  qmcs/persist
+  boot files not OTA payload and unchanged; android_esp identical; no
+  optional first_stage/vendor_boot patches used on either side.
+- Conclusion in the audit doc: no identified code difference in any
+  component actually on the gbl-root-hawi path.  The located UEFI Sec /
+  TZ code differences are outside the visible path; signature/data-only
+  enforcement or unlocated behavior remains a hypothesis, not proof.
+  ARB index remains0 (not increased).  No device/log, no heavy jobs.
+
+### 12:32 JST QQ screenshot: claimed new UEFI-related partition check
+
+- Owner sent a OnePlus-QQ screenshot claiming fake re-lock modified the
+  UEFI partition, and after the update the partition has a check that
+  cannot pass.  Recorded as an external, unverified claim in the audit doc.
+- Clarified module scope: 1.1.28 writes `uefisecapp$target` plus qmcs BDS
+  / persist boot.efi, not the `uefi` partition.  xbl_config hash-table
+  body (PT_NULL seg offset0x120 size0x120) is unchanged; the99 diff bytes
+  are after it (0x251–0x2b6) in signature/certificate area.  XBL loaded
+  code unchanged.  Searched SHA1/256/384/512 prefixes (16–64 bytes) of
+  both301/302 UefiSecApp across both XBL/xbl_config/UEFI/TZ: no match.
+  No new digest entry found; existing UEFI/TZ code evidence unchanged.
+- Conclusion: the screenshot's specific added-check claim is not
+  corroborated by these images, but not disproven (data/runtime/unlocated
+  code possible).  ARB index remains0.  No device access, no heavy jobs.
+
+### 12:38 JST critical mechanism identified: TZ TA fail-open check
+
+- Owner said the QQ speaker is the gbl-root-hawi author.  The missing
+  check is the TZ fail-open for non-PIL TAs, not an external partition
+  hash table.  qc-hawi-customloader documents that TZ accepts modified
+  code if the TA's signed hash segment is unchanged; gbl-root-hawi
+  intentionally leaves that hash segment alone.
+- Verified on images: stock UefiSecApp executable LOAD seg (off0x1000,
+  size0x1abd0) SHA384 `723dcc6d…` IS in its signed hash segment.
+  After1.1.28 patch, the same segments SHA384 is`552cf49c…` and is NOT
+  in that untouched signed hash segment.  Identical on301 and302.
+  So a strict TZ verifier would reject `qcom.tz.uefisecapp` at load,
+  before UEFI variable spoof/BDS/boot.efi — explaining black screen.
+- TZ version `.3→.5` with substantial code changes supports that this
+  verification was hardened.  Exact fixed function still not mapped
+  (stripped TZ; obvious hash/auth string xrefs unchanged).  Primary
+  hypothesis is now TZ rejecting the patched TA; not yet a mapped
+  instruction-level proof.  Earlier "no boot-flow difference" conclusion
+  is explicitly scoped to after TA load in the audit doc.
+- ARB index unchanged0 is separate.  No device/log or heavy jobs.
+
+### 12:46 JST TZ fail-open localization attempt
+
+- Checked all TZ executable LOAD segments: outside the 1.5MB main text
+  only two `R E` segments differ, each by8 ASCII bytes of build date
+  (Sep16→Dec7); other RX segments byte-identical.
+- Main code changed84 normalized blocks; string references are
+  QUP/I2C/SPI/clock/XPU/crypto/selftest/peripheral.  No direct code
+  cross-reference to TZ TA-verification strings lands in changed ranges
+  (`CElfFile_invoke`, getTAHash, getABLHash, computeSHA256ImgHash,
+  OEM_Blacklisting_TA_auth_type, OEM_pil_secure_app_load_region_size,
+  OEM_enable_secboot_tool_secelf_comp).  TZ has no symbols/sections.
+- Thus fail-open-fix hypothesis remains the best explanation (author
+  report + patched UefiSecApp code-hash mismatch + TZ`.3→.5`), but the
+  specific TZ code change is not proven.  Avoid stating it as confirmed.
+
+### 13:30 JST patrol: #221 abuse/off-topic post closed and locked
+
+- New issue **#221** (`They hacked my phone`, author
+  `milivaleksandar-lgtm`) created 2026-12-22T04:15:05Z (13:15 JST).
+  Body only quotes two images from the older #47 thread.  Downloaded to
+  `E:\rootsec_diag\issue221\`: they show Shark-en 2.5.9 app info and a
+  Redmi Turbo 5 Max success history entry; no technical evidence of
+  unauthorized access.  At entry open Issues11, PR0, comments61.
+- At 04:30:06Z the same account posted an abusive/threatening comment
+  (id 7937097016) on the previously closed #47.  The content is not
+  reproduced here.  Deleted the comment and locked #47 (reason resolved).
+  The account had only #221 plus that comment in this repository.
+- Added `invalid` and commented on #221: it is not a Shark-en technical
+  report, the images are copies of the prior successful Redmi report,
+  and the abusive comment will not be engaged with.  Closed #221
+  NOT_PLANNED, locked it (reason spam).  No technical or security claim
+  was accepted; no reply to the abuse.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/221#issuecomment-7937118310
+- After: open Issues **10**, PR0, open-issue comments **61** (#221 removed).
+  #221 closed/locked with1 comment; #47 comments26, locked.
+  This was the only new activity since13:00.  Latest successful main build
+  is still fdcaec0 / run50966102903.  No device access.
+
+### 13:52 JST local evidence preservation for #221 / #47
+
+- At owner's request, preserved the exact #221/#47 content locally under
+  `E:\rootsec_diag\issue221\` (not in this repository):
+  `issue221-local-record.md`, `incident-record.json`,
+  `deleted-comment-7937097016.json`, raw issue/comment/timeline JSON,
+  original downloaded screenshots and `deleted-comment-body.txt`.
+- The deleted #47 comment body was recovered from the pre-deletion API
+  response observed earlier in the session; GitHub's live endpoint now
+  returns404.  The recorded text is exact and still includes its expired
+  signed image URL.  Do not put the abusive body into repo docs or Git.
+- After closing/locking at04:31Z, the author renamed #221 at04:46:37Z
+  to an abusive title.  Captured the changed title in
+  `issue221-after-title-edit.json`; maintainer restored original title
+  "They hacked my phone" at04:52:43Z.  #221 stays closed/NOT_PLANNED,
+  invalid label, locked spam.  #47 remains closed/locked resolved with
+  26 comments.  No new comments were added.
+
+### 14:53 JST original-post reconstruction saved locally
+
+- Owner requested a verbatim local reproduction with nothing deleted.
+  Created `E:\rootsec_diag\issue221\original-snapshot.html` (offline,
+  English labels, all images linked locally), `original-posts-verbatim.txt`,
+  `issue47-original-thread-27-comments.json`, and `issue221-original-post.json`.
+  These keep the abusive language unmodified; they are local evidence,
+  not repository docs.
+- Restored the exact deleted #47 comment to its original chronological
+  position (comment27/27 after the prior26 live comments), so the original
+  27-comment thread can be reviewed as it stood before deletion.
+  Also downloaded the original quoted screenshot (`quote-original.jpg`,
+  the failed Redmi Turbo5Max History entry) to corroborate the quote.
+- Archived all issue221 evidence, including raw snapshots and images, at
+  `E:\rootsec_diag\shark-en-issue221-original-archive-20261222.zip`
+  (608711 bytes).  Verified27 unique comment IDs and non-empty bodies.
+  No GitHub state changed during this snapshot work.
+
+### 15:00 JST patrol: #222 duplicate of declined #183; #183 unlocked
+
+- Scope: previous patrol14:00 JST through15:00.  Entry counts open11,
+  PR0, comments61 (the new #222 was included).  New #222 at05:41:50Z
+  by hlhaah: asks for a "disable module on root" option because a
+  problematic module auto-starts on root, crashes the system and locks
+  the user out of SukiSU Nova.  This is a feature request, not a new-device
+  request; no closure under the new-device policy.
+- Found the older same request **#183** ("disable kernel modules before
+  launch/clear them"), closed NOT_PLANNED on Dec16 (maintenance-only
+  capacity; no new feature work).  Followed duplicate policy: unlocked
+  #183, commented on #183 that #222 is a duplicate and the not-planned
+  decision stands; added `duplicate` to #222, commented linking #183,
+  closed #222 with stateReason DUPLICATE.  No new feature work or ETA
+  promised.  #183 stays closed/not_planned, now unlocked, comments2.
+  #222 is closed/duplicate with1 comment and is locked (resolved).
+  #183 comment: https://github.com/kpgc10kai/Shark-en/issues/183#issuecomment-7939127223
+  #222 comment: https://github.com/kpgc10kai/Shark-en/issues/222#issuecomment-7939128283
+- Re-read all live open Issue bodies and all61 comments (snapshot in
+  `E:\rootsec_diag\patrol-20261222-1500\all-open-issues-readable.txt`).
+  No prior maintainer comment needed correction.  #148/#185 have their
+  required details and no needs-info; #216 stays needs-info and its
+  48h deadline is 2026-12-23 22:35 JST.  #210 awaits History exports,
+  #217 awaits spare-device testing, #152 is merged and pending release.
+- Final: open Issues10, PR0, open-issue comments61.  In-period closed
+  #222; no other close/update.  New/updated issue comments: two admin
+  duplicate/moderation notes only; review comments/reviews0.
+  Latest run50985294489 (android-build) success on main fc0e192.
+  No device action.
+
+### 17:00 JST patrol: #223 and #224 need information
+
+- Scope: previous patrol16:00 to17:00.  Entry open10 / PR0 / comments61.
+  New two issues, both zero comments:
+  - **#223** (Ajilll123, created07:34:57Z) "Zygisk Next Could not connect
+    to service on POCO C85 (dew) — jailbreak mode".  Reports Shark-en
+    jailbreak root works in KernelSU v3.3.2/jailbreak mode but Zygisk
+    Next1.5.3 says Could not connect to service; persists after
+    KernelSU soft reboot and reinstall.  Attachments downloaded to
+    `E:\rootsec_diag\patrol-20261222-1700\` (basic.txt/logcat.log/KSU
+    bugreport).  Bugreport gives dew_p_id / MODEL25078PC3EG / kernel
+    `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k`, but Shark-en
+    versionName field is an unfilled placeholder; packages table has
+    20605 (please confirm), backend missing, Shark-en log missing and
+    only soft reboot mentioned.  Added needs-info + English comment
+    asking those items and a cold clean-boot confirmation:
+    https://github.com/kpgc10kai/Shark-en/issues/223#issuecomment-7942420118
+  - **#224** (arxeus-x, created07:53:38Z) OnePlus12 CPH2573 Unsupported
+    after ColorOS17.0.2.300 OTA.  Body is one screenshot.  Downloaded
+    image shows kernel`6.1.157-android14-11-o-g8d67660c4543`, OnePlus12,
+    CPH2573IN fingerprint, KernelSU, Enforcing and Unsupported device.
+    Missing exact full uname including suffix, getprop device/model/
+    fingerprint as text, Shark-en versionName/versionCode, backend and
+    clean-boot full log.  Kernel string not found in current mappings.
+    Added needs-info + English comment, asked not to run One-click on
+    the unsupported kernel, no fix/ETA promise:
+    https://github.com/kpgc10kai/Shark-en/issues/224#issuecomment-7942421563
+- Both stay open (not new-device requests, not closed).  Old10 open
+  issues bodies/comments equal the16:00 full-read snapshot; the two new
+  bodies/comments were read in full.  After triage: open Issues12, PR0,
+  open-issue comments63.  needs-info: #216(old deadline2026-12-23
+  22:35JST), #223 deadline2026-12-24 17:01:34JST, #224 deadline
+  2026-12-24 17:01:37JST.
+- No other updates; reviews0.  Latest android-build still50986476458,
+  success on main2429cc5.  No device access.
+
+### 17:11 JST edit #224 needs-info comment to give commands
+
+- Owner asked that information requests provide copy-paste commands,
+  without describing the reporter as a beginner.
+- Edited existing #224 comment id7942421563 in place (new updated_at
+  08:11:39Z; no new comment added).  It now asks the reporter to run in
+  Termux or `adb shell`: `uname -r`, `getprop ro.product.device`,
+  `ro.product.model`, `ro.build.fingerprint`, and dumpsys package
+  com.shark.kty for versionName/versionCode.  Then reboot, open Shark-en,
+  connect their backend, Logs -> Share/Export the `.log`, and say whether
+  the backend is Wireless ADB or Shizuku.  Still says not to tap
+  One-click on the unsupported kernel and no support/fix/ETA promised.
+- #224 remains open/needs-info, comments1; open counts unchanged
+  (Issues12, PR0, comments63).  The edit does not create a new comment;
+  keep the 48h deadline tied to the original comment time, 2026-12-24
+  17:01:37JST, pending any actual reply.
+
+### 17:18 JST #223 closed: Zygisk Next daemon/UI failure after root
+
+- Owner asked to inspect the #223 logs and close it if it is not directly
+  a Shark-en problem.  Downloaded and extracted the attachments under
+  `E:\rootsec_diag\patrol-20261222-1700\223-ksu-bugreport` and reviewed
+  KSU sulog, bootlog, logcat/dmesg,
+  modules.json, process/mount listings, tombstones and pstore.
+- Evidence: KernelSU LKM `Live`; `ksud` executed Zygisk Next's
+  `post-fs-data.sh` and `service.sh`; `zn-daemon64`1.5.3-894-9738ac2
+  logged the exec/wait hooks, `inject success` for both zygotes
+  (31756/31744) and loaded 3 64-bit +2 32-bit Zygisk modules (COPG,
+  playintegrityfix, hma_oss_zygisk).  No SELinux denial or
+  Zygisk Next crash.  At report time `zn-daemon` is absent from
+  process.txt.  tombstone_13's `zygisk` strings belong to `lspd` of
+  `zygisk_lsposed`/libdaemon.so, NOT Zygisk Next; not causal evidence.
+  Conclusion: no identified Shark-en root failure; the
+  "Could not connect to service!" symptom is Zygisk Next daemon/UI
+  connection after a successful injection/root step (third-party scope).
+- Commented with evidence and path to reopen if another root path
+  reproduces the same issue or a Shark-en log shows the failure:
+  https://github.com/kpgc10kai/Shark-en/issues/223#issuecomment-7942973048
+  Removed needs-info, closed NOT_PLANNED.  #224 unaffected (open,
+  needs-info, deadline2026-12-24 17:01:37JST).  After closure:
+  open Issues11, PR0, open-issue comments62; #223 comments2, unlocked.
+  No device access.
+
+### 17:30 JST owner correction: #217 was outside the future-kernel policy
+
+- Owner pointed out README's stated policy: future kernel updates only
+  cover OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra.
+  OnePlus 13R (CPH2691) is not in that list, so the new OTA kernel
+  `6.1.157-android14-11-o-gf068d80bf43b` is outside the allowed future
+  kernel-update scope.
+- No owner instruction or approval to accept #217 was found in the
+  workqueue/session record.  At02:30 JST I classified it myself as an
+  existing-device compatibility regression (the scheduled "existing bug
+  reports are not new-device requests" rule does not authorize expanding
+  the supported future-kernel scope).  I then requested evidence, fetched
+  and checked the OTA, and produced the candidate branch/APK on that
+  self-classification.  This was my misapplication of policy.
+- Owner said **do not retract yet**.  No GitHub state changes were made
+  now: #217 remains open with its prior comments.  Do not close it,
+  delete the candidate branch/APK, or do further support work on #217
+  until the owner gives explicit instruction.  The existing README
+  policy is correct and was not changed.
+
+### 18:00 JST patrol: #224 supplied required evidence; needs-info removed
+
+- Scope: previous patrol17:00 to18:00.  At entry open11, PR0, comments63.
+  Only external update: arxeus-x replied on #224 at08:41:17Z.  #223 had
+  only the automatic post-close lock (updated08:18:44Z); no human update.
+  All other open bodies/comments equal the previous full-read snapshot.
+- #224 reply: uname `6.1.157-android14-11-o-g8d67660c4543`; device
+  `OP595DL1`; model `CPH2573`; fingerprint
+  `OnePlus/CPH2573IN/OP595DL1:17/CP2A.260605.016/U.R4T3.24c99c9_2c2976_2b7f09:user/release-keys`;
+  Shark-en2.6.5 / versionCode20605; backend Shizuku Next14.0.47-next;
+  attached exported log downloaded to `E:\rootsec_diag\issue224\`:
+  32 bytes, only `10:38:43 Requested shell binder`, SHA-256
+  `4759AF5E0DEF7F74D0DB3B4F6C20D021302C70632C2524D0B5D029129C16AE37`.
+  The Home screenshot already shows KernelSU, the kernel, and
+  Unsupported device; no missing required item now.
+- Commented that evidence is complete and the kernel is not in current
+  mappings, kept open as an existing-device compatibility report, no
+  support/fix/ETA promised.  Removed needs-info (REST labels empty).
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/224#issuecomment-7944449930
+  After: open11, PR0, comments64.  needs-info only #216 (deadline
+  2026-12-23 22:35 JST).  #223 closed/locked; #217 unchanged and on
+  owner-directed hold.
+- Latest android-build completed success: run51011222834 on main0f811a4.
+  No device access.
+
+### 18:41 JST OP12 17.0.2.300 pre-update offline preparation (#224)
+
+- Owner reported installing the OTA via Firmware Studio and asked for the
+  PC-side boot.img preparation while the phone update is handled
+  separately.  I did not touch the phone during this work.
+- Located completed download
+  `D:\Users\jntm1-2\Downloads\4c5d17451ef64bcba948cfa2577c12e7.zip`
+  (8,624,356,392 bytes, SHA-256
+  `76FADC2336E279C3D5551FF663284566C18B02DB1EEEB7930694A3D62AFA3573`).
+  Its metadata confirms **CPH2573_17.0.2.300(EX01)**, OTA ID
+  `CPH2573_11.H.15_3150_202612130025`, post-build
+  `U.R4T3.24c99c9_2c2976_2b7f09`, `pre-device=OP595DL1`,
+  `product_name=CPH2573IN`, Android17/security2026-12-01.  The signed
+  link the owner supplied (Range GET, not HEAD) returned the same
+  Content-Disposition filename and total size.
+- Extracted `boot`, `init_boot`, `vendor_boot`, `dtbo`, `vbmeta`,
+  `vbmeta_system`, `vbmeta_vendor` without unpacking the whole zip, to
+  `E:\rootsec_diag\op12-ota-300\extracted\`.  boot.img 201,326,592
+  bytes, SHA-256 `3EB45B7F…86B34D1`; kernel release
+  **`6.1.157-android14-11-o-g8d67660c4543`**, raw kernel SHA-256
+  `AEBCC6B3…55BCE10` (matches #224's reported kernel).
+- `shark-port inspect`: engine **k61157**.  Pipeline against
+  `baselines/k61157-op12.json`: **classification exact, differences={}**.
+  Only one mapping line is needed (not ACE5; not Xiaomi K80).
+- Created worktree `E:\rootsec_diag\op12-ota-300\Shark-worktree` on
+  branch **feat/op12-61157-g8d676** from main4d42b4b.  Commit **c870776**
+  adds only the MainActivity mapping for the new kernel to
+  `ExploitKind.CVE61157` plus
+  `docs/op12-17.0.2.300-profile-candidate.md`.  Branch pushed; main not
+  merged/changed.  Pre-existing CRLF-only `lkm/.../sus_path.c` worktree
+  dirt and copied untracked signing files were not committed.
+- Built signed candidate APK with `SHARK_VERSION_CODE=20610` and
+  `SHARK_VERSION_NAME=2.6.5-op12-ota300-test`:
+  `E:\rootsec_diag\op12-ota-300\Shark-en_2.6.5-op12-ota300-test.apk`,
+  24,515,994 bytes, SHA-256
+  `267900DCDCFC01D133F7C67AF1245F6413493B9C76CACD1984E5075D56940E4A`.
+  aapt2 confirms versionCode20610/name; V2 cert SHA-256 starts6FDCE1B1
+  and ends9F36 (same release cert as prior candidates); DEX contains
+  the new kernel string once.  Build log and pipeline JSON are under
+  `E:\rootsec_diag\op12-ota-300\`.
+- Candidate is **not tested on hardware**.  After the OTA reboots on the
+  new kernel, a clean-boot test with this APK would be the next input;
+  one success is not3/3.  No support/fix/ETA promised.  #224 remains
+  open; device update/copy is being handled by the owner.
+
+### 19:00 JST patrol: #225 new-device request closed; #210 needs-info again
+
+- Scope: previous patrol18:00 to19:00.  At entry open11, PR0, comments64.
+  Updates since18:00: **#210** new comment at09:29:47Z; **#224** only
+  our09:00:40Z comment; new **#225** at09:54:03Z.  All other open issues
+  unchanged by updatedAt comparison.
+- **#225** author FlyingSpike requests a verified kernel profile for
+  OnePlus Pad 2 (OPD2403), device OP5DAAL1, build
+  OPD2403_16.0.5.1302(EX01), Android16, kernel
+  `6.1.157-android14-11-o-g8c36d0738894`.  No matching open/closed issue
+  and not in README.  New-device request; posted the short README
+  policy comment and closed NOT_PLANNED, no labels/support promise.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/225#issuecomment-7946340323
+- **#210** LK7U replied that all three runs used the exact same debug
+  APK with a separate clean reboot and no instability so far, but did
+  not attach the requested full History exports/detail pages.  Added
+  `needs-info` again and commented that the confirmation alone does not
+  tie build identity/boot IDs; still three reported successes, not3/3.
+  Comment: https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7946341472
+  #210 now bug+needs-info, comments19; 48h deadline from our comment
+  (2026-12-22T10:00:39Z) is **2026-12-24 19:00:39JST**.
+- After actions: open11, PR0, open-issue comments66; needs-info #210 and
+  #216 only.  #224 remains open with evidence complete; #217 unchanged
+  and holds per owner correction.  Latest main CI: run51024963010
+  success on main6e8044d.  The pushed OP12 candidate branch had no
+  `gh run list --branch` entries.  No device access.
+
+### 19:25 JST OP12 17.0.2.300 candidate on-device test: 1 success, 1 self-reboot
+
+- Owner finished the OTA and asked to proceed with verification.  Read-only
+  check confirmed CPH2573 on ColorOS `17.0.2.300`, kernel
+  `6.1.157-android14-11-o-g8d67660c4543`, fingerprint suffix
+  `24c99c9_2c2976_2b7f09`, slot `_b`.  Installed the prepared signed
+  candidate over the old app (kept data; OnePlus install guide tapped
+  Install).  Installed version: `2.6.5-op12-ota300-test` /20610.
+- **Run1 success.** Clean-boot ID
+  `f18803ca-5341-433e-8258-2dee57ff10c1`; BakaSU+Shizuku13.6.0.
+  One-click root run once at19:19:31; app log:
+  `MANAGER=BakaSU`, `EXPLOIT=CVE-2026-98260-6.1.157`, new kernel,
+  `RESULT=SUCCESS`, `EXIT=0`, `DURATION=7806ms`, `exploit exit=0`.
+  `su -c id` gave uid0 context u:r:ksu:s0, Enforcing, `kernelsu 307200 1
+  Live`.  BakaSU UI Working / LKM / Jailbreak mode; Home changed to
+  Verify/root.  Log saved:
+  `E:\rootsec_diag\op12-ota-300\run1-20261222-191930.log`
+  (9991 bytes; SHA-256
+  8BC935AA91A07449BD562FE23937D7A2F72FA379EC0ACF2CECC5C45D87714A6D).
+  Screenshots under the same folder.
+- **Run2 failed by self-reboot.** `adb reboot` after run1; new boot ID
+  `9e5dd4a8-e0e8-4676-83e4-837d697e7b2c`, root absent (`which su` empty),
+  Shizuku restarted, app again showed CVE61157 and Shizuku authorized.
+  One tap only at19:23:01; ADB disconnected about6 s later, reconnected
+  after about40 s.  New boot ID `bf83627b-fcb3-4d4b-babe-129b04109d59`,
+  uptime reset; current state at19:25 root absent again.  History says
+  `12-22 19:22:59 In progress` and partial log (3,542 chars) ends at
+  19:23:01 `plant1 free_seen=0 burst hit=1 after 20ms` during
+  vr_sys_exit_funcs.  Saved as
+  `E:\rootsec_diag\op12-ota-300\run2-20261222-192259-partial.log`
+  (SHA-256 9BDD43494C04F666FA408C5E0C39D5EF761598D679D72218380819A39B8088EE).
+  Cause not established (pstore unreadable without root; bootreason only
+  says reboot).  Did not retry in the same boot and did not start a third
+  run pending owner instruction.
+- Old-kernel 12-20 BakaSU success logs also contain
+  `stage incomplete: init stage failed`, so that line is not new here.
+  This test used BakaSU + official Shizuku13.6.0, not #224's KernelSU/
+  Shizuku Next combination.  Candidate branch doc updated and pushed:
+  commit5a631ec. **1 success/1 failure is not3/3; no validation or
+  support claim.** No GitHub issue comment was posted with this result.
+
+### 19:41 JST OP12 candidate run3: SUCCESS (now 2 successes / 1 failure)
+
+- Owner said to try once more.  The current boot after the failed run had
+  root absent but was itself post-failure; performed a fresh `adb reboot`
+  at19:39:26, waited for boot.  Boot ID **2555ddc3-739e-4785-8faa-6e764946a4f1**,
+  uptime~26s, root absent.  Unlocked with dismiss-keyguard/swipe; Shizuku
+  started via its UI Start; Shark-en showed Shizuku authorized, BakaSU,
+  new kernel and CVE61157.  One tap of One-click root at19:40:36 only.
+- About8s later BakaSU manager came to foreground on the **same boot ID**.
+  `su -c id` returned uid0 context u:r:ksu:s0, Enforcing, `kernelsu 307200
+  1 - Live`.  History log `20261222-194034.log`:
+  `MANAGER=BakaSU`, new kernel, `RESULT=SUCCESS`, `EXIT=0`,
+  `DURATION=6429ms`, `exploit exit=0`.  Saved as
+  `E:\rootsec_diag\op12-ota-300\run3-20261222-194034.log` (203 lines,
+  SHA-256 0C1B743D4C8ECF1A685D851909F51422D76A7D7A44380485CFD08ED6A1710801).
+  Manager screenshot: candidate-run3-success-manager.png.
+- Three attempts total now **2 successes (run1, run3),1 self-reboot
+  (run2)**.  Still not3/3 validated, no support/release claim; no retry in
+  a failed boot.  Candidate branch doc updated/pushed commit0a8274e.
+  No GitHub issue comment was posted.
+
+### 19:53 JST #224-condition revalidation: KernelSU + Shizuku-Next, 3/3 success
+
+- Owner said to redo because the earlier tests used BakaSU instead of
+  #224's KernelSU.  Backed up official Shizuku13.6.0 (path
+  `Shizuku-official-13.6.0-base.apk`), uninstalled it (different signing
+  key), and installed official GitHub release Shizuku-Next
+  `v14.0.47-next` (`Shizuku-Next-v14.0.47-next.apk`, 7,770,026 bytes,
+  SHA-256 4430A6EC863222243968698D2C4B33E92D607E40F2E94AB4E34E2F8BF6CE7196,
+  package moe.shizuku.privileged.api, versionCode2329).  Needed nearby-
+  devices permission and `WRITE_SECURE_SETTINGS` (granted via adb as the
+  app instructed); automatic wireless-debugging pairing made it Running
+  with shell UID2000 over adb.  Fresh reboot at19:44 gave boot ID
+  91affb9d-95fb-4474-9982-92c06404003e.
+- Changed Shark-en Root manager from BakaSU to **KernelSU** (installed
+  v3.3.1 /32680-5) using the app UI; backend is now Shizuku-Next
+  14.0.47-next.  Candidate 2.6.5-op12-ota300-test /20610 unchanged on
+  new kernel.  Conditions now match #224's reported manager/backend.
+- **KernelSU-condition runs: 3/3 consecutive clean-boot SUCCESS.**
+  - KSU1 boot ID 91affb9d…: start19:48:28, tap19:48:29, `RESULT=SUCCESS`,
+    EXIT0, DURATION6392ms.  `su -c id` uid0/context u:r:ksu:s0,
+    Enforcing, `kernelsu 225280 1 - Live`.  Log
+    `kernelsu-run1-20261222-194828.log`, SHA-256
+    3453D284A092E44D222518620CE7DF26462224560302946D5810F2209B81E122.
+  - KSU2 new boot ID cf770379…: start19:50:14, one tap19:50:16,
+    SUCCESS/EXIT0/DURATION6695ms, same root/enforcing/Live checks.  Log
+    `kernelsu-run2-20261222-195014.log`, SHA-256
+    7EFFFBAC071E2CCE5724DB163F63CD12360FB73D00B68DFD5E7B496403A4700D.
+  - KSU3 new boot ID56c030cb…: start19:51:42, one tap19:51:43,
+    SUCCESS/EXIT0/DURATION38219ms, same root checks.  Log
+    `kernelsu-run3-20261222-195142.log`, SHA-256
+    2BB004E075148DDB8120F43A5FF300180F1C0FE7816A997E8BCB8B98BBFFA4AC.
+    All logs MANAGER=KernelSU, EXPLOIT=CVE-2026-98260-6.1.157, new
+    kernel, `KernelSU module loaded`, `exploit exit=0`.
+- The earlier BakaSU series (2 success/1 self-reboot) was exploratory
+  and is NOT counted toward #224-condition validation.  Candidate branch
+  doc updated/pushed commitb8e8603, status says KernelSU+Shizuku-Next
+  3/3 passed, BakaSU exploratory excluded; branch still not merged or
+  released.  Posted a concise English validation comment:
+  https://github.com/kpgc10kai/Shark-en/issues/224#issuecomment-7947924637
+  #224 remains open (comments4); no ETA/support promise.  After comment:
+  open11, PR0, comments68.  Device currently has temporary root active
+  from KSU3 (boot ID56c030cb…); root disappears on reboot.  No main code
+  changed/merged.
+
+### 20:00 JST patrol: #210 History logs accepted; #224 validation comment
+
+- Scope: previous patrol19:00 through20:00.  At the 20:00 check open11,
+  PR0, comments68 (69 after our #210 acknowledgment).  External update
+  in the period: **#210** comment at10:51:39Z by LK7U with attachment
+  `Shark-en_History_3_tests.txt` (15,482 bytes, SHA-256
+  C72F2B4B24B9A9D82C2FF53D9FA212ADDBED2D6EEBC80033BB9DB53DC6ABD036),
+  downloaded to `E:\rootsec_diag\issue210\`.
+- The file has three full logs, all KERNEL=6.6.118-android15-8-
+  gc4127a25dcf3-ab15863337-4k, MODEL=POCO M8 5G, KernelSU/ksud3.3.2,
+  and RESULT=SUCCESS: 07:42:53 BOOT_REASON=shutdown,userrequested
+  14198ms; 20:52:31 BOOT_REASON=reboot,userrequested 13781ms; 20:58:07
+  BOOT_REASON=reboot,userrequested 13477ms.  Timestamps/durations match
+  the earlier 3-success screenshot; APK hash/commit had been verified
+  earlier.  The export lacks boot ID/build field (reporter said so), but
+  it is sufficient for the report together with prior evidence.
+  Posted acknowledgment, removed needs-info, left bug/open:
+  https://github.com/kpgc10kai/Shark-en/issues/210#issuecomment-7948191266
+  Only #216 still has needs-info.  #210 comments21.
+- **#224** had only our 10:53:03Z validation comment (3/3 KernelSU +
+  Shizuku-Next; earlier URL).  No external reply in the period.  The
+  later KSU4 success (20:01) is recorded above and was not posted to
+  the issue.  No new issues, no closures in the period, reviews0.
+  Final: open11, PR0, comments69.  #217 remains held.  Latest main
+  android-build was in progress at20:02 on eb5388e
+  (run51040644880).
+
+### 20:01 JST OP12 candidate additional run4: SUCCESS (now 4/4)
+
+- Owner asked to try one more.  Rebooted; new boot ID
+  **3edcebf6-ad94-4a83-af6d-6e99ce838751**, uptime~25s, no root,
+  Shizuku-Next stopped.  Unlocked, started Shizuku-Next at its UI Start;
+  launched Shark-en: Shizuku authorized, Root manager KernelSU, new
+  kernel/CVE61157.  One tap only at20:00:41.
+- BakaSU/KernelSU conditions unchanged: KernelSU v3.3.1, Shizuku-Next
+  14.0.47-next, candidate2.6.5-op12-ota300-test/20610, slot_b.
+  KernelSU manager came to foreground in ~8s on the **same boot ID**;
+  `su -c id` uid0 context u:r:ksu:s0, Enforcing, `kernelsu 225280 1
+  - Live`.  Log `20261222-200039.log`: MANAGER=KernelSU,
+  RESULT=SUCCESS, EXIT=0, DURATION=6643ms, exploit exit=0.  Saved at
+  `E:\rootsec_diag\op12-ota-300\kernelsu-run4-20261222-200039.log`
+  (180 lines, SHA-256
+  E648636CA6601EA117B32347715BFFDF444BDF3CBDC5ED5F9CBF5F9B17905B9C).
+- KernelSU+Shizuku-Next condition now **4/4 consecutive clean-boot
+  successes** (earlier 3/3 remains).  Candidate branch doc updated and
+  pushed commit2e7b4be.  Not merged/released.  No new #224 comment
+  posted for run4; the earlier3/3 validation comment already stands.
+  Device currently has temporary root active from run4; disappears on
+  reboot.
+
+### 20:30 JST BakaSU revalidation on new kernel: 2/3, Release withheld
+
+- Owner said to run three BakaSU clean boots from the current state and
+  release only with that result.  Backend stayed Shizuku-Next14.0.47-next;
+  the root manager was changed from KernelSU to BakaSU using the app UI
+  after a fresh reboot.  Candidate20610 and new kernel unchanged.
+- BakaSU run1: boot ID 0e9c169c…; root absent before; Shizuku authorized;
+  BakaSU manager in foreground ~8s after tap at20:23:05 on same boot;
+  uid0/Enforcing/`kernelsu 307200 1 - Live`; log
+  `bakasu-newkernel-run1-20261222-202303.log`:
+  MANAGER=BakaSU, `RESULT=SUCCESS`, EXIT0, **6479ms**.  BakaSU v1.0.0
+  full_version v1.0.0-5a0e8dd6@BakaSU (35341).
+- BakaSU run2: fresh boot ID aa6d8322…; same conditions; tap20:24:29,
+  manager in ~8s same boot; uid0/Enforcing/Live; log
+  `bakasu-newkernel-run2-20261222-202427.log`:
+  `RESULT=SUCCESS`, EXIT0, **6765ms**.
+- BakaSU run3: fresh boot ID b758287a…; tap20:25:55.  It **failed after
+  120s**.  History: start20:25:52, `Failed 120.2s`; final log:
+  `plant1 free_seen=1 burst hit=0 after 30001ms`,
+  `stage selinux miss; retrying`,
+  `selinux write held a zombie -- holding zombie; reboot before rerun`,
+  at120s `exploit did not exit within 120s; temp root failed`,
+  `exploit exit=-1`, `KernelSU module not loaded`, `RESULT=FAIL`,
+  EXIT=-1, **DURATION=120232ms**.  No same-boot retry.
+  Partial log saved as
+  `bakasu-newkernel-run3-20261222-202552-partial.log` (59 lines, SHA-256
+  09666f1d593bf8367e7317c8298e1ede93997b354ec586f06379928dde3d12e8).
+- After the failure the exploit process was still present; rebooted at
+  20:29:46 to clear it.  New boot ID 0750c8af…, uptime~26s, root absent.
+- **BakaSU + Shizuku-Next new-kernel: 2 successes,1 failure => 3/3 NOT
+  met.  Earlier BakaSU+officialShizuku exploratory set was also2
+  successes/1 self-reboot.**  Per the owner's condition, no Release was
+  performed: candidate remains branch-only (`11974bd` doc commit after
+  run3; no merge/release, #224 unchanged).  KernelSU+Shizuku-Next4/4
+  remains valid separately.  No GitHub issue comment posted for this
+  BakaSU result.
+
+### 20:38 JST three additional BakaSU trials: 1/3 (cumulative BakaSU+Next 3/6)
+
+- Owner asked to run about three more.  Kept BakaSU manager and
+  Shizuku-Next14.0.47-next; each trial on a separate clean boot with no
+  root.  The post-failure boot `0750c8af…` was used for extra1 after
+  restarting Shizuku-Next and confirming BakaSU / new kernel / root absent.
+- Extra1 (file run4): start20:32:45, tap20:32:46.  ADB disconnected ~8s
+  later; rebooted to boot ID ea379d0c… (History stayed `In progress`).
+  Log recovered later, 114 lines, stops after
+  `stage fake_uid` → `plant1 free_seen=1 burst hit=1 after20ms` at
+  20:32:49, no RESULT/EXIT.  File
+  `bakasu-newkernel-run4-20261222-203245.log`, SHA-256
+  375E50A32BD37D63EC9B75A36098DD6431CCFBE4033B37CF9ADB03F90F36E984.
+- Extra2 (file run5): new boot ID ea379d0c…, start20:34:14, tap20:34:16,
+  BakaSU manager ~8s later on same boot; uid0/Enforcing/Live; log
+  `bakasu-newkernel-run5-20261222-203414.log`:
+  `MANAGER=BakaSU`, RESULT=SUCCESS, EXIT0, DURATION7102ms.  SHA-256
+  43BC9DD0CCD0BF1D6329606A24EE63C3BA97811E41E7CA14DE9C66BA19DDC29B.
+- Extra3 (file run6): explicit reboot to boot ID6e83b475…; start20:35:42,
+  tap20:35:43.  ADB disconnected ~4s later; rebooted to boot ID
+  f0b52c3f… (History `In progress`).  Partial log 59 lines stops after
+  `stage selinux` → `plant1 free_seen=0 burst hit=1 after16ms` at
+  20:35:43; no RESULT/EXIT.  File
+  `bakasu-newkernel-run6-20261222-203542-partial.log`, SHA-256
+  CCA7B081B3B440766921BF891142637BBE5B0E770D11B4B0BC1E3A1F5ACEA966.
+- Additional3 = **1 success / 2 auto-reboot failures**.  BakaSU +
+  Shizuku-Next cumulative over the two owner-requested sets = **3
+  successes / 3 failures in six trials**.  BakaSU + official Shizuku
+  exploratory set earlier = 2/3.  Failures included both burst miss
+  timeout and crash/reboot immediately after a burst hit or after hit=1
+  at the next stage; not one specific manager error.
+- **No Release/merge** (BakaSU3/3 gate unmet).  Candidate branch doc
+  updated/pushed commitb34a244; no GitHub issue comment for the BakaSU
+  trials.  Device is at boot ID f0b52c3f…, uptime>28s, root absent.
+
+### 21:00 JST patrol: #226 new-device request closed
+
+- Scope: previous patrol20:00 to21:00.  Counts at entry open12, PR0,
+  comments70.  New **#226** by a9814824-png at11:34:43Z: "Add support for
+  POCO X8 Pro RU (klee_ru)" — asks to add the device to the supported
+  list, uname6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k, HyperOS4
+  XPJRUXM.  It is a new-device request like closed #211/#212; posted the
+  short README policy comment and closed NOT_PLANNED, no labels:
+  https://github.com/kpgc10kai/Shark-en/issues/226#issuecomment-7949989788
+- #210 had a comment by LK7U at11:24:47Z thanking for the review; no
+  action needed.  #224/#216/#217 and other open issues otherwise
+  unchanged.  No external comments beyond #210 thanks; no review
+  comments/reviews; only #226 newly created and closed.
+- After actions: open11, PR0, comments70.  Latest main CI success is
+  run51047762125 on mainb2859b9.  OP12 Release remains withheld
+  (BakaSU3/3 unmet).  No device access this patrol.
+
+### 21:16 JST second additional BakaSU set: 2/3 success (cumulative 5/9)
+
+- Owner thought BakaSU itself may not be bad and asked for three more.
+  Conditions unchanged: candidate20610, new kernel, BakaSU, Shizuku-Next
+  14.0.47-next.  Rebooted before trial7 (latest previously used boot was
+  a clean post-failure boot but had been idle ~32min); each trial one
+  tap on a fresh boot, no same-boot retry.
+- Trial7: boot ID 80a72564…, start21:09:18, manager in ~8s on same boot,
+  uid0/Enforcing/kernelsu307200 Live.  Log
+  `bakasu-newkernel-run7-20261222-210918.log`: MANAGER=BakaSU,
+  RESULT=SUCCESS, EXIT0, **DURATION7111ms**; SHA-256
+  4A735EC0416831E2EA89BA42EFCF437E5779807E1F4DE5F3CC3B0DAC2192E9FB.
+- Trial8: fresh boot ID14213891…, start21:10:41, manager ~8s same boot,
+  root checks same.  Log `bakasu-newkernel-run8-20261222-211041.log`:
+  RESULT=SUCCESS, EXIT0, **DURATION7061ms**; SHA-256
+  8BBC18C3BB646EE86E3F18903ACD8A9A8D402F083EA47AEA75B72F8C397D5DE3.
+- Trial9: fresh boot ID4ec3b762…, start21:12:03, tap21:12:05.  No
+  manager within140s; History **Failed120.3s**.  Partial log,123 lines:
+  `plant1 free_seen=1 burst hit=0 after30001ms` (after ~7s at the
+  `stage fake_uid` attempt), burst missed, held zombie, at120s
+  `exploit did not exit within120s; temp root failed`, EXPLOIT exit-1,
+  RESULT=FAIL, EXIT=-1, **DURATION120318ms**, KernelSU module not loaded.
+  Saved `bakasu-newkernel-run9-20261222-211203-partial.log`, SHA-256
+  ede61e66329a3a86bfa320abddea3de7a0ab3534c705f8d8393d704e6d3033c4.
+  No same-boot retry.
+- After failure held process remained; rebooted at21:15:06 to clear it.
+  New boot ID06f94ae5…, uptime26s, root absent.
+- New set **2/3**.  BakaSU+Shizuku-Next cumulative **5 successes /
+  4 failures in9 trials** (sets2/3,1/3,2/3).  BakaSU+officialShizuku
+  earlier2/3.  BakaSU3/3 still unmet; candidate remains branch-only doc
+  commit9cf206b, **no merge/release**, #224 unchanged.  KernelSU+
+  Shizuku-Next4/4 remains valid separately.  No GitHub comment for these
+  BakaSU trials.
+
+### 21:25 JST owner relay: original Shark author's OP16 TZ ARB warning
+
+- Owner shared a QQ screenshot with messages labelled yesterday
+  (2026-12-21) 12:08 JST from “一加16内核超频找我”:
+  “一加16已开启 tz arb计数熔断，升级后可能修复伪回锁，无法降级，请暂时不要更新”
+  (OnePlus16 has the TZ ARB counter fuse enabled; the update may close
+  the fake-relock path and cannot be downgraded; do not update for now).
+  Owner clarified that this is the **original Shark author**, not the
+  Shark-en maintainer.  I initially searched Shark-en by mistake; correct
+  upstream is Yunnijian/Shark (source not public); releases are at
+  `Yunnijian/Shark-Releases`.
+- Checked that public upstream repo's README, releases, open/all issues
+  and comments since21Dec: no matching ARB warning found (last release
+  v2.6.35 on17Dec; last public commit24Nov).  The warning is therefore
+  owner-relayed QQ content, not independently verified from upstream
+  GitHub.  The earlier workqueue entry (today12:38) says the same QQ
+  speaker was identified by owner as the gbl-root-hawi author; record
+  both owner descriptions without claiming an independently verified
+  identity.
+- Relevance: this is OP16-specific.  Earlier today's static comparison
+  of OP16 `.301→.302` found no ARB index rise (both0) and could not
+  prove the TZ/TA-verification hardening or fuse claim from available
+  images.  It does not change the OP12 `.300` candidate results or the
+  current BakaSU/Release decision.  No new device I/O.
+
+### 21:42 JST Shark-en 2.6.6 Stable released — OP12 .300, KernelSU recommended
+
+- Owner decided to release OP12 as Stable with KernelSU recommended after
+  the BakaSU trials failed to reach 3/3.  Merged
+  `feat/op12-61157-g8d676` into main (`89dc8e5`): one MainActivity mapping
+  line for `6.1.157-android14-11-o-g8d67660c4543` -> `CVE61157`, plus
+  the OP12 validation document.  Release-prep commit
+  `07acf0e360fc8eb4f8c0a56d04e274dd379f3c80`: README current stable
+  2.6.6 with KernelSU recommended and BakaSU not recommended (5/9,
+  four failures); `docs/release-notes.md` new2.6.6 section; default
+  versionName2.6.6/versionCode20606; badge
+  `docs/badges/release-2.6.6.svg`.
+- Main CI `android-build` run51058741510 on07acf0e completed success.
+  Pushed tag **Shark-en_2.6.6** at07acf0e.  Release workflow run
+  **51059159916** completed success; published release:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.6
+  at2026-12-22T12:39:27Z (21:39 JST), draft=false, prerelease=false.
+- Downloaded assets to
+  `E:\rootsec_diag\op12-ota-300\release-2.6.6\`: APK **32802418** bytes,
+  SHA-256 **C740AE6589057D0D33FF322A683FE7601CB47C9E6C9282036ECD3E1630DBDDCF**;
+  both published checksum files agree.  `aapt2`: package com.shark.kty,
+  versionCode20606/versionName2.6.6.  `apksigner`: v2 valid, certificate
+  DN CN=Shark-en Stable / SHA-2566fdce1b1…9f36, same as2.6.5.  DEX has
+  both old and new OP12 kernel strings; `lib/arm64-v8a/libk61157.so`
+  2579856 bytes present.  Local signed preflight build from07acf0e also
+  succeeded at20606/2.6.6 (SHA-256 CDED12E1…9F19; published artifact
+  is the authoritative hash above).
+- Post-release docs updated: `docs/test-builds.md` baseline now2.6.6
+  with published SHA; OP12 validation document status now released.
+  README reflects completed user reports and closes the relevant issues
+  in the next entry.  Existing2.6.5 warnings/profile contents remain.
+
+### 21:42 JST completed-report cleanup: README updated, seven issues closed
+
+- Owner asked to reflect completed user reports in README and close them.
+  Reviewed all open issues and comments.  README commit
+  **888d31b** (before closure):
+  - #162 Xiaomi17T chagall: changed from "3/3 pending" to
+    **user-reported3/3 clean-boot logs, stable onOS4.0.6.0.XPTCNXM.D02**
+    (Shark-en2.6.1, KernelSU3.3.2, Shizuku), with the earlier
+    kernel_panic/in-boot-retry note.
+  - #215 Xiaomi17T Pro warhol_global: added to **Reported successes
+    (not verified by maintainer)** with kernel g0a1dc…, screenshot
+    (KernelSU3.3.2, OS4.0.7.0.XPSMIXM) and summary durations; explicitly
+    says full logs were not supplied, so not in stable device table.
+  - #184 added as a community manager report: one successful SukiSU Nova
+    run on Find9Ultra CPH2841 gb1d12d482d76 with2.6.2; not3/3.
+  - #210 POCO M8 5G OS4.0.9.0: replaced "not yet3/3-validated" with
+    user-reported3/3 clean-boot logs on the debug build under the scoped
+    kunzite_p_global gate.
+  - #186 POCO X7 Pro row notes app matches kernel, not EEA/Global region.
+  - Added credits for cciccicu (#162), LK7U (#210),
+    radmirrangulov30-rgb (#215), hanslauch325-eng (#184).
+- Posted one concise English comment on each and closed seven as
+  **completed**: #162, #215, #184, #152 (BakaSU/ReSukiSU shipped in2.6.5),
+  #186 (already supported by kernel; answered), #210 (gate fixed and logs
+  accepted), #224 (OP12 support shipped in2.6.6).  No labels added;
+  #210 keeps its existing bug label.  Comment URLs are in this session
+  GitHub timeline (last comment on each,21:41 JST).
+- Left open: #148 (performance/failed clean boots, unresolved bug),
+  #185 (intermittent X7Pro panics, unresolved), #216 (needs-info, no
+  response), #217 (owner hold).  After closure: **open4, openPR0,
+  open-issue comments36**.  No device I/O.  Release2.6.6 remains published.
+
+### 22:00 JST patrol: post-release cleanup verified, no new external updates
+
+- Scope previous patrol21:00 through22:00.  At entry open11/PR0/open
+  comments70.  In-period external updates: none.  Actions by us: released
+  Shark-en2.6.6, updated README+docs, posted7 comments and closed7
+  completed issues (details above).  At exit **open4, PR0, open comments
+  36**.  New issues0, other external comments0, reviews0, review
+  comments0.  Closed#152/#162/#184/#186/#210/#215/#224 (all completed);
+  all seven are auto-locked by workflow.  #226 was in the prior patrol.
+- Release remains Latest: Shark-en_2.6.6 (published12:39:27Z, not draft/
+  prerelease), APK SHA c740ae…ddcf.  CI: latest `android-build` run
+ 51060380558 on main2ef809c succeeded; release workflow51059159916
+  succeeded.  #224's README/docs status now released with KernelSU
+ recommended and BakaSU not recommended.
+- Remaining: #148 (performance and failed-clean-boot report; unresolved
+  bug), #185 (intermittent X7Pro panics; unresolved), #216 (needs-info;
+  last comment2026-12-21, keep until the48h threshold), #217 (owner hold;
+  no action).  No further own-side work available now: release complete,
+  reports recorded, inputs needed are owner decision on next BakaSU
+  investigation or reporter replies.  No device access this patrol.
+
+### 22:30 JST own-side: #227 EEA variant request closed NOT_PLANNED
+
+- New **#227** by nazaryakivchuk3-maker at13:26:54Z: [Device Gate] Allow
+  POCO M8 5G EEA (`kunzite_p_eea`) on the existing6.6.118 profile,
+  OS4.0.1.0.XPQEUXM, same kernel string as validated global POCO M8 5G.
+  Reporter cites closed #210 and asks enable gate or scoped debug APK;
+  no One-click on blocked build yet, offers3 clean-boot tests.
+- This is the same EEA variant excluded by the scoped kunzite gate in
+  #210/README (global `kunzite_p_global` brand POCO only).  Same kernel
+  string does not establish variant validation; it is a new device/variant
+  support request.  Posted concise English policy comment and closed
+  **NOT_PLANNED**:
+  https://github.com/kpgc10kai/Shark-en/issues/227#issuecomment-7952791943
+  No labels, no code/docs change, no support promise.
+- After: open4 (#148,#185,#216,#217), PR0, open comments36; #227 has1
+  comment and closed.  CI main e3ae67f android-build51063804321 succeeded;
+  release2.6.6 remains Latest.
+- Owner asked whether #217 could use the OP12 profile.  Verified existing
+  candidate branch `feat/op13r-61157-gf068` (6186204) and APK
+  `Shark-en_2.6.5-op13r-test.apk` (20609, SHA5C5AC61E…D773) still exist;
+  new kernel gf068 was static-exact to OP12 k61157.  Told owner it is
+  technically feasible with one mapping line, but untested and still on
+  owner hold.  No hold lift was given, so no #217/GitHub/main/device
+  action.  Owner side question does not change the held status.
+
+### 22:45 JST profile-based self-risk policy implemented on feature branch
+
+- Owner decided to stop device-name hard gates: exact known kernel
+  profiles should be usable by untested devices/regions at self-risk,
+  including OnePlus13R #217.  Created `feat/profile-self-risk` from main
+  415bc15, merged origin/feat/op13r-61157-gf068 (merge a8af1a4 resolves
+  the same-location conflict by retaining both OP12g8d and13Rgf068
+  mappings), and pushed code/docs commit **bbfece1** to
+  origin/feat/profile-self-risk.
+- Code `MainActivity.kt`: removed the `isBlockedDevice`/`isV2562Device`
+  hard suppressions so mapped kernels no longer become Unsupported by
+  device.  Added `untestedProfile` state set for untested kunzite
+  variants, non-V2562 devices on the V2562 kernel, and new13Rgf068.
+  Home InfoCard shows a general Profile-based matching notice; flagged
+  matches also show Untested device profile and One-click goes through
+  an explicit AlertDialog risk confirmation.  auto-root-on-boot is
+  skipped for flagged matches.  Unknown kernels remain Unsupported;
+  experimental-only build flag remains unchanged.  English+Chinese
+  strings added.  device helpers renamed `isUntestedKunziteVariant`.
+- Docs: README top policy rewritten to profile-based/self-risk; section
+  `Supported devices` -> `Verified devices` (not allowlist);13Rgf068
+  profile noted statically exact but untested; kunzite EEA now unverified
+  self-risk not blocked; V2514/V2562 collision warning noted.  Added
+  `docs/profile-policy.md`; updated bundled `manual.md`; added an
+  Unreleased release-notes section; updated13R candidate doc.
+- Validation: Gradle `:app:assembleRelease` success (39s) with default
+  version; rebuilt signed preview `2.6.7-profile-preview` /20611
+  (SHA DBA15427…13D2DF), installed over the OP12 test app.  Home showed
+  kernel g8d676… as CVE-2026-98260-6.1.157 with new "Profile-based
+  matching" notice and no Untested warning (expected for verified OP12).
+  Screenshot `E:\rootsec_diag\op12-ota-300\profile-policy-preview-op12-notice.png`
+  and top `...-home.png`.  No on-device test of an untested/flagged
+  device path was possible (only OP12 available); that path is build+
+  source reviewed only.  No root attempt or reboot in this check.
+- **Not merged to main and not released**; latest published remains
+  Shark-en2.6.6.  #217/#227/#224 unchanged on GitHub.  Next input: owner
+  decision whether to release this as2.6.7 (then add main/CI/tag/release
+  and update issue responses); no promises until then.
+
+### 22:55 JST Shark-en 2.6.7 released — profile-based self-risk policy live
+
+- Owner approved releasing the feature branch as2.6.7.  Fast-forwarded
+  main to fd73492 (includes merge a8af1a4 and code bbfece1).  Release-prep
+  commit **cd33461**: README current stable2.6.7, badge2.6.7, default
+  version2.6.7/20607, release-notes heading What's new2.6.7, policy doc
+  and13R candidate doc updated.  Main android-build run51073298989 on
+  cd33461 succeeded.  Tag **Shark-en_2.6.7** at cd33461; release workflow
+  run **51073704264** succeeded; published2026-12-22T13:51:11Z:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.7
+- Published asset `Shark-en_2.6.7.apk`: **32808478** bytes, SHA-256
+  **E55B1680E563A87E688609990D619D5043752AAFE73A9B485FF208888738161E**,
+  checksum files agree (SHA256SUMS itself716a5c4d…9bd5).  aapt2
+  versionCode20607/versionName2.6.7, package com.shark.kty; v2 signer
+  cert6fdce1b1…9f36 same as stable2.6.5/2.6.6.  DEX has OP12g8d and13R
+  gf068 mappings; libk61157.so present; resources has "Untested device
+  profile".  Downloaded to `E:\rootsec_diag\op12-ota-300\release-2.6.7\`.
+  Local signed build hash D9627827…99AA differs from CI; published asset
+  above is authoritative.  Test-builds baseline now2.6.7/e55b… and
+  release notes got the test-builds upgrade warning; release body will be
+  edited from the updated notes.
+- Policy in APK: device-name hard suppress removed; flagged untested
+  combinations require confirmation and skip auto-root-on-boot.  Prior
+  OP12 KernelSU recommendation and BakaSU caveat remain documented.
+  Validation scope unchanged: OP12 preview smoke test; untested-device
+  confirm path not exercised on hardware (compile/source only).
+- GitHub follow-up: commented #217 that2.6.7 includes13Rgf068 as untested
+  self-risk (comment7953459645), left open pending reporter decision/test.
+  #227 had been closed NOT_PLANNED under the old policy; unlocked,
+  reopened, commented (7953461779) explaining the new self-risk availability,
+  then closed **completed**.  #217 open comments11; after actions open4
+  (#148,#185,#216,#217), PR0, comments37.  No other issue changes.
+
+### 23:00 JST patrol:2.6.7 live; #227 completed under new policy
+
+- Scope previous patrol22:00 through23:00.  At entry open4/PR0/comments36;
+  at exit **open4/PR0/comments37**.  New issue within period: #227 (EEA
+  variant request); no other new issues.  External comments:0; our normal
+  comments in period3 (#227 initial refusal, #217 release notice, #227
+  policy-update note); review comments0/reviews0.  #227 was first closed
+  NOT_PLANNED under the old policy and after the owner-approved policy
+  change was reopened, explained, and closed **completed** at13:51Z.
+  Final closed list change in period:1 (#227); #217 remains open.
+- **Shark-en2.6.7** published2026-12-22T13:51:11Z, Latest, draft=false,
+  prerelease=false.  Tag Shark-en_2.6.7 at cd33461; release workflow
+ 51073704264 success; main android-build after release notes
+ 51073298989 and post-release docs 51074548384 success.  README current
+ stable2.6.7, device table Verified devices (test records, not allowlist),
+ policy doc/release notes/manual updated; test-builds baseline2.6.7 with
+ APK SHA E55B1680…8161E, versionCode20607.  Published APK downloaded and
+ verified (size32808478, v2 cert same, OP12g8d/13Rgf068 mappings present,
+ Untested-device-profile strings present).
+- #217 received our2.6.7 availability comment (13:51:44Z) and remains
+ open for the reporter's decision/test.  #227 final state completed and
+ auto-locked by workflow.  Remaining: #148 unresolved bug, #185 unresolved
+ panics, #216 needs-info waiting reply, #217 awaiting reporter's self-risk
+ test/response.  No further own-side work available until those inputs.
+ No device access this patrol.  Device still has the20611 preview from
+ prior smoke validation; published20607 needs uninstall of higher-code
+ test build to install.
+
+### 23:30 JST own-side: #228 OP12 BakaSU partial success report
+
+- At23:24 JST new **#228** by arxeus-x: "[Success] OnePlus 12 (CPH2573)
+  ColoroOS 17.0.2.300 — 6.1.157-android14-11-o-g8d67660c4543".  They report
+  Shark-en2.6.7, Shizuku Next14.0.47-next, BakaSU v1.0.0 first success
+  (1/3); follow-up at23:29 says next attempt successful.  Two screenshots
+  downloaded to `E:\rootsec_diag\shark-issue-reports\issue228-*.jpg`:
+  show device/kernel, BakaSU Working, History SUCCESS values including
+  DURATION7838ms and6926ms.  No full exported logs, boot evidence for the
+  second attempt, or versionCode were supplied; reporter says they will
+  do three more tests.
+- Replied (comment7954765713) thanking for the report, asked for one
+  attempt per fresh clean boot, full exported History logs, exact
+  versionCode, and boot evidence, and no same-boot retry.  Current
+  KernelSU recommendation and BakaSU not-recommended caveat remain; not
+  yet a clean3/3 validation.  #228 open with2 comments.  After:
+  open5 (#148,#185,#216,#217,#228), PR0, open comments39.
+- No other updates after23:00.  CI on267f331 successful (run51076249420).
+  No device access this check.  Waiting inputs: #228 reporter's remaining
+  clean boots/logs; #217 reporter's decision/test; #216 needs-info reply.
+
+### 00:00 JST patrol: #228 six-run BakaSU report recorded and closed
+
+- Scope previous patrol23:00 through00:00, plus in-patrol actions.
+  At input: open5 (#148,#185,#216,#217,#228), PR0, open comments44.
+  New #228 (23:24) was the only updated issue.  External comments in the
+  period: arxeus-x posted six comments (initial evidence at14:29:58Z plus
+  five follow-ups at14:38:50,14:44:27,14:48:47,14:49:49,14:53:40Z) with
+  screenshots; our normal comments:2 (23:30:38Z request, then
+  acknowledgment/close at15:01:09Z).  Review comments0/reviews0.  New close1
+  (#228).  After actions: **open4, PR0, open comments37**.
+- #228 reports Shark-en2.6.7/versionCode20607, OP12 .300 kernel g8d,
+  BakaSU v1.0.0, Shizuku-Next14.0.47-next.  Read all attached images:
+  first three successes at16:12:03 7838ms,16:27:43 6926ms,16:32:18
+  7027ms; fourth16:41:29 SELinux burst hit=0 after30001ms, FAIL120216ms;
+  fifth16:46:32 SUCCESS6799ms; shortly after reboot16:50:48 same SELinux
+  burst miss FAIL120746ms.  Four successes/two failures in six attempts.
+  User hypothesises longer idle time after boot helps; sample lacks
+  measured wait times/boot IDs/full logs and is uncontrolled, so not
+  causal proof.  First three were user-reported clean successes, not
+  maintainer verified.  README Supported managers note and OP12 candidate
+  doc updated with this report.  Reply at
+  https://github.com/kpgc10kai/Shark-en/issues/228#issuecomment-7955820629
+  and closed **completed**.  KernelSU remains recommended; BakaSU remains
+  not recommended; internal tally unchanged.
+- No other GitHub updates.  Latest release remains2.6.7.  CI on6de306e
+  android-build51082955668 success.  #216 needs-info last comment
+  2026-12-21T13:34:59Z; 48h deadline2026-12-23 22:34:59 JST (not due).
+  Remaining: #148 unresolved, #185 unresolved, #216 needs-info waiting,
+  #217 awaiting reporter decision/test.  No device access.
+
+### 02:00 JST patrol: first user-reported 13R success; #217 closed complete
+
+- Scope00:00–02:00.  At entry open4 (#148,#185,#216,#217), PR0, open
+  comments37.  Only new update: **#217** comment at16:34:50Z by
+  TNVR-HSN; no new issues, PRs, reviews or other external comments.
+  After actions: **open3 (#148,#185,#216), PR0, open comments26**.
+- #217 reporter tested Shark-en2.6.7 on OnePlus13R CPH2691
+  CPH2691_17.0.1.200(EX01) / kernel6.1.157-android14-11-o-gf068d80bf43b:
+  first attempt automatically soft-rebooted near the end; second
+  succeeded in about10s.  Downloaded both attached logs to
+  `E:\rootsec_diag\issue217\`:
+  - failed first log 7650 bytes SHA9CC31E6A…036D: MANAGER=KernelSU,
+    MODEL=OnePlus13R, START22:10:41, ends22:10:49 after fake_euid
+    `burst hit=1 after18ms`, no RESULT/EXIT.
+  - success second log 9938 bytes SHAE876704D…7985: START22:16:37,
+    RESULT=SUCCESS, EXIT0, DURATION10229ms, `exploit exit=0`,
+    KernelSU module loaded, root confirmed.  Has an init-stage warning
+    (`stage incomplete: init stage failed`) like earlier successful
+    KernelSU runs, then reports success condition/handoff.
+  - Reporter also verified root and root retention after manual soft
+    reboot.  Logs have no BOOT_REASON/boot ID, and second attempt's
+    cold-boot state is not documented.  1 success/1 failure, not clean3/3.
+- Updated README13R row, docs/profile-policy.md example and
+  docs/op13r-17.0.1.200-profile-candidate.md with the first user-reported
+  success; still untested/self-risk, not stable.  Replied comment
+  7959874300 and closed **#217 completed**:
+  https://github.com/kpgc10kai/Shark-en/issues/217#issuecomment-7959874300
+  Remaining unresolved: #148, #185; #216 needs-info deadline still
+  2026-12-23 22:34:59 JST.  Latest release2.6.7 still Latest; last CI
+  success51089966682 on2851a71.  No device access.

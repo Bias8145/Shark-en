@@ -151,3 +151,11 @@ gbl-root-hawi on-device follow-up failed:
 | Skyward actual51 | carrier `vendor_boot` and module inputs unchanged | on-device boot on 302; re-apply after official OTA |
 
 No device write, reboot, or flash was performed by this analysis.
+
+## Later firmware-change audit (2026-12-22 JST)
+
+See [op16-302-brick-firmware-analysis.md](op16-302-brick-firmware-analysis.md)
+for the 301-vs-302 UEFI/TZ/UefiSecApp audit after the owner clarified that
+the inactive-slot patch was made from temporary root and the module
+reported success.  Direct cause remains unconfirmed; temp-root type alone
+is not a known failure cause in the module.

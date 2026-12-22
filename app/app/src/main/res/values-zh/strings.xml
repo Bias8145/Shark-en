@@ -138,4 +138,12 @@
     <string name="accessibility_prompt_title">启用自动配对？</string>
     <string name="accessibility_prompt_message">Shark-en 可以从设置中自动读取配对码。请在无障碍中启用 Shark-en 配对助手，以跳过手动输入。</string>
     <string name="accessibility_prompt_open">打开设置</string>
-    <string name="accessibility_prompt_skip">以后再说</string></resources>
+    <string name="accessibility_prompt_skip">以后再说</string>
+    <string name="profile_match_notice_title">按配置档案匹配</string>
+    <string name="profile_match_notice">Exploit 按完整内核版本选择。只有 README 中列出的已验证设备配置经过测试；其他设备请自行承担风险。</string>
+    <string name="untested_profile_title">未验证的设备配置</string>
+    <string name="untested_profile_warning">此内核与已知配置完全匹配，但当前设备或地区版本尚未验证。可能导致崩溃、自动重启、数据丢失或设备无法启动。每次干净启动只尝试一次，失败后请先冷重启。不提供任何支持承诺。</string>
+    <string name="untested_profile_dialog">当前设备或地区版本尚未通过此内核配置的验证。仍要风险自负地继续吗？可能导致崩溃、自动重启、数据丢失或设备无法启动。不提供任何支持承诺。</string>
+    <string name="untested_profile_continue">风险自负并继续</string>
+    <string name="untested_profile_cancel">取消</string>
+</resources>

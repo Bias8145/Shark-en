@@ -273,6 +273,7 @@ class MainActivity : ComponentActivity() {
     private var binderReady by mutableStateOf(false)
     private var ksuActive by mutableStateOf(false)
     private var exploit by mutableStateOf(ExploitKind.UNSUPPORTED)
+    private var untestedProfile by mutableStateOf(false)
     private var manager by mutableStateOf(ManagerKind.KERNELSU)
     private var kernelVersion by mutableStateOf("")
     private var deviceModel by mutableStateOf("")
@@ -504,15 +505,19 @@ class MainActivity : ComponentActivity() {
         manager = runCatching { ManagerKind.valueOf(savedManager ?: "") }.getOrDefault(ManagerKind.KERNELSU)
         kernelVersion = runCatching { android.system.Os.uname().release }.getOrDefault(getString(R.string.unknown))
         val mapped = PROFILE_BY_RELEASE[kernelVersion] ?: ExploitKind.UNSUPPORTED
-        val resolved = if (isBlockedDevice())
-            ExploitKind.UNSUPPORTED
-        else if (mapped == ExploitKind.V2562 && !isV2562Device())
-            ExploitKind.UNSUPPORTED
-        else mapped
-        exploit = when (resolved) {
+        // Device names no longer turn a known exact-kernel match into
+        // "Unsupported".  Known layout collisions and the not-yet-tested
+        // 13R gf068 mapping stay available, but display a warning and
+        // require confirmation before One-click root.
+        untestedProfile = mapped != ExploitKind.UNSUPPORTED &&
+            (isUntestedKunziteVariant() ||
+                (mapped == ExploitKind.V2562 && !isV2562Device()) ||
+                (mapped == ExploitKind.CVE61157 &&
+                    kernelVersion == "6.1.157-android14-11-o-gf068d80bf43b"))
+        exploit = when (mapped) {
             ExploitKind.CVE66118_HYPEROS4 -> resolveHyperOs4Variant()
             ExploitKind.CVE66118 -> resolveOnePlus13Variant()
-            else -> resolved
+            else -> mapped
         }
         // K80 was promoted to stable in 2.5.23 and must not be gated by the
         // experimental-only build flag. Keep the remaining unverified profiles
@@ -1779,7 +1784,7 @@ class MainActivity : ComponentActivity() {
                         when {
                             !binderReady -> startWirelessAdbPairing()
                             !authorized -> PrivService.request(REQ_SHIZUKU)
-                            else -> runFlow()
+                            else -> requestRootRun()
                         }
                     }
                     .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -1936,6 +1941,24 @@ class MainActivity : ComponentActivity() {
                     Icons.Filled.Warning,
                     stringResource(R.string.v2502_chain_warning_title),
                     summary = stringResource(R.string.v2502_chain_warning)
+                )
+            }
+        }
+        if (exploit != ExploitKind.UNSUPPORTED) {
+            Group {
+                SettingItem(
+                    Icons.Filled.Info,
+                    stringResource(R.string.profile_match_notice_title),
+                    summary = stringResource(R.string.profile_match_notice)
+                )
+            }
+        }
+        if (untestedProfile && exploit != ExploitKind.UNSUPPORTED) {
+            Group {
+                SettingItem(
+                    Icons.Filled.Warning,
+                    stringResource(R.string.untested_profile_title),
+                    summary = stringResource(R.string.untested_profile_warning)
                 )
             }
         }
@@ -2918,8 +2941,25 @@ class MainActivity : ComponentActivity() {
         if (busy) return
         if (!binderReady || !authorized) return
         autoRootRequested = false
+        if (untestedProfile && exploit != ExploitKind.UNSUPPORTED) {
+            addLog("Auto root on boot skipped: untested device profile; open the app and confirm at your own risk")
+            return
+        }
         addLog("Auto root on boot: running")
         runFlow()
+    }
+
+    private fun requestRootRun() {
+        if (!untestedProfile || exploit == ExploitKind.UNSUPPORTED) {
+            runFlow()
+            return
+        }
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.untested_profile_title)
+            .setMessage(R.string.untested_profile_dialog)
+            .setPositiveButton(R.string.untested_profile_continue) { _, _ -> runFlow() }
+            .setNegativeButton(R.string.untested_profile_cancel, null)
+            .show()
     }
 
     private fun refreshKsuAsync() {
@@ -3591,16 +3631,18 @@ class MainActivity : ComponentActivity() {
         "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase().contains("V2562")
 
     /**
-     * Devices explicitly known to be unsafe with every mapped profile.
+     * Devices in the kunzite family that are not the verified POCO M8 5G
+     * global product.  They stay allowed by exact kernel under the
+     * profile-based self-risk policy, but require a warning and confirmation.
      * Redmi Note 15 5G (kunzite) shares a 6.6.118 release string with the
      * CVE66118 family and caused lag/reboots in #123.
      *
      * POCO M8 5G is a different supported device on the same codename: it
      * was promoted in 2.5.12 after 3/3 in #65, and #210 reports this gate
-     * is hiding it on the 4.0.9 build.  Keep unknown kunzite builds blocked
-     * and exempt only the validated POCO M8 product/brand pair.
+     * is hiding it on the 4.0.9 build.  Only the validated POCO M8
+     * product/brand pair skips the untested-profile warning.
      */
-    private fun isBlockedDevice(): Boolean {
+    private fun isUntestedKunziteVariant(): Boolean {
         val identity = "${Build.MODEL} ${Build.DEVICE} ${Build.PRODUCT}".uppercase()
         if (!identity.contains("KUNZITE"))
             return false
@@ -3717,6 +3759,10 @@ class MainActivity : ComponentActivity() {
             "6.6.127-android15-8-g94150e51ff28-ab16242081-4k" to ExploitKind.CVE66118,
             "6.1.157-android14-11-o-g3d5d51510424" to ExploitKind.CVE61157,
             "6.1.157-android14-11-o-ge6e1b4945763" to ExploitKind.CVE61157,
+            // CPH2573_17.0.2.300: exact generic k61157 (OP12) timer profile.
+            "6.1.157-android14-11-o-g8d67660c4543" to ExploitKind.CVE61157,
+            // CPH2691_17.0.1.200: exact k61157 (OP12 generic) timer profile.
+            "6.1.157-android14-11-o-gf068d80bf43b" to ExploitKind.CVE61157,
             "6.1.157-android14-11-o-g7cdd565ce1ed" to ExploitKind.CVE61157_ACE5,
             "6.1.157-android14-11-o-gaf313efe1149" to ExploitKind.CVE61157_ACE5,
             "6.1.157-android14-11-g14047afecd8b-ab16012876" to ExploitKind.CVE61157_FLOURITE,
@@ -3729,4 +3775,3 @@ class MainActivity : ComponentActivity() {
         )
     }
 }
-
