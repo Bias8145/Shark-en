@@ -304,6 +304,38 @@ the "no boot-flow logic difference" finding applies only after a
 successful TA load.  ARB index is unchanged (0), but this is a separate
 TA-integrity enforcement path, so it does not conflict with that value.
 
+### Can the fail-open fix be localized in the302 TZ?
+
+Attempted, but not yet successful:
+
+- All TZ executable PT_LOAD segments were compared.  Outside the main
+  text segment only two `R E` segments differ, and each differs by just
+  8 bytes of embedded ASCII build date/time (Sep 16 → Dec 7).  The other
+  large RX segments are byte-identical.  So any code change is confined
+  mostly to the 1.5MB main text.
+- In the main text, normalized editops remain 734 in 84 blocks.  We
+  resolved string references from those blocks; they are QUP I3C/SPI,
+  I2C-hub permissions, clock setup, XPU/TZIO permissions, crypto/selftest
+  and related peripheral code.  The largest block is padding/data.
+- Searching the changed blocks for TZ's observable TA-verification
+  strings found no hit.  The strings `CElfFile_invoke`, `getTAHash`,
+  `getABLHash`, `computeSHA256ImgHash`, `OEM_Blacklisting_TA_auth_type`,
+  `OEM_pil_secure_app_load_region_size`, `OEM_enable_secboot_tool_secelf_comp`
+  all exist in TZ, and the direct code cross-references found for the
+  latter config/hash strings lie outside the302 changed ranges.  This
+  is negative evidence, not proof: the verifier may be a helper without
+  these strings, or invoked indirectly.
+- TZ has no section/symbol names available in these images.  Locating
+  the actual fail-open comparison would require function-level recovery
+  of the verifier.  No such mapping was completed, and we should not
+  claim a particular instruction was changed.
+
+Bottom line after this pass: the author's report of a post-update
+rejection of the modified UEFI-related partition, combined with the
+strict-TA-hash mismatch on the patched UefiSecApp and the TZ `.3→.5`
+update, makes TZ rejecting the patched TA at load the best explanation.
+The exact code change remains unproven.
+
 ## Final boot-flow-focused assessment after owner confirmations
 
 The owner later confirmed that the same 1.1.28 and the same no-optional-

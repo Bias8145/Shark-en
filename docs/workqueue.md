@@ -4207,3 +4207,18 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   instruction-level proof.  Earlier "no boot-flow difference" conclusion
   is explicitly scoped to after TA load in the audit doc.
 - ARB index unchanged0 is separate.  No device/log or heavy jobs.
+
+### 12:46 JST TZ fail-open localization attempt
+
+- Checked all TZ executable LOAD segments: outside the 1.5MB main text
+  only two `R E` segments differ, each by8 ASCII bytes of build date
+  (Sep16→Dec7); other RX segments byte-identical.
+- Main code changed84 normalized blocks; string references are
+  QUP/I2C/SPI/clock/XPU/crypto/selftest/peripheral.  No direct code
+  cross-reference to TZ TA-verification strings lands in changed ranges
+  (`CElfFile_invoke`, getTAHash, getABLHash, computeSHA256ImgHash,
+  OEM_Blacklisting_TA_auth_type, OEM_pil_secure_app_load_region_size,
+  OEM_enable_secboot_tool_secelf_comp).  TZ has no symbols/sections.
+- Thus fail-open-fix hypothesis remains the best explanation (author
+  report + patched UefiSecApp code-hash mismatch + TZ`.3→.5`), but the
+  specific TZ code change is not proven.  Avoid stating it as confirmed.
