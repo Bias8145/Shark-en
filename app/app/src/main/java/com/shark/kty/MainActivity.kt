@@ -2207,8 +2207,15 @@ M3Switch(checked = checked)
         }
     }
 
+    /**
+     * Option 3 (Bias, 2026-12-23): Verify / Wireless ADB as iOS
+     * grouped action rows, Settings style. One grouped card, two
+     * centered blue Regular rows, hairline between. Tap actions,
+     * enabled and busy states are exactly as before.
+     */
     @Composable
     internal fun PrimaryActionCard() {
+        val scheme = MaterialTheme.colorScheme
         val ctaHaptics = LocalHapticFeedback.current
         val wirelessReady = WirelessAdb.connected
         val label = when {
@@ -2218,34 +2225,17 @@ M3Switch(checked = checked)
             ksuActive -> stringResource(R.string.verify_or_reroot)
             else -> stringResource(R.string.root_with_manager, manager.fullLabel)
         }
-        val primaryPress = remember { MutableInteractionSource() }
-        val wirelessPress = remember { MutableInteractionSource() }
-        // iOS button press: quick scale-down spring, no ripple emphasis.
-        val primaryPressed by primaryPress.collectIsPressedAsState()
-        val wirelessPressed by wirelessPress.collectIsPressedAsState()
-        val pressSpec = if (uiSettings.reduceAnimation) {
-            tween<Float>(0)
-        } else {
-            spring<Float>(dampingRatio = 0.72f, stiffness = 520f)
-        }
-        val primaryScale by animateFloatAsState(
-            targetValue = if (primaryPressed) 0.965f else 1f,
-            animationSpec = pressSpec,
-            label = "primaryPressScale"
-        )
-        val wirelessScale by animateFloatAsState(
-            targetValue = if (wirelessPressed) 0.965f else 1f,
-            animationSpec = pressSpec,
-            label = "wirelessPressScale"
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            // Side by side: primary action wider, Wireless ADB tonal beside
-            // it, same height, so the pair takes one row of space.
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Button(
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = FalcateGroupedShape,
+            color = scheme.surfaceContainerLow,
+            contentColor = scheme.onSurface
+        ) {
+            Column {
+                GroupedActionRow(
+                    text = label,
+                    enabled = !busy,
+                    showSpinner = busy,
                     onClick = {
                         if (uiSettings.haptics) {
                             ctaHaptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -2257,71 +2247,82 @@ M3Switch(checked = checked)
                             // same runFlow() as before, with no new validation.
                             else -> showPreflight = true
                         }
+                    }
+                )
+                GroupedHairline(startInset = 0.dp)
+                GroupedActionRow(
+                    text = if (wirelessReady) {
+                        stringResource(R.string.wireless_adb_connected_button)
+                    } else {
+                        stringResource(R.string.wireless_adb_button)
                     },
                     enabled = !busy,
-                    interactionSource = primaryPress,
-                    modifier = Modifier
-                        .weight(1.25f)
-                        .graphicsLayer {
-                            scaleX = primaryScale
-                            scaleY = primaryScale
-                        }
-                        .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = FalcatePillShape,
-                    contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
-                ) {
-                    if (busy) {
-                        CircularProgressIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
-                        Spacer(Modifier.width(10.dp))
-                    }
-                    M3Text(
-                        text = label,
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
-                    )
-                }
-                FilledTonalButton(
+                    showSpinner = false,
                     onClick = {
                         if (uiSettings.haptics) {
                             ctaHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         }
                         startWirelessAdbPairing()
-                    },
-                    enabled = !busy,
-                    interactionSource = wirelessPress,
-                    modifier = Modifier
-                        .weight(1f)
-                        .graphicsLayer {
-                            scaleX = wirelessScale
-                            scaleY = wirelessScale
-                        }
-                        .heightIn(min = FalcateSpacing.ctaHeight),
-                    shape = FalcatePillShape,
-                    colors = ButtonDefaults.filledTonalButtonColors(),
-                    contentPadding = PaddingValues(horizontal = FalcateSpacing.ctaPaddingHorizontal, vertical = FalcateSpacing.ctaPaddingVertical)
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        AppIcon(Icons.Filled.Wifi, null, Modifier.size(24.dp))
                     }
-                    Spacer(Modifier.width(8.dp))
-                    M3Text(
-                        text = if (wirelessReady) {
-                            stringResource(R.string.wireless_adb_connected_button)
-                        } else {
-                            stringResource(R.string.wireless_adb_button)
-                        },
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
-                    )
-                }
+                )
             }
         }
     }
 
+    @Composable
+    internal fun GroupedActionRow(
+        text: String,
+        enabled: Boolean,
+        showSpinner: Boolean,
+        onClick: () -> Unit
+    ) {
+        val scheme = MaterialTheme.colorScheme
+        val press = remember { MutableInteractionSource() }
+        val pressed by press.collectIsPressedAsState()
+        // iOS row press: subtle gray highlight, no ripple, no scale.
+        val rowBackground by animateColorAsState(
+            targetValue = if (pressed && enabled) {
+                scheme.onSurface.copy(alpha = 0.08f)
+            } else {
+                Color.Transparent
+            },
+            animationSpec = tween(if (uiSettings.reduceAnimation) 0 else 120),
+            label = "groupedActionPress"
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 52.dp)
+                .background(rowBackground)
+                .clickable(
+                    interactionSource = press,
+                    indication = null,
+                    enabled = enabled,
+                    role = Role.Button
+                ) { onClick() }
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            if (showSpinner) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(18.dp),
+                    color = scheme.primary,
+                    strokeWidth = 2.dp
+                )
+                Spacer(Modifier.width(10.dp))
+            }
+            M3Text(
+                text = text,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Normal,
+                color = scheme.primary.copy(alpha = if (enabled) 1f else 0.35f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
 
     /**
      * Option A: iOS grouped list (Settings style) replacing the old
