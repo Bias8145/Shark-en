@@ -524,15 +524,9 @@ class MainActivity : ComponentActivity() {
         ) {
             exploit = ExploitKind.UNSUPPORTED
         }
-        // The CVE61157 family invokes its native runner with a hardcoded
-        // "ksu" argument.  Do not offer FinaSU/Next/etc. there until the
-        // native chain accepts a selectable manager; otherwise the app
-        // stages KernelSU while the UI claims another manager.
-        if (isCve61157Family() &&
-            !(exploit == ExploitKind.CVE61157) &&
-            manager != ManagerKind.KERNELSU) {
-            manager = ManagerKind.KERNELSU
-        }
+        // Keep a saved manager choice for every profile whose native handoff
+        // consumes the selected package.  Untested choices remain selectable
+        // with the self-risk warning and confirmation.
         // The X300 Ultra chain loads the LKM extracted from the selected
         // manager, so every manager is selectable; only the X300 Pro chain
         // still pairs its bundled KernelSU-Next image exclusively.  A fresh
@@ -1573,6 +1567,15 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+        if (isUntestedManagerSelection()) {
+            Group {
+                SettingItem(
+                    Icons.Filled.Warning,
+                    stringResource(R.string.untested_manager_title),
+                    summary = stringResource(R.string.untested_manager_warning)
+                )
+            }
+        }
     }
 
     /* ===== Extras ===== */
@@ -2436,8 +2439,9 @@ class MainActivity : ComponentActivity() {
         if (busy) return
         if (!binderReady || !authorized) return
         autoRootRequested = false
-        if (untestedProfile && exploit != ExploitKind.UNSUPPORTED) {
-            addLog("Auto root on boot skipped: untested device profile; open the app and confirm at your own risk")
+        val untestedManager = isUntestedManagerSelection()
+        if ((untestedProfile || untestedManager) && exploit != ExploitKind.UNSUPPORTED) {
+            addLog("Auto root on boot skipped: untested profile or manager combination; open the app and confirm at your own risk")
             return
         }
         addLog("Auto root on boot: running")
@@ -2445,13 +2449,23 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestRootRun() {
-        if (!untestedProfile || exploit == ExploitKind.UNSUPPORTED) {
+        val untestedManager = isUntestedManagerSelection()
+        if (exploit == ExploitKind.UNSUPPORTED || (!untestedProfile && !untestedManager)) {
             runFlow()
             return
         }
+        val title = when {
+            untestedProfile && untestedManager -> R.string.untested_selection_title
+            untestedManager -> R.string.untested_manager_title
+            else -> R.string.untested_profile_title
+        }
+        val message = listOfNotNull(
+            if (untestedProfile) getString(R.string.untested_profile_dialog) else null,
+            if (untestedManager) getString(R.string.untested_manager_dialog) else null
+        ).joinToString("\n\n")
         android.app.AlertDialog.Builder(this)
-            .setTitle(R.string.untested_profile_title)
-            .setMessage(R.string.untested_profile_dialog)
+            .setTitle(title)
+            .setMessage(message)
             .setPositiveButton(R.string.untested_profile_continue) { _, _ -> runFlow() }
             .setNegativeButton(R.string.untested_profile_cancel, null)
             .show()
@@ -2660,6 +2674,9 @@ class MainActivity : ComponentActivity() {
             if (dynamicSwitching) "ROOT manager selected: Dynamic Switching (universal LKM, initial KernelSU)"
             else "ROOT manager selected: ${kind.fullLabel}"
         )
+        if (isUntestedManagerSelection()) {
+            addLog("Manager ${kind.fullLabel} is untested for this kernel profile; confirmation is required")
+        }
     }
 
     /**
@@ -3177,11 +3194,15 @@ class MainActivity : ComponentActivity() {
             exploit != ExploitKind.CVE61258_X300PRO &&
             exploit != ExploitKind.UNSUPPORTED
 
-    private fun managerChoices(): List<ManagerKind> =
+    /**
+     * Managers with an existing successful test record for this profile.
+     * This is the verification list only; managerChoices() is the selectable
+     * list and includes untested choices with the self-risk warning.
+     */
+    private fun verifiedManagerChoices(): List<ManagerKind> =
         when {
-            // CPH2841 uses the selected manager's own late-load with
-            // allow_shell. KernelSU is the default; Next is offered for
-            // testing through the same stock late-load path.
+            // CPH2841: KernelSU is the default; Next has a successful
+            // test record through the same stock late-load path.
             exploit == ExploitKind.CPH2841 ->
                 listOf(ManagerKind.KERNELSU, ManagerKind.NEXT)
             // The X300 Ultra chain loads each manager's own LKM, so all of
@@ -3204,6 +3225,24 @@ class MainActivity : ComponentActivity() {
             supportsUniversal() -> ManagerKind.entries
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         }
+
+    /**
+     * All manager choices whose native handoff consumes the selected
+     * package.  The old CVE61258_X300PRO chain still loads a bundled
+     * KernelSU-Next image only, so it is kept Next-only until its runner
+     * supports manager-specific LKMs.  Dynamic Switching is a universal-LKM
+     * feature, not a normal manager, and stays limited to supportsUniversal().
+     */
+    private fun managerChoices(): List<ManagerKind> = when {
+        exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
+        supportsUniversal() -> ManagerKind.entries
+        else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
+    }
+
+    private fun isUntestedManagerSelection(): Boolean =
+        exploit != ExploitKind.UNSUPPORTED &&
+            manager != ManagerKind.DYNAMIC &&
+            manager !in verifiedManagerChoices()
 
     private fun hotManagerChoices(): List<ManagerKind> =
         if (isCve61157Family())

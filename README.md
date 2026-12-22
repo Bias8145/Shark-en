@@ -292,13 +292,30 @@ maintainer-owned device, and the warning above applies unchanged.
 ## Supported managers
 
 The app has seven manager options: KernelSU, KernelSU Next, BakaSU, SukiSU Ultra,
-SukiSU Nova, YukiSU, and FinaSU. **Availability is profile-specific, not seven
-options on every kernel.** The generic OnePlus 12 `CVE61157` profile offers
-KernelSU, FinaSU and BakaSU; device-specific 6.1.157 variants use their own
-native runners and currently expose KernelSU only. For example, Redmi Turbo 3
-(peridot) / `CVE61157_FLOURITE` shows only KernelSU. Adding another manager
-there needs a matching runner/handoff and validation, not merely a dropdown
-entry ([#232](https://github.com/kpgc10kai/Shark-en/issues/232)).
+SukiSU Nova, YukiSU, and FinaSU. A manager can be selected wherever the native
+handoff actually consumes the selected package, including CVE61157-family
+variants such as Redmi Turbo 3 (peridot) / `CVE61157_FLOURITE`
+([#232](https://github.com/kpgc10kai/Shark-en/issues/232)) and CPH2841.
+**Verified manager sets remain narrower than the selectable set.**
+
+- Generic OnePlus 12 `CVE61157`: verified with KernelSU, FinaSU and BakaSU.
+- Other CVE61157 variants: verified with KernelSU only; the other six real
+  managers are selectable as untested.
+- CPH2841: verified with KernelSU and KernelSU Next; other real managers are
+  selectable as untested.
+- `CVE61258_X300PRO` (older X300 Pro chain): keeps the bundled KernelSU-Next
+  image only, so no other manager is offered there.
+- `Dynamic Switching` is a universal-LKM feature, not a normal manager, and
+  remains limited to kernels supported by `supportsUniversal()`.
+
+An untested manager/profile combination shows **Untested manager** on Home,
+requires explicit confirmation before One-click root, and skips
+auto-root-on-boot. It is at your own risk and no support is promised. A
+combination is officially promoted to verified (and its warning removed)
+only after **three consecutive clean-boot successes** for that
+profile/manager are reported with logs, manager version/backend and
+Shark-en version/versionCode. Until then the warning remains. This applies
+to manager verification, not to the separate device-profile policy above.
 
 Community manager report: SukiSU Nova completed one successful root on the
 Find X9 Ultra (CPH2841) `gb1d12d482d76` build with Shark-en 2.6.2

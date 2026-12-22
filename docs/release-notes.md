@@ -8,6 +8,26 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## Unreleased
+
+### Untested root-manager choices
+
+- The Root manager list now exposes every real manager whose native handoff
+  consumes the selected package, including the CVE61157-family variants
+  (for example Redmi Turbo 3 / `CVE61157_FLOURITE`) and CPH2841. The
+  previously tested manager sets remain the verified sets.
+- Selecting a manager not verified for the active profile shows
+  **Untested manager** on Home, requires explicit risk confirmation before
+  One-click root, and skips auto-root-on-boot. The user proceeds at their
+  own risk; no support is promised.
+- Promotion rule: three consecutive clean-boot successes reported for the
+  same profile/manager, with per-boot logs, manager version/backend and
+  Shark-en version/versionCode, are required to adopt the combination
+  officially and remove its warning.
+- The X300 Pro `CVE61258_X300PRO` chain remains bundled-KernelSU-Next only
+  (no other manager is offered there). Dynamic Switching remains restricted
+  to kernels supported by `supportsUniversal()`.
+
 ## What's new in 2.6.7
 
 Shark-en 2.6.7 is the current stable release. It moves to profile-based

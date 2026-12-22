@@ -5150,3 +5150,37 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   After: open4 (#148,#185,#216,#232), PR0, open comments27.  Latest
   release2.6.7, last known CI success51143343316 on224fb6c.  No device
   access or code support changes.
+
+### 06:45 JST untested-manager policy implemented on feat/untested-managers
+
+- Owner approved opening untested manager/profile combinations with the
+  same self-risk warning as untested devices.  Promotion rule: after
+  reports of **3 consecutive clean-boot successes** for the same
+  profile/manager with logs, manager version/backend and Shark-en
+  version, officially adopt it and remove the warning.
+- Branch `feat/untested-managers` from main c54a5ea.  Code:
+  - split old `managerChoices()` into `verifiedManagerChoices()` (the old
+    tested sets) and `managerChoices()` (all 7 real managers where native
+    handoff consumes selection; Dynamic only where supportsUniversal()).
+  - CVE61157 non-base variants and CPH2841 can now select untested
+    managers; removed forced KernelSU reset for non-base CVE61157.
+  - CVE61258_X300PRO kept Next-only (bundled Next image); Dynamic
+    Switching remains limited to supported kernels.
+  - `isUntestedManagerSelection()`; Home shows Untested manager warning;
+    requestRootRun shows manager/profile-specific risk dialog (combined
+    text if both profile and manager are untested); auto-root-on-boot
+    skipped for either untested condition.  selectManager logs warning.
+  - EN+ZH strings; README/Manual/profile-policy/release-notes Unreleased
+    updated with the rule and the manager sets.
+- Validation: local signed preview `2.6.8-manager-preview` /20612 built
+  success (SHA F5B829272E2F842A4AAC863AD0FB1FEBFBAA439F9D5498B0641B55B3755B4B7E).
+  Installed on OP12 over preview20611.  Dropdown showed all7 managers.
+  Selected untested KernelSU Next: Home showed Untested manager text.
+  Started Shizuku-Next, saw Shizuku authorized, pressed One-click once:
+  dialog `Untested manager` / "Continue at own risk?" / CANCEL appeared.
+  Pressed **CANCEL only**; no root run, `su` absent.  Selected KernelSU
+  again -> warning disappeared.  Screenshots in
+  `E:\rootsec_diag\op12-ota-300\manager-preview-*.png`.
+- Not merged to main, not released; published latest remains2.6.7.
+  Confirm-dialog Continue path and auto-root-skip were not executed on
+  hardware (intentionally no untested root attempt).  No reboot.
