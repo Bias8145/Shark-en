@@ -299,6 +299,15 @@ Find X9 Ultra (CPH2841) `gb1d12d482d76` build with Shark-en 2.6.2
 This is a single user report, not a 3/3 validation, and does not change
 the tested manager set for that profile.
 
+User-reported BakaSU timing series on OnePlus 12 `.300` with Shark-en
+2.6.7: four successes and two failures in six attempts
+([#228](https://github.com/kpgc10kai/Shark-en/issues/228)). Both failures
+were SELinux-stage `burst hit=0` timeouts (120216ms and 120746ms); one
+followed a launch soon after reboot. The reporter suggests a longer idle
+time after boot helps, but the wait times were not measured or controlled,
+so this is an unconfirmed observation, not a validation. **KernelSU
+remains recommended; BakaSU remains not recommended for this kernel.**
+
 Manager APKs are not distributed with Shark-en. Normal mode uses the `ksud` inside the
 installed manager APK, so **install the manager you intend to use first**.
 
@@ -673,4 +682,3 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-

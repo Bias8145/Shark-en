@@ -5042,3 +5042,32 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
 - No other updates after23:00.  CI on267f331 successful (run51076249420).
   No device access this check.  Waiting inputs: #228 reporter's remaining
   clean boots/logs; #217 reporter's decision/test; #216 needs-info reply.
+
+### 00:00 JST patrol: #228 six-run BakaSU report recorded and closed
+
+- Scope previous patrol23:00 through00:00, plus in-patrol actions.
+  At input: open5 (#148,#185,#216,#217,#228), PR0, open comments44.
+  New #228 (23:24) was the only updated issue.  External comments in the
+  period: arxeus-x posted five follow-up comments (14:38,14:44,14:48,
+  14:49,14:53Z) with screenshots; our normal comments:2 (23:30 request,
+  then acknowledgment/close).  Review comments0/reviews0.  New close1
+  (#228).  After actions: **open4, PR0, open comments37**.
+- #228 reports Shark-en2.6.7/versionCode20607, OP12 .300 kernel g8d,
+  BakaSU v1.0.0, Shizuku-Next14.0.47-next.  Read all attached images:
+  first three successes at16:12:03 7838ms,16:27:43 6926ms,16:32:18
+  7027ms; fourth16:41:29 SELinux burst hit=0 after30001ms, FAIL120216ms;
+  fifth16:46:32 SUCCESS6799ms; shortly after reboot16:50:48 same SELinux
+  burst miss FAIL120746ms.  Four successes/two failures in six attempts.
+  User hypothesises longer idle time after boot helps; sample lacks
+  measured wait times/boot IDs/full logs and is uncontrolled, so not
+  causal proof.  First three were user-reported clean successes, not
+  maintainer verified.  README Supported managers note and OP12 candidate
+  doc updated with this report.  Reply at
+  https://github.com/kpgc10kai/Shark-en/issues/228#issuecomment-7955820629
+  and closed **completed**.  KernelSU remains recommended; BakaSU remains
+  not recommended; internal tally unchanged.
+- No other GitHub updates.  Latest release remains2.6.7.  CI on6de306e
+  android-build51082955668 success.  #216 needs-info last comment
+  2026-12-21T13:34:59Z; 48h deadline2026-12-23 22:34:59 JST (not due).
+  Remaining: #148 unresolved, #185 unresolved, #216 needs-info waiting,
+  #217 awaiting reporter decision/test.  No device access.
