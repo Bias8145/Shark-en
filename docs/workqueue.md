@@ -5261,3 +5261,36 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   original five-series list; not released**.  Latest published remains2.6.8.
 - After actions: open6 (#148,#185,#216,#232,#233,#236), PR0, comments33;
   #233/#236 both needs-info.  Latest Release2.6.8.
+
+### 07:30 JST correction: #236 was not an X8 regression; #233 tester accepted
+
+- **CORRECTION to the preceding 07:05 entry:** the claim that #236 was an
+  actual X8-routing regression was wrong and is withdrawn.  Reporter
+  ayyko-wewe supplied actual identifiers: Device OPPO Find X8 (PKB110),
+  ro.product.device=OP5A3DL1, ro.product.model=PKB110, fingerprint
+  OPPO/PKB110/OP5A3DL1:17/CP2A.260605.016/V.239ff1d_2a7f44_288ed6,
+  ColorOS PKB110_17.0.0.120(CN01), Android17, kernel
+  gc4127a25dcf3-ab15863337-4k.  Model/device do not contain X8; app
+  matched base CVE-2026-98260-6.6.118 (not X8ProMax).  Reporter used
+  Shark-en2.6.7/20607, Shizuku14.0.43-next, FinaSU2.1.1 (ksud2.1.1 uapi7);
+  pasted log was a successful run.  My earlier claim was speculation.
+  Edited comment7969427434 to retract it (then corrected an unsupported
+  field in the retraction: only model/device were supplied), posted
+  follow-up7970179875, removed bug/needs-info and closed#236 not planned
+  as out-of-scope device support.  Find X8 is not among original five
+  additional-verification families; its success is an untested-device
+  user report, not verification.  Code change based on the false premise
+  is reverted from main; original resolver restored in the follow-up
+  commit.  `fix/x8-model-routing` history only; no release carried it.
+- #233: Blaycker replied at22:08:24Z "Of course, I could accept a test
+  without any problem."  Replied22:31:04Z comment7970191223: will work on
+  dedicated test build for CPH2581 / g64180...; requested
+  `ro.product.device`, ColorOS/Android build number, matching stock
+  boot.img or official full OTA link, planned root manager/backend; keep
+  needs-info.  Searched local repo (no profile/offsets), web, and public
+  repo snowwolf725/OnePlus12-fw-repos: 172 releases, 60 CPH2581; public
+  Android16 CPH2581 boot.zip assets exist but reporter's exact build /
+  matching boot.img not yet identified.  Awaiting reporter's build
+  number/artifact.  No test build yet, no device writes.
+- After: open5 (#148,#185,#216,#232,#233), PR0, comments33; #236 closed.
+  Latest published2.6.8; main code restored to2.6.8 resolution logic.
