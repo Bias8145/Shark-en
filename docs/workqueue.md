@@ -4151,3 +4151,22 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   signature/enforcement or device-side fuse state not excluded.  The
   author's on-device black-screen report remains notable external
   evidence.  No device access; no further analysis jobs.
+
+### 12:29 JST gbl-root-hawi path-specific 302 check (no device)
+
+- Owner asked for a deeper check of the boot flow specifically with
+  gbl-root-hawi applied.  Checked every component on that path.
+- XBL and xbl_config: all differing bytes are confined to their final
+  non-loaded PT_NULL hash segments; all loadable segments unchanged.
+  hash metadata / OEM metadata / ARB parse identically on301/302
+  (ARB0, OEM4.0).  No changed XBL execution/config path.
+- UEFI VariableDxe (qcom.tz.uefisecapp) and BdsDxe (SecureBoot, BootNext,
+  BootOrder) executable bytes unchanged; only embedded build paths differ.
+  Patched UefiSecApp loaded image identical (5/5 segments).  qmcs/persist
+  boot files not OTA payload and unchanged; android_esp identical; no
+  optional first_stage/vendor_boot patches used on either side.
+- Conclusion in the audit doc: no identified code difference in any
+  component actually on the gbl-root-hawi path.  The located UEFI Sec /
+  TZ code differences are outside the visible path; signature/data-only
+  enforcement or unlocated behavior remains a hypothesis, not proof.
+  ARB index remains0 (not increased).  No device/log, no heavy jobs.
