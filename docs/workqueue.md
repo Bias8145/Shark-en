@@ -7274,3 +7274,33 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   d9a0f4b4/release1.1.28/fork behind0 unchanged, Sync success. Awesome
   rotation80521 upstream/fork769eb8d1 unchanged; no releases/open PRs/open
   issues. No code/device action.
+
+### 01:30 JST Dec27 own-side: new #261 closed, new #262 lapis bug needs-info
+
+- Checked from previous01:00 report. New issues **#261** created16:03:09Z
+  by hassanashraf11235678-png ("Add request for Redmi Note 14 4G", empty
+  body) and **#262** created16:16:23Z by Money8432 ("Fail message for Redmi
+  note 15 pro 5g (lapis)"). No comments/reviews/other updates. #258 c1,#257
+  c3,#254 c7,#246 c8 before action. Main4bb8441 CI had no new run listed
+  in first seconds; latest known CI prior green.
+- #261 is a new-device support request; existing#95 is same Redmi Note14
+  4G (tanzanite) request, closed. Did not ask info: one short English
+  comment8097829037 says new device requests closed/README, #95 previously
+  declined, closing duplicate not planned, no support promise. Added
+  device-request+wontfix+duplicate; closed not_planned; verified c1.
+- #262 body2534 chars: Redmi Note15 Pro5G, classifier model25080RABDC,
+  device/product lapis, exact kernel
+  6.1.157-android14-11-gb3d4cdadf339-ab16160610 -> verified3/3 lapis
+  profile CVE61157_LAPIS/lib lapis. Log: manager=KernelSU, CVE-2026-98260-
+  6.1.157-lapis; core built Dec2; trace bytes12288, attempts records
+  12288 pairs282/45/298, page event ids not found/unreliable, no UAF
+  triggered, exit1 FAIL, duration2088ms. Same stage as #246 but different
+  profile; do not assume same fix. No Shark version header, no manager
+  version/full fingerprint/firmware build or BOOT_REASON. Replied
+  comment8097830764 requesting app versionName/versionCode, KernelSU
+  version, full ro.build.fingerprint/firmware build, full power-off/on
+  clean boot + first attempt; one attempt/clean boot, cold reboot after
+  failure, no retry same boot. Labelled bug+needs-info.
+- After action: open issues5 (#246 c8,#254 c7,#257 c3,#258 c1 enhancement,
+  #262 c1 bug+needs-info); #261 closed not_planned c1. Open PR253. No device
+  test or code change.
