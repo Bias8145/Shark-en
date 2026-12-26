@@ -7393,3 +7393,31 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   d9a0f4b4/release1.1.28/fork behind0 unchanged, Sync success. Awesome
   rotation80521 upstream/fork769eb8d1 unchanged; no release/open PR/open
   issue. No code/device action.
+
+### 07:00 JST Dec27 patrol: new external PR #263 declined by device-policy
+
+- Checked from previous06:00 report. New external PR **#263**
+  "feat(v2610): add support for vivo X500 Pro Max" by first-time contributor
+  Kinue72, head12ba1b34fe7bdccf20cf226fb2092e0be3e1979f, 1 commit,
+  +2870/-41,9 files, body device spec only. Open PR count1→2 before action.
+  No new comments/reviews on existing issues; open issues4 unchanged; issue
+  comments total19. Reviews/review comments on#263:0.
+- PR adds .github/workflows/runner-build.yml change (for f loop adds v2610),
+  app MainActivity routing/strings/Cargo/build.rs, exploit/src/
+  V2610_99491_plant.c(2489 lines), rust v2610.rs, ports/v2610/README.
+  README claims on-device success with FinaSU2.1.1 only, not3/3. It adds
+  a fallback to /data/local/tmp/libv2610.so when packaged lib missing.
+  No merge; no code review approval; no local checkout or build of PR.
+- Current README policy says new device families/profiles and per-device
+  validation are not offered; validation limited to original families.
+  X500 Pro Max is outside that scope. Posted one short English comment
+  (issue comment8104307031) thanking contribution, stating policy/out of
+  scope, declining as not planned and suggesting own fork. Added wontfix,
+  closed PR via API; verified state closed, merged=false,wontfix,c1.
+  state_reason is null in REST for this PR, unlike issues. Mergeable was
+  unstable before close; no checks observed. Did not merge or modify tree.
+- After action: open PR1#253; open issues4 (#246 c8 needs-info,#254 c7 bug,
+  #257 c3,#258 c1 enhancement), issue comments19. Main0993a6f CI from06:00
+  success (no newer run needed before docs). gbl_root_hawi d9a0f4b4/
+  release1.1.28/behind0 unchanged, Sync success. Awesome rotation97935
+  upstream/fork e42795d unchanged; no release/open PR/open issue.
