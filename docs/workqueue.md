@@ -7326,3 +7326,22 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - gbl_root_hawi d9a0f4b4/release1.1.28/fork behind0 unchanged, Sync success.
   Awesome rotation97935 upstream/fork e42795d unchanged; no release/open
   PR/open issue. No code/device action.
+
+### 02:30 JST Dec27 own-side: #262 resolved after reboot; closed completed
+
+- Checked comments since previous report. New Money8432 comment8098558371 at
+  2026-12-26T17:06:42Z on #262: "I rebooted my phone and rooted my phone and
+  it worked tnx". No other new comments/issue/PR. Before action open issues
+  5 (#246 c8 needs-info,#254 c7 bug,#257 c3,#258 c1 enhancement,#262 c4
+  bug+needs-info), PR253.
+- Replied comment8099033165: thanks, rebooting cleared failure/root worked;
+  closing resolved. One user-reported success after reboot, not a new3/3
+  validation; existing lapis verified status unchanged; no repeated retry
+  in same boot, cold-reboot after failure. Removed needs-info, closed
+  completed. `gh issue close` said already closed; current state closed/
+  completed, locked true, label bug, c5 (likely auto-close raced with our
+  explicit close). No device action.
+- After closure: open issues4 (#246 c8,#254 c7,#257 c3,#258 c1), open
+  PR253, open-issue comments19. Mainba8dcb7 android-build run51979248022
+  was success; no new code change. gbl_root_hawi and AwesomeHyper were
+  unchanged in02:00 check; no need to re-sync. No further issue action.
