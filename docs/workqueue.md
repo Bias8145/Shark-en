@@ -7304,3 +7304,25 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - After action: open issues5 (#246 c8,#254 c7,#257 c3,#258 c1 enhancement,
   #262 c1 bug+needs-info); #261 closed not_planned c1. Open PR253. No device
   test or code change.
+
+### 02:00 JST Dec27 patrol: #262 reporter supplied details; clean-boot still needed
+
+- Checked from previous01:30 report through02:00. Open issues5 (#246 c8,
+  #254 c7, #257 c3, #258 c1, #262 c2 before reply); PR1#253; open-issue
+  comments21 before reply. Mainddfaa97 android-build run51975679486 success.
+  #261 own close comment at16:30:26Z already reported01:30. New non-owner
+  comment: Money8432 on #262 at2026-12-26T16:33:46Z (comment8097898103).
+  Reviews/review comments0; no new issues.
+- #262 reporter supplied: kernel6.1.157-android14-11-gb3d4cdadf339-ab16160610,
+  exploit CVE-2026-98260-6.1.157-lapis, model REDMI Note15 Pro, fingerprint
+  Redmi/lapis/lapis:17/CP2A.260605.016/OS4.0.2.0.XPPCNXM:user/release-keys,
+  Shark-en2.6.10, KernelSU3.3.2. Did not state whether full power-off/on
+  clean boot or if the00:11:47 attempt was first/only in that boot.
+- Replied comment8098430321 thanking/recording details and asking only
+  that clean-boot/first-attempt confirmation. BOOT_REASON absent so cannot
+  infer. Kept bug+needs-info (#262 c3); reminder one attempt per clean boot,
+  cold reboot after failure, no fix or ETA promise. Open issues5 after
+  reply; open-issue comments22.
+- gbl_root_hawi d9a0f4b4/release1.1.28/fork behind0 unchanged, Sync success.
+  Awesome rotation97935 upstream/fork e42795d unchanged; no release/open
+  PR/open issue. No code/device action.
