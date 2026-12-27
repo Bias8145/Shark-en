@@ -7496,3 +7496,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   d9a0f4b4/release1.1.28/fork behind0 unchanged, Sync success. Awesome
   rotation80770 upstream/fork3723b01d unchanged; no release/open PR/open
   issue. No code/device action.
+
+### 14:00 JST Dec27 patrol: new upstream gbl_root_hawi PR #3
+
+- Checked from previous13:00 report. Open issues4 (#246 c8 needs-info,
+  #254 c7 bug, #257 c3 no label, #258 c1 enhancement); PR1#253; total
+  issue comments19. No new comments/reviews/review comments or issue/PR
+  changes. #246 latest comment2026-12-25T06:00:27Z(~47h); #257 latest
+  2026-12-26T06:01:19Z(~23h); no48h threshold met yet.
+- Main971add7 android-build run52053930847 success. gbl_root_hawi upstream
+  main d9a0f4b4/release1.1.28/fork behind0 unchanged, latest Sync success.
+  NEW upstream open PR **#3** by wqhlgr created2026-12-27T04:13:11Z,
+  head b64a01dbd351bade955f0342d30bb8e8e2249b0c, base d9a0f4b4, open/unmerged,
+  mergeable true, comments/reviews/checks0 at check. Title "tools: add
+  PYB110 17.0.2.301 -> 17.0.2.302 OTA BP preservation tool (preserve TZ &
+  avoid ARB fuse)". Adds2 files only: tools/pyb110_ota_bp_guard/README_zh.md
+  (+70) and op16_tz_ota_tool.sh (+587). Body claims on-device PYB110
+  OnePlus16 upgrade success and describes backing up/writing 41 BP
+  partitions immediately after OTA before reboot, readback/checks via dd,
+  blockdev --flushbufs and vbmeta/uefisecapp checks to preserve TZ/pseudo
+  relock/root and avoid tz ARB fuse. Script contains dd writes to
+  /dev/block/by-name and blockdev --setrw; high-risk boot/OTA tooling.
+  Not in upstream main, not in fork; did not adopt/cherry-pick/checkout/
+  execute or endorse. No PR review yet; watch upstream before next sync.
+- Awesome rotation64366 upstream/fork8e31de08 unchanged; no release/open
+  PR/open issue. No Shark code/device action.
