@@ -7645,3 +7645,18 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - No actionable comments to answer and no new input replies for #267/#265.
   Self-owned tasks are now waiting on third-party input or a reviewed
   untracked experiment build; no device action.
+
+### 08:56 JST Dec28 owner decision on PR #253: request3/3 cold-boot proof
+
+- Owner asked what Shark PR is waiting on. Only open PR#253
+  (HieuTrungMc, docs vivo X300 Pro17.1.13.26 compatibility) was live:
+  mergeable CLEAN, all3 checks success,0 reviews/review comments, no review
+  request; author's last comment asked whether3/3 cold-boot proof is needed.
+- Owner chose option2: request the3/3 cold-boot proof. Posted English
+  comment8133730646 on PR#253: requires three consecutive full power-off/on
+  clean boots, same device/firmware/profile/manager/backend, one attempt per
+  boot with no retries, complete START-RESULT logs with boot marker and
+  resulting uid/SELinux/module state, exact versionName/versionCode/FinaSU
+  version/backend. Current one success plus soft reboot is insufficient.
+  Asked author to keep PR open and add evidence; no merge/ETA promised.
+  Added needs-info label. PR remains OPEN,CLEAN,needs-info. No merge.
