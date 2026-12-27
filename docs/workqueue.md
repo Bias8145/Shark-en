@@ -7546,3 +7546,32 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   or time from API. No sync required; do not import the PR script.
 - Awesome rotation CVE-2026-90329 upstream/fork2df5cd3d unchanged; no
   release/open PR/open issue. No code/device action.
+
+### 15:30 JST Dec27 own-side: implement remembered Wireless ADB port reuse for #258
+
+- No new comments/issue/PR at check start; main1d05e76 CI run52066165357
+  success; #246 closed as reported15:00. Then implemented a minimal
+  remembered-port reconnect in MainActivity.kt only (commit758f30d,
+  +33/-1 lines) for #258.
+- Behaviour: after a successful WirelessAdb.connect in the existing
+  adb_pairing_port flow, store only that connection port in app-private
+  pyb110 preference `last_wireless_adb_port`. On next
+  startWirelessAdbPairing() with no active wireless connection, first try
+  saved port on127.0.0.1 with existing stored ADB key via
+  WirelessAdb.connect (also accept existing adb_tcpip_port string as a
+  fallback candidate). An in-flight flag avoids duplicate attempts.
+  Success sets binderReady/authorized and cancels pairing helper; failure
+  falls back to original pairing flow (with saved-port reuse disabled for
+  that fallback). Pairing codes are never stored.
+- Validation: local WSL Gradle assembleDebug + Kotlin compile success with
+  -Pkotlin.incremental=false; testDebugUnitTest NO-SOURCE. Debug APK
+  100,404,080 bytes SHA2569F018BEF82E761315B25B407010C3CA70CCD49B9DFA4FBA3E864F58C82018055.
+  GitHub android-build run52069359302 for758f30d success. No device test,
+  no release/install. If saved port is stale or wireless debugging is off
+  the old prompt remains the fallback; not proven to eliminate prompts on
+  every Android build.
+- Posted English implementation comment8113954285 on #258: behavior,
+  validation limits, no ETA/device promise. #258 remains open enhancement
+  c2. gbl_root_hawi at15:00: maind9a0f4b4/release1.1.28, fork behind0;
+  upstream PR3 had disappeared (REST/GraphQL404), no merge. No further
+  gbl/Awesome change in this half-hour.
