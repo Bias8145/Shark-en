@@ -7893,6 +7893,17 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Baseline hashes signed code mismatch (old fail-open accepted it),
   all candidates invalidate header digest entry0. No device write/test.
 
+### Goal round8: initial loader behavior check for paged/shared/notused candidates
+
+- Scanned TZ RX for direct extended-flag tests: only unrelated uses of
+ 0xe00000/0x100000 constants; no obvious reject branch in outer loader.
+  Outer auth loop processes p_type==1 and builds descriptors with original
+  p_flags; only explicit type-4 adjustment seen. Takes place before c1694
+  verifier state machine. Weak evidence, no proof flags are ignored later.
+- No candidate executed; signed entry0/header check remains blocker.
+  Generated candidates/README/manifest stay in local workspace research dir,
+  not device artifacts. No new writes to device; goal still active.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied

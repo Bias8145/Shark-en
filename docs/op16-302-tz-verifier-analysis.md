@@ -385,3 +385,16 @@ as expected for the code-injection patch that old .301 TZ fail-open
 accepted. **No candidate has been flashed, booted, or tested.** Paged,
 SHARED and NOTUSED may be rejected, ignored, or mapped non-executably by
 the TZ loader. The signed-entry0/header check remains the main blocker.
+
+### Round8 follow-up on loader handling
+
+An instruction scan for direct tests of the extended p_flags values
+(`0x00e00000` access mask, `0x00100000` page bit) did not identify an
+obvious acceptance/rejection branch in the outer loader. The outer loop
+around FUN15764874:593..625 checks `p_type==1` and creates descriptors
+with the original p_flags, before the c1694 verifier state machine runs.
+It does explicitly adjust type-4 descriptors (`(flags & 0x07000000)==0x04000000`),
+but no equivalent visible branch for page bit or SHARED/NOTUSED was found.
+This is weak evidence only: the flags may be consumed indirectly or by a
+later stage, and constants may be derived/loaded rather than immediate.
+No candidate has been executed, so loader acceptance remains unverified.
