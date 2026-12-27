@@ -7904,6 +7904,16 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Generated candidates/README/manifest stay in local workspace research dir,
   not device artifacts. No new writes to device; goal still active.
 
+### Goal round9: entry0-enforcement search still negative, not proof of absence
+
+- Checked extra add #0xd0 alias at1574b47c: belongs FUN1574b44c cleanup,
+  frees/zeroes context and calls no comparator. All expected-pointer uses
+  still limited to init/compare/enumerate/cache/cleanup.
+- Global immediate0x130 scan: crypto-area hit in FUN156da8c8 is error-code
+  0x400130, not hash-table header length. No direct hash_buffer+0x130
+  reader found. Header comparison may use different organization/crypto
+  helper; absence not proven. Candidates remain UNTESTED.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied

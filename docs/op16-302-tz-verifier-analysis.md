@@ -398,3 +398,22 @@ but no equivalent visible branch for page bit or SHARED/NOTUSED was found.
 This is weak evidence only: the flags may be consumed indirectly or by a
 later stage, and constants may be derived/loaded rather than immediate.
 No candidate has been executed, so loader acceptance remains unverified.
+
+### Round9: alias/cleanup checks and immediate-offset search
+
+- The `add x0,x19,#0xd0` near `0x1574b47c` is in `FUN_1574b44c`, a cleanup
+  function. It passes `context+0xd0` to `FUN_1574de8c` and zeroes the
+  context; it does not compare hashes. Thus the direct/indirect uses of
+  the expected pointer still resolve only to initialization, d750 compare,
+  c178c enumeration of b2f4-eligible records, cache operations in ea30,
+  and cleanup.
+- A global RX scan for immediate `0x130` found many unrelated stack
+  offsets and struct accesses. The one in the crypto library area,
+  `FUN_156da8c8`, uses `0x130` as an error code (`0x400130`), not as the
+  UefiSecApp hash-table header length. No direct code read of
+  `hash_buffer+0x130` for header verification was identified.
+- This strengthens the narrow observation but is not proof of absence:
+  the header hash may be compared through a differently organized crypto
+  helper or by another verification stage. The three p_flag candidates
+  remain UNTESTED and the non-verification of entry0 is still an
+  unproven prerequisite. Do not treat it as a working bypass.
