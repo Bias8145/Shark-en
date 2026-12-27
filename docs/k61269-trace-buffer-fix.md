@@ -164,3 +164,35 @@ No device test or code change was made from this comparison.
 - Further device attempts should wait for a new reviewed build and follow
   the full power-off/on, one-attempt-per-boot protocol. The current result
   remains a real success capability plus mixed reliability, not 3/3.
+
+## #267: one PMW110/MT6993 success after user-requested reboot (2026-12-28)
+
+- VitaElegy reported a success on OPPO Find X10 PMW110/OP659BL1, kernel
+  `6.12.69-android16-6-g5fd39602326e-ab16372235-4k`, ColorOS
+  `17.0.2.301(CN01)`, KernelSU v3.3.2, wired ADB backend, stable 2.6.10
+  and preview `2.6.10-op15-k61269-tracebuf-preview` (20625). Supplied
+  preview APK SHA-256 `6177cb9f...59b193` and lib SHA-256
+  `5283f696...8b9d1` match the published exp-20625 artifacts.
+- Log shows buffer 8195 (was 1410), page votes 1026, late-load rc0,
+  uid0, module Live, Enforcing, exit0, duration3191ms. However the boot
+  was a user-requested reboot (not full power-off/on) and auto-root-on-boot
+  started one run from preferences. This is one success on a non-clean
+  verification baseline, not a 3/3 clean-boot sample; preview remains
+  experimental, stable stays 2.6.10, no supported scope extension.
+- The report confirms the trace-buffer change can reach a full success
+  on PMW110/MT6993. It also lists post-run `posix_cpu_timer_del` and
+  `timerqueue_del` kernel WARNs and secureguard exec-detection messages;
+  these are not validated as harmless. Parked process in `rt_sigsuspend`
+  is the designed fake-cred holder: `park_forever()` loops in `pause()`.
+- **Real cleanup bug found and fixed:** the native K61269 preview restores
+  original per-CPU buffer to 1410 then app generic success cleanup wrote
+  `echo 1 > buffer_size_kb` because `plantRestoresTrace` matched only the
+  HONOR600 kernel. Kernel rounds requested1 to tracefs minimum7, giving
+  observed readback7. Commit `2794658` makes `plantRestoresTrace` also
+  true for 6.12.69 kernels when VERSION_NAME contains `tracebuf-preview`;
+  no app cleanup echo1 in that case. Debug Kotlin compile passed. Fix is
+  in main only, not in published APK; next build required.
+- Replied with comment8132663187; labels bug+needs-info remain (needs three
+  consecutive full power-off/on clean boots with same profile/manager/
+  backend and exact artifacts). No ETA/support promised. #246 was
+  OnePlus15 Qualcomm and is closed; #267 is separate PMW110/MT6993 evidence.

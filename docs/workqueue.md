@@ -7970,3 +7970,34 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   overflow check, p_memsz overflow, p_filesz upper bound, fda0 rejects
   memsz<filesz and zeroes tail. No arithmetic bypass found. Header digest
   still protects fields. No verified bypass; docs updated.
+
+### 22:30 JST Dec27 own-side queue (processed Dec28 07:58): #266 unsupported variant, #267 trace-preview cleanup fix
+
+- Live queue had6 open issues including two new since22:00 patrol:
+  #266 POCO X7 malachitep_global CP2A.260605.016 table=none (c0,
+  nicolasikao, created15:48:53Z Dec27); #267 PMW110/MT6993 K61269
+  trace-buffer preview one-success report (c0, VitaElegy, created22:42:46Z).
+  #265 still c1 bug+needs-info no reply. Main CI at05c7f59 was in_progress;
+  prior ceb2d72/4c5dc23 success. No gbl/Awesome changes examined here.
+- #266: checked #41 and port notes. Verified malachite is Redmi Note14Pro5G
+  (24090RA29G) malachite_global HyperOS3 OS3.0.306.0.WOOMIXM with KernelSU
+  Next/Shizuku. Reporter is POCO X7 24095PCADG malachitep_global HyperOS4
+  CP2A.260605.016, same kernel string but untested regional variant.
+  Policy: verified applies exact tested combo; variants at own risk, no
+  support. Commented8132659425 explaining table=none/no variant anchor,
+  no boot.img/OTA support commitment, don't retry. Added wontfix; closed
+  not planned. #266 now closed not_planned c1.
+- #267: hashes match published exp-20625 preview; one real success on
+  PMW110. Not clean-boot sample (user-requested reboot, auto-start).
+  Asked not to count; stable2.6.10/preview experimental unchanged.
+  Identified real cleanup bug: native K61269 preview restores original
+  trace buffer1410, then MainActivity post-success cleanup wrote echo1
+  because plantRestoresTrace only matched HONOR600 -> kernel min7.
+  Fixed in2794658: plantRestoresTrace also true for 6.12.69 kernels with
+  VERSION_NAME containing tracebuf-preview, so app echo1 omitted.
+  Debug Kotlin compile passed with SDK. Replied comment8132663187:
+  buffer7=cleanup bug fixed main not shipped; parked rt_sigsuspend is
+  designed fake-cred holder; timerqueue/secureguard warnings not validated
+  benign; one success insufficient—needs3 consecutive clean full poweroff
+  boots same combo. Added bug+needs-info c1. Updated
+  docs/k61269-trace-buffer-fix.md.
