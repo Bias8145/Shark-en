@@ -7626,3 +7626,22 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   8e31de08c716c565e64bd33e8e963a8070aaa073 (2026-12-22 "61821: add
   gc3cd730ba182 profile and drain stale trace before calibration"),
   no releases, open PR0/issues0; no changes, no review update needed.
+
+### 08:30 JST Dec28 own-side queue: no new activity; docs cleanup CI green
+
+- Checked live after TZ research moved out to dedicated workspace folder.
+  open issues5 (#254c7,#257c3,#258c2,#265c1,#267c1), PR1#253 c2/rev0;
+  issue comments14. No comments since23:01:20Z, no updated issues/PRs.
+  Main3d22cd9 android-build success (run52186091345); previous 8898683,
+  8f9b93a,9496947,6d38940 also success. Working tree only pre-existing
+  untracked experiments/ files; no new modifications.
+- Reviewed remaining #254 BakaSU-fallback bug. Known C timer write_ksu_script
+  gap: it does not extract selected manager's APK libksud.so before falling
+  back to stale /data/adb/ksu/bin/ksud. Candidate fix was already documented
+  (split-APK/base APK extraction, avoid other manager's fallback) but not
+  implemented: the experiment source/build tree is untracked, needs a
+  reviewed build and on-device validation. Not a safe immediate code edit;
+  keep bug open, no fix/ETA promise. No new input required to keep it open.
+- No actionable comments to answer and no new input replies for #267/#265.
+  Self-owned tasks are now waiting on third-party input or a reviewed
+  untracked experiment build; no device action.
