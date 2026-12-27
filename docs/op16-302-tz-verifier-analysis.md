@@ -240,3 +240,38 @@ the header digest protects p_filesz/p_memsz/p_paddr/p_flags/p_type.
 No arithmetic/skip error was identified in this pass. This is not proof
 that no parser differential exists, but it narrows the candidate to a more
 subtle verifier/loader-view mismatch or a different trusted load path.
+
+## Round5 update: the separate index0 digest call is not a header check
+
+The only other caller of `FUN1574d750` is `FUN157c15e0`, called from the
+outer image-auth function `FUN15764874`. Raw assembly at the call site
+(`0x15765104`) shows:
+
+```text
+0x157650ec  mov  x27, xzr          ; size argument = 0
+0x157650f0  mov  x28, xzr          ; hash index = 0
+0x157650f4  ldr  x2, [sp, #0xb8]   ; data pointer
+0x157650f8  mov  x0, x23
+0x157650fc  mov  x1, x28
+0x15765100  mov  x3, x27
+0x15765104  bl   0x157c15e0
+```
+
+`FUN157c15e0` passes the same arguments straight through to
+`FUN1574d750(context, index=0, ptr, len=0, digest, digest_len)`. The d750
+decompilation has no index-specific or zero-size special case: it calls
+the hash init/update/final functions with `param_4` and compares the
+result to hash-table entry `index`. Thus this call is a zero-length
+digest check (possibly a hash-table self-check), not a digest of the
+ELF header's 0x238 bytes. The earlier idea that this was an obvious
+"index0 header hash" path is also withdrawn.
+
+`FUN1574b4b0` is another user of the same p_flags mask, but it searches for
+the special 0x2000000 segment and invokes a callback; it is not evidence
+that the other flag bits are acceptable to the loader. The actual generic
+header-integrity enforcement point remains unidentified. This leaves the
+p_flags-skip idea as an *unverified candidate*: if no separate header
+digest check exists or its coverage differs, making the code record fail
+`FUN1574b2f4` could suppress the only code-hash comparison. The difficulty
+is that the changed header bytes might also be authenticated elsewhere,
+and p_flags bits21..26 may affect how the loader maps the segment.

@@ -7840,6 +7840,23 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - No change to finding that .301 hash loop swallows per-segment errors
   and .302 propagates them.
 
+### Goal round5: index0 size0 digest call is not header check; p_flags candidate remains unproven
+
+- Only other caller of segment-digest checker FUN1574d750 is wrapper
+  FUN157c15e0, called once by outer FUN15764874. Raw asm at15765104 passes
+  index=0, ptr, len=0 (x27=xzr,x28=xzr). Wrapper forwards directly; d750
+  has no index-zero/zero-length special case (uses param4 length and
+  compares to table[index]). So this is zero-length digest self-check,
+  not hash of PH0's0x238 header bytes. Previous speculation withdrawn.
+- FUN1574b4b0 also handles p_flags 0x07000000 mask but only searches for
+  special0x2000000 segment/calls callback; not proof altered flags keep
+  code mapped. No generic header digest verifier located yet.
+- p_flags-only bypass remains an unverified candidate: set code PH bits so
+  FUN1574b2f4 returns0, if no separate header digest check then code hash
+  comparison is skipped. Must still show changed header is accepted and
+  the altered flags keep code loadable/executable. Do not perform device
+  test without explicit permission; no candidate payload built yet.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied
