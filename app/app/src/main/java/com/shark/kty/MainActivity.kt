@@ -2985,8 +2985,16 @@ class MainActivity : ComponentActivity() {
                     // The HONOR 600 runner restores the original per-CPU size
                     // before it parks, so leave the buffer alone there; resetting
                     // it to 1 here would undo that restore.
+                    // The HONOR 600 runner and the K61269 tracebuf preview
+                    // restore the original per-CPU ring in the native plant.
+                    // Do not overwrite that with "echo 1", which the kernel
+                    // rounds to its 7 KiB tracefs minimum (#267).
                     val plantRestoresTrace =
-                        kernelVersion == "6.6.118-android15-8-gc901ea41aa32-ab15981388-4k"
+                        kernelVersion == "6.6.118-android15-8-gc901ea41aa32-ab15981388-4k" ||
+                        (
+                            kernelVersion.startsWith("6.12.69-android16-6-") &&
+                                BuildConfig.VERSION_NAME.contains("tracebuf-preview", ignoreCase = true)
+                        )
                     val restoreTrace = "echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null; " +
                         (if (plantRestoresTrace) "" else
                             "echo 1 > /sys/kernel/tracing/buffer_size_kb 2>/dev/null; ") +
