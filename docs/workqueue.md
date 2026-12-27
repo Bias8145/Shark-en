@@ -7724,3 +7724,34 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   UefiSecApp is blocked on.302. Old-TZ retention is unproven post-service
   and may conflict with already-advanced ARB/fuse. No new technical bypass
   claimed; no code or device changes.
+
+### Late Dec27 owner narrowed goal: .302 TZ bypass only; verifier error-handling likely identified
+
+- Owner restated no DeepTest/auth route for unit1. Goal is now specifically
+  bootloader unlock on .302 via gbl_root_hawi or qc-hawi-customloader-op16,
+  continuing offline work until only device validation remains. Goal set.
+- Built Ghidra projects `ghidra_tz_proj` (tz302/tz301) under writable
+  workspace D: (E: project writes failed; workspace caches/project work).
+  Exported9,693/9,692 functions and changed function callers. Most changed
+  functions are QUP/I2C/SPI, SMMU, GLINK, XPU/AC, board-info, TLMM/SPMI and
+  crypto/common helpers with only data/string/layout edits.
+- Strongest concrete security change found: old TZ `FUN_1574dde4`
+  (0x1574dde4..0x1574e018) vs new `FUN_1574dbc8`
+  (0x1574dbc8..0x1574de14). It iterates ELF phdr-like records, chooses
+  digest size0x14/0x20/0x30 by mode2/3/4, validates ranges/zero-fills
+  tails and checks segment digests. Old errors from record fetch, bounds,
+  zero-tail, digest comparison and post-check all branch to the shared
+  finalizer at0x1574df80; finalizer result overwrites status via csel
+  (w21=0 if finalizer==0), so a failed per-segment check can become
+  success. New preserves error statuses (0x300030/0x30007b or validator
+  w0) through cleanup w23; only successful loop completion calls finalizer.
+  Both callers honor nonzero status. This likely IS the fail-open fix
+  behind .302 rejecting modified UefiSecApp; generic, not signature algo
+  change. Still an inference from code, not a debugger/device proof.
+- No bypass yet. Remaining classes: new-loop skip predicate
+  (`FUN_1574b2f4`: p_type==1 and flags conditions; record accessor
+  FUN_157734a4 shows fields map to ELF p_*), header digest check outside
+  loop, parser/dynamic-table/overlap aliasing, and whether XBL's own TZ
+  authentication uses same buggy library. Saved detailed evidence,
+  addresses/asm and next checks in docs/op16-302-tz-verifier-analysis.md.
+  Ghidra/asm artifacts in workspace ghidra_tz_proj/out; no device writes.

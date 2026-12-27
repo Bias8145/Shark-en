@@ -1,0 +1,136 @@
+# OP16 PYB110 TZ .301→.302 — TA hash-verification error-handling change
+
+Status: static analysis only, 2026-12-27. No device write or test.
+This is the strongest candidate for the reported `.302` rejection of the
+gbl_root_hawi / qc-hawi-customloader modified UefiSecApp. The precise
+device-level cause was previously unproven; this identifies a concrete
+security-relevant code change consistent with that report.
+
+## Result in one paragraph
+
+The old TZ function `FUN_1574dde4` (`.301`) and its `.302` counterpart
+`FUN_1574dbc8` iterate over the ELF program-header-like records of an image
+and perform digest verification. In `.301`, failures from the per-segment
+checks branch to the same finalization path as successful loop completion.
+The finalizer's return value then replaces the validator status, so a
+failure can become return value 0 (success). `.302` keeps an error status
+and returns it directly; only successful completion calls the finalizer.
+That is a textbook fail-open error-handling fix and fits the known
+UefiSecApp code-hash mismatch being accepted on `.301` but rejected on
+`.302`.
+
+## Reproducible analysis
+
+Artifacts are in the local analysis area, not part of Shark-en:
+
+- Ghidra projects: `D:\...\default-workspace\ghidra_tz_proj`
+  (`tz301`, `tz302`; analyzed from `tz.img`).
+- Exported function tables: `ghidra_tz_proj\out\functions-tz301.tsv` and
+  `functions-tz302.tsv`.
+- Changed old/new function decompiles and assembly:
+  `ghidra_tz_proj\out\decomp-tz301`, `decomp-tz302`,
+  `vef-loop-old.asm`, `vef-loop-new.asm`.
+- Source TZ images: `E:\rootsec_diag\op16-ota-302\extracted_301\tz.img`
+  and `extracted\tz.img`. Both are stripped ELF64 AArch64 with no sections
+  or symbols.
+
+Ghidra's function-level attribution of the differential block list:
+
+- Old `.301` `FUN_1574dde4` range `0x1574dde4..0x1574e018`
+- New `.302` `FUN_1574dbc8` range `0x1574dbc8..0x1574de14`
+- Old loop indexed by `x23`; count is returned by `FUN_1577369c(ctx+0x60)`
+  (new `FUN_15773498`). Each iteration fetches a record through
+  `FUN_157736a8` / new `FUN_157734a4`.
+- The digest length selected at `ctx+0x488` is 0x14 for mode 2, 0x20 for
+  mode 3, and 0x30 for mode 4. The loop allocates that digest buffer and
+  validates records with a record type field at +0x38 and packed flags at
+  +0x28.
+- New `FUN_1574b2f4` gates the per-segment verification. The checked
+  record fields map to ELF program-header fields through the dispatcher
+  `FUN_157734a4`: +0 is p_offset, +8 p_filesz, +0x10 p_memsz,
+  +0x18 p_vaddr, +0x20 p_paddr, +0x28 p_flags, +0x30 p_align,
+  +0x38 p_type. The gate requires p_type==1 plus particular p_flags
+  conditions.
+- `FUN_1574fda0` bounds-checks and zeroes the file-size-to-memory-size
+  tail. `FUN_1574d750` allocates/uses digest state and compares the
+  per-segment digest. `FUN_1574de14` is the finalizer; it calls the
+  optional callback at context+0x4d8 through `FUN_1574dec4`.
+
+## Exact control-flow difference
+
+`.301` `FUN_1574dde4`:
+
+```text
+0x1574de90  cbnz w0, 0x1574df68     ; get-record failure
+0x1574deb4  b.lo  0x1574df80        ; range failure
+0x1574dec8  b.hs  0x1574df80
+0x1574ded8  b.hi  0x1574df80
+0x1574dee8  cbnz w0, 0x1574df80     ; range/zero-tail failure
+0x1574df18  cbnz w0, 0x1574df80     ; digest comparison failure
+0x1574df30  cbnz w0, 0x1574df80     ; post-check failure
+0x1574df40  b     0x1574df80        ; normal loop completion
+...
+0x1574df68  ... log error ...
+0x1574df80  mov x0,x19
+0x1574df84  bl  0x1574e018          ; finalizer
+0x1574df88  mov w8,#0x4b
+0x1574df8c  cmp w0,#0
+0x1574df90  movk w8,#0x30,lsl#16
+0x1574df94  csel w21,wzr,w8,eq      ; status := 0 if finalizer succeeds
+```
+
+The original per-segment error code in w0 is overwritten at the shared
+finalizer, and the return status is derived only from the finalizer's
+result. A per-segment failure can therefore become success.
+
+`.302` `FUN_1574dbc8`:
+
+```text
+0x1574dc74  cbnz w0, 0x1574dd78     ; record error -> status 0x300030
+0x1574dc98  b.lo  0x1574dd64        ; range error -> status 0x30007b
+0x1574dcac  b.hs  0x1574dd64
+0x1574dcbc  b.hi  0x1574dd64
+0x1574dccc  cbnz w0, 0x1574dd70     ; retain validator return in w0
+0x1574dcfc  cbnz w0, 0x1574dd70
+0x1574dd14  cbnz w0, 0x1574dd70
+0x1574dd20  b.ne  0x1574dc64        ; next record
+0x1574dd24  ... call finalizer ...
+0x1574dd38  csel w23,wzr,w8,eq      ; only this success path maps to 0
+0x1574dd70  mov w23,w0              ; error is preserved
+0x1574dd94  ... cleanup and return w23 ...
+```
+
+Both upstream callers return the status in w0. `FUN_1574ea30` branches to
+the alternate/failure paths on nonzero; its caller `FUN_1574c4e8` checks
+the result and aborts verification on error. `FUN_157c1694` also passes
+the inner return through its common exit, and its caller
+`FUN_15764874` checks for zero before continuing.
+
+## Why this matters for gbl_root_hawi and qc-hawi-customloader-op16
+
+- Both approaches modify a signed non-PIL UefiSecApp code segment while
+  leaving its signed hash segment intact. They rely on TZ accepting the
+  code/hash mismatch (the Hawi fail-open).
+- The `.302` loop change closes the path where a detected per-segment
+  digest mismatch could be overwritten by a successful finalizer. This
+  strongly supports the earlier root-cause hypothesis that `.302` TZ
+  rejects the modified UefiSecApp before UEFI variable spoofing/BDS.
+- It is a generic image-verification error-handling fix, not a new
+  signature algorithm. A bypass would therefore need a new logic flaw in
+  the `.302` verifier or another accepted load path; simply reusing the
+  old malformed image/hash condition should fail.
+
+## Limits and next offline work
+
+- No actual `.302` TA bytes were executed in an emulator or on the phone
+  in this analysis. Mapping the source-level fix to the observed black
+  screen still relies on the prior external author report and one device
+  failure; no device log from that boot exists.
+- Not yet reviewed: the ELF-header digest check outside this loop, exact
+  parser behavior around the `FUN_1574b2f4` skip predicate, dynamic
+  entries, overlap/aliasing between records, and whether any loadable
+  executable bytes can be excluded from both the record set and header
+  hash. Those are the remaining candidate bypass classes.
+- Also not yet checked: whether XBL's earlier verification of TZ uses the
+  same buggy library, which would allow a modified `.302` TZ to be accepted.
+  No evidence for that has been found yet.
