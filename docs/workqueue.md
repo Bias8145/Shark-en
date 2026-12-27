@@ -7824,3 +7824,15 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   VariableDxe route: existing uefivarstore zero/secure-world delegated,
   no Android temp-root write path found. No new device evidence.
 - No verified .302 bypass yet. Updated docs/op16-302-tz-verifier-analysis.md.
+
+### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
+
+- Enumerated stock .302 UefiSecApp's nine PH records and applied
+  FUN1574b2f4 gate. All five PT_LOAD records (flags5,0x4000004,0x6)
+  satisfy it and enter digest comparison. PT_DYNAMIC and GNU_RELRO-like
+  records are skipped but overlap checked PT_LOAD file data; p_type0
+  header/hash records are metadata. No separate unchecked executable
+  mapping in stock layout. Bounds math reviewed: p_paddr-relative
+  overflow check, p_memsz overflow, p_filesz upper bound, fda0 rejects
+  memsz<filesz and zeroes tail. No arithmetic bypass found. Header digest
+  still protects fields. No verified bypass; docs updated.

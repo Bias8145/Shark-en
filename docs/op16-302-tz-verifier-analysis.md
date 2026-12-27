@@ -197,3 +197,37 @@ No verified bypass is known at the end of this pass. Remaining promising
 static work is limited to subtle parser/verifier view differences,
 optional-SWID/exemption paths, callback/finalizer state, and a deeper
 audit of XBL's authentication logic.
+
+## Round3: mapping the skip predicate onto the actual UefiSecApp
+
+The stock .302 UefiSecApp has 9 program headers:
+
+```text
+0 p_type=0          p_flags=0x07000000 p_offset=0x0
+1 p_type=1          p_flags=0x5        p_offset=0x1000   filesz=0x1abd0 (code)
+2 p_type=1          p_flags=0x4000004  p_offset=0x1c000  filesz=0x8d    (metadata)
+3 p_type=1          p_flags=0x6        p_offset=0x1d000  filesz=0x4c8
+4 p_type=1          p_flags=0x6        p_offset=0x1e000  filesz=0x8550
+5 p_type=2          p_flags=0x6        p_offset=0x27000  filesz=0x130   (dynamic)
+6 p_type=1          p_flags=0x6        p_offset=0x27000  filesz=0x5cc8
+7 p_type=0x6474e552 p_flags=0x6        p_offset=0x1d000  filesz=0x4c8
+8 p_type=0          p_flags=0x2000000  p_offset=0x2d000  filesz=0x11d8  (hash)
+```
+
+Applying the new `FUN1574b2f4` predicate to these records, all five
+PT_LOAD records (1,2,3,4,6) meet its checks and are fed to the digest
+comparison. The records it skips do not define a separate executable
+mapping: p_type=2 dynamic and p_type=0x6474e552 overlap file data already
+covered by a checked PT_LOAD; p_type=0 records are header/hash metadata.
+The hash segment is used as validator input, not code. This removes the
+simplest "put payload in an unchecked executable segment" idea for the
+stock UefiSecApp layout.
+
+The bounds check in the new loop computes an effective address from
+p_paddr relative to context bases, rejects unsigned overflow for
+p_memsz, then bounds-checks the resulting p_filesz range. `FUN1574fda0`
+independently rejects p_memsz<p_filesz and zeroes the file-to-memory tail;
+the header digest protects p_filesz/p_memsz/p_paddr/p_flags/p_type.
+No arithmetic/skip error was identified in this pass. This is not proof
+that no parser differential exists, but it narrows the candidate to a more
+subtle verifier/loader-view mismatch or a different trusted load path.
