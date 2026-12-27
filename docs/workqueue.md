@@ -7806,3 +7806,21 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   14980770. Initial audit does not show same dropped-error bug as TZ301;
   not a complete XBL audit. boot_elf_* strings found. No device actions.
 - Updated docs/op16-302-tz-verifier-analysis.md with method/addresses.
+
+### Goal round2 Dec27 night: XBL hash wrapper keeps errors; obvious p_flags skip blocked by header digest
+
+- Read TZ302 callers more closely: FUN1574f138 after hash loop performs
+  another full-buffer hash compare via allocated hash context,
+  FUN15698238(ctx+0x4c0) gate, buffer ctx+0x10/len ctx+0x18, second range
+  ctx+0xc0..c8, compare FUN1574f020. Exact field mapping not fully proven,
+  but likely header integrity check. qc-hawi uefisecapp-patcher.py confirms
+  signed SHA384 digests include ELF header+full phdr table and code bytes.
+  So changing p_flags to hit FUN1574b2f4 skip should invalidate header
+  digest unless header check/view can also be bypassed. Not a viable
+  standalone bypass.
+- XBL raw scan: one authentication string ref at14980778 inside routine
+  149803a8..14980924; worker149b5970 nonzero branches to error logging and
+  status retained in w26/w0. Preliminary no same dropped-error bug.
+  VariableDxe route: existing uefivarstore zero/secure-world delegated,
+  no Android temp-root write path found. No new device evidence.
+- No verified .302 bypass yet. Updated docs/op16-302-tz-verifier-analysis.md.

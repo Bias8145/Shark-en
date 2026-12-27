@@ -158,3 +158,42 @@ Also found XBL strings for `boot_elf_auth.c`, `boot_elf_loader.c`,
 `Auth Meta SWID-0x%x`, and
 `NON_HASHED_SEGMENT_START_OR_END_EXCEEDS_MAX_SEGMENT`. No conclusion drawn
 from those strings alone.
+
+## Header integrity limits the obvious p_flags-skip idea
+
+The new loop's skip predicate `FUN_1574b2f4` is attacker-relevant: a
+PT_LOAD record for which it returns zero is not digest-checked. The
+predicate uses p_flags bits20..26. However the existing qc-hawi
+`uefisecapp-patcher.py` verifies that a SHA-384 digest of
+`image[:e_phoff + e_phentsize*e_phnum]` (ELF header plus the full program
+header table) is present in the signed hash segment, as well as the code
+segment digest. Changing p_flags changes that header blob.
+
+The TZ `.302` `FUN_1574f138` (called from `FUN_1574c4e8` on the success
+path) also performs a separate full-buffer hash comparison after the
+segment loop. It hashes a buffer at context+0x10 with length at context+0x18,
+hashes a second range at context+0xc0 and compares the digests via
+`FUN_1574f020`. The exact object mapping of those context fields still
+needs confirmation, but this is consistent with an independent header
+hash check. Therefore a one-byte p_flags edit without a view mismatch
+should fail the signed header digest. A p_flags skip is not a viable
+candidate unless the header-check path can itself be bypassed or the
+loaded bytes can be made to differ from the checked bytes.
+
+## Other approaches checked at a high level
+
+- VariableDxe direct write: existing extraction and notes show
+  `uefivarstore` largely empty/zero and retail path delegates to secure
+  world (`VarStoreQseeStorId`, "deferring varstore to secure world").
+  No proven Android-root write path to BootNext/OsIndications was found;
+  this does not currently bypass TZ and would require separate RE.
+- Patching .301 TZ's old verifier back into .302: TZ itself is a prior
+  XBL-authenticated image, so this just moves the problem to XBL/PBL.
+  The first XBL segment-hash wrapper examined appears to preserve errors.
+- Raw `devinfo`, RPMB, or standard Android property writes do not change
+  the secure boot state on a locked `.302` device.
+
+No verified bypass is known at the end of this pass. Remaining promising
+static work is limited to subtle parser/verifier view differences,
+optional-SWID/exemption paths, callback/finalizer state, and a deeper
+audit of XBL's authentication logic.
