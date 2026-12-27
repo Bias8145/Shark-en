@@ -417,3 +417,28 @@ No candidate has been executed, so loader acceptance remains unverified.
   helper or by another verification stage. The three p_flag candidates
   remain UNTESTED and the non-verification of entry0 is still an
   unproven prerequisite. Do not treat it as a working bypass.
+
+### Round10: loader copy and permission mapping of candidate code
+
+Decompiled the segment-placement helper called from the outer auth routine:
+
+- `FUN157679b8` takes the record, source, destination and copied length.
+  It checks p_filesz/p_memsz bounds, does `FUN_1566cf30(dest, param5, src)`
+  (copy), then zeroes up to the page-rounded end. If `p_flags & 1`
+  (standard PF_X), it also calls `FUN_15669cac` (cache operation) on the
+  destination. It has no test of extended access/page-type bits. This
+  confirms the outer path at least copies our candidate code segment and
+  treats it as executable based on PF_X, even after its p_flags high bits
+  changed.
+- `FUN_15766b7c`, reached later in the outer load path, maps descriptors.
+  In its descriptor loop it derives `uVar1 = *descriptor_flags & ~2`,
+  optionally keeps all bits depending on an adjacent byte, and passes
+  only `uVar1 & 7` (the standard R/W/X bits) to `FUN_156dbc74` for the
+  mapping permission. The extended access/page bits do not appear in
+  this permission argument. Its other comparisons on descriptor flags
+  use low values such as 6 (standard RW), not the extended masks. This
+  is encouraging for the candidate reaching a mapped executable segment,
+  but the exact descriptor field correspondence is inferred.
+- Still no proof of loader reaching this stage after a failed header
+  digest; that check remains the unknown. The p_flag candidates stay
+  UNTESTED and should not be treated as working.

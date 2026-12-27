@@ -7914,6 +7914,19 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   reader found. Header comparison may use different organization/crypto
   helper; absence not proven. Candidates remain UNTESTED.
 
+### Goal round10: loader copy/mapping supports pflag candidates reaching code map
+
+- Decompiled FUN157679b8: copies p_filesz bytes, zeroes page tail, and if
+  p_flags&1 (standard PF_X) calls cache op. No rejection based on extended
+  mode bits. So candidate code is copied as executable in outer path.
+- FUN15766b7c later descriptor/mapping loop passes only low3 standard
+  permission bits (uVar1&7) to FUN156dbc74; extended bits not in that
+  permission arg. Other checks use low values like6, not masks. Supports
+  paged/shared/notused candidates still mapping in principle; field
+  correspondence inferred, no dynamic proof.
+- Main unknown remains whether signed ELF header entry0 is compared
+  elsewhere. No verified bypass. Candidates still local UNTESTED files.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied
