@@ -418,6 +418,24 @@ No candidate has been executed, so loader acceptance remains unverified.
   remain UNTESTED and the non-verification of entry0 is still an
   unproven prerequisite. Do not treat it as a working bypass.
 
+### Round11: 0x238-length users checked; no UefiSecApp header digest check found
+
+A scan for immediate `0x238` (the UefiSecApp header+PH-table length) found
+40 RX sites. The one in the large ELF-loader-like function `FUN_156fde0c`
+was a false lead: that function calls b2f4 while enumerating a different
+firmware/protocol list (it logs `fw loading failure for protocol ...`),
+and its `0x238` is an unrelated structure offset (the code branches on
+protocol/type values and writes a bit mask at local_208+0x238). It does
+not hash the UefiSecApp ELF header. Other 0x238 uses are stack/unrelated
+struct offsets or arithmetic. No generic TA entry0 comparator has been
+located.
+
+The static candidate prerequisite remains unresolved. The three local
+images (`paged`, `shared`, `notused`) remain UNTESTED and no device write
+has occurred. At this point the decisive next evidence would be a
+controlled device-side load result (or a fuller symbolic analysis of the
+far call graph), not more pattern searches.
+
 ### Round10: loader copy and permission mapping of candidate code
 
 Decompiled the segment-placement helper called from the outer auth routine:

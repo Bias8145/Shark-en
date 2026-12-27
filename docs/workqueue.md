@@ -7927,6 +7927,20 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - Main unknown remains whether signed ELF header entry0 is compared
   elsewhere. No verified bypass. Candidates still local UNTESTED files.
 
+### Goal round11: 0x238 sites checked; static verifier search reaching decision boundary
+
+- Scanned all 40 RX sites with immediate0x238. FUN156fde0c uses b2f4 but
+  for a different firmware/protocol enum, and its0x238 is unrelated
+  struct offset; other sites stack/unrelated. No UefiSecApp entry0
+  digest comparator located. Also no pointer to d750 in raw data.
+- Candidate hypothesis remains: qc-hawi code patch + one-byte code PH
+  pflags variant, loader copies via FUN157679b8 and maps low3 perms, but
+  signed entry0/header check unresolved. Candidates never written/booted.
+- More pattern search has diminishing returns; decisive next evidence is
+  controlled device-side load result or deeper symbolic/callgraph proof.
+  Need explicit owner permission for any device test plus unit1/recovery
+  state; do not act on device before that.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied
