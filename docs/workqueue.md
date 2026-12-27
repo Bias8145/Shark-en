@@ -7857,6 +7857,24 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   the altered flags keep code loadable/executable. Do not perform device
   test without explicit permission; no candidate payload built yet.
 
+### Goal round6: external hash-layout confirmation lowers p_flags-only route
+
+- Public Qualcomm Secure Boot/Image Authentication tech overview says
+  after hash-table auth, verifier hashes loaded ELF header+program headers
+  and compares first hash entry. U-Boot mkmbn May2026 patch documents
+  p_flags masks: segment type0x07000000 shift24 (2=hash,7=header placeholder),
+  access type0x00e00000 shift21 (1=RO), and hash order header, empty hash
+  segment, then segments.
+- Measured stock UefiSecApp .302: hash PH index8 off0x2d000 size0x11d8.
+  sha384(image[:0x238]) at hashseg+0x130 (entry0); sha384(code0x1000
+  len0x1abd0) at +0x160 (entry1). Confirms entry0 is the modified header
+  bytes. RefsAt finds only two code refs to d750 (loop, wrapper); wrapper
+  only gets index0 len0. No direct d750 header length call found, but outer
+  auth uses other crypto APIs and public design requires header check.
+  Enforcement location unresolved; p_flags-only hypothesis weakened.
+- No candidate payload built, no device writes. Sources/links and mapping
+  saved in docs/op16-302-tz-verifier-analysis.md.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied

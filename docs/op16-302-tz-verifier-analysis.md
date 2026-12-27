@@ -275,3 +275,57 @@ digest check exists or its coverage differs, making the code record fail
 `FUN1574b2f4` could suppress the only code-hash comparison. The difficulty
 is that the changed header bytes might also be authenticated elsewhere,
 and p_flags bits21..26 may affect how the loader maps the segment.
+
+## Round6 external cross-check: signed hash layout and p_flags semantics
+
+Public Qualcomm boot-image documentation and the U-Boot `mkmbn` patch
+describe the MBN hash-table layout. Useful sources:
+
+- Qualcomm, "Secure Boot and Image Authentication" technical overview:
+  https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/secure-boot-and-image-authentication.pdf
+  It describes hashing the loaded ELF header+program headers and comparing
+  with the first hash-table entry, after authenticating the hash segment.
+- U-Boot `tools: qcom: introduce mkmbn library` (May 2026) source for
+  Qualcomm ELF program-header flags and hash-table generation:
+  https://patchwork.ozlabs.org/project/uboot/patch/20260511-b4-qcom-tooling-improvements-v7-2-0c06346e79a9@linaro.org/mbox/
+  The patch defines:
+  - segment type mask `0x07000000` (shift 24);
+  - type `0x2` = hash segment, type `0x7` = ELF-header placeholder;
+  - access-type mask `0x00e00000` (shift 21), with 1 = RO;
+  - hash entry order: header+PH digests, empty digest for the hash
+    segment, then data digests for each memory segment.
+
+Measured directly on the extracted stock `.302` UefiSecApp:
+
+- hash program header: index 8, file offset `0x2d000`, size `0x11d8`;
+- SHA-384(ELF bytes `0..0x238`, equal to header+all 9 PHs) occurs at
+  hash-segment offset `0x130`;
+- SHA-384(code bytes at file offset `0x1000`, length `0x1abd0`) occurs at
+  hash-segment offset `0x160`;
+- `0x160-0x130 = 0x30` = one SHA-384 digest. So the actual expected-hash
+  array is ordered entry0=header+PH table, entry1=code, then the later
+  segment digests. The qc-hawi keymaster patcher also names offset
+  `hash_off+0x130` as its signed ELF header digest.
+
+This confirms that the format's entry0 is precisely the modified header
+bytes that a p_flags-skip would change. The new segment loop only visits
+records passing FUN1574b2f4; it skips PH0. A direct check would normally
+call the hash comparator with index0 and length0x238.
+
+Ghidra RefsAt shows only two code references to `FUN1574d750`: the loop
+call at `0x1574dcf8`, and the wrapper call at `0x157c163c` from
+`FUN157c15e0`. The wrapper's only caller passes index0,length0 as noted
+above. No direct d750 call with index0,length0x238 was found. This does
+not prove entry0 is unchecked: the outer TZ authentication code uses
+other crypto/hash APIs (`FUN156d...`) and could compare the header via a
+different function. Indeed the public architecture requires it. The
+enforcement location therefore remains unidentified, but treating the
+header digest as unverified is now a much weaker hypothesis. The
+p_flags-only route should not be prioritized without new evidence of a
+gap in that other check.
+
+The p_flags access-type field also makes the idea risky: bit patterns 3/4
+in bits21..23 make FUN1574b2f4 skip the record, but they may change the
+loader's access/protection class. Setting segment type bits to2 can mark
+it as a hash segment. No evidence yet of a skip value that preserves
+ordinary executable mapping and permission semantics.
