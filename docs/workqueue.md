@@ -8048,3 +8048,16 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   8e31de08c716c565e64bd33e8e963a8070aaa073 (2026-12-22 "61821: add
   gc3cd730ba182 profile and drain stale trace before calibration"),
   no releases, open PR0/issues0; no changes, no review update needed.
+
+### Goal round13: reachable hash/memcmp alternatives checked; no new exact header comparator
+
+- Enumerated callers of hash helpers156a1908/1914/1948/1990. 12 callers
+  of1990, only reachable from main auth via BFS: d138 and FUN1576c054.
+  FUN1576c054 hashes a string (length via1566ddf8) to32 bytes, no compare
+  of48-byte ELF entry0. Remaining reachable memcmp callers classified:
+  16-byte markers/session tags,32-byte opaque IDs, string table search.
+  None is a48-byte SHA384 header digest comparison. d138/d750 unchanged.
+- Static evidence still cannot prove entry0 enforcement absent (indirect
+  calls/copied tables/different crypto may remain). Owner refused device
+  testing and was not asked again. No new bypass; no device write. Goal
+  remains not achieved; pflag candidates remain UNTESTED.

@@ -456,6 +456,29 @@ far call graph), not more pattern searches.
   absent. With the owner declining hardware tests, the p_flags candidate
   can only remain an unverified hypothesis.
 
+### Round13: reachable hash/memcmp path enumeration (further negative)
+
+- Enumerated all direct callers of the shared hash-init/update/final
+  helpers (`FUN156a1908/1914/1948/1990`). Twelve functions call the
+  generic wrapper; only two of them are reachable in the direct call
+  graph from outer auth `FUN15764874`: d138 (hash-table context init)
+  and `FUN1576c054`. The latter hashes a string whose length is found by
+  `FUN1566ddf8` and copies a 32-byte result; it neither reads the 48-byte
+  ELF header digest nor compares a digest. Other twelve-wrapper callers
+  are not reachable from this auth entry by direct calls.
+- The remaining reachable memcmp-calling functions were classified:
+  FUN156dc8f4 compares two 16-byte marker tags; FUN156f2180 validates a
+  16-byte header-like protocol tag and session hash; FUN1576e9a8
+  matches 32-byte opaque IDs in tables/lists; FUN156fb96c/156fbe8c
+  search strings/records with variable-length comparisons. None compares
+  a 48-byte SHA-384 value from the UefiSecApp hash table. d138 and d750
+  were already classified.
+- Again this is static negative evidence from the direct, resolved call
+  graph. It does not prove no header digest enforcement exists (indirect
+  calls, copied function tables, or a different cryptographic routine
+  could be missed). The p_flags candidates were not tested and the owner
+  declined device testing.
+
 ### Round10: loader copy and permission mapping of candidate code
 
 Decompiled the segment-placement helper called from the outer auth routine:
