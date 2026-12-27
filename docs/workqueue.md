@@ -7954,6 +7954,11 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   explicit approval and unit1/recovery status before proceeding. No
   hidden device testing; goal remains active pending that input.
 
+- 2026-12-28: owner was explicitly asked for limited device-test
+  permission and declined firmly ("するわけない"). No permission; do not
+  re-ask or propose that test again. Plan is marked declined and retained
+  only as a design record. Continue offline analysis only.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied

@@ -2,7 +2,9 @@
 
 Status: proposed only, 2026-12-27. **No write, reboot, or device test has
 been performed or is authorized by this document.** Explicit owner
-approval is required before any step touching unit1.
+approval was requested on 2026-12-28 and declined. Do not ask again and
+do not execute this plan. This file is retained as a record of the
+proposed design only; it is not permission.
 
 ## Question this test answers
 
@@ -39,7 +41,8 @@ the complete static record.
 ## Preconditions — all must be true before approval is executable
 
 1. Owner explicitly authorizes a write to unit1 and a boot attempt with
-   an experimental, unverified UefiSecApp image.
+   an experimental, unverified UefiSecApp image. (Declined 2026-12-28:
+   not granted; this plan must not be executed.)
 2. Unit1 is actually in the intended .302, booted state and there is a
    root/temp-root path to back up and write the needed UefiSecApp
    partition(s). Do not infer this from the other unit's state.

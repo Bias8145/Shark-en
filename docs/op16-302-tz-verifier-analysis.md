@@ -436,6 +436,26 @@ has occurred. At this point the decisive next evidence would be a
 controlled device-side load result (or a fuller symbolic analysis of the
 far call graph), not more pattern searches.
 
+### Round12: owner declined device test; further offline cross-checks
+
+- The owner was asked explicitly for permission for one limited device
+  test and declined firmly. Do not ask again or perform that test.
+  The plan file is marked declined and is a design record only.
+- Raw-pointer and PC-relative address scans (ADRP+ADD/ADR) found no extra
+  references to d750, c15e0 or d138 beyond the already-known direct code
+  references. No hidden function-pointer call to the comparator surfaced.
+- Revisited the alternative digest check in d138. `FUN156a1990` is a
+  straightforward hash init/update/final helper: it takes a data pointer,
+  a length, an output buffer and digest length. In d138 the length is
+  `*(ctx+0x68) + (*(ctx+0xa0) * *(ctx+0x88))`, and a separate condition
+  `*(ctx+0xa0) * digest_length == uVar15` matches the hash-table count
+  relationship. This strongly corresponds to authenticating the
+  hash-table/header-metadata region, not hashing the 0x238-byte ELF
+  header. It does not supply the missing entry0 comparison.
+- These remain negative findings, not proof that an entry0 check is
+  absent. With the owner declining hardware tests, the p_flags candidate
+  can only remain an unverified hypothesis.
+
 ### Round10: loader copy and permission mapping of candidate code
 
 Decompiled the segment-placement helper called from the outer auth routine:
