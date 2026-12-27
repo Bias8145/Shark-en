@@ -7941,6 +7941,19 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Need explicit owner permission for any device test plus unit1/recovery
   state; do not act on device before that.
 
+### Goal round12: controlled device-test design written; explicit approval is now the gate
+
+- Added docs/op16-tz302-pflag-test-plan.md: hypothesis, candidate hashes,
+  preconditions (explicit permission, unit1 exact state, backup/recovery,
+  one candidate/one boot, stop on failure), minimal observation, risks.
+  No write commands or device execution. Prior .302 modified-UefiSecApp
+  attempt black-screened, so candidate can brick again; recovery must be
+  proven first. Success would confirm p_flags hypothesis, not full unlock.
+- Static work has reached the point where the decisive evidence is a
+  controlled device load/boot or large symbolic analysis. Need owner
+  explicit approval and unit1/recovery status before proceeding. No
+  hidden device testing; goal remains active pending that input.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied
