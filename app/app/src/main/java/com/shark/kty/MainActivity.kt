@@ -309,6 +309,7 @@ class MainActivity : ComponentActivity() {
     private var droidspacesError by mutableStateOf<String?>(null)
     private var droidspacesSavedPath by mutableStateOf<String?>(null)
     private var pairingHelperEnabled by mutableStateOf(false)
+    private var wirelessAdbReuseInFlight = false
 
     /* UI-only state hoisted for the COUI top bar / dialogs. */
     private var aboutPage by mutableStateOf(AboutPage.HOME)
@@ -486,6 +487,8 @@ class MainActivity : ComponentActivity() {
                         addLog("Wireless ADB connected (port $adbPairingPort)")
                         binderReady = true
                         authorized = true
+                        getSharedPreferences("pyb110", MODE_PRIVATE).edit()
+                            .putInt(LAST_WIRELESS_ADB_PORT_KEY, adbPairingPort).apply()
                         AdbPairingService.cancel(this@MainActivity)
                     } else {
                         addLog("Wireless ADB connection failed (port $adbPairingPort)")
@@ -2527,8 +2530,36 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun startWirelessAdbPairing() {
+    private fun startWirelessAdbPairing(allowSavedPort: Boolean = true) {
         StellarSettings.init(this)
+        if (allowSavedPort && !WirelessAdb.connected) {
+            if (wirelessAdbReuseInFlight) return
+            val preferences = StellarSettings.getPreferences()
+            val savedPort = preferences.getInt(LAST_WIRELESS_ADB_PORT_KEY, -1)
+                .takeIf { it in 1..65535 }
+                ?: preferences.getString(StellarSettings.TCPIP_PORT, "")
+                    ?.toIntOrNull()?.takeIf { it in 1..65535 }
+            if (savedPort != null) {
+                wirelessAdbReuseInFlight = true
+                addLog("Trying saved Wireless ADB port $savedPort…")
+                lifecycleScope.launch(Dispatchers.IO) {
+                    val ok = WirelessAdb.connect(applicationContext, "127.0.0.1", savedPort)
+                    withContext(Dispatchers.Main) {
+                        wirelessAdbReuseInFlight = false
+                        if (ok) {
+                            addLog("Wireless ADB connected using saved port $savedPort")
+                            binderReady = true
+                            authorized = true
+                            AdbPairingService.cancel(this@MainActivity)
+                        } else {
+                            addLog("Saved Wireless ADB connection failed; starting pairing")
+                            startWirelessAdbPairing(allowSavedPort = false)
+                        }
+                    }
+                }
+                return
+            }
+        }
         val wanted = mutableListOf<String>()
         if (Build.VERSION.SDK_INT >= 33) {
             wanted.add(Manifest.permission.POST_NOTIFICATIONS)
@@ -3293,6 +3324,7 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         private const val REQ_SHIZUKU = 1001
+        private const val LAST_WIRELESS_ADB_PORT_KEY = "last_wireless_adb_port"
         private val PROFILE_BY_RELEASE: Map<String, ExploitKind> = mapOf(
             "6.18.21-android17-5-gf957accaf563-ab15926176-4k" to ExploitKind.CVE61821,
             "6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k" to ExploitKind.CVE61821,
