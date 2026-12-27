@@ -7693,3 +7693,34 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   not recommended to run without independent verification/restore path.
   No confirmed method with .302 TZ retained. Next offline checks:41-set
   official hashes vs claimed min8, multiimgoem7 entries, TZ verifier scope.
+
+### After21:50 JST Dec27 owner recovery triage: OP16 unit1 has no DeepTest token
+
+- Owner expects both bricked units to return from service on stock.302.
+  Unit2 plan: use temp root to restore its former owner's approved
+  oplusreserve1 token, bypass DeepTest gate and unlock again. Unit1 cannot
+  use that method. No device writes/tests by us.
+- Verified local copies of oplusreserve1 themselves: unit2
+  2026-12-07 dump sha24a7e0ef... has313 nonzero bytes in the4KiB block at
+  0x45A000 (first byte0x23, ASCII PYB110 present near offset300, serial not
+  plaintext). Unit1 2026-11-20 dump sha8442db4a... has0 nonzero there;
+  op16-logs/oplusreserve1_8m.bin, oplusreserve1-20261211 copy and unit2
+  Dec17 pre/post copies also all-zero. No known approved auth backup for
+  unit1 in workspace.
+- Unit2 old backup is same-device so restoring its approved token is
+  coherent with earlier docs, but validity after service .302+flash is
+  untested. Prefer targeted4KiB token comparison/restore over overwriting
+  whole8MiB; verify current state first. Do not copy unit2 token to unit1:
+  DeepTest backup names use device serial and external reports describe
+  oplusreserve1 as device-unique (cross-device can stop booting). Not a
+  legitimate/reliable substitute for unit1's own auth.
+- Unit1 priority: (1) check after service whether bootloader/unlockability
+  is already retained (non-WIPE service may preserve devinfo; do not assume
+  locked); (2) official DeepTest eligibility/authorization for unit1 using
+  its own device/account or original-owner record; (3) only if official
+  auth unavailable, research-level no-auth path requires bypassing .302
+  TZ or a new chain exploit. Temp root alone is not enough: raw devinfo
+  write is not the secure RPMB/Keymaster path, and gbl/qc-hawi patched
+  UefiSecApp is blocked on.302. Old-TZ retention is unproven post-service
+  and may conflict with already-advanced ARB/fuse. No new technical bypass
+  claimed; no code or device changes.
