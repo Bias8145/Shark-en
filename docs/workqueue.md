@@ -8001,3 +8001,32 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   benign; one success insufficient—needs3 consecutive clean full poweroff
   boots same combo. Added bug+needs-info c1. Updated
   docs/k61269-trace-buffer-fix.md.
+
+### 23:00 JST Dec27 formal patrol (14:00Z reminder, processed Dec28 08:02): open5/PR1, #266 closed, #267 reply
+
+- Scope: after previous formal patrol at22:12 JST Dec27 through08:02 JST
+  Dec28. Read all live open Issue bodies + every comment from first to last.
+  Counts: open issues5 (#254 c7 bug,#257 c3,#258 c2 enhancement,#265 c1
+  bug+needs-info,#267 c1 bug+needs-info). open PR1 (#253; c2 normal,
+  reviews0, review comments0). Issue comments total14, PR normal comments2.
+- New incoming comments/reviews during interval:0. Our own comments3:
+  #265 comment8121136117 (20:12Z), #266 comment8132659425 + close
+  not_planned at23:01Z, #267 comment8132663187 at23:01Z. Changed items:
+  #265 updated by our reply; #266 opened15:48:53Z then closed; #267 opened
+  22:42:46Z then updated. Closed count1 (#266). #265 still awaiting reporter.
+- #266 triaged as untested malachitep_global/HyperOS4 regional variant,
+  not regression of #41 verified malachite_global/HyperOS3. #267 triage
+  details above; real app trace-cleanup bug fixed2794658, compile passed,
+  published preview untouched. No new comment from reporters.
+- CI at08:02: 6d38940 android-build queued; 2794658 and05c7f59
+  android-build in_progress; 27/22:?? ceb2d72/4c5dc23 success; Lock
+  closed issues for2794658 success. gbl_root_hawi unchanged: upstream
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff 2026-12-14 release1.1.28,
+  fork c135862b95d887492ba6b6fcb81ca51ea418195e ahead5 behind0, no open
+  PR, last Sync success52094779612. Awesome rotation CVE-2026-80770:
+  upstream=fork3723b01d73310740cb4fc3b071fbeb082f5b72be (2026-12-22
+  "61821: add gc3cd730ba182 target and bound raw trace reads"), no releases,
+  open PR0/issues0; no changes. No device actions.
+- Priority: verify new android-build for2794658/6d38940; #267 awaits two
+  more qualifying clean boots; #254 bug open; #258 enhancement partial
+  wait for feedback; #265 needs-info; #257 untested-device no support.
