@@ -7666,3 +7666,30 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   d9a0f4b4/release1.1.28/fork behind0 unchanged, no open PRs, latest Sync
   run52094779612 success. Awesome rotation80521 upstream/fork769eb8d1
   unchanged; no releases/open PR/open issue. No code/device action.
+
+### 21:40 JST Dec27 owner asks how to get OP16 PYB110 .302 pseudo-relock
+
+- Discussion/offline analysis only, no device action. Wrote
+  docs/op16-302-pseudo-relock-options.md. Re-fetched vanished upstream PR
+  #3 raw docs/tool from commitb64a01dbd351 into
+  E:\rootsec_diag\op16-302-bp-guard-review (README_zh +587-line shell)
+  for read-only review; PR still absent from GitHub API and not adopted.
+- Independently re-checked local extracted images: .301 tz version
+ 1.180303.3/SHA2562c7baa...c4ca, hash-seg OEM record (major4,minor0,arb0,res0);
+  .302 tz version1.180303.5/SHA2569380e357...72eb, record(4,0,1,0).
+  Existing xbl_config parser (v8 corrected) reports ARB0/major4.0 for both
+  xbl_config: TZ's ARB1 is a distinct field. This is image metadata, not
+  runtime fuse proof. PR3 hardcoded .302 vbmeta/init_boot/vendor_boot hashes
+  matched extracted images; does not validate its procedure.
+- Best concrete hypothesis (PR3, single-device claim, no independent
+  reproduction/review): start from working .301; back up all41 BP
+  partitions and verify against official .301; install .302 OTA to inactive
+  slot and DO NOT reboot; restore coherent .301 BP set incl TZ to target;
+  install KernelSU to inactive slot and gbl_root_hawi1.1.28 target-slot
+  UefiSecApp boot.efi/qmcs patch; verify; then boot. Keeps .301 vulnerable
+  TZ/fail-open while Android layer is .302; does NOT solve .302 TZ itself.
+  Risk: anti-rollback/fuse if .302 TZ already booted, old security firmware,
+  mixed set stability, tool only self-checks backup not official hashes;
+  not recommended to run without independent verification/restore path.
+  No confirmed method with .302 TZ retained. Next offline checks:41-set
+  official hashes vs claimed min8, multiimgoem7 entries, TZ verifier scope.
