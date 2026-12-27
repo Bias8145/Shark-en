@@ -7781,3 +7781,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   d9a0f4b4/release1.1.28/fork c135862b behind0 unchanged, latest Sync
   run52094779612 success, no open PRs. Awesome rotation97935
   upstream/fork e42795d unchanged; no release/open PR/open issue.
+
+### Goal round1 Dec27 night: TZ fail-open fix localized; XBL lead preliminarily negative
+
+- Confirm both callers check hash-loop status. New `FUN1574c4e8` aborts
+  on nonzero FUN1574ea30; wrapper FUN1574f6e0 returns status. New
+  `FUN157c1694` passes inner w0 through common exit; caller FUN15764874
+  requires it zero before continuing. So error propagation is not undone
+  immediately upstream.
+- Inspect TZ surrounding functions: `FUN1574b2f4` gates per-segment
+  checks using p_type==1 and p_flags extended bits. Record accessor
+  FUN157734a4 shows record offsets correspond to ELF64/ELF32 program
+  headers including p_flags. `FUN1574fda0` range-checks/zeroes memsz tail;
+  `FUN1574d750` uses crypto engine for segment digest; FUN1574f940 is a
+  compiled-in return0 post-hook; finalizer FUN1574de14 calls optional
+  callback at ctx+0x4d8. `FUN1574f138` performs a separate full-buffer
+  hash/MAC-like comparison before hash loop; header integrity details not
+  yet fully modeled. Potential bypass would need loader/hash view
+  divergence or a different accepted path; no bypass proven.
+- XBL analyzed in new workspace project ghidra_xbl_proj (3527 functions).
+  Raw Capstone located a Ghidra-unrecognized function region around149803a8;
+  xref to "Segments hash check SWID" at14980778. Worker149b5970 failure
+  branches to error path and keeps return in w26/w0; success-only log at
+  14980770. Initial audit does not show same dropped-error bug as TZ301;
+  not a complete XBL audit. boot_elf_* strings found. No device actions.
+- Updated docs/op16-302-tz-verifier-analysis.md with method/addresses.

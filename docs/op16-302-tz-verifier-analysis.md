@@ -131,6 +131,30 @@ the inner return through its common exit, and its caller
   entries, overlap/aliasing between records, and whether any loadable
   executable bytes can be excluded from both the record set and header
   hash. Those are the remaining candidate bypass classes.
-- Also not yet checked: whether XBL's earlier verification of TZ uses the
-  same buggy library, which would allow a modified `.302` TZ to be accepted.
-  No evidence for that has been found yet.
+- XBL's earlier TZ verification got only an initial check: its
+  segment-hash wrapper appears to preserve failures. See the XBL section
+  below; this is not a complete audit.
+
+## XBL-side check (initial, negative lead)
+
+`xbl.img` was also imported into `ghidra_xbl_proj` and exported. It has
+3,527 functions. Ghidra did not auto-create the function containing the
+`Segments hash check SWID-0x%x` reference, but a raw Capstone scan located
+the reference at `0x14980778`, inside the unassigned region
+`0x149803a8..0x14980924`. The raw disassembly is saved as
+`ghidra_xbl_proj/out/segment-hash-function.asm`.
+
+The routine calls the segment-hash worker at `0x149b5970`. On a nonzero
+return it takes an error/log path (`0x14980658`..`0x14980698`) and carries
+that return through the cleanup csel chain to `w0`; it does not appear to
+drop a hash failure as `.301` TZ did. The success-only log
+`Segments hash check SWID-0x%x` is emitted at `0x14980770` after a zero
+status. This is only a first-pass audit of one XBL routine, not a complete
+proof that XBL has no other verification bug. It makes the "patch TZ and
+let a sloppy XBL verifier accept it" hypothesis less promising.
+
+Also found XBL strings for `boot_elf_auth.c`, `boot_elf_loader.c`,
+`boot_elf_parser.c`, `boot_elf_driver.c`, `Start Verify #%d`,
+`Auth Meta SWID-0x%x`, and
+`NON_HASHED_SEGMENT_START_OR_END_EXCEEDS_MAX_SEGMENT`. No conclusion drawn
+from those strings alone.
