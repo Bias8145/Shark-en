@@ -7521,3 +7521,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   execute or endorse. No PR review yet; watch upstream before next sync.
 - Awesome rotation64366 upstream/fork8e31de08 unchanged; no release/open
   PR/open issue. No Shark code/device action.
+
+### 15:00 JST Dec27 patrol: #246 closed after48h; upstream gbl PR3 disappeared
+
+- Checked from previous14:00 report. Before action open issues4 (#246 c8
+  needs-info, #254 c7 bug, #257 c3, #258 c1 enhancement), PR1#253, total
+  open-issue comments19. No new comments/reviews/review comments or other
+  issue/PR changes during15:00 sweep. #246 last comment still
+  2026-12-25T06:00:27Z; at15:00:06JST it was20.5 seconds short of48h, so
+  waited. At15:00:31JST (06:00:30Z), comments still8/stateopen/needs-info;
+  posted comment8113384613: 48h passed without requested information,
+  closing not planned; if missing details become available open a new
+  issue; no support promised. Closed#246 not planned; verified stateclosed,
+  c9, needs-info label retained; later auto-lock pending. Mainae6a107
+  android-build run52060094434 success.
+- After closure: open issues3 (#254 c7 bug,#257 c3,#258 c1 enhancement),
+  open PR1#253, open-issue comments11.
+- gbl_root_hawi upstreammaind9a0f4b4/release1.1.28 unchanged; fork
+  c135862b95d8 behind0 (ahead5), latest Sync run51932940042 success.
+  Upstream PR#3 (open at14:00) no longer appears: REST pulls/3 and
+  issues/3 return404, GraphQL pullRequest3 null with NOT_FOUND, pulls
+  stateall empty. git ls-remote still has refs/pull/3/head b64a01dbd351.
+  No merge into main and no release change; cannot confirm deletion actor
+  or time from API. No sync required; do not import the PR script.
+- Awesome rotation CVE-2026-90329 upstream/fork2df5cd3d unchanged; no
+  release/open PR/open issue. No code/device action.
