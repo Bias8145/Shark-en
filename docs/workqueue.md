@@ -7755,3 +7755,29 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   authentication uses same buggy library. Saved detailed evidence,
   addresses/asm and next checks in docs/op16-302-tz-verifier-analysis.md.
   Ghidra/asm artifacts in workspace ghidra_tz_proj/out; no device writes.
+
+### 22:00 JST Dec27 patrol (processed22:12): new #265 overheating report needs-info
+
+- Live counts before triage: open issues4 (#254 c7 bug,#257 c3,#258 c2
+  enhancement,#265 c0 new), PR1#253, open-issue comments12. No new normal
+  comments/reviews during period before our action; #258 still no reply.
+  New #265 from nesszyy created12:30:34Z: "Extreme Overheating after
+  running exploit on REDMI TURBO 4/POCO X7 PRO Hyperos 4"; body only says
+  heating starts after getting su and uninstalling app doesn't help.
+  README verifies POCO X7 Pro at kernel6.6.118...g0908354... but title
+  also names Redmi Turbo4; no exact device/kernel/log to map. Not a
+  new-device request; existing-device bug/health report, receive rather
+  than close.
+- Posted comment8121136117 (English): stop exploit, power off/let cool,
+  uninstall may not undo kernel changes until reboot, seek service if
+  severe/persists stock. Requested uname -r, model/device/full fingerprint/
+  firmware, Shark versionName/code, manager+backend versions, complete
+  one-clean-boot log START-RESULT, stage at onset, SUCCESS/FAIL/module
+  loaded, whether reboot resolves; one attempt per clean boot, don't retry
+  hot/failed boot. Added bug+needs-info; c1, open. No fix/ETA promised.
+- After action open issues4 (#254 c7,#257 c3,#258 c2,#265 c1 bug+needs-info),
+  PR253, open comments13. Docs commit4ab2d02 android-build run52113655145
+  was in_progress at22:12; prior8bf1420/4806baa success. gbl_root_hawi
+  d9a0f4b4/release1.1.28/fork c135862b behind0 unchanged, latest Sync
+  run52094779612 success, no open PRs. Awesome rotation97935
+  upstream/fork e42795d unchanged; no release/open PR/open issue.
