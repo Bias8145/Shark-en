@@ -169,16 +169,25 @@ predicate uses p_flags bits20..26. However the existing qc-hawi
 header table) is present in the signed hash segment, as well as the code
 segment digest. Changing p_flags changes that header blob.
 
-The TZ `.302` `FUN_1574f138` (called from `FUN_1574c4e8` on the success
-path) also performs a separate full-buffer hash comparison after the
-segment loop. It hashes a buffer at context+0x10 with length at context+0x18,
-hashes a second range at context+0xc0 and compares the digests via
-`FUN_1574f020`. The exact object mapping of those context fields still
-needs confirmation, but this is consistent with an independent header
-hash check. Therefore a one-byte p_flags edit without a view mismatch
-should fail the signed header digest. A p_flags skip is not a viable
-candidate unless the header-check path can itself be bypassed or the
-loaded bytes can be made to differ from the checked bytes.
+Correction: TZ `.302` `FUN_1574f138` does hash/compare after the segment
+loop, but its gate is not generic. Decompiling its gate `FUN_15698238`
+shows reads of the platform properties `oem_decryption_service_enabled`
+and `oem_decryption_sw_ids`; it byte-swaps the image SWID and checks that
+SWID against that OEM decryption allowlist. `FUN_1574f138` is therefore
+an OEM decryption-service path, not proof of a generic ELF-header check.
+The prior statement that this function demonstrated header integrity was
+incorrect and is withdrawn.
+
+We still have the separate fact that the legitimate qc-hawi patcher finds
+a signed SHA-384 digest of the ELF header+program headers in the hash
+table. That is evidence the format expects the header to be authenticated,
+but it does not by itself establish where or whether TZ enforces it. The
+generic header-digest check location remains an open question. Until it
+is found, a p_flags-only skip cannot be ruled out purely on the basis of
+this mistaken f138 attribution. The stock-all-PH review below still shows
+that all normal executable/data PT_LOADs enter the fixed segment loop;
+the remaining question is whether an unsigned header modification can
+make a segment bypass that loop without another enforcement firing.
 
 ## Other approaches checked at a high level
 

@@ -7825,6 +7825,21 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   no Android temp-root write path found. No new device evidence.
 - No verified .302 bypass yet. Updated docs/op16-302-tz-verifier-analysis.md.
 
+### Correction to round2: FUN1574f138 is OEM-decryption-SWID-specific, not generic header auth
+
+- Decompiled its gate FUN15698238. It reads platform properties
+  `oem_decryption_service_enabled` and `oem_decryption_sw_ids`, byte-swaps
+  the SWID, and returns true only for allowlisted SWIDs. FUN1574f138 then
+  hashes/compares; otherwise it returns0. Therefore the earlier claim
+  that this function proves a generic ELF header digest check is withdrawn.
+- Still true: qc-hawi's patcher finds signed digest of ELF header+PHs in
+  the hash segment. Where/whether TZ enforces that generic digest remains
+  unknown. So p_flags-only bypass via FUN1574b2f4 is unresolved again,
+  not established viable. Need locate actual header-hash verifier in
+  TZ outer auth flow (possibly FUN15764874 around pre-hash setup).
+- No change to finding that .301 hash loop swallows per-segment errors
+  and .302 propagates them.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied
