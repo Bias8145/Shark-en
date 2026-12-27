@@ -329,3 +329,59 @@ in bits21..23 make FUN1574b2f4 skip the record, but they may change the
 loader's access/protection class. Setting segment type bits to2 can mark
 it as a hash segment. No evidence yet of a skip value that preserves
 ordinary executable mapping and permission semantics.
+
+## Round7: p_flags semantics and untested candidate images
+
+coreboot `util/qualcomm/mbn_tools.py` (referenced by the U-Boot mkmbn
+patch) defines bits20..27 of the Qualcomm extended p_flags:
+
+- bit20: page mode (0 non-paged, 1 paged);
+- bits23..21: access type (0 RW, 1 RO, 2 ZI, 3 NOTUSED, 4 SHARED, 7 RWE);
+- bits26..24: segment type (2 hash, 7 ELF-header placeholder);
+- bit27: pool index.
+
+`FUN1574b2f4` returns true for `p_type==1`, non-paged (bit20==0),
+segment type !=2, and access type !=3,4. Thus paged/SHARED/NOTUSED code
+segments fall outside its checked set. In the outer loader loop around
+`FUN15764874:593..625`, records are processed on `p_type==1`, without
+the b2f4 filter, and copied/mapped using their original offsets and sizes.
+This revives the p_flags-skip idea as a concrete *hypothesis*, not proof.
+
+We searched direct code readers of the expected-hash pointer
+`context+0xd0`: the hash-table initializer d138 stores it; d750 compares
+entries; ea30 only applies cache operations to it; and c178c enumerates
+only b2f4-eligible records. `FUN157c178c` skips the PH0 header record as
+well. No direct comparison of entry0 with the 0x238-byte loaded header
+has yet been located. However the entry0 digest is present in the signed
+table and Qualcomm explicitly documents the header compare. Other crypto
+APIs in the huge outer auth routine could perform it without using d750.
+Whether the header is actually checked is unresolved; it is the critical
+assumption for the candidate.
+
+Untested local candidates were generated from the stock .302 UefiSecApp
+after running the unmodified qc-hawi UefiSecApp patcher (BootNext 7777,
+path `\EFI\Boot\BootMenu.efi`):
+
+- directory: `default-workspace/op16-tz302-pflag-research/`
+- generator: `make_pflag_candidates.py` (file-only; no device code)
+- manifest: `candidates-manifest.json`
+- base qc-hawi image SHA-256
+  `1ff68ca6334e4a8e44f1ab7030a9aa967d11ea608e6f5177cf792da8fccf3f03`
+- paged: code PH p_flags `0x00100005`, SHA-256
+  `e26418cca761bd348223a6c12c887e79395ee803592d824fc5d9133c76aee297`
+- shared: code PH p_flags `0x00800005`, SHA-256
+  `f977409556fbd74c8bdf17ac327259c32bdfde461eb3d973460579083f2f2d00`
+- notused: code PH p_flags `0x00600005`, SHA-256
+  `743153a6779b1304bfe2df00c134e3ae4fc2aded9ca1e28524060c346ce69fb8`
+
+Static invariants verified by the generator: from the qc-hawi image only
+the single p_flags byte at file offset0x7E is changed; low standard
+R|X bits remain5; p_type remains1; offset/filesz/paddr unchanged; signed
+hash-segment bytes match stock; an offline transcription of b2f4 returns0
+for all three candidates (ZI was rejected because b2f4 returns1 there).
+The baseline header digest equals signed entry0, candidates' header
+digests do not. Baseline qc-hawi code digest differs from signed entry1,
+as expected for the code-injection patch that old .301 TZ fail-open
+accepted. **No candidate has been flashed, booted, or tested.** Paged,
+SHARED and NOTUSED may be rejected, ignored, or mapped non-executably by
+the TZ loader. The signed-entry0/header check remains the main blocker.

@@ -7875,6 +7875,24 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - No candidate payload built, no device writes. Sources/links and mapping
   saved in docs/op16-302-tz-verifier-analysis.md.
 
+### Goal round7: p_flags meanings confirmed; untested skip candidates generated
+
+- coreboot mbn_tools flags: bit20 page mode, bits23..21 access type
+  (0 RW,1 RO,2 ZI,3 NOTUSED,4 SHARED,7 RWE), bits26..24 segment type.
+  FUN1574b2f4 checks nonpaged + type!=2 + access!=3,4. Outer
+  FUN15764874 loop only checks p_type==1 and copies all those records.
+  Verified ctx+0xd0 readers: d138 init,d750 compare,ea30 cache ops,
+  c178c enumerates only b2f4 eligible records. No direct entry0/header
+  compare found yet; other crypto APIs may perform it. Critical open Q.
+- Generated local UNTESTED candidates in
+  default-workspace/op16-tz302-pflag-research: qc-hawi-patched base with
+  BootNext7777 BootMenu path then one-byte code-PH flag change:
+  paged0x00100005 sha e26418cc..., shared0x00800005 sha f9774095...,
+  notused0x00600005 sha743153a6.... Generator only local file ops,
+  manifest/hashes/static checks saved, README warning not confirmed exploit.
+  Baseline hashes signed code mismatch (old fail-open accepted it),
+  all candidates invalidate header digest entry0. No device write/test.
+
 ### Goal round3 Dec27 night: skip predicate checked against all stock UefiSecApp PHs
 
 - Enumerated stock .302 UefiSecApp's nine PH records and applied
