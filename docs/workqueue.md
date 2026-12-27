@@ -8030,3 +8030,21 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - Priority: verify new android-build for2794658/6d38940; #267 awaits two
   more qualifying clean boots; #254 bug open; #258 enhancement partial
   wait for feedback; #265 needs-info; #257 untested-device no support.
+
+### 08:00 JST Dec28 own-side + patrol (23:00Z batch, processed08:06JST): no changes; fix CI green
+
+- Compared immediately after08:02JST patrol through08:06JST. No new issue,
+  PR, incoming comment, review, close or update after cutoff. counts still
+  open issues5 (#254c7,#257c3,#258c2,#265c1,#267c1), PR1#253 c2/rev0,
+  issue comments14, PR comments2, reviews0, review comments0. New0/close0.
+- CI completed green: android-build2794658 (run52184976678) success,
+  6d38940(run52185067889) success, 9496947(run52185177635) success.
+  Lock closed issues2794658 success. Thus #267 cleanup fix and docs builds
+  verified. No new self-owned code action remains for #267; needs reporter
+  clean-boot evidence. #265 needs reporter details. #254 bug unresolved
+  with no new input. No device action.
+- gbl_root_hawi unchanged d9a0f4b4... release1.1.28, fork c135862... ahead5
+  behind0, openPR0. Awesome rotation CVE-2026-64366: upstream=fork
+  8e31de08c716c565e64bd33e8e963a8070aaa073 (2026-12-22 "61821: add
+  gc3cd730ba182 profile and drain stale trace before calibration"),
+  no releases, open PR0/issues0; no changes, no review update needed.
