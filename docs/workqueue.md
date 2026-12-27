@@ -7602,3 +7602,31 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   d9a0f4b4/release1.1.28/fork behind0 unchanged, latest Sync success;
   open PRs none. Awesome rotation97935 upstream/fork e42795d unchanged; no
   releases/open PR/open issue. No code/device action.
+
+### 18:30 JST Dec27 combined patrol (18:00/18:30 reminders): #264 new-device denied
+
+- Reviewed live state through18:30 (covers previously unmonitored18:00
+  interval). At start open issues4: #254 c7 bug,#257 c3,#258 c2
+  enhancement,#264 c0 new; PR1#253; total issue comments12. No new comments
+  or reviews/review comments on existing threads; #258 has no reply to our
+  implementation notice.
+- New **#264** "Xiaomi 15T compatibility on HyperOS 4 (goya)" by ichiro-ops
+  at2026-12-27T09:07:49Z. Body asks to add Xiaomi15T support; says it began
+  showing Unsupported device after HyperOS4 update. Log: MANAGER=KernelSU,
+  EXPLOIT=Unsupported device,
+  KERNEL=6.6.118-android15-8-g0908354dac1b-ab16143355-4k,
+  MODEL=Xiaomi15T, CLASSIFIER_MODEL=25069PTEBG, DEVICE=goya, PRODUCT=
+  goya_global, FAIL exit-1/17ms. README original-five-families limit does
+  not include Xiaomi15T; prior same-device requests #239/#189/#194 closed
+  not planned, #247 duplicate. Although kernel string maps to an existing
+  profile, this is a new-device request, not supported-family regression.
+  Posted one short English comment8116978131 citing README/original families,
+  prior closures, duplicate/not planned, no support/test build promised.
+  Added device-request+wontfix+duplicate, closed not_planned c1.
+- After action open issues3 (#254 c7,#257 c3,#258 c2), PR253, open-issue
+  comments12. Main736d937 android-build run52078430572 success; Device
+  request dedupe run52085816778 skipped. No code change.
+- gbl_root_hawi upstreammaind9a0f4b4/release1.1.28/fork behind0 unchanged,
+  no open PRs; latest Sync run51932940042 success. Awesome rotation
+  CVE-2026-80770 upstream/fork3723b01d unchanged; no releases/open PR/open
+  issue. No gbl/Awesome changes.
