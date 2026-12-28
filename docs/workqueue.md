@@ -7948,3 +7948,26 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   CIcb48856 android-build success(run52271390682);f5c48a5 etc success.
   Waiting PR2533/3 clean-boot evidence,#267 clean-boot evidence,#265
   reporter details,#254 design/input. No self-owned action.
+
+### 20:00 JST Dec28 patrol (11:00Z): closed #74 received new PadGo2 log
+
+- Scope after19:30JST through20:00JST. open issues5 unchanged
+  (#254c7,#257c3,#258c2,#265c1,#267c4), PR1#253 c3/rev0/needs-info.
+  Incoming new comment1 on CLOSED#74 by novitameena-art at10:31:05Z
+  (id8147323566): device auto-freezes, starts ~10min later, successful
+  root after4 attempts, attached shark-en-live-log-1798452985434.txt.
+  No other new issue/PR comments; close0; CI948595c success.
+- Downloaded log to workspace shark-issue74-20261228 (11660 bytes,203
+  lines). Reviewed full: one run15:45:52-15:46:13 PadGo2 profile, table=none
+  anchors but profile path works; exit0,uid0,late-load rc0,KernelSU module
+  loaded, done at20.378s, Restored ftrace state. Header absent/version
+  unknown; selected manager BakaSU marked untested. No logs for other3
+  attempts in file, no evidence full power-off/on each; issue history says
+  PadGo2 is experimental1/3, KernelSU-only; manager switching unsupported.
+- Replied comment8148041222 on closed#74: success log reviewed but does
+  not meet reopen conditions. Asked for complete log per earlier attempt,
+  full power-off/on confirmation each, any auto-restarts, KernelSU not
+  BakaSU, exact versionName/code, uname-r, backend. Stop retrying while
+  freezing/restarting. No fix/support/ETA; issue stays CLOSED not_planned,
+  comments23, labels unchanged. gbl_root_hawi/Awesome rotation at20:00
+  both unchanged (80770/hawi as prior record).
