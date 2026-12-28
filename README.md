@@ -73,7 +73,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.12.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.13.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -120,15 +120,25 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.12)
+## Current stable (2.6.13)
 
-`Shark-en_2.6.12` is the current stable release. Verified devices and exact
+`Shark-en_2.6.13` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-3/3-verified or 4/4-verified are stable. Shark-en 2.6.12 fixes the SukiSU
-Nova handoff for OnePlus 12 CPH2573 on kernel
-`6.1.157-android14-11-o-g8d67660c4543`; it retains the verified CPH2581
-GLO/EU profiles and the 2.6.9 manager-aware fixes.
+3/3-verified or 4/4-verified are stable. Shark-en 2.6.13 fixes the
+post-success trace-buffer cleanup for 6.12.69 kernels and retains the
+verified SukiSU Nova handoff for OnePlus 12 CPH2573 plus the verified
+CPH2581 GLO/EU profiles and the 2.6.9 manager-aware fixes.
 
+- **Trace-buffer cleanup fix — 6.12.69 kernels**: the K61269 runner's
+  trace-buffer growth change was already in the library shipped in stable,
+  but 2.6.12's cleanup exemption was incorrectly limited to versionNames
+  containing `tracebuf-preview`. Generic post-success cleanup could
+  therefore overwrite the native runner's restored 1410 KiB ring with a
+  request for 1 KiB (kernel minimum 7). 2.6.13 applies the native-restore
+  exemption to every `6.12.69-android16-6-*` kernel. The kernel runner and
+  handlers are unchanged. This is a cleanup-bug fix, not a claim that the
+  K61269 preview has passed its pending 3/3 verification; #267 remains
+  open and no new K61269 stability or support claim is made.
 - **Verified manager fix — OnePlus 12 CPH2573, kernel
   `6.1.157-android14-11-o-g8d67660c4543`**: **SukiSU Nova v3.0.0
   (35000-6) + Shizuku-Next** now loads Nova's own `liblaapkjdiji.so` and
@@ -175,11 +185,11 @@ GLO/EU profiles and the 2.6.9 manager-aware fixes.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.12>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.13>
 
-Stable 2.6.12 uses versionCode **20612**. If you have a test build with
-versionCode 20612 or higher (including the 20627/20628 OP12 Nova previews),
-uninstall it before installing 2.6.12.
+Stable 2.6.13 uses versionCode **20613**. If you have a test build with
+versionCode 20613 or higher (including preview 20629), uninstall it before
+installing 2.6.13. Normal stable 2.6.12 installs update in place.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another

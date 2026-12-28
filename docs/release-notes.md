@@ -8,6 +8,44 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.13
+
+Shark-en 2.6.13 fixes post-success trace-buffer cleanup on 6.12.69 kernels.
+It retains all 2.6.12 fixes, including SukiSU Nova verification on the
+OnePlus 12 CPH2573 `g8d676…` kernel.
+
+### Fixed: K61269 trace-buffer readback was overwritten after success
+
+- The trace-buffer growth change (`7ce1d59`) was already present in the
+  `libk61269.so` shipped in stable (same library as the 20625 preview).
+  However, the cleanup exemption added in `2794658` required `VERSION_NAME`
+  to contain `tracebuf-preview`. Stable 2.6.12 is named `2.6.12`, so the
+  commit was present in the tree but inactive: generic post-success cleanup
+  still wrote `echo 1 > buffer_size_kb` after the native K61269 runner had
+  restored the original 1410 KiB value. The kernel rounds 1 to the tracefs
+  minimum 7, producing the #267 readback.
+- 2.6.13 applies the native-restore exemption to **all**
+  `6.12.69-android16-6-*` kernels, not only names containing
+  `tracebuf-preview`. After a successful run, cleanup still disables
+  tracing but no longer overwrites the restored buffer. This changes only
+  app cleanup; the K61269 runner and manager-handling code are unchanged.
+- #267 remains open with `needs-info`: the 20625 reports showed the
+  trace-buffer growth can produce useful votes and a full success, but
+  there is not yet a clean 3/3 single-attempt verification. Preview 20629
+  adds the cleanup change; it or stable 2.6.13 can be used for the remaining
+  evidence. No new K61269 stability or support claim is made here.
+- Evidence and gate audit: `docs/k61269-trace-buffer-fix.md`.
+
+### Upgrade
+
+- Stable 2.6.13 uses versionCode **20613**. Normal stable 2.6.12 installs
+  update in place. If a test build with versionCode 20613 or higher is
+  installed (including preview 20629), uninstall it before installing
+  2.6.13.
+- All 2.6.12 fixes remain: SukiSU Nova v3.0.0 handoff on OnePlus 12 CPH2573
+  kernel `6.1.157-android14-11-o-g8d67660c4543`, removing the experimental
+  gate for that exact kernel, and the verified manager scope limited to it.
+
 ## What's new in 2.6.12
 
 Shark-en 2.6.12 fixes the SukiSU Nova handoff on the OnePlus 12 CPH2573

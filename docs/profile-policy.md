@@ -3,9 +3,11 @@
 Updated: 2026-12-29. The device-profile policy is included since Shark-en
 2.6.7; the corrected manager-aware policy is included in Shark-en 2.6.9
 (2.6.8 exposed manager choices that its old variant libs did not honor).
-Shark-en 2.6.12 adds SukiSU Nova verification for the exact OnePlus 12
-CPH2573 kernel `6.1.157-android14-11-o-g8d67660c4543`; it retains the
-verified CPH2581 EU/GLO profiles and the manager-aware fixes.
+Shark-en 2.6.13 fixes K61269 post-success trace-buffer cleanup for
+6.12.69 kernels. Shark-en 2.6.12 added SukiSU Nova verification for the
+exact OnePlus 12 CPH2573 kernel
+`6.1.157-android14-11-o-g8d67660c4543`; both retain the verified CPH2581
+EU/GLO profiles and the manager-aware fixes.
 
 Shark-en matches the **exact full kernel release** (`uname -r`) to a known
 exploit profile. Device names are not an allowlist. The device table in the
@@ -60,7 +62,7 @@ Home shows **Untested manager**, One-click root requires an explicit risk
 confirmation, and auto-root-on-boot is skipped. The user proceeds at their
 own risk; no support is promised.
 
-Selectable sets in Shark-en 2.6.12:
+Selectable sets in Shark-en 2.6.13:
 
 - generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
   selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU.
