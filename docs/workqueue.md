@@ -8387,3 +8387,15 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Asked for full log+screenshots, stop after failure, no flash. Stable
   2.6.11 unchanged; candidate unverified; issue remains open,c9,bug.
   Docs commitd31e201. No device action.
+
+### 05:30 JST Dec29 own-side: #254 candidate delivered, awaiting reporter test
+
+- Checked at05:32JST: open issues4 (#254c9 bug,#258c2,#265c1,#267c4),
+  issue comments16, PR1#253 c3/rev0/needs-info unchanged. No new comments
+  after our #254 delivery comment8163433649; no candidate test log yet.
+- Official experimental-build run52379140972 success; android-build
+  9c4b27b,dc22569,e73f5c5 success; docs commits d31e201/e240904 builds
+  still in_progress. exp-20627-92 is prerelease, Latest remains
+  Shark-en_2.6.11. No self-owned action until reporter supplies Nova+
+  Shizuku-Next cold-boot result/log (then assess guard result). No device
+  action.
