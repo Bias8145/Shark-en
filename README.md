@@ -19,7 +19,7 @@
 > See [Profile-based access and self-risk policy](docs/profile-policy.md).
 
 > [!WARNING]
-> **Known instability — Find X9 Ultra 17.0.2.300 / CPH2841**
+> **Known instability — Find X9 Ultra 17.0.2.300 / CPH2841 (and kernel-matched PMA110 / PMA120)**
 >
 > Shark-en 2.6.8 includes the CPH2841 profile for kernel
 > `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` and is released as Stable,
@@ -29,6 +29,14 @@
 > completed 6/6 clean boots, but stability is not guaranteed. Do not retry in
 > the same boot after a failed attempt; cold-reboot first. Use only on hardware
 > you own and can lose.
+>
+> PMA120 is the satellite edition of PMA110. For the exact
+> `PMA120_17.0.2.300(CN01)` OTA, the payload manifest's boot SHA-256 matches
+> the local PMA110 `.300` boot image, and the PMA110/CPH2841 `.300` kernels
+> have the same SHA-256 and release string above. The app therefore maps a
+> PMA120 reporting this exact kernel to the CPH2841 engine. PMA120 remains an
+> unverified device variant; satellite-specific differences are untested and
+> no success or stability guarantee is offered.
 
 > [!WARNING]
 > **Known instability — vivo X300 Pro OriginOS 17.1.13.12 / V2502W**
@@ -192,6 +200,7 @@ kernel releases remain unsupported.
 | OPPO | OPPO Find X9 Pro (PLG110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO Find X9 Ultra (PMA110, CPH2841 IN/MY) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` — profile available; 3/3 pending |
 | OPPO | OPPO Find X9 Ultra (CPH2841, 17.0.2.300) | ColorOS 17 | `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` — **released in 2.6.3; CVE-2026-99491 with known intermittent reboot** |
+| OPPO | OPPO Find X9 Ultra (PMA120 satellite edition) | ColorOS 17 | `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` (PMA120_17.0.2.300(CN01)) — **unverified satellite variant**; `.300` boot is byte-identical to PMA110 `.300` and kernel byte-identical to CPH2841 `.300`, so it maps to the CPH2841 engine; subject to the same intermittent-reboot warning |
 | OPPO | OPPO Find X9s Pro (PME110EX) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO K13 Turbo Pro (PLE110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | OPPO | OPPO K15 Pro+ (PMG110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |

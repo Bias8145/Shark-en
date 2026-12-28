@@ -7833,3 +7833,18 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   metadata in workspace pma120-ota-check/README.md. URL expired at
   05:11:58Z before boot range download; comparison used manifest hash +
   local exact PMA110 boot. Local signed URL deleted. No device action.
+
+### 14:30 JST Dec28 own-side: PMA120 README documentation added
+
+- No new issue/PR comments after PMA120 inquiry; open issues5, comments17,
+  PR253 c3/rev0/needs-info. CI f688a2a android-build success. No new
+  incoming feedback or question in repo.
+- Documented verified PMA120 kernel identity in README: extended instability
+  warning heading to kernel-matched PMA110/PMA120; note says PMA120
+  `.300` boot matches PMA110 and kernels have same SHA256/release as
+  CPH2841 `.300`, app maps to CPH2841 engine, but PMA120 remains unverified
+  satellite variant with untested device-specific differences. Added
+  explicit PMA120 row under Find X9 Ultra with unverified warning.
+- Updated docs/x9u-bootloader-exploit-research.md with the 2026-12-28
+  boot/kernel hash confirmation and still-untested caveat. Evidence stays
+  in workspace pma120-ota-check/README.md. No device action.
