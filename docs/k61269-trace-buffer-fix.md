@@ -9,6 +9,18 @@ boot exited 13 at selinux/fake-uid. A later log shows a full success
 These results show 20625 can work but is not validated or stable; do not
 present it as a working fix or supported build.
 
+**2026-12-29 correction after an official-APK audit:** official Shark-en
+2.6.12 already contains the same trace-enabled `libk61269.so` described
+below (448,336 bytes, SHA-256 `5283f696…8b9d1`), not only the experimental
+preview. Its `libk61269.so` is therefore active for `CVE61269` in stable
+builds. However, commit `2794658` is also in the 2.6.12 tag but its
+`plantRestoresTrace` condition requires `VERSION_NAME` to contain
+`tracebuf-preview`; the stable versionName `2.6.12` does not, so stable
+still runs the generic cleanup that can overwrite the native restore of
+1410 with 7. Do not describe the trace-buffer changes as preview-only or
+the cleanup fix as active in stable. This needs a follow-up release
+decision separate from the reporter's pending verification below.
+
 ## Report and finding
 
 Issue #246 (OnePlus 15 CPH2749, OxygenOS 17.0.1.203(EX01), Android 17,
@@ -220,3 +232,34 @@ No device test or code change was made from this comparison.
   attempt per boot, complete logs/boot marker/state. Our cleanup fix2794658
   is not in published20625 APK; old buffer readback issue expected until new
   build. needs-info remains; preview experimental, no ETA.
+
+## New preview 20629 and #267 follow-up (2026-12-29 JST)
+
+- After the owner clarified that `adb reboot` is sufficient, the prior
+  comment was corrected: three consecutive new-boot runs are enough if
+  each records the reboot method; auto_root_on_boot must still be disabled
+  and each boot must have exactly one manual attempt.
+- Dispatched experimental-build run 52398143434 from main `af528c2`
+  (includes `2794658` and the 2.6.12 baseline); workflow succeeded. Release:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20629-94
+  — `Shark-en_2.6.12-op15-k61269-tracebuf-preview.apk`,
+  versionCode **20629**, 45,150,038 bytes, SHA-256
+  `31fe559d9587b70738fca4ce001ce5e7fed438acdf63c57c07048f69c4ef5cf8`.
+  Official v2 signature verified; packaged `libk61269.so` is 448,336 bytes
+  / `5283f696…8b9d1`. The versionName contains `tracebuf-preview`, so
+  `plantRestoresTrace` is true and the generic cleanup no longer writes
+  over the native 1410 restore.
+- Posted comment8166307202 on #267 with the APK/release, hashes and
+  instructions: disable auto_root_on_boot/pending auto; three consecutive
+  new-boot runs (`adb reboot` allowed, record method); prestate no su/module,
+  Enforcing, buffer1410/tracing0; wait for backend; one manual attempt;
+  full START–RESULT log, boot_id/uptime/reboot method, post state, and final
+  buffer readback expected1410; stop after failure. For completed close the
+  reporter must supply that3/3 evidence and then the fix must be promoted.
+  `needs-info` remains; no reporter reply yet at recording time.
+- Stable artifact audit: official2.6.12 contains the trace-enabled
+  `libk61269.so` hash above, but not the effective cleanup guard
+  (versionName2.6.12 does not contain tracebuf-preview). This is recorded
+  as a documentation/packaging discrepancy requiring follow-up; no further
+  stable code change or release was made in this step.
+  Evidence: `shark-issue267-20261229/preview20629/`.

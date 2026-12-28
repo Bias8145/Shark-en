@@ -8638,4 +8638,29 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   otherwise needs-info48h rule from original comment createdAt still
   expires Dec30 09:30:19JST (not reset by editing; issue updatedAt now
   Dec28 22:17Z but comment created remains Dec28 00:30:19Z). No reporter
-  reply/new label/close; no device action. Open issues still4.
+  reply/new label/close; no device action. Open issues now3 (#258/#265/#267).
+
+### 07:25 JST Dec29 #267 new preview20629 built/shared; stable2.6.12 gate audit
+
+- Owner asked whether cleanup2794658 is in latest2.6.12. Audited tag and
+  official APK:2794658 is an ancestor, but plantRestoresTrace requires
+  VERSION_NAME contains tracebuf-preview; official2.6.12 is named2.6.12,
+  so cleanup fix is present but inactive in stable. Official2.6.12
+  libk61269.so is448336B sha5283f696...b9d1, same as20625: the
+  trace-buffer growth side IS in stable. Earlier "preview only" wording
+  was inaccurate; recorded as docs/packaging discrepancy needing decision.
+  No stable code change made yet.
+- Built new preview from mainaf528c2 via experimental run52398143434
+  success: tag exp-20629-94, name
+  Shark-en_2.6.12-op15-k61269-tracebuf-preview.apk, versionCode20629,
+  45150038B sha31fe559d...5cf8, official v2 signature, libk61269
+  448336 sha5283f696...b9d1. versionName contains tracebuf-preview,
+  so2794658 cleanup is active. Downloaded/verified in
+  shark-issue267-20261229/preview20629. Posted #267 comment8166307202
+  with link, hashes and verification instructions (auto-root off,3
+  consecutive single-attempt new-boot runs, adb reboot allowed+record
+  method, no su/module pre, Enforcing,buffer1410/tracing0, post readback
+  expected1410). This is the reply to reporter; actual reporter test still
+  pending. #267 remainsopen bug needs-info; no close.
+- Updated docs/k61269-trace-buffer-fix.md with the correction and new
+  preview. Device actions none in this step (OP12 currently rooted active).
