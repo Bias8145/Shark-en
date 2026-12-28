@@ -8010,3 +8010,15 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   alternative/per-manager support/fix/ETA. Stop attempts while freezing/
   restarting. Issue stays CLOSED not_planned (comments25). No label change.
   No device action.
+
+### 21:30 JST Dec28 own-side: #74 repeated request for another manager
+
+- open issues5, open comments17, PR253 c3/rev0 unchanged. CI7fd75f9
+  android-build success(run52290477227). New incoming on closed#74 at
+  12:03:11Z id8149586526: asks to recommend another manager other than
+  KernelSU and support tablet. No new open-issue comments.
+- Replied comment8150275996: PadGo2 is experimental1/3 KernelSU-only;
+  no other supported manager, per-device validation, build/fix/ETA.
+  Use KernelSU only at own risk and no retries while freezing/restarting.
+  Issue stays closed not_planned comments27, labels device-request/
+  needs-triage. No device action.
