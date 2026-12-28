@@ -8303,3 +8303,31 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   not planned at20:16:19Z. Issue now state=closed,state_reason=not_planned,
   c4,wontfix. No fix/ETA/additional testing promised.
   Open issues5→4, open issue comments17→14. No device action.
+
+### 05:20 JST Dec29 owner asked about#254: root cause confirmed, keep bug open
+
+- #254 is a valid bug on supported OnePlus12 CPH2573 kernel g8d676...
+  (CVE61157). Re-read all7 comments; reporter supplied2.6.10/20610,
+  shizuku-next14.0.47-next, patch2026-12-01, clean-boot logs. No longer
+  needs-info; cannot close like unsupported#257. Keep open with bug.
+- Downloaded its4 logs to shark-issue254-20261229: run1-success log and
+  clean2-success show pkg=com.sukisu.nova, base.apk direct libksud file=no,
+  found empty, selected=/data/adb/ksu/bin/ksud, ksud1.0.0 uapi7,
+  full_version v1.0.0-5a0e8dd6@BakaSU; after clean boot same. clean2 also
+  reports1 unreclaimed plant. Follow-up verify log shows module loaded.
+- New root-cause evidence: official SukiSU-Nova/SukiSU-Nova v3.0.0 arm64
+  APK asset sha1202adb8... matches official digest. Downloaded to
+  official-nova; has NO libksud.so. Native libs: libadbroot.so,
+  libejwxsjydpnf.so, libkptools.so, and large random-named
+  lib/arm64-v8a/liblaapkjdiji.so6849760B SHA726f2b42... whose ELF contains
+  late-load/uapi/ksud. Nova renamed ksud to random lib*.so. Our C runner
+  write_ksu_script only searches fixed libksud.so, never extracts from APK,
+  then unconditionally falls back to shared /data/adb binary (another
+  manager). So this is our manager-detection compatibility gap.
+- Posted #254 comment8163091869: official APK evidence, explain fixed-name
+  gap/BakaSU fallback; required fix inspect selected manager's own APK
+  payload, choose large lib*.so via --version/late-load not fixed name,
+  never stale other-manager fallback; also verify/root must not rerun UAF
+  when driver already resident. Not fixed in2.6.11, no ETA/promise;
+  reporter input sufficient, no extra attempts. KernelSU3.3.1 verified.
+  #254 remains open,c8,bug. No code changed yet, no device action.
