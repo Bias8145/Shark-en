@@ -7848,3 +7848,15 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - Updated docs/x9u-bootloader-exploit-research.md with the 2026-12-28
   boot/kernel hash confirmation and still-untested caveat. Evidence stays
   in workspace pma120-ota-check/README.md. No device action.
+
+### 15:00 JST Dec28 patrol (06:00Z): no activity;README update CI green
+
+- Scope after14:30JST through15:00JST. open issues5
+  (#254c7,#257c3,#258c2,#265c1,#267c4), PR1#253 c3/rev0/needs-info.
+  Issue comments17, PR comments3, reviews0/reviewcomments0. New incoming0,
+  updated0, closed0; no PR author reply.
+- CI54c678b android-build success(run52232095118);f688a2a etc success.
+  gbl_root_hawi unchanged d9a0f4b4...release1.1.28,forkc135862...
+  ahead5 behind0,openPR0. Awesome rotation80521 unchanged upstream=fork
+  769eb8d16f2ca02220d78a65644235ff46f591ec(2026-12-16),openPR0/
+  openissues0. No self-owned action; no device action.
