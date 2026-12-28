@@ -8399,3 +8399,16 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Shark-en_2.6.11. No self-owned action until reporter supplies Nova+
   Shizuku-Next cold-boot result/log (then assess guard result). No device
   action.
+
+### 06:00 JST Dec29 patrol (21:00Z): awaiting #254 candidate test
+
+- Scope after05:30JST through06:00JST. Open issues4
+  (#254c9 bug,#258c2,#265c1,#267c4), issue comments16, PR1#253 c3/rev0/
+  needs-info unchanged. No new comments after delivery8163433649; no
+  reporter log yet.
+- CI7e01a4e android-build success(run52379938083);e240904,d31e201,
+  9c4b27b success; experimental-build52379140972 success. Latest remains
+  Shark-en2.6.11. gbl_root_hawi unchanged d9a0f4b4...release1.1.28,
+  forkc135862...ahead5 behind0,openPR0. Awesome rotation90329 unchanged
+  upstream=fork2df5cd3d...,openPR0/openissues0. No self-owned action;
+  waiting reporter candidate test/log. No device action.
