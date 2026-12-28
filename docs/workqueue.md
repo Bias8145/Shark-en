@@ -8435,3 +8435,12 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   ROM/network; revoked/unpaired key or no mDNS still needs code. No
   security benefit claimed; avoid storing codes. No code/doc change made
   for this question besides this log. No device action.
+
+### 06:30 JST Dec29 own-side: no new activity
+
+- open issues4 (#254c9,#258c2,#265c1,#267c4), issue comments16,
+  PR1#253 c3/rev0/needs-info unchanged. No new reporter response after
+  #254 candidate delivery or #258 review. CI dbeb0a7 android-build
+  in_progress;193ac52 and earlier success. #258 saved-port change remains
+  unvalidated on device; do not stack more unverified mDNS changes yet.
+  Waiting reporter #254 candidate log and PR253/#265 info. No device action.
