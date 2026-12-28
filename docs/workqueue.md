@@ -8183,3 +8183,8 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Local pre-publish APK different size/hash but same EU lib.
 - Candidate docs updated; still untested. Need deliver URL/hash/instructions
   in #269 and await fresh clean-boot logs. No device action.
+- Posted #269 comment8158850976 with pre-release URL/APK/version/hash,
+  verified signer note, KernelSU Next+Shizuku target, expected untested
+  warnings, one attempt per full power-off/on clean boot, complete logs/
+  screenshots,3-consecutive requirement, no success/support/ETA/flash.
+  Issue remains open awaiting reporter test. Docs commit f2b88a8.
