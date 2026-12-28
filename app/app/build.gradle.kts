@@ -89,6 +89,8 @@ android {
             keepDebugSymbols.add("**/*_mgr.so")
             keepDebugSymbols.add("**/libk61118.so")
             keepDebugSymbols.add("**/libk61118eu.so")
+            keepDebugSymbols.add("**/libk61157.so")
+            keepDebugSymbols.add("**/libk61157fix.so")
         }
     }
 }

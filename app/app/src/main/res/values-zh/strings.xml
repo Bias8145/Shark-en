@@ -67,6 +67,7 @@
     <string name="stellar_not_running">Stellar 未运行（点击打开）</string>
     <string name="grant_shizuku">授权 Shizuku</string>
     <string name="verify_or_reroot">校验 / 再次越狱</string>
+    <string name="root_already_active_skip">本次开机已处于临时 root 状态。为避免重复执行，已跳过越狱；如需再次运行，请先重启。</string>
     <string name="one_click_root">一键越狱</string>
 
     <!-- Home / settings -->

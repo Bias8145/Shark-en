@@ -8331,3 +8331,31 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   when driver already resident. Not fixed in2.6.11, no ETA/promise;
   reporter input sufficient, no extra attempts. KernelSU3.3.1 verified.
   #254 remains open,c8,bug. No code changed yet, no device action.
+
+### 05:25 JST Dec29 owner asked to proceed #254 fix: candidate built
+
+- Owner said proceed with repair. Backed up timer98260.c outside repo,
+  patched write_ksu_script C string: retain fixed-name direct lookup, if
+  absent enumerate pm path APKs for selected package, scan lib/arm64 and
+  arm64-v8a *.so >1MB, stage probe, accept --version containing uapi or
+  late-load help containing --kmi/late-load. Removed unconditional
+  /data/adb/ksu/bin/ksud fallback; missing manager-owned payload logs and
+  exits1. Shell script extracted & `bash -n` passed. Mock test rejected
+  large bogus .so then selected random-name .so with uapi.
+- Rebuilt NDK27 OP12_61157 new libk61157fix.so2456112B SHA69717bae...;
+  old libk61157.so restored to original335312e8...2579856B. Restrict
+  selection to exact g8d676 kernel AND BuildConfig.ALLOW_EXPERIMENTAL_
+  PROFILES; old lib is used by stable/normal and all other kernels.
+- App runFlow: moved HistoryStore.start after actual guards; readDevice
+  State now uses alreadyActive; if active, toast root_already_active_skip
+  and log, does not invoke native exploit, no History success/fail row.
+  Added English/Chinese resource; historyStarted gates finish. This guard
+  applies generally as safety fix; Nova runner gated experimental.
+- Kotlin compile+assemble success. Local signed candidate
+  2.6.11-op12-61157-ksudfix-preview/20627, 37678834B SHA
+  1d59551df7088579b8ff7970608f11f50f1a9cfe83d593984791f842b5d2d51c.
+  aapt2 code/name; v2 cert6fdce1b1...9f36; APK oldlib hash335312e8...
+  newfixlib69717bae...; DEX root-active string; build flag true.
+  Added docs/op12-61157-nova-ksud-candidate.md. Next: commit/publish
+  experimental and ask reporter to test Nova+Shizuku cold boot and active
+  guard. Still unverified, no ETA/success claim. No device action.

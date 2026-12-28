@@ -2880,14 +2880,10 @@ class MainActivity : ComponentActivity() {
         busy = true
         val softReboot = softRebootAfter
         val startedAt = System.currentTimeMillis()
-        val historyBackend = PrivService.pick()?.label ?: "none"
-        HistoryStore.start(
-            applicationContext, manager.fullLabel, exploit.fullLabel, kernelVersion, deviceModel,
-            Build.MODEL, Build.DEVICE, Build.PRODUCT, historyBackend
-        )
         lifecycleScope.launch(Dispatchers.IO) {
             var success = false
             var exit = -1
+            var historyStarted = false
             try {
                 if (exploit == ExploitKind.UNSUPPORTED) {
                     withContext(Dispatchers.Main) {
@@ -2903,7 +2899,20 @@ class MainActivity : ComponentActivity() {
                     addLog("No privileged backend (Stellar/Shizuku) running")
                     return@launch
                 }
-                val (alreadyActive, _) = readDeviceState()
+                val (alreadyActive, alreadySe) = readDeviceState()
+                if (alreadyActive) {
+                    withContext(Dispatchers.Main) {
+                        ksuActive = true
+                        selinuxText = alreadySe
+                        android.widget.Toast.makeText(
+                            applicationContext,
+                            applicationContext.getString(R.string.root_already_active_skip),
+                            android.widget.Toast.LENGTH_LONG
+                        ).show()
+                    }
+                    addLog("Root already active; skipping exploit to avoid a duplicate run. Reboot to run again.")
+                    return@launch
+                }
                 val ksudPreflight = PrivService.newProcess(
                     arrayOf("sh", "-c",
                         "[ -n \"$(pm path '${manager.pkg}' 2>/dev/null)\" ] || [ -x /data/adb/ksu/bin/ksud ] || [ -x /data/adb/ksud ]"),
@@ -2913,6 +2922,12 @@ class MainActivity : ComponentActivity() {
                     addLog("Manager not installed: ${manager.pkg}. Install the manager APK first; ksud is executed from its APK, no bundled copy.")
                     return@launch
                 }
+                val historyBackend = PrivService.pick()?.label ?: "none"
+                HistoryStore.start(
+                    applicationContext, manager.fullLabel, exploit.fullLabel, kernelVersion, deviceModel,
+                    Build.MODEL, Build.DEVICE, Build.PRODUCT, historyBackend
+                )
+                historyStarted = true
                 val nativeDir = applicationInfo.nativeLibraryDir
                 addLog("Starting ${exploit.fullLabel}")
                 val cmd = when (exploit) {
@@ -2949,7 +2964,13 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE66118_PADMINI -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_HYPEROS4 -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_ANNIBALE -> arrayOf("$nativeDir/libk66118.so", "run")
-                    ExploitKind.CVE61157 -> arrayOf("$nativeDir/libk61157.so", "ksu")
+                    ExploitKind.CVE61157 -> arrayOf(
+                        if (kernelVersion == "6.1.157-android14-11-o-g8d67660c4543" &&
+                            BuildConfig.ALLOW_EXPERIMENTAL_PROFILES)
+                            "$nativeDir/libk61157fix.so"
+                        else "$nativeDir/libk61157.so",
+                        "ksu"
+                    )
                     ExploitKind.CVE61118_OP12 -> arrayOf("$nativeDir/libk61118.so", "ksu")
                     ExploitKind.CVE61118_OP12_EU -> arrayOf("$nativeDir/libk61118eu.so", "ksu")
                     ExploitKind.CVE61157_K80 -> arrayOf(managerAwareRunner(nativeDir, "libk61157k80.so", "libk61157k80_mgr.so"), "ksu")
@@ -3051,7 +3072,9 @@ class MainActivity : ComponentActivity() {
             } catch (t: Throwable) {
                 addLog("ERROR: $t")
             } finally {
-                HistoryStore.finish(success, exit, System.currentTimeMillis() - startedAt)
+                if (historyStarted) {
+                    HistoryStore.finish(success, exit, System.currentTimeMillis() - startedAt)
+                }
                 getSharedPreferences("pyb110", MODE_PRIVATE).edit()
                     .putBoolean(AutoRootBootReceiver.KEY_RUNNING, false).apply()
                 withContext(Dispatchers.Main) { busy = false }

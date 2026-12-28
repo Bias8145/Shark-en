@@ -67,6 +67,7 @@
     <string name="stellar_not_running">Stellar is not running (tap to open)</string>
     <string name="grant_shizuku">Grant Shizuku</string>
     <string name="verify_or_reroot">Verify / root again</string>
+    <string name="root_already_active_skip">Temp root is already active in this boot. Skipping the exploit to avoid a duplicate run; reboot to run it again.</string>
     <string name="one_click_root">One-click root</string>
 
     <!-- Home / settings -->
