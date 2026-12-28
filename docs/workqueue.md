@@ -8622,3 +8622,20 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   COMPLETED. Open issues now3 externally unchanged (#258/#265/#267);
   openPR#253. Device left rooted active on third trial boot; no reset
   or extra test performed. Docs commitbf04670 includes release evidence.
+
+### 07:17 JST Dec29 clarify #267 close requirements and accept adb reboot
+
+- User asked what is needed to close#267. Reviewed its4 comments and
+  k61269 trace-buffer doc/current gate. Open bug needs-info,last created
+  comment8134377075 Dec28 00:30:19Z. Edited that own comment to apply
+  same reboot rule accepted for#254: 3 consecutive new-boot runs are
+  enough, adb reboot allowed if reboot method recorded; still disable
+  auto_root_on_boot/pending auto, no su/module pre-run, wait for backend,
+  exactly one manual attempt, complete START–RESULT log, boot_id/uptime/
+  reboot method, post uid/SELinux/module. Need also new preview with
+  trace-cleanup2794658 (not in20625) and preserve readback.
+- Clarified close paths: completed after all above3/3 and promotion;
+  otherwise needs-info48h rule from original comment createdAt still
+  expires Dec30 09:30:19JST (not reset by editing; issue updatedAt now
+  Dec28 22:17Z but comment created remains Dec28 00:30:19Z). No reporter
+  reply/new label/close; no device action. Open issues still4.
