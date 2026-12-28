@@ -8664,3 +8664,27 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   pending. #267 remainsopen bug needs-info; no close.
 - Updated docs/k61269-trace-buffer-fix.md with the correction and new
   preview. Device actions none in this step (OP12 currently rooted active).
+
+### 07:35 JST Dec29 stable2.6.13 applies K61269 cleanup fix for all6.12.69
+
+- 07:30 own-side check: open issues3 (#258 c2,#265 c1,#267 c5), no new
+  reporter reply after preview20629 comment; docs commit4612b31 CI
+  android-build52398975855 success. Mainandroid-build foraf528c2 success.
+  Only actionable own-side issue was stable cleanup-gate inconsistency.
+- Changed MainActivity plantRestoresTrace on main138da61: for every kernel
+  starting6.12.69-android16-6-, skip generic buffer_size_kb=1 overwrite
+  (native lib already restores1410). No exploit/handler change. Defaults
+  bumped2.6.13/20613. Updated README currentstable/badge, release-notes
+  new2.6.13 section,profile-policy; local normal stable compile+assemble
+  success (flag false); no on-device test of2.6.13. Committed/pushed and
+  taggedShark-en_2.6.13. Release run52399840282 success3m28s.
+- Official release Latest/non-prerelease published2026-12-28T22:35:49Z:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.13
+  APK45149870B sha821a92ae...697c, aaptversion20613/2.6.13, officialv2
+  signature, libk61269 448336 sha5283f696...; mainandroid-build
+  run52399834255 success. Saved official-stable-2613 artifact.
+- Posted #267 follow-up comment8166551570: stable2.6.13 now includes
+  cleanup fix and reporter may use20629 or2.6.13; still needs-info for3/3
+  new-boot single-attempt evidence with post readback1410. Issue remains
+  open bug needs-info; no reporter reply yet. Updated k61269 doc with
+  correction and2.6.13 release. Stable2.6.12 superseded. No device action.

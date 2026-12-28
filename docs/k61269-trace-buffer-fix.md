@@ -17,9 +17,9 @@ builds. However, commit `2794658` is also in the 2.6.12 tag but its
 `plantRestoresTrace` condition requires `VERSION_NAME` to contain
 `tracebuf-preview`; the stable versionName `2.6.12` does not, so stable
 still runs the generic cleanup that can overwrite the native restore of
-1410 with 7. Do not describe the trace-buffer changes as preview-only or
-the cleanup fix as active in stable. This needs a follow-up release
-decision separate from the reporter's pending verification below.
+1410 with 7. Do not describe the trace-buffer changes as preview-only.
+The cleanup gate was widened and released as stable 2.6.13 on 2026-12-29
+(below); the reporter's pending verification is separate.
 
 ## Report and finding
 
@@ -263,3 +263,31 @@ No device test or code change was made from this comparison.
   as a documentation/packaging discrepancy requiring follow-up; no further
   stable code change or release was made in this step.
   Evidence: `shark-issue267-20261229/preview20629/`.
+
+## Stable 2.6.13 cleanup fix (2026-12-29 JST)
+
+- Removed the `VERSION_NAME.contains("tracebuf-preview")` restriction from
+  `plantRestoresTrace` on main `138da61`: every
+  `6.12.69-android16-6-*` kernel now keeps the native runner's restored
+  trace buffer. The app still sets `tracing_on=0`, but no longer writes
+  `buffer_size_kb=1` after a successful K61269 run. This is an app cleanup
+  correction; the runner binary and manager handling are unchanged.
+- Stable workflow run52399840282 succeeded from `138da61`; tag
+  `Shark-en_2.6.13` is published at
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.13
+  and is Latest/non-prerelease. Official APK `Shark-en_2.6.13.apk` is
+  45,149,870 bytes / SHA-256
+  `821a92aed1d8ad502033347ae0f051dbed9324966b9a8b9872143ec49db4697c`;
+  versionCode20613/versionName2.6.13, official v2 signature verified.
+  `libk61269.so` remains448,336 bytes / `5283f696…b9d1`.
+- Default release compile/assemble without the experimental flag succeeded;
+  generated BuildConfig had versionCode20613/versionName2.6.13 and
+  `ALLOW_EXPERIMENTAL_PROFILES=false`. No on-device test of 2.6.13 was
+  performed. Main android-build run52399834255 for `138da61` succeeded.
+- Posted follow-up comment8166551570 on #267: stable2.6.13 now exercises
+  the cleanup fix; reporter may use either preview20629 or stable2.6.13.
+  Three new-boot single-attempt successes with buffer readback1410 remain
+  required for completed closure. #267 is still open/needs-info; this
+  cleanup release does not mark the K61269 configuration verified.
+  Evidence: `shark-issue267-20261229/official-stable-2613/` and
+  `release-2.6.13.json`.
