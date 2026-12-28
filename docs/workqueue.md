@@ -8165,3 +8165,21 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Candidate detail docs/op12-16.0.1.300-61118-eu-candidate.md. NOT device
   tested, no stable claim. Need publish experimental pre-release and await
   reporter clean-boot logs. No device action.
+
+### 02:40 JST Dec29 #269 candidate delivered as experimental pre-release
+
+- Committed/pushed main fdc6c30 with app wiring, libk61118eu.so,
+  candidate doc and workqueue. Existing GLO lib hash unchanged.
+- Dispatched signed `experimental-build.yml` run52349122385 from fdc6c30
+  for2.6.10-op12-61118-eu-preview/20626. Completed success; all build,
+  upload and publish steps green. Tag **exp-20626-91** prerelease=true/
+  draft=false,published2026-12-28T17:38:43Z. Latest remains
+  Shark-en_2.6.10.
+- Official asset Shark-en_2.6.10-op12-61118-eu-preview.apk44118859B sha256
+  fcbc0fb5eadd5fb9adb9bf6ddb8629e376af525ec2e7f868501e5229a11589b4
+  matches GitHub asset digest. Downloaded/validated: aapt2 code20626/name;
+  v2 signature cert6fdce1b1...9f36 matches official; contains old GLO
+  lib2f6353ac... and EU lib793a97a0...e10e1; DEX has EU kernel/enum/runner.
+  Local pre-publish APK different size/hash but same EU lib.
+- Candidate docs updated; still untested. Need deliver URL/hash/instructions
+  in #269 and await fresh clean-boot logs. No device action.
