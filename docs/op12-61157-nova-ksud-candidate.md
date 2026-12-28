@@ -184,3 +184,28 @@ must be fully powered off/on before another attempt.
 
 Local evidence: `shark-issue254-20261229\device-test\` (logcat full,
 screenshots before/after, runtime script). Stable2.6.11 remains unaffected.
+
+## v2 diagnostic candidate (20628), no retry on the failed boot
+
+After cold reboot, SELinux was Enforcing again and no module was resident.
+Re-reading the flow showed the scanner only called `pm path "$PKG"` again.
+The initial `APK=...` log line has a second source: if `pm path` is empty in
+that context, the existing `find /data/app .../base.apk` fallback supplies
+it. That explains a successful APK value followed by an empty scanner list.
+
+v2 keeps all 20627 changes and:
+
+- scans both the already-resolved `$APK` and any paths returned by `pm path`
+  for the selected package;
+- logs `[ksu] scan apk=...` for each APK considered and logs every matching
+  `.so` path/size as `[ksu] candidate=... size=...` before the 1 MB filter;
+- retains the no-foreign-manager `/data/adb` fallback refusal and the app
+  root-active guard.
+
+Local v2 lib `libk61157fix.so`: 2,456,256 bytes, SHA-256
+`32950ff99a0d122be320d774106360bad46f9f562a4a19cb9f7cb697ccc0832d`.
+Shell syntax check passed. Local APK `2.6.11-op12-61157-ksudfix2-preview` /
+versionCode 20628: 37,678,962 bytes, SHA-256
+`aedfb0eb5fb0fd8853a8e70bf9e4211595c596fe519195bd087433d1b6317944`.
+Still an unverified experimental candidate; the 20627 test failed and must
+not be reused.

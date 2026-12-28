@@ -8470,3 +8470,20 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   candidate with unconditional scan diagnostics. Evidence in
   shark-issue254-20261229/device-test. No second attempt; no further
   device commands after capturing logcat.
+
+### 06:45 JST Dec29 OP12 cold reboot; v2 #254 diagnostic candidate20628 built
+
+- User fully powered off/on. At06:45:43JST uptime32.75s, shell/Enforcing,
+  no kernelsu module; OP12serial8d8e12ea present. No second exploit attempt.
+- Root cause candidate for20627 scanner0lines: initial APK=... can come
+  from existing find fallback if pm path returns empty in root context;
+  v2 scanner only called pm path again, so it got no APK entry. v2 adds
+  `$APK` to scan list plus unconditional `scan apk=`/`candidate=...size`
+  logs. Existing guards unchanged. Shell syntax passed.
+- Built libk61157fix.so v2 2,456,256B sha32950ff99a0d122be320d774106360
+  bad46f9f562a4a19cb9f7cb697ccc0832d; local APK
+  2.6.11-op12-61157-ksudfix2-preview/20628 37,678,962B sha
+  aedfb0eb5fb0fd8853a8e70bf9e4211595c596fe519195bd087433d1b6317944.
+  Need commit, publish experiment, install on cold-booted OP12, attempt
+  once (Shizuku must be restarted after reboot). No device writes yet this
+  boot, no device action.
