@@ -7994,3 +7994,19 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   needs-info,needs-triage; added wontfix; issue already closed not_planned
   (comments5). Active open counts unchanged. CI0aefe50 android-build
   success. No device action.
+
+### 21:00 JST Dec28 patrol (12:00Z): #74 asks for unsupported BakaSU support
+
+- Scope after20:30JST through21:00JST. open issues5 unchanged
+  (#254c7,#257c3,#258c2,#265c1,#267c4), PR1#253 c3/rev0/needs-info.
+  New incoming1: closed#74 novitameena-art at11:47:49Z id8149212180:
+  "please make reliable for BakaSU because kernelSU modules and driver
+  not work". No other changes, no PR reply. CI0103146 success(run52285889652)
+  and0aefe50 etc success. gbl_root_hawi/Awesome unchanged at21:00
+  rotation80770/hawi.
+- Replied comment8149516545 on closed#74: BakaSU is not supported for
+  PadGo2; this experimental1/3 profile loads KernelSU late-load module and
+  manager switching is unsupported. Use KernelSU only; no BakaSU
+  alternative/per-manager support/fix/ETA. Stop attempts while freezing/
+  restarting. Issue stays CLOSED not_planned (comments25). No label change.
+  No device action.
