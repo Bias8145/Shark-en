@@ -7868,3 +7868,15 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   CI34d30ae android-build success(run52235910459);54c678b etc success.
   Waiting PR2533/3 clean-boot evidence,#267 clean-boot evidence,#265
   reporter details,#254 design/input. No self-owned action.
+
+### 16:00 JST Dec28 patrol (07:00Z): no activity
+
+- Scope after15:30JST through16:00JST. open issues5
+  (#254c7,#257c3,#258c2,#265c1,#267c4), PR1#253 c3/rev0/needs-info.
+  Issue comments17, PR comments3, reviews0/reviewcomments0. New incoming0,
+  updated0, closed0; no PR author reply.
+- CI1c01aff android-build success(run52239898788);34d30ae etc success.
+  gbl_root_hawi unchanged d9a0f4b4...release1.1.28,forkc135862...
+  ahead5 behind0,openPR0. Awesome rotation90329 unchanged upstream=fork
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6,openPR0/openissues0.
+  No self-owned action; no device action.
