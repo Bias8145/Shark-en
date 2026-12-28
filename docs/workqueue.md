@@ -8260,5 +8260,11 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - Promoted: EU no longer experimental-gated or untestedProfile; verified
   manager list Next only for CVE61118_OP12_EU; six other managers remain
   warning-only; fresh default Next; SUSFS disabled. GLO verified profile
-  unchanged. Need post acceptance comment+close#269 completed, then
-  record final comment. No device action.
+  unchanged.
+- Posted #269 comment8161213654: reviewed per-boot logs/screenshots,
+  accepted3/3 for KernelSU Next v3.4.2+Shizuku only on exact EU build,
+  linked Shark-en_2.6.11 + versionCode20611 + SHA c0ac9d2e...b6e27,
+  documented other managers warning-only, SUSFS disabled, uninstall20626
+  preview before stable, and cold-boot clarification; warm-reboot failure
+  not counted. Closed #269 as completed at19:07:10Z. Docs commit3ffc4d7.
+  No device action.
