@@ -332,3 +332,29 @@ Evidence files: `device-test\logcat-trial2.txt` (SHA-256 `e854fed1…`),
 `t2-after-run.png`, `t2-history.png`, `logcat-trial3.txt` (`396b7e94…`),
 `t3-after-run.png`, `t3-history.png`. Each log was captured after its single
 attempt; no retry was made in any of the three boots.
+
+## Stable release
+
+Stable **2.6.12** was published from commit
+`645017e839c102b904e7cf238f1b5115f49a9784` by release workflow run
+52396501885 (success):
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.12>.
+GitHub reports it as Latest, non-prerelease, published
+2026-12-28T22:14:41Z.
+
+- Official APK: `Shark-en_2.6.12.apk`, 45,149,962 bytes, SHA-256
+  `d628b8fad2fcbd89b423199f2631d90369dc1c8d4606d354ceed312f33bea696`
+  (matches the GitHub asset digest).
+- versionCode **20612**, versionName **2.6.12**; v2 APK signature verifies
+  with the official `CN=Shark-en Stable` certificate SHA-256
+  `6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36`.
+- `libk61157.so` is still 2,579,856 bytes / `335312e8…d047`;
+  `libk61157fix.so` is 2,456,256 bytes / `32950ff9…832d` (the tested v2
+  runner). The local prebuild with the experimental flag unset compiled
+  and assembled successfully; its generated BuildConfig had
+  `ALLOW_EXPERIMENTAL_PROFILES=false`, versionCode20612, versionName2.6.12.
+- Main android-build run 52396494549 for `645017e` completed successfully.
+
+The stable release uses the same runner already proven in the three runs;
+the only post-test changes make it available without the experimental flag
+and remove the Untested manager warning for Nova on this exact kernel.

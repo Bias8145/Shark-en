@@ -8593,3 +8593,23 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   new badge release-2.6.12.svg. Normal release Kotlin compile success
   (env version removed, default config). Need commit/push/tag stable,
   verify official APK/signature/CI, update evidence/docs, comment+close#254.
+
+### 07:14 JST Dec29 stable2.6.12 published for #254
+
+- Committed/pushed promotion645017e; pushed tagShark-en_2.6.12.
+  Official release workflow run52396501885 publish success (2m48s).
+  Release https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.12
+  is Latest/non-prerelease/published2026-12-28T22:14:41Z.
+- Official asset Shark-en_2.6.12.apk 45,149,962B sha256d628b8fa...e696
+  matchesGitHub digest. aapt2 versionCode20612/versionName2.6.12;
+  apksigner verifiesv2 with officialcertsha6fdce1b1...9f36.
+  libk61157.so2579856/sha335312e8... unchanged;
+  libk61157fix.so2456256/sha32950ff9...;release notes section present.
+  Local prebuild with default env: ALLOW_EXPERIMENTAL=false,
+  version20612; compile+assemble success; mainandroid-build
+  run52396494549 success for645017e. Evidence saved official-stable-2612.
+- Docs README currentstable,table row,link/upgrade;release-notes;
+  profile-policy exact-kernelNova;badge updated in645017e. Candidate doc
+  and workqueue updated with release proof. Stable2.6.11 is superseded
+  by2.6.12. Next: post final #254 result and close completed. No more
+  device actions; device currently rooted active on third trial boot.
