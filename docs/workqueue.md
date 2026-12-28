@@ -8514,3 +8514,30 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   device-test/v2-*.png/logcat-v2-run-final.txt/logcat-after-guard-tap.txt.
   Do not promote yet, stable2.6.11 untouched. Need update #254 public
   status:20627 failed,20628 first success1/3, guard; no ETA.
+
+### 07:00 JST Dec29 patrol: #254 v2 1/3, no new external feedback
+
+- Scope since previous06:30JST check through07:00JST. Open issues4
+  (#254c11 bug,#258c2 enhancement,#265c1 needs-info,#267c4 needs-info),
+  openPR1#253 c3/reviews0/needs-info. Issue comments18 total, PR comments3.
+  New issue comments in period:2, both self on #254 (failure20627
+  comment8165259594 and v2 success1/3 comment8165628253); no reporter
+  response. Updated1 (#254 via own comments), closed0, new0, external
+  comment/review0. Re-read all open issue bodies/comments; no correction
+  needed. No GitHub action in this check.
+- CI: latestandroid-build8b82040 run52394356019 completed success;
+  v2 docs7855996 android-build52392554164 success and experimental
+  run52392553084 success. v2 remains1/3; owner offered two more
+  full-power-cycle tests. Device read at07:00 was still same boot
+  (uptime~900s,root active,Enforcing,20628), so no new trial yet;
+  #254 stays bug open, no promotion. Next input: owner's two more
+  consecutive full-power-off/on test results (full log/screenshots).
+- gbl_root_hawi: upstream maind9a0f4b4...2026-12-14 11:29Z release1.1.28
+  (2026-12-14T12:25:17Z), openPR0. Fork mainc135862... ahead5 behind0,
+  no upstream missing. Latest scheduled sync run52287909859 completed
+  success2026-12-28T11:43:59Z; no dispatch needed. No change.
+- AwesomeHyper rotation CVE-2026-80521: upstream=forksha769eb8d16f2c
+  02220d78a65644235ff46f591ec,commit2026-12-16T05:04:46Z "Merge pull
+  request #1 from Aoki-Shinshi/adapt-6.18.21-clean-lkm"; no releases,
+  openPR0/openissues0. Unchanged from baseline; no adoption, license
+  conclusion unchanged. gbl/Awesome not mixed into Shark builds.
