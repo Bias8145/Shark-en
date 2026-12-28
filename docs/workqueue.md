@@ -7660,3 +7660,18 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   version/backend. Current one success plus soft reboot is insufficient.
   Asked author to keep PR open and add evidence; no merge/ETA promised.
   Added needs-info label. PR remains OPEN,CLEAN,needs-info. No merge.
+
+### 09:00 JST Dec28 patrol (00:00Z): no incoming; PR253 updated by our evidence request
+
+- Scope after08:06JST prior patrol through09:00JST. open issues5
+  (#254c7,#257c3,#258c2,#265c1,#267c1), PR1#253 c3 review0.
+  Issue comments total14, PR normal comments3 (our new one), reviews0,
+  review comments0. New incoming0; our own PR comment1 at23:58:08Z
+  (8133730646). Updated item1 = PR253; added needs-info. No new issue,
+  no close, no author response yet. PR is OPEN, needs-info.
+- CI latest android-build1475c24 run52191501717 success,85f9ae9 success,
+  3d22cd9 success. gbl_root_hawi unchanged d9a0f4b4... release1.1.28,
+  fork c135862... ahead5 behind0; no open PR. Awesome rotation
+  CVE-2026-90329: upstream=fork2df5cd3dca13972c99a0c626d9faf0b8417527c6
+  (2026-12-16 "Merge branch 'adapt': standardize README and docs format"),
+  no releases, open PR0/issues0; no changes. No device action.
