@@ -8541,3 +8541,21 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   request #1 from Aoki-Shinshi/adapt-6.18.21-clean-lkm"; no releases,
   openPR0/openissues0. Unchanged from baseline; no adoption, license
   conclusion unchanged. gbl/Awesome not mixed into Shark builds.
+
+### 07:05 JST Dec29 owner corrected over-strict reboot requirement for #254
+
+- Owner objected that adb reboot has been used throughout and physical
+  power-off/on is too cumbersome with USB attached. Accepted: adb reboot
+  is a kernel reboot (not soft userspace restart) and clears boot-scoped
+  module state, so it is sufficient for remaining functional retests.
+  Earlier blanket "must full power-cycle" wording was overly strict; the
+  #269 warm-reboot failure was device-specific caution, not proof all
+  adb reboots invalid. No device action in this turn.
+- #254 v2 remains1/3 success; first run was physical power-cycle cold boot.
+  Owner may use adb reboot for remaining2. Record reboot method each run:
+  if successful, series is3/3 new-boot successes = cold boot1 + adb reboot2,
+  not3 physical cold-boot successes. Stable unchanged/no promotion yet.
+- Corrected own public comments on #254 (8163433649 old testing
+  instruction,8165259594 post-failure reboot wording,8165628253 latest
+  status) so adb reboot is allowed and boot method is reported. Docs
+  status/tail updated. No new issue comment needed unless edit fails.

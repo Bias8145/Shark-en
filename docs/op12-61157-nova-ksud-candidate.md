@@ -1,8 +1,9 @@
 # OnePlus 12 CVE61157 Nova ksud-handoff candidate (issue #254)
 
-Status: **experimental candidate, 1/3 clean-boot success.** 20627 failed;
+Status: **experimental candidate, 1/3 successful new-boot runs.** 20627 failed;
 20628 v2 succeeded on the first cold-boot test with Nova. Still need two
-more consecutive clean-boot successes before any promotion/support claim.
+more consecutive successful new-boot runs before any promotion/support claim.
+Normal `adb reboot` is acceptable for those runs; record the reboot method.
 The verified runner `libk61157.so` is unchanged; only the exact kernel
 `6.1.157-android14-11-o-g8d67660c4543` selects the new experimental runner
 when `ALLOW_EXPERIMENTAL_PROFILES` is true.
@@ -267,6 +268,10 @@ three visible entries (new Nova Success, previous Nova Failure, earlier
 KernelSU Success). `kernelsu` stayed resident and SELinux Enforcing.
 This confirms the guard did not invoke the native UAF again.
 
-The device must now be full-power-cycled before any second v2 attempt.
-Two more consecutive cold-boot successes with complete logs/screenshots
-are required before promotion.
+The device must now be rebooted before any second v2 attempt. A normal
+`adb reboot` is acceptable: it restarts the kernel and clears the
+boot-scoped module. Two more consecutive successful new-boot runs with
+complete logs/screenshots are required before promotion. If they use adb
+reboot, describe the series as one physical cold boot plus two software
+reboots, not as three physical cold boots. (Owner clarified 2026-12-29:
+the earlier full power-off/on requirement was too strict for this check.)
