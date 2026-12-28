@@ -8268,3 +8268,13 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   preview before stable, and cold-boot clarification; warm-reboot failure
   not counted. Closed #269 as completed at19:07:10Z. Docs commit3ffc4d7.
   No device action.
+
+### 04:30 JST Dec29 own-side: release complete, no new activity
+
+- No new comments after #269 completed (our delivery/review comments are
+  last). open issues5 (#254c7,#257c3,#258c2,#265c1,#267c4), issue comments
+  17, PR1#253 c3/rev0/needs-info unchanged. CI f1d99a2 android-build
+  success(run52365079209);3ffc4d7 success; release workflow52364425652
+  success; Latest is non-prerelease Shark-en_2.6.11.
+- No further self-owned action. Waiting PR2533/3 evidence,#267 clean-boot
+  evidence,#265 reporter details,#254 design/input. No device action.
