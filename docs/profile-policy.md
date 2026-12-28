@@ -3,8 +3,9 @@
 Updated: 2026-12-29. The device-profile policy is included since Shark-en
 2.6.7; the corrected manager-aware policy is included in Shark-en 2.6.9
 (2.6.8 exposed manager choices that its old variant libs did not honor).
-Shark-en 2.6.11 adds the verified OnePlus 12 CPH2581 EU 6.1.118 profile;
-2.6.10 added the verified CPH2581 GLO profile.
+Shark-en 2.6.12 adds SukiSU Nova verification for the exact OnePlus 12
+CPH2573 kernel `6.1.157-android14-11-o-g8d67660c4543`; it retains the
+verified CPH2581 EU/GLO profiles and the manager-aware fixes.
 
 Shark-en matches the **exact full kernel release** (`uname -r`) to a known
 exploit profile. Device names are not an allowlist. The device table in the
@@ -59,10 +60,18 @@ Home shows **Untested manager**, One-click root requires an explicit risk
 confirmation, and auto-root-on-boot is skipped. The user proceeds at their
 own risk; no support is promised.
 
-Selectable sets in Shark-en 2.6.11:
+Selectable sets in Shark-en 2.6.12:
 
 - generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
-  selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU;
+  selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU.
+  **Exception: on exact kernel `6.1.157-android14-11-o-g8d67660c4543`,
+  SukiSU Nova v3.0.0 (35000-6) is also verified** after three consecutive
+  successful new-boot runs on test build 20628 (06:56:26 / 07:05:46 /
+  07:07:53 JST; each run: one attempt, Nova's `liblaapkjdiji.so`, uid0,
+  late-load rc=0, module resident, exit0, Working manager, kernel full
+  version `v3.0.0-a900f6d8@release`). The first was a full power-off/on;
+  the next two were `adb reboot`, accepted by the owner for this series.
+  Nova remains untested on other generic OP12 kernels;
 - other CVE61157 variants: verified with KernelSU only, **except
   `CVE61157_FLOURITE`, which is also verified with FinaSU** after three
   consecutive fresh-boot successes on the manager-aware 20616 test build

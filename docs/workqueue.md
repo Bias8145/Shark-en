@@ -8559,3 +8559,37 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   instruction,8165259594 post-failure reboot wording,8165628253 latest
   status) so adb reboot is allowed and boot method is reported. Docs
   status/tail updated. No new issue comment needed unless edit fails.
+
+### 07:05-07:08 JST Dec29 #254 v2 reaches 3/3; stable2.6.12 promotion
+
+- Owner asked agent to perform remaining2 trials. First success remains
+  cold boot06:56:26 (8.8s). At07:03:32 issued adb reboot. Boot2:
+  boot_idbe8b7cbb-4ecb-465d-8369-ec0b2cb7a54b, reason reboot,shell,
+  uptime51.95s,Enforcing,no module. StartedShizuku viaManager Start;
+  GrantShizuku/Allowonce; Nova selected. One attempt07:05:46.764:
+  candidates libadbroot9704/libejwxsjydpnf15320/libkptools248616/
+  liblaapkjdiji6849760 → ksud3.0.0uapi6 → late-loadrc0 → exploit
+  exit0 at07:05:52 → module loaded → ftrace restored. Nova Working/LKM/
+  Custom/Jailbreakmode v3.0.0(35000-6), full versionv3.0.0-a900f6d8@release.
+  History Success6.3s07:05:46. Log one StartingCVE, no already-active.
+- At07:06:21 adb reboot. Boot3: boot_id4124fec7-fd22-4e2a-b783-a4dc56e00dfc,
+  reason reboot,shell, uptime50.61s,Enforcing,no module. Same Shizuku
+  Start/Grant once/Nova. One attempt07:07:53.424: same scan,
+  ksud3.0.0uapi6, late-loadrc0, exploit exit0 at07:08:03, module loaded,
+  ftrace restored, Nova Working same version/release. History Success10.1s
+  07:07:53. Log one StartingCVE, no already-active.
+- History shows three consecutive Nova Success:06:56:26/8.8s,
+  07:05:46/6.3s,07:07:53/10.1s; earlier20627 Failure66.8s remains below.
+  All app20628/Nova3.0.0/Shizuku-Next/CPH2573 g8d676. One run cold boot,
+  two adb reboots; owner accepted. Therefore3/3 new-boot successes,not
+  three physical powercycle. Evidence device-test/t2-*,t3-* and
+  logcat-trial2.txt sha e854fed1...,trial3.txt sha396b7e94....
+- Began stable promotion on owner instruction to proceed: removed
+  ALLOW_EXPERIMENTAL gate from exact-kernel libk61157fix selection;
+  added Nova to verifiedManagerChoices only for exact g8d676 kernel
+  (via CVE61157_NOVA_VERIFIED_KERNEL const),left other kernels unchanged.
+  Defaults now2.6.12/20612;README current-stable/table/release link,
+  release-notes new2.6.12 section,profile-policy exact-kernel exception,
+  new badge release-2.6.12.svg. Normal release Kotlin compile success
+  (env version removed, default config). Need commit/push/tag stable,
+  verify official APK/signature/CI, update evidence/docs, comment+close#254.

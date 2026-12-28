@@ -2965,8 +2965,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE66118_HYPEROS4 -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_ANNIBALE -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE61157 -> arrayOf(
-                        if (kernelVersion == "6.1.157-android14-11-o-g8d67660c4543" &&
-                            BuildConfig.ALLOW_EXPERIMENTAL_PROFILES)
+                        if (kernelVersion == CVE61157_NOVA_VERIFIED_KERNEL)
                             "$nativeDir/libk61157fix.so"
                         else "$nativeDir/libk61157.so",
                         "ksu"
@@ -3321,6 +3320,17 @@ class MainActivity : ComponentActivity() {
             // manager-aware runner in 20616: three consecutive clean-boot
             // successes (19559/19535/22352ms), uid0/Enforcing/module active,
             // FinaSU Working/LKM.  Other manager combinations remain untested.
+            // On CPH2573 17.0.2.300 exact kernel g8d676, SukiSU Nova
+            // 3.0.0 was validated on test build 20628 in three consecutive
+            // successful new-boot runs: 06:56:26 (8.8s, full power-cycle),
+            // 07:05:46 (6.3s, adb reboot), 07:07:53 (10.1s, adb reboot).
+            // Each run loaded Nova's own liblaapkjdiji.so; the manager was
+            // Working with kernel full version v3.0.0-a900f6d8@release.
+            // Keep this verification scoped to the exact tested kernel.
+            exploit == ExploitKind.CVE61157 &&
+                kernelVersion == CVE61157_NOVA_VERIFIED_KERNEL ->
+                listOf(ManagerKind.KERNELSU, ManagerKind.FINASU,
+                       ManagerKind.BAKASU, ManagerKind.NOVA)
             isCve61157Family() ->
                 when (exploit) {
                     ExploitKind.CVE61157 ->
@@ -3367,6 +3377,8 @@ class MainActivity : ComponentActivity() {
     companion object {
         private const val REQ_SHIZUKU = 1001
         private const val LAST_WIRELESS_ADB_PORT_KEY = "last_wireless_adb_port"
+        private const val CVE61157_NOVA_VERIFIED_KERNEL =
+            "6.1.157-android14-11-o-g8d67660c4543"
         private val PROFILE_BY_RELEASE: Map<String, ExploitKind> = mapOf(
             "6.18.21-android17-5-gf957accaf563-ab15926176-4k" to ExploitKind.CVE61821,
             "6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k" to ExploitKind.CVE61821,

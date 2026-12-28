@@ -73,7 +73,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.11.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.12.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -120,13 +120,27 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.11)
+## Current stable (2.6.12)
 
-`Shark-en_2.6.11` is the current stable release. Verified devices and exact
+`Shark-en_2.6.12` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-3/3-verified or 4/4-verified are stable. Shark-en 2.6.11 adds the verified
-OnePlus 12 CPH2581 EU 6.1.118 profile and retains the verified GLO profile
-and the 2.6.9 manager-aware fixes.
+3/3-verified or 4/4-verified are stable. Shark-en 2.6.12 fixes the SukiSU
+Nova handoff for OnePlus 12 CPH2573 on kernel
+`6.1.157-android14-11-o-g8d67660c4543`; it retains the verified CPH2581
+GLO/EU profiles and the 2.6.9 manager-aware fixes.
+
+- **Verified manager fix — OnePlus 12 CPH2573, kernel
+  `6.1.157-android14-11-o-g8d67660c4543`**: **SukiSU Nova v3.0.0
+  (35000-6) + Shizuku-Next** now loads Nova's own `liblaapkjdiji.so` and
+  reports Working / LKM / kernel full version `v3.0.0-a900f6d8@release`.
+  Three consecutive new-boot runs on test build 20628 succeeded at
+  06:56:26 (8.8s), 07:05:46 (6.3s), and 07:07:53 (10.1s) JST. The first
+  used a full power-off/on; the other two used `adb reboot`, which the owner
+  accepted for this series. All three reached uid0, module resident,
+  `exploit exit=0`; the fix refuses the stale shared `/data/adb` fallback.
+  Nova is verified **only for this exact kernel** and no longer gets the
+  Untested manager warning there. An already-active Verify/root action skips
+  the native exploit and adds no History row.
 
 - **New verified profile — OnePlus 12 CPH2581 EU on Android 16 /
   `CPH2581_16.0.1.300(EX01)`**, kernel
@@ -161,12 +175,11 @@ and the 2.6.9 manager-aware fixes.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.11>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.12>
 
-Stable 2.6.11 uses versionCode **20611**. If you have a test build with
-versionCode 20611 or higher (including the 20616 manager-handoff preview,
-20618/20619/20620 OP12 reviews, and 20626 OP12 EU preview), uninstall it
-before installing 2.6.11.
+Stable 2.6.12 uses versionCode **20612**. If you have a test build with
+versionCode 20612 or higher (including the 20627/20628 OP12 Nova previews),
+uninstall it before installing 2.6.12.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
@@ -184,7 +197,7 @@ kernel releases remain unsupported.
 
 | Brand | Device | System | Full kernel version |
 | --- | --- | --- | --- |
-| OnePlus | OnePlus 12 (CPH2573) | ColorOS 17 | `6.1.157-android14-11-o-g3d5d51510424` — 3/3 clean-boot verified ([notes](ports/op12-61157/README.md)); BakaSU manager option added in 2.6.5 (3/3 app-UI, base CVE61157 variant)<br>`6.1.157-android14-11-o-g8d67660c4543` (17.0.2.300) — **4/4 clean-boot verified with KernelSU 3.3.1 + Shizuku-Next 14.0.47-next; KernelSU recommended**. BakaSU not validated on this kernel (5/9; not recommended) ([notes](docs/op12-17.0.2.300-profile-candidate.md)) |
+| OnePlus | OnePlus 12 (CPH2573) | ColorOS 17 | `6.1.157-android14-11-o-g3d5d51510424` — 3/3 clean-boot verified ([notes](ports/op12-61157/README.md)); BakaSU manager option added in 2.6.5 (3/3 app-UI, base CVE61157 variant)<br>`6.1.157-android14-11-o-g8d67660c4543` (17.0.2.300) — **4/4 clean-boot verified with KernelSU 3.3.1 + Shizuku-Next 14.0.47-next; KernelSU recommended**. **SukiSU Nova v3.0.0 (35000-6) + Shizuku-Next verified 3/3 new-boot runs on test build 20628** (one full power-cycle + two adb reboots; [#254](https://github.com/kpgc10kai/Shark-en/issues/254), [notes](docs/op12-61157-nova-ksud-candidate.md)). BakaSU not validated on this kernel (5/9; not recommended) ([notes](docs/op12-17.0.2.300-profile-candidate.md)) |
 | OnePlus | OnePlus 12 (PJD110, CN) | ColorOS 17 | `6.1.157-android14-11-o-ge6e1b4945763` — same profile as CPH2573; all derived offsets/sites/symbols match; mapped in 2.5.25, 3/3 pending |
 | OnePlus | OnePlus 12 (CPH2581 GLO) | Android 16 / `CPH2581_16.0.3.500(EX01)` | `6.1.118-android14-11-o-g64180ab070e5` — **verified 3/3, stable** with KernelSU Next v3.4.2 (33355-5) + Shizuku on test build 20620; fresh late-load, uid0, module resident, Working/LKM. KernelSU Next is the only verified manager ([evidence](docs/op12-16.0.3.500-61118-candidate.md)) |
 | OnePlus | OnePlus 12 (CPH2581 EU) | Android 16 / `CPH2581_16.0.1.300(EX01)` | `6.1.118-android14-11-o-gac2e718ebee6` — **verified 3/3, stable** with KernelSU Next v3.4.2 (33355-5) + Shizuku on test build 20626; fresh late-load, uid0, module resident, Working/LKM. KernelSU Next is the only verified manager; cold boot requires full power off/on ([evidence](docs/op12-16.0.1.300-61118-eu-candidate.md), [#269](https://github.com/kpgc10kai/Shark-en/issues/269)) |

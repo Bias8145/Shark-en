@@ -8,6 +8,51 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.12
+
+Shark-en 2.6.12 fixes the SukiSU Nova handoff on the OnePlus 12 CPH2573
+profile and marks Nova verified for that exact kernel. It retains the
+verified CPH2581 GLO/EU profiles and the 2.6.9 manager-aware fixes.
+
+### Verified: SukiSU Nova on OnePlus 12 CPH2573, kernel 6.1.157
+
+- Issue #254: selecting SukiSU Nova could still load a stale BakaSU binary
+  from `/data/adb/ksu/bin/ksud`. On the exact kernel
+  `6.1.157-android14-11-o-g8d67660c4543`, the runner now searches the
+  selected package's own APK/extracted native libraries for a renamed ksud,
+  identifies it by its version/interface, and refuses to fall back to a
+  binary owned by another manager. It selects Nova's
+  `lib/arm64/liblaapkjdiji.so` (`ksud 3.0.0`, uapi 6).
+- Three consecutive new-boot runs succeeded on test build **20628** with
+  **SukiSU Nova v3.0.0 (35000-6) + Shizuku-Next**. History shows Success
+  at 06:56:26 (8.8s), 07:05:46 (6.3s), and 07:07:53 (10.1s) JST on
+  2026-12-29. The first run followed a full power-off/on; the remaining
+  two used `adb reboot`. The owner accepted that reboot method for these
+  retests, so this is **3/3 new-boot successes (one cold boot, two adb
+  reboots)**, not three physical power-cycle cold boots. Each boot was
+  verified to have no resident module before the single attempt.
+- Each run selected Nova's library, reached `late-load rc=0`, uid0,
+  module resident, `exploit exit=0`, and restored ftrace. The manager
+  showed **Working / LKM / Custom / Jailbreak mode / v3.0.0 (35000-6)**;
+  kernel full version was `v3.0.0-a900f6d8@release`, not BakaSU.
+- SukiSU Nova is verified **only for this exact kernel**. Other generic
+  OP12 kernels retain their previous manager verification. The verified
+  KernelSU path and `libk61157.so` are unchanged; stable builds select the
+  fix only for this exact kernel (it is no longer gated to experimental
+  builds).
+- Re-pressing Verify/root while a root is already active now skips the
+  native exploit, shows the already-active message, and creates no new
+  History row. This was checked after the first 3/3 run.
+- Evidence: `docs/op12-61157-nova-ksud-candidate.md` and #254.
+
+### Upgrade
+
+- Stable 2.6.12 uses versionCode **20612**. If a test build with versionCode
+  20612 or higher is installed (including the 20627/20628 OP12 Nova
+  previews), uninstall it before installing 2.6.12.
+- All 2.6.11 fixes remain, including the verified CPH2581 EU/GLO profiles
+  and the manager-aware CVE61157 runners.
+
 ## What's new in 2.6.11
 
 Shark-en 2.6.11 adds the verified OnePlus 12 CPH2581 EU profile for Android

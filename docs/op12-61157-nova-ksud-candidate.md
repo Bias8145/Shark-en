@@ -1,9 +1,11 @@
 # OnePlus 12 CVE61157 Nova ksud-handoff candidate (issue #254)
 
-Status: **experimental candidate, 1/3 successful new-boot runs.** 20627 failed;
-20628 v2 succeeded on the first cold-boot test with Nova. Still need two
-more consecutive successful new-boot runs before any promotion/support claim.
-Normal `adb reboot` is acceptable for those runs; record the reboot method.
+Status: **VERIFIED — 3/3 consecutive successful new-boot runs; promoted in
+Shark-en 2.6.12.** 20627 failed; 20628 v2 succeeded in all three runs with
+Nova. One was a full power-cycle cold boot and two were `adb reboot`,
+accepted by the owner for the remaining retests. SukiSU Nova is verified
+only for the exact kernel below; this document is evidence and implementation
+notes, not a broader manager or device promise.
 The verified runner `libk61157.so` is unchanged; only the exact kernel
 `6.1.157-android14-11-o-g8d67660c4543` selects the new experimental runner
 when `ALLOW_EXPERIMENTAL_PROFILES` is true.
@@ -275,3 +277,58 @@ complete logs/screenshots are required before promotion. If they use adb
 reboot, describe the series as one physical cold boot plus two software
 reboots, not as three physical cold boots. (Owner clarified 2026-12-29:
 the earlier full power-off/on requirement was too strict for this check.)
+
+## Trials 2 and 3: 3/3 reached, promotion
+
+The owner asked the agent to perform the remaining two trials. After the
+first success, one `adb reboot` created a new boot with boot_id
+`be8b7cbb-4ecb-465d-8369-ec0b2cb7a54b`, boot reason `reboot,shell`, uptime
+51.95s when checked, SELinux Enforcing, and no module. Shizuku-Next was
+started through its Start button over USB ADB (adbd reset and reconnected;
+transport adb UID2000); Shark-en got Shizuku permission via Allow once and
+kept Nova selected. The single One-click attempt at 07:05:46 produced:
+
+```text
+[ksu] scan apk=.../com.sukisu.nova-.../base.apk
+[ksu] candidate=.../lib/arm64/liblaapkjdiji.so size=6849760
+[ksu] candidate version=ksud 3.0.0 (uapi: 6)
+[ksu] selected=.../lib/arm64/liblaapkjdiji.so
+[ksu] late-load rc=0
+exploit exit=0
+KernelSU module loaded
+Restored ftrace state
+```
+
+Nova showed Working/LKM/Custom/Jailbreak mode, v3.0.0 (35000-6), kernel
+full version `v3.0.0-a900f6d8@release`; History gained Success 6.3s at
+07:05:46. There was exactly one `Starting CVE` line and no
+`Root already active` line in the saved logcat.
+
+A second `adb reboot` created boot_id
+`4124fec7-fd22-4e2a-b783-a4dc56e00dfc`, boot reason `reboot,shell`,
+uptime 50.61s when checked, SELinux Enforcing, and no module. The same
+Shizuku Start + Allow once + Nova setup was used. The single One-click
+attempt at 07:07:53 again selected `liblaapkjdiji.so`, reached
+`late-load rc=0`, uid0 module resident, `exploit exit=0`, restored ftrace,
+and showed Nova Working with the same kernel full version; History gained
+Success 10.1s at 07:07:53. Its saved logcat also had exactly one
+`Starting CVE` line and no `Root already active` line.
+
+The combined History screen showed three consecutive Nova Success rows:
+**06:56:26 (8.8s, full power-cycle), 07:05:46 (6.3s, adb reboot), 07:07:53
+(10.1s, adb reboot)**, followed by the earlier 20627 Failure. All used
+app20628, SukiSU Nova3.0.0 (35000-6), Shizuku-Next, the same CPH2573
+17.0.2.300 kernel. The owner explicitly accepted adb reboot for the two
+remaining trials, so the verified result is **3/3 new-boot successes**,
+not three physical power-cycle cold boots.
+
+Stable 2.6.12 removes the experimental-only gate for the fix on the exact
+kernel and adds Nova to the verified manager list only for that kernel.
+The successful test build did not have that final gate/verification-policy
+change; its release check is compile/CI plus the recorded identical runtime
+path (the fix library was already the selected runner).
+
+Evidence files: `device-test\logcat-trial2.txt` (SHA-256 `e854fed1…`),
+`t2-after-run.png`, `t2-history.png`, `logcat-trial3.txt` (`396b7e94…`),
+`t3-after-run.png`, `t3-history.png`. Each log was captured after its single
+attempt; no retry was made in any of the three boots.
