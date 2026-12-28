@@ -8613,3 +8613,12 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   and workqueue updated with release proof. Stable2.6.11 is superseded
   by2.6.12. Next: post final #254 result and close completed. No more
   device actions; device currently rooted active on third trial boot.
+
+### 07:15 JST Dec29 #254 closed completed
+
+- Posted final English result comment8166043723 with3/3 new-boot times,
+  20628 evidence, release link/hash/version and exact-kernel Nova scope.
+  Closed#254 reason completed at2026-12-28T22:15:25Z;stateReason
+  COMPLETED. Open issues now3 externally unchanged (#258/#265/#267);
+  openPR#253. Device left rooted active on third trial boot; no reset
+  or extra test performed. Docs commitbf04670 includes release evidence.
