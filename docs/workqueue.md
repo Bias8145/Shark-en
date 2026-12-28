@@ -7783,3 +7783,25 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   CI6cf2b70 android-build success(run52220920059);bdf687a etc success.
   Waiting PR2533/3 evidence, #267 clean-boot evidence,#265 details,#254
   design/input. No self-owned action.
+
+### 14:00 JST Dec28 patrol (05:00Z): no changes; PMA120 kernel inquiry checked
+
+- Scope after13:30JST through14:00JST. open issues5
+  (#254c7,#257c3,#258c2,#265c1,#267c4), PR1#253 c3/rev0/needs-info.
+  Issue comments17, PR comments3, reviews0, review comments0. New
+  incoming/updated/closed0. No PMA120 issue exists in live repo.
+  CI38f1ade android-build success(run52224609529);6cf2b70 etc success.
+- Owner asked whether latest PMA120 (satellite edition of PMA110) shares
+  CPH2841 kernel. Checked: external OEM kernel-build-version table groups
+  PMA120_17.0.2.300(CN01), PMA110_17.0.2.300(CN01) and
+  CPH2841_17.0.2.300(EX01) under
+  `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` (same #1 build
+  timestamp). Local .300 device logs confirm PMA110/CPH2841; no local
+  PMA120 uname log found. Shark-en maps that exact string to CPH2841 engine.
+  Told user: same kernel string, but PMA120 remains untested; need exact
+  uname -r from questioner. CPH2841 .300 itself has known intermittent
+  reboot warning; PMA110/PMA120 have additional unverified satellite/device
+  differences. No README/code change made.
+- gbl_root_hawi unchanged d9a0f4b4...release1.1.28,fork c135862...
+  ahead5 behind0,openPR0. Awesome rotation90329 unchanged upstream=fork
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6,openPR0/openissues0.
