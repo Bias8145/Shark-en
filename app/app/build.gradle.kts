@@ -88,6 +88,7 @@ android {
             keepDebugSymbols.add("**/libhybridmount.so")
             keepDebugSymbols.add("**/*_mgr.so")
             keepDebugSymbols.add("**/libk61118.so")
+            keepDebugSymbols.add("**/libk61118eu.so")
         }
     }
 }

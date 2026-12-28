@@ -8118,3 +8118,50 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   again. CI c153f96 android-build success(run52337284084); Device request
   dedupe run52341414261 was skipped. gbl_root_hawi unchanged; Awesome
   rotation80770 unchanged upstream=fork3723b01d...,openPR0/openissues0.
+
+### 02:30 JST Dec29 #269 OnePlus12 EU 6.1.118 candidate built (untested)
+
+- New open#269 at17:21:37Z byOmichronAgain: `[Version request] OnePlus 12
+  kernel6.1.118-android14-11-o-gac2e718ebee6`. Body: CPH2581/OP595DL1,
+  CPH2581_16.0.1.300(EX01),Android16,A14 vendor,page4096; willing to
+  test dedicated build, KernelSU installed/can switch Next, Shizuku
+  backend; linked spike0en EU16.0.1.300 boot release. Initial unrelated
+  comment"nihaoma test"(crushhornbillseek id8158427524) minimized off-topic.
+  Screenshots downloaded/inspected: Shark-en2.6.10(20610) Unsupported,
+  KernelSU selected, Shizuku authorized, EU fingerprint in screenshot.
+- Replied#269 comment8158657084: original family not new-device; confirmed
+  exact kernel unmapped and EU boot hash; chose KernelSU Next+Shizuku
+  test target; candidate may be considered, no support/ETA; do not install
+  until linked. OnePlus12 CPH2581 GLO preceding profile#233 and stable
+  6.1.118 verified with Next+Shizuku, kept unchanged.
+- Downloaded spike0en/oneplus_archive tag CPH2581_16.0.1.300(EX01)_EU
+  boot.7z44,188,674B sha a110e86b...76fa9 equals GitHub asset digest;
+  extracted boot.img201,326,592B sha8498496a...7d matches release's
+  SHA list; header v4,kernel_size35,691,008 at0x1000,uncompressed kernel
+  sha a92218cf...a3dda3,release gac2e718...
+- Derived EU BTF: same offsets as GLO (task cred0x838,cred0xb0,
+  k_itimer.it0x78,tracepoint.funcs0x40). Symbols: do_timer_create
+  ...83e7970, kmem_cache_alloc return site...83e7a18(low21 0x1e7a18);
+  copy_process...84153f8, kmem_cache_alloc_node return...8415590(low21
+  0x15590); selinux_state...a268eb0, panic_on_warn...a01b2c8,
+  root_user...a040d40, init_user_ns...a040ab0, init_ucounts...a0425c8,
+  init_groups...a042060, __tracepoint_sys_exit...a1c1060.
+  Evidence outside repo `shark-issue269-20261229`.
+- Added untracked local profile IC_PROFILE_OP12_61118_EU in
+  experiments/core/profiles.h; built NDK27.0.12077973 via Git Bash
+  `./build.sh ... op12_61118_eu` → libk61118eu.so2,454,960B SHA
+  `793a97a06873060b8e0e26c203a38a89bca49ce4f727ee5082fa1b273e5e10e1`;
+  EU kernel string once/no GLO string/package-aware manager script.
+  Wired new enum CVE61118_OP12_EU: runFlow lib, PAYLOAD_CMD,Next default,
+  untestedProfile,verifiedManagerChoices empty/all warning, managerChoices
+  all real, supportsSusfs false, exact PROFILE_BY_RELEASE only; gate via
+  ALLOW_EXPERIMENTAL_PROFILES → UNSUPPORTED when absent. Existing GLO
+  profile/lib unchanged. Added keepDebugSymbols for new lib. Kotlin compile
+  passed (two pre-existing icon deprecation warnings).
+- Local signed APK built `2.6.10-op12-61118-eu-preview`/20626:
+  35,832,375B SHA `72541d8c322a48e0ea013d00c6204ecf0e9a82995188a9adc768f1311123a5ca`;
+  aapt2 confirms; v2 cert6fdce1b1...9f36 same release cert; DEX has EU
+  kernel/enum/lib, both old GLO lib(2f6353ac...) and EU lib hash.
+  Candidate detail docs/op12-16.0.1.300-61118-eu-candidate.md. NOT device
+  tested, no stable claim. Need publish experimental pre-release and await
+  reporter clean-boot logs. No device action.
