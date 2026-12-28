@@ -8380,3 +8380,10 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   it refuses /data/adb fallback. After success tap Verify/root again
   should skip UAF and add no History row. Attach full log/screenshots;
   still unverified candidate, no ETA/promotion. No device action.
+- Posted #254 comment8163433649 with exp-20627-92 URL, version/hash,
+  inherited old lib hash, two fixes, safe abort behavior, test with
+  Nova3.0.0+Shizuku-Next after cold boot, expected new log markers/no
+  BakaSU full_version, Verify/root rerun guard and no new History entry.
+  Asked for full log+screenshots, stop after failure, no flash. Stable
+  2.6.11 unchanged; candidate unverified; issue remains open,c9,bug.
+  Docs commitd31e201. No device action.
