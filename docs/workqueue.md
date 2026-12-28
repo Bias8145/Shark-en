@@ -7971,3 +7971,26 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   freezing/restarting. No fix/support/ETA; issue stays CLOSED not_planned,
   comments23, labels unchanged. gbl_root_hawi/Awesome rotation at20:00
   both unchanged (80770/hawi as prior record).
+
+### 20:30 JST Dec28 own-side: closed #46 got corrected boot/log but new-device policy applies
+
+- After11:00:50Z: open issues5 unchanged, comments17, PR253 c3/rev0.
+  New comment on CLOSED#46 (Redmi 15c5g, tornado_global): khert9919-hub
+  at11:06:35Z id8148189366 supplied corrected stock boot.img Google Drive
+  link (67.11MB, claimed from OS4.0.8.0.XPOMIXM payload) + GitHub attachment
+  Shark-en_live_log.txt; reports KernelSU+CVE-2026-98260-6.18 fails
+  EXIT13 FAIL=selinux REASON=slide/permissive SLIDE_MISS16 HIT0.
+- Downloaded log to workspace shark-issue46-20261228 (9771B). Header:
+  MANAGER=KernelSU, EXPLOIT CVE-2026-98260-6.18, KERNEL6.18.21...
+  g73d8f0bd19e0-ab16191870-4k, MODEL Redmi15C5G, CLASSIFIER_DEVICE tornado,
+  PRODUCT tornado_global, START12-26 20:12:58; ksud3.3.2 manager-apk;
+  ends FAIL=selinux slide/permissive, exit13,60s. Did not download boot.img
+  because policy decision independent.
+- Current README explicitly says new device families/per-device validation
+  not offered; other devices sharing mapped kernel can be tried at own risk
+  only. Kernel is verified on Xiaomi18ProMax, not Redmi15C5G. Replied
+  comment8148796232: thanks/files reviewed, failure summarized, no reopen/
+  support/fix/ETA, one attempt per full power-off/on at own risk. Removed
+  needs-info,needs-triage; added wontfix; issue already closed not_planned
+  (comments5). Active open counts unchanged. CI0aefe50 android-build
+  success. No device action.
