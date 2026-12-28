@@ -8487,3 +8487,30 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Need commit, publish experiment, install on cold-booted OP12, attempt
   once (Shizuku must be restarted after reboot). No device writes yet this
   boot, no device action.
+
+### 06:56 JST Dec29 v2 #254 candidate20628: first OP12 success 1/3; guard verified
+
+- Published v2 via experimental run52392553084 (7855996): tag exp-20628-93,
+  official APK45149894B SHA faf4992d...f37, version20628. Installed on OP12
+  after cold reboot (uptime32.75s at check); install waited on lock screen
+  / OPPO InstallGuide, user-swiped unlocked then tapped Install; success.
+- After boot Shizuku restarted via Manager Start (adbd reset/reconnect);
+  Grant / Allow once; Nova selected. One click at06:56:27 with warning.
+  Log: fixed-name missing → scan apk=...Nova/base.apk → candidates
+  libadbroot9704, libejwxsjydpnf15320, libkptools248616,
+  liblaapkjdiji6849760 → candidate version ksud3.0.0(uapi:6) → selected
+  liblaapkjdiji.so → late-load rc=0 → after-module uid0/Enforcing later →
+  exploit exit=0,KernelSU module loaded,Restored ftrace state.
+- Manager screenshot: SukiSU Nova Working/LKM/Custom/Jailbreak mode,
+  Manager v3.0.0(35000-6), kernel full version v3.0.0-a900f6d8@release,
+  Hook Tracepoint Syscall Redirect. Not BakaSU. History new row:
+  SukiSU Nova/Success8.8s/06:56:26, plus previous Fail66.8s.
+  This is1/3 clean-boot success, not enough to promote.
+- Guard verified after success: tap Verify/root again → untested manager
+  dialog → Continue; log only Root already active;skipping exploit to
+  avoid duplicate run; no Starting CVE, no new History row (History
+  shows same3 rows), module still resident, SELinux Enforcing. Good.
+  Need two more consecutive cold-boot successes from user. Evidence
+  device-test/v2-*.png/logcat-v2-run-final.txt/logcat-after-guard-tap.txt.
+  Do not promote yet, stable2.6.11 untouched. Need update #254 public
+  status:20627 failed,20628 first success1/3, guard; no ETA.

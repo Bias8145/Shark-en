@@ -1,7 +1,8 @@
 # OnePlus 12 CVE61157 Nova ksud-handoff candidate (issue #254)
 
-Status: **UNVERIFIED experimental candidate; no device test yet.** This is a
-bug fix candidate for a supported OnePlus 12 kernel, not new-device support.
+Status: **experimental candidate, 1/3 clean-boot success.** 20627 failed;
+20628 v2 succeeded on the first cold-boot test with Nova. Still need two
+more consecutive clean-boot successes before any promotion/support claim.
 The verified runner `libk61157.so` is unchanged; only the exact kernel
 `6.1.157-android14-11-o-g8d67660c4543` selects the new experimental runner
 when `ALLOW_EXPERIMENTAL_PROFILES` is true.
@@ -209,3 +210,63 @@ versionCode 20628: 37,678,962 bytes, SHA-256
 `aedfb0eb5fb0fd8853a8e70bf9e4211595c596fe519195bd087433d1b6317944`.
 Still an unverified experimental candidate; the 20627 test failed and must
 not be reused.
+
+## v2 first successful on-device test (1/3)
+
+After a full power-off/on, OP12 was Enforcing and no module was resident
+(uptime 32.75s at first check). The signed v2 pre-release
+`exp-20628-93` was installed; versionCode20628, 45,149,894 bytes,
+SHA-256 `faf4992dd1c9ffbefd819900a4aef3ae13a7ed541bf23aab6c2459fd85f53f37`;
+official digest/signature matched. Shizuku-Next was started via its Start
+button using USB ADB (adbd reset then reconnected), permission granted
+"Allow once", and Nova selected.
+
+One One-click attempt was made after the untested-manager dialog. At
+06:56:32-35 JST the log shows:
+
+```text
+[ksu] fixed-name direct libksud missing; scanning selected package
+[ksu] scan apk=.../com.sukisu.nova-.../base.apk
+[ksu] candidate=.../lib/arm64/libadbroot.so size=9704
+[ksu] candidate=.../lib/arm64/libejwxsjydpnf.so size=15320
+[ksu] candidate=.../lib/arm64/libkptools.so size=248616
+[ksu] candidate=.../lib/arm64/liblaapkjdiji.so size=6849760
+[ksu] candidate version=ksud 3.0.0 (uapi: 6)
+[ksu] selected=.../lib/arm64/liblaapkjdiji.so
+[ksu] late-load rc=0
+[ksu] after-module uid=0 seccomp=0 selinux=Permissive
+[+] kernelsu module resident
+exploit exit=0
+KernelSU module loaded
+Restored ftrace state
+```
+
+No BakaSU `full_version` was loaded. A harmless init-log permission
+message (`can't create /data/local/tmp/ksud-init.log: Permission denied`)
+was followed by the payload's verified init stages and a Working manager.
+The SukiSU Nova screen shows **Working**, LKM, Custom, Jailbreak mode,
+Manager v3.0.0 (35000-6), kernel full version `v3.0.0-a900f6d8@release`,
+Hook Type Tracepoint Syscall Redirect, kernel g8d676, UID0 active.
+Shark-en History gained one new row: **SukiSU Nova / Success 8.8s /
+06:56:26 / OnePlus 12 / 6.1.157**. This is **1/3** clean-boot success;
+the previous 20627 failed row remains in History.
+
+### Active-root verify guard confirmed
+
+After success the Home button reads Verify / root again. Tapping it shows
+the same untested-manager confirmation; after Continue the app logs:
+
+```text
+pick: wireless=false stellar=false shizuku=true
+Root already active; skipping exploit to avoid a duplicate run. Reboot to run again.
+```
+
+The Toast says temp root is already active and skips the exploit. There is
+no `Starting CVE...` line and no new History row: History still has the same
+three visible entries (new Nova Success, previous Nova Failure, earlier
+KernelSU Success). `kernelsu` stayed resident and SELinux Enforcing.
+This confirms the guard did not invoke the native UAF again.
+
+The device must now be full-power-cycled before any second v2 attempt.
+Two more consecutive cold-boot successes with complete logs/screenshots
+are required before promotion.
