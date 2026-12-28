@@ -8359,3 +8359,24 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Added docs/op12-61157-nova-ksud-candidate.md. Next: commit/publish
   experimental and ask reporter to test Nova+Shizuku cold boot and active
   guard. Still unverified, no ETA/success claim. No device action.
+
+### 05:30 JST Dec29 #254 candidate published as exp-20627-92
+
+- Committed/pushed main9c4b27b: patched C profile new lib, Kotlin guard,
+  resources, docs. Dispatched experimental-build run52379140972 for
+  2.6.11-op12-61157-ksudfix-preview/20627. Completed success.
+- Pre-release exp-20627-92, prerelease=true,draft=false,published
+  2026-12-28T20:31:09Z. Official asset45149766B sha256
+  5930d0e67d99ae2d0b479ba272a25a90930a0c570086b65f0d89bb23be436218
+  matches GitHub asset digest.
+- Downloaded and checked: aapt code20627/name; v2 cert6fdce1b1...9f36;
+  oldlibk61157.so2,579,856B hash335312e8... matches official2.6.11;
+  newlibk61157fix.so2,456,112B hash69717bae...; DEX active-skip string.
+  Local unpublished APK1d595... different; official is distribution.
+- Need post #254 link/hash/instructions: exact CPH2573 g8d676 kernel only,
+  experimental preview (stable2.6.11 unchanged), Nova3.0.0+Shizuku-Next,
+  cold boot, expect untested manager warning. One click; verify log scans
+  selected package random lib and no BakaSU full_version; if no candidate
+  it refuses /data/adb fallback. After success tap Verify/root again
+  should skip UAF and add no History row. Attach full log/screenshots;
+  still unverified candidate, no ETA/promotion. No device action.

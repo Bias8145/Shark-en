@@ -130,3 +130,24 @@ no new History entry for the skipped request. Attach the complete log showing
 the Nova candidate path, no BakaSU full_version, Nova Working, and the
 History/screenshot result. New fixed runner is unverified until device logs
 are reviewed; no fix/support/ETA promise for Nova's untested manager status.
+
+## Delivered experimental pre-release (unverified)
+
+- Source commit/push: `9c4b27b`.
+- Signed experimental-build run
+  https://github.com/kpgc10kai/Shark-en/actions/runs/52379140972 succeeded.
+- Pre-release https://github.com/kpgc10kai/Shark-en/releases/tag/exp-20627-92
+  (prerelease=true, draft=false, published 2026-12-28T20:31:09Z).
+- Official asset `Shark-en_2.6.11-op12-61157-ksudfix-preview.apk`,
+  45,149,766 bytes, SHA-256
+  `5930d0e67d99ae2d0b479ba272a25a90930a0c570086b65f0d89bb23be436218`,
+  matching the GitHub release asset digest.
+- Downloaded workflow artifact and checked: aapt2 versionCode 20627 /
+  versionName `2.6.11-op12-61157-ksudfix-preview`; v2 signer certificate
+  SHA-256 `6fdce1b1…9f36` (official release key); `libk61157.so` is the
+  unchanged 2,579,856-byte hash `335312e8…d047` from official 2.6.11;
+  new `libk61157fix.so` is 2,456,112 bytes / hash `69717bae…475e`; DEX
+  contains the root-already-active skip message. Still no device test.
+- The separately built local pre-publish APK had hash
+  `1d59551d…d51c`; the delivered workflow artifact above is the
+  distribution reference.
