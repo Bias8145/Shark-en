@@ -8688,3 +8688,38 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   new-boot single-attempt evidence with post readback1410. Issue remains
   open bug needs-info; no reporter reply yet. Updated k61269 doc with
   correction and2.6.13 release. Stable2.6.12 superseded. No device action.
+
+### 08:00 JST Dec29 patrol: no external activity; main runner pin fixed
+
+- Scope07:00-08:00JST. Final live open issues3 (#258c2,#265c1,#267c6),
+  issue comments9 total, openPR#253 comments4/reviews0/review comments0.
+  New comments in period4, all self: #254 final1, #267 preview+stable
+  followups2, PR253 followup1. Edits5, all self (#254x3 at22:02,
+  #267 old instructions22:17, PR253 old requirements23:03). No new
+  external comments/reviews. Updatedissues2 (#254,#267) plus PR253;
+  closed1#254 completed. No new issue, no other close.
+- Reread all open issue bodies/comments and PR253. PR253 body reported
+  stale `runner-build.yml` K61269 pin. Verified main line308 pinned old
+  C3CAAD95... while checked-in lib5283f696...; workflow only PR/dispatch
+  so push CI missed it. Fixed main pin in431645a, pushed. Manual
+  workflow_dispatch runner-build run52404264818 success both apk-lib and
+  rust-runners. Mainandroid-build52404265562 success431645a; prior docs
+  c4cb70e android-build52400544182 success. PR253 still needs-info,
+  mergeableCLEAN.
+- Corrected own PR253 comment8133730646 to allow adb reboot for3/3
+  new-boot runs, same rule as#254/#267. Posted PR followup8167192643:
+  main pin431645a fixed/run52404264818green; PR no longer needs thatCI
+  change; adb reboot allowed, other requirements unchanged; still needs
+  evidence. PR253 head27c6954 unchanged, needs-info.
+- No needs-info close due yet: #265 last comment Dec27 13:12:28Z →
+  deadline Dec29 13:12:28Z=Dec29 22:12 JST (about14h remaining at08:00).
+  #267 last comment now our Dec28 22:36:29Z → deadline Dec30 22:36:29Z
+  =Dec31 07:36 JST (about47.5h). #254 closed. #258 enhancement no timer.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4... Dec14 11:29Z,
+  release1.1.28,openPR0; forkmainc135862...ahead5/behind0. Latest
+  scheduledSync52287909859successDec28 11:43Z; no dispatch.
+  Awesome rotation CVE-2026-97935: upstream=forkshae42795d4...,
+  commitDec24 22:01:16Z "Fix documentation and profile comments for
+  6.18.21 targets"; compareidentical,ahead0/behind0,no releases,
+  openPR0/openissues0. Unchanged; P2 research/fallback,no adoption,
+  GPL-2.0-only caution unchanged. No device action.
