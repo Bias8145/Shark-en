@@ -8412,3 +8412,26 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   forkc135862...ahead5 behind0,openPR0. Awesome rotation90329 unchanged
   upstream=fork2df5cd3d...,openPR0/openissues0. No self-owned action;
   waiting reporter candidate test/log. No device action.
+
+### 06:30 JST Dec29 owner asked #258 feasibility/benefits
+
+- #258 enhancement by7d4d9e33: current wireless ADB prompts pair code each
+  jailbreak attempt; asks to remember paired state. Reviewed code/Wireless
+  Adb.kt/AdbPairingService.kt/workqueue.
+- Android pairing code is one-time; client ADB key already persisted in
+  Stellar PreferenceAdbKeyStore. Saved-port improvement758f30d is in main
+  and in latest Shark-en_2.6.11: after successful connect, only last
+  connection port saved app-private; next Wireless ADB action tries it on
+  127.0.0.1 with stored key via real TLS AdbClient.connect before
+  cancelling pairing; failure falls back to normal prompt. Codes never
+  stored. Local compile/CI green, no on-device feedback/test.
+- Benefit limited to same wireless-debug session/port; ports can change
+  after reboot/toggle/network, and Wireless debugging may be off after
+  reboot -> saved port fails and prompt returns. Not "every time solved".
+- Wider feasible path (not implemented): use existing AdbMdns
+  _adb-tls-connect discovery with already-paired key before showing
+  pairing UI; reuse service discovery rather than new code entry. Requires
+  wireless debugging enabled, retained pairing/key and mDNS support on
+  ROM/network; revoked/unpaired key or no mDNS still needs code. No
+  security benefit claimed; avoid storing codes. No code/doc change made
+  for this question besides this log. No device action.
