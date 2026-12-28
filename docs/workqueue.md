@@ -8102,3 +8102,19 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   CI6fcae73 android-build success(run52331834587);22fd861 etc success.
   Waiting PR2533/3 clean-boot evidence,#267 clean-boot evidence,#265
   reporter details,#254 design/input. No self-owned action.
+
+### 02:00 JST Dec29 patrol (Dec28 17:00Z): new-device request #268 closed
+
+- Scope after01:30JST through02:00JST. open issues initially6: prior5 plus
+  new#268 title "add" by uuoy605-cell created16:53:19Z, no labels, c0.
+  Body asks "Please add support for Xiaomi Pad 7 / kernel6.1.157 / pls".
+  This is a new device family/unmapped kernel outside original5; no
+  further information requested. PR1#253 c3/rev0 unchanged; existing issue
+  comments17. Incoming new issue1, comments0, closed1, no updated others.
+- Comment8157763846 on#268: short English policy — new device requests
+  closed, XiaomiPad7 not accepted for support/per-device validation,
+  closing not planned, no support promised. Added wontfix, closed
+  not_planned. #268 now c1,wontfix,state closed at17:00:25Z; open issues5
+  again. CI c153f96 android-build success(run52337284084); Device request
+  dedupe run52341414261 was skipped. gbl_root_hawi unchanged; Awesome
+  rotation80770 unchanged upstream=fork3723b01d...,openPR0/openissues0.
