@@ -510,7 +510,6 @@ class MainActivity : ComponentActivity() {
         untestedProfile = mapped != ExploitKind.UNSUPPORTED &&
             (isUntestedKunziteVariant() ||
                 (mapped == ExploitKind.V2562 && !isV2562Device()) ||
-                mapped == ExploitKind.CVE61118_OP12_EU ||
                 (mapped == ExploitKind.CVE61157 &&
                     kernelVersion == "6.1.157-android14-11-o-gf068d80bf43b"))
         exploit = when (mapped) {
@@ -524,8 +523,7 @@ class MainActivity : ComponentActivity() {
         if (!BuildConfig.ALLOW_EXPERIMENTAL_PROFILES &&
             (exploit == ExploitKind.CVE66118_X8PROMAX ||
                 exploit == ExploitKind.CVE66118_PADMINI ||
-                exploit == ExploitKind.CVE66118_HYPEROS4 ||
-                exploit == ExploitKind.CVE61118_OP12_EU)
+                exploit == ExploitKind.CVE66118_HYPEROS4)
         ) {
             exploit = ExploitKind.UNSUPPORTED
         }
@@ -3279,9 +3277,11 @@ class MainActivity : ComponentActivity() {
             // each with fresh late-load and a Working manager. Other managers
             // remain untested warning-only choices.
             exploit == ExploitKind.CVE61118_OP12 -> listOf(ManagerKind.NEXT)
-            // CPH2581 EU 6.1.118: new candidate, no successful test yet.
-            // Every manager choice keeps the untested warning.
-            exploit == ExploitKind.CVE61118_OP12_EU -> emptyList()
+            // CPH2581 EU 6.1.118 was validated on 20626 with KernelSU Next
+            // in three consecutive clean-boot runs (18:10:58 / 18:19:59 /
+            // 18:23:03), each with fresh late-load and a Working manager.
+            // Other managers remain untested warning-only choices.
+            exploit == ExploitKind.CVE61118_OP12_EU -> listOf(ManagerKind.NEXT)
             // CPH2841: KernelSU is the default; Next has a successful
             // test record through the same stock late-load path.
             exploit == ExploitKind.CPH2841 ->

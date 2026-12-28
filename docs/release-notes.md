@@ -8,9 +8,53 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.11
+
+Shark-en 2.6.11 adds the verified OnePlus 12 CPH2581 EU profile for Android
+16. It retains the verified CPH2581 GLO profile and the 2.6.9 manager-aware
+fixes.
+
+### Verified: OnePlus 12 CPH2581 EU, kernel 6.1.118
+
+- The exact EU kernel `6.1.118-android14-11-o-gac2e718ebee6` on
+  `CPH2581_16.0.1.300(EX01)` is enabled in stable builds and resolved as
+  `CVE-2026-98260-6.1.118-OP12-EU`. The EU kernel has its own derived
+  addresses; the verified GLO `g64180ab070e5` runner is unchanged.
+- Three consecutive full power-off/on cold-boot attempts were reported on
+  test build 20626 with **KernelSU Next v3.4.2 (33355-5) + Shizuku**.
+  History shows three consecutive **Success** entries at 18:10:58 (7.1s),
+  18:19:59 (6.8s), and 18:23:03 (6.5s) on 2026-12-28. The reporter stated
+  each attempt followed a cold boot and supplied all three per-boot logs.
+  A normal power-menu reboot is **not** a cold boot; the earlier warm-reboot
+  attempt failed and is not counted.
+- Each of the three logs contains one exploit start, no `already resident`
+  line, uid 0, fresh `late-load rc=0`, a resident KernelSU module, and
+  `exploit exit=0`; each also restored the ftrace state. The manager
+  screenshot shows KernelSU-Next **Working**, LKM (GKI2), Jailbreak mode,
+  v3.4.2 (33355-5) Custom on the exact EU kernel. KernelSU Next was the
+  only manager captured; the reporter confirmed the first two were
+  identical.
+- **KernelSU Next is the only verified manager for this profile.** The
+  other six real managers remain selectable with the Untested manager
+  warning and confirmation. Fresh installs default to KernelSU Next.
+  SUSFS remains disabled for this profile.
+- This adds one verified configuration without changing the CPH2581 GLO
+  validation. Evidence is in
+  `docs/op12-16.0.1.300-61118-eu-candidate.md`.
+
+### Upgrade
+
+- Stable 2.6.11 uses versionCode **20611**. If a test build with versionCode
+  20611 or higher is installed (including the 20616 manager-handoff preview,
+  the 20618/20619/20620 OP12 candidates, and the 20626 OP12 EU preview),
+  uninstall it before installing 2.6.11.
+- All 2.6.10 and 2.6.9 fixes remain: the verified CPH2581 GLO profile,
+  manager-aware CVE61157 runners, FinaSU on `CVE61157_FLOURITE`, restored
+  CPH2841 choices, and raw classifier-field diagnostic logging.
+
 ## What's new in 2.6.10
 
-Shark-en 2.6.10 is the current stable release. It adds the verified OnePlus
+Shark-en 2.6.10 adds the verified OnePlus
 12 CPH2581 GLO profile for Android 16 and retains all 2.6.9 manager-aware
 fixes.
 

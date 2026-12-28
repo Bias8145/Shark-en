@@ -1,9 +1,10 @@
 # Profile-based access and self-risk policy
 
-Updated: 2026-12-24. The device-profile policy is included since Shark-en
+Updated: 2026-12-29. The device-profile policy is included since Shark-en
 2.6.7; the corrected manager-aware policy is included in Shark-en 2.6.9
 (2.6.8 exposed manager choices that its old variant libs did not honor).
-Shark-en 2.6.10 adds the verified OnePlus 12 CPH2581 6.1.118 profile.
+Shark-en 2.6.11 adds the verified OnePlus 12 CPH2581 EU 6.1.118 profile;
+2.6.10 added the verified CPH2581 GLO profile.
 
 Shark-en matches the **exact full kernel release** (`uname -r`) to a known
 exploit profile. Device names are not an allowlist. The device table in the
@@ -58,7 +59,7 @@ Home shows **Untested manager**, One-click root requires an explicit risk
 confirmation, and auto-root-on-boot is skipped. The user proceeds at their
 own risk; no support is promised.
 
-Selectable sets in Shark-en 2.6.10:
+Selectable sets in Shark-en 2.6.11:
 
 - generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
   selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU;
@@ -82,6 +83,15 @@ Selectable sets in Shark-en 2.6.10:
   module, exit0, Working manager). The other six real managers remain
   selectable with the untested warning and confirmation. Fresh installs
   default to KernelSU Next; SUSFS is disabled for this profile.
+- OnePlus 12 CPH2581 EU, kernel `6.1.118-android14-11-o-gac2e718ebee6`
+  (`CVE61118_OP12_EU`): **verified with KernelSU Next only** after three
+  consecutive cold-boot successes on test build 20626 (18:10:58 / 18:19:59 /
+  18:23:03 JST; each run: one attempt, fresh late-load rc=0, uid0, resident
+  module, exit0, Working manager with KernelSU Next v3.4.2 + Shizuku).
+  The other six real managers remain selectable with the untested warning
+  and confirmation. Fresh installs default to KernelSU Next; SUSFS is
+  disabled for this profile. A warm reboot from the power menu is not a
+  cold boot: fully power off, then power on, and use one attempt per boot.
 
 `Dynamic Switching` is not a normal manager; it uses the universal KernelSU
 LKM and remains restricted to supported kernels. Profiles that already

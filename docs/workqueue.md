@@ -8209,3 +8209,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   CI5948a33 android-build success(run52353267602);f1f95af etc success.
   Waiting reporter clean-boot logs for #269; PR2533/3,#267 evidence,#265
   reporter details still pending. No self-owned action.
+
+### 04:00 JST Dec29 patrol: #269 EU 3/3 accepted, promoted for2.6.11
+
+- Scope after03:30JST through04:00JST. Open issues6, issue comments21,
+  PR1#253 c3/rev0/needs-info unchanged. New #269 comment8160227980 from
+  OmichronAgain18:31:00Z: success, cold-booted before each attempt,
+  3 logs+6 screenshots; explicitly notes normal power-menu reboot is NOT
+  cold boot (earlier warm-reboot attempt failed, not counted), KSU-Next
+  screenshot is3rd attempt and looked identical onfirst2.
+- Downloaded to shark-issue269-20261229/result-1:
+  log1 live-log-1798481637091 9725B sha77227411... (18:10:59-18:11:06,
+  History18:10:58 Success7.1s); log2 ...1798482028043 9694B sha
+  b69fdc55... (18:19:59-18:20:05,6.8s); log3 ...1798482214542 9685B sha
+  04e4cb7c... (18:23:03-18:23:10,6.5s). Each exactly1 StartingCVE, no
+  alreadyresident,1 child uid0/uid0 creds,late-load rc0,late_load:true,
+  runtime_mode:late-load,1 module resident,1 exploit exit0, Restored
+  ftrace state. All choose com.rifsxd.ksunext,ksud3.4.2 uapi5,version33355;
+  all CPH2581_16.0.1.300(EX01), log3 late-load daemon completed path.
+- Screenshots: About candidate2.6.10-op12-61118-eu-preview(20626);
+  History 3 consecutive Success KernelSU Next/CVE-2026-98260-6.1.118-OP12-EU
+  (18:10:58/18:19:59/18:23:03,7.1/6.8/6.5s); KSU-Next Working LKM(GKI2)
+  Jailbreak mode v3.4.2(33355-5) Custom, kernel gac2e...,Android16;
+  Home KernelSU Next selected,Shizuku authorized,EU fingerprint,EU
+  exploit label, untested warnings before promotion. Meets policy.
+- Accepted3/3 for CVE61118_OP12_EU with KernelSU Next only on EU exact
+  kernel. Code: removed EU from experimental gate and untestedProfile;
+  verifiedManagerChoices returns NEXT only, other6 remain selectable with
+  warning; Next default and SUSFS disabled stayed. Bumped default to
+  2.6.11/20611. Updated README current-stable+verified row/policy/release
+  notes/badge/candidate evidence. Local stable build (flag false) success:
+  35,832,335B sha3ce0d893...d525; aapt code20611/name2.6.11; official
+  signer; both lib hashes unchanged; DEX EU mapping present. Need commit,
+  tag/release2.6.11, verify official asset, close#269 completed and report.
