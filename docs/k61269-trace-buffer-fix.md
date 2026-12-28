@@ -196,3 +196,27 @@ No device test or code change was made from this comparison.
   consecutive full power-off/on clean boots with same profile/manager/
   backend and exact artifacts). No ETA/support promised. #246 was
   OnePlus15 Qualcomm and is closed; #267 is separate PMW110/MT6993 evidence.
+
+## #267 follow-up comments 2026-12-28 00:04Z/00:26Z
+
+- First follow-up boot (comment8133854776): at07:58:49 an automatic run
+  failed at SELinux (free_seen=1, burst hit=0 after3052ms, exit13), then a
+  manual retry at07:59:16 succeeded (exit0, uid0, module loaded), followed
+  by an ALREADY_LOADED idempotent check. This is two real attempts in one
+  boot, not a clean single-attempt sample. Reporter explicitly said not to
+  count it. trace buffer grew to8195 both tries and votes1026, so original
+  votes=0 failure did not reproduce; SELinux-stage miss is timing-sensitive.
+- Second follow-up (comment8134302272): one observed auto-started attempt
+  succeeded, exit0, duration3310ms, uid0, module loaded, Enforcing. Prestate
+  no su/module, buffer1410, tracing_on0. Caller didn't state full poweroff/on
+  boot type. About22s after history success UI logged "Auto root on boot:
+  starting" / "Requested shell binder"; no second history observed. Reporter
+  called it clean-ish and did not claim3/3. Needs clarification.
+- Reply comment8134377075: neither boot counts yet. Boot1 contaminated by
+  prior auto failure; latest requires confirmation of full power-off/on and
+  resolution of post-success auto-root messages. Requested disable
+  auto_root_on_boot/pending auto for the verification series, three
+  consecutive full power-off/on boots, precondition no su/module, one manual
+  attempt per boot, complete logs/boot marker/state. Our cleanup fix2794658
+  is not in published20625 APK; old buffer readback issue expected until new
+  build. needs-info remains; preview experimental, no ETA.

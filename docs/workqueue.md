@@ -7675,3 +7675,27 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   CVE-2026-90329: upstream=fork2df5cd3dca13972c99a0c626d9faf0b8417527c6
   (2026-12-16 "Merge branch 'adapt': standardize README and docs format"),
   no releases, open PR0/issues0; no changes. No device action.
+
+### 09:30 JST Dec28 own-side: #267 added two boots but neither counts toward3/3
+
+- Live after23:58 cutoff: open issues5, issue comments16 (+2 new from
+  VitaElegy on#267), PR253 unchanged c3/rev0/needs-info. Updated#267 only.
+  CI cad4c11 android-build success(run52191726355),1475c24 success.
+- #267 comment8133854776: same boot07:58:49 auto attempt failed at selinux
+  (free_seen1 burst0 after3052ms exit13), manual retry07:59:16 succeeded;
+  then ALREADY_LOADED no-exploit check. Two real attempts in one boot, so
+  not clean single-attempt. Buffer grew8195 votes1026 both tries; votes0
+  blocker not reproduced, SELinux stage timing-sensitive. Reporter did not
+  count it.
+- #267 comment8134302272: another auto-started boot had one observed success,
+  exit0,duration3310ms,uid0,module loaded,Enforcing; prestate no su/module,
+  buffer1410,tracing_on0. Full poweroff/on not confirmed. ~22s later UI
+  logged "Auto root on boot: starting"/"Requested shell binder", no second
+  history seen; unresolved app event. Reporter called clean-ish, not3/3.
+- Replied comment8134377075: neither counts yet. Need full-poweroff clean
+  boot confirmation and clarify auto messages. Requested disable
+  auto_root_on_boot/pending auto for series; 3 consecutive full poweroff/on,
+  prestate no su/module, wait/settle, one manual attempt per boot, complete
+  logs/boot marker/state. Cleanup fix2794658 not in20625 APK; current
+  readback issue expected until new build. needs-info remains, preview
+  experimental, no ETA. Updated docs/k61269-trace-buffer-fix.md. No device.
