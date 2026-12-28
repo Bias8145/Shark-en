@@ -7805,3 +7805,31 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - gbl_root_hawi unchanged d9a0f4b4...release1.1.28,fork c135862...
   ahead5 behind0,openPR0. Awesome rotation90329 unchanged upstream=fork
   2df5cd3dca13972c99a0c626d9faf0b8417527c6,openPR0/openissues0.
+
+#### 14:11 JST update: PMA120 .300 OTA confirms kernel identity with CPH2841
+
+- Owner supplied PMA120 OTA signed link. Using HTTP Range only, read ZIP64
+  entry list and metadata before expiry: OTA contains payload.bin and looks
+  like PMA120_17.0.2.300(CN01), ota-id PMA120_11.C.23_1230_202612022315,
+  build OPPO/PMA120/OP61BDL1:17/CP2A.260605.016/B.29815d9-226e3a-24916c:
+  user/release-keys, project25022, patch2026-12-01. Server ZIP MD5 matches
+  fwatlas page452697bd...; size10566249046.
+- Payload version2 manifest (block_size4096) boot PartitionInfo:
+  size100663296, SHA25661c1bc3d1916dc3dc11b62eb9e5acccf1c093e7b038e866618e58ec47a71ac5e.
+  This exactly equals local PMA110 .300 boot image
+  pma110-300/images/boot.img; therefore PMA120 .300 boot == PMA110 .300
+  boot byte-for-byte.
+- Local kernels: PMA110 .300 boot-unpack/kernel sha256
+  d339bc26fcd15298183d64df0d47f400057de91849aa060e78e9b913b9bbc00c,
+  42166784 bytes. CPH2841IN .300 pma110-in-20261214/boot_a_unpack/kernel
+  same size+same SHA256; both contain Linux version string
+  6.12.69-android16-6-gb1d12d482d76-ab16966461-4k. So PMA120 kernel is
+  byte-identical to CPH2841 .300 too (whole boot differs CPH2841 hash656a...).
+- Conclusion updated: kernel string is confirmed same for this exact
+  PMA120 .300 OTA; earlier "only external table" caveat superseded.
+  Shark app maps exact kernel to CPH2841 engine. Still PMA120 unverified;
+  CPH2841 .300 has intermittent reboot warning and PMA110 3/3 pending;
+  satellite-specific modules untested. No guarantee. Evidence scripts/
+  metadata in workspace pma120-ota-check/README.md. URL expired at
+  05:11:58Z before boot range download; comparison used manifest hash +
+  local exact PMA110 boot. Local signed URL deleted. No device action.
