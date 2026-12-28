@@ -8289,3 +8289,17 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   unchanged d9a0f4b4...release1.1.28,forkc135862...ahead5 behind0,
   openPR0. Awesome rotation80770 unchanged upstream=fork3723b01d...,
   openPR0/openissues0. No self-owned action; no device action.
+
+### 05:15 JST Dec29 owner asked about#257: closed as unsupported iQOO15
+
+- Owner asked what to do about#257. Re-read issue/comments and closed#26.
+  iQOO15(I2501_RU) is outside original5; shares V2562 exact kernel with
+  verified vivo X300 Ultra only as untested self-risk collision. Its
+  FAIL=cred exit13 is on unsupported hardware; no per-device validation.
+  #26 was already closed unsupported (completed).
+- Corrected prior own comment8086103137 via PATCH (now updated20:16:27Z),
+  which had wrongly said remains open as unsupported-device report.
+  Posted concise closure comment8163022009, added wontfix, closed#257 as
+  not planned at20:16:19Z. Issue now state=closed,state_reason=not_planned,
+  c4,wontfix. No fix/ETA/additional testing promised.
+  Open issues5→4, open issue comments17→14. No device action.
