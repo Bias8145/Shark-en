@@ -305,7 +305,7 @@ jobs:
             echo "PMA110 credential code is present in the legacy plant_core.inc"
             exit 1
           fi
-          echo "C3CAAD9532B8E26FACA56FFC4161CE14962A16A35EA9E13DB470E2DA74FEC075  app/app/src/main/jniLibs/arm64-v8a/libk61269.so" | sha256sum -c -
+          echo "5283F6964399ADF575F8BD8B655804209800856837A8F3D4C2BF5D5D5488B9D1  app/app/src/main/jniLibs/arm64-v8a/libk61269.so" | sha256sum -c -
           echo "1FCFFDFFCD443A34E4A977057C40ACBEAADBAD0A48DAD29C30F85A1471D8A745  app/app/src/main/jniLibs/arm64-v8a/libcph2841.so" | sha256sum -c -
           F=app/app/src/main/java/com/shark/kty/MainActivity.kt
           grep -F '"6.12.69-android16-6-gb1d12d482d76-ab16966461-4k" to ExploitKind.CPH2841' "$F"
