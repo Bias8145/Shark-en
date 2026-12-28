@@ -8242,3 +8242,23 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   35,832,335B sha3ce0d893...d525; aapt code20611/name2.6.11; official
   signer; both lib hashes unchanged; DEX EU mapping present. Need commit,
   tag/release2.6.11, verify official asset, close#269 completed and report.
+
+### 04:10 JST Dec29 #269 3/3 accepted and released in Shark-en2.6.11
+
+- Committed/pushed main2157afa with promotion code/README/policy/
+  release-notes/badge/candidate/workqueue; pushed tag Shark-en_2.6.11.
+  Release workflow run52364425652 completed success (2m28s). Release
+  published2026-12-28T19:06:31Z, prerelease=false,draft=false,Latest=true.
+- Official assets: Shark-en_2.6.11.apk44118819B sha256
+  c0ac9d2e85ae696e4229fdd41487a7b1c1925ccde417254b3f8ee6097a4b6e27
+  equals GitHub asset digest/SHA256SUMS; SHA256SUMS file digest
+  ed74aa04...
+- Downloaded official APK and checked: aapt2 code20611/name2.6.11;
+  v2 signer cert6fdce1b1...9f36; GLO lib hash2f6353ac... unchanged,
+  EU lib hash793a97a0... unchanged; DEX exact EU kernel/enum/runner.
+  Local prepublish build sha3ce0d893... different but not distribution.
+- Promoted: EU no longer experimental-gated or untestedProfile; verified
+  manager list Next only for CVE61118_OP12_EU; six other managers remain
+  warning-only; fresh default Next; SUSFS disabled. GLO verified profile
+  unchanged. Need post acceptance comment+close#269 completed, then
+  record final comment. No device action.
