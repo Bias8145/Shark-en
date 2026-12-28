@@ -8444,3 +8444,29 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   in_progress;193ac52 and earlier success. #258 saved-port change remains
   unvalidated on device; do not stack more unverified mDNS changes yet.
   Waiting reporter #254 candidate log and PR253/#265 info. No device action.
+
+### 06:41 JST Dec29 real OP12 test of #254 candidate20627: FAILED, no root
+
+- Owner connected OP12serial8d8e12ea and authorized test. Identity checked:
+  CPH2573/OP595DL1,buildCPH2573_17.0.2.300(EX01),kernelg8d676,unlocked,
+  shell/Enforcing,no kernelsu module. Installed officialNova3.0.0 and
+  candidate20627, selectedNova, startedShizuku-Next via USB Start
+  (adbd reset, then Running transportadb UID2000), grantedAllowonce,
+  confirmedShizuku authorized. TappingShizuku USB-debugging button earlier
+  had turned USB debugging off; user reenabled. One One-click attempt at
+  06:41:42 after warning dialog, no retry.
+- Result FAIL. Logcat: `fixed-name direct libksud missing; scanning selected
+  package`06:41:47.501 then immediately `manager-owned ksud missing;
+  refusing stale /data/adb fallback`06:41:47.530 (29ms, no candidate=
+  lines). exploit exit=1 at06:42:49, KernelSU module not loaded. No
+  BakaSU full_version. App returned to One-click root; SELinux Permissive
+  after failure, no kernelsu module. Must full power off/on before retry.
+- Post-failure read-only inspection: Nova lib/arm64 contains libadbroot9704,
+  libejwxsjydpnf15320,libkptools248616,liblaapkjdiji6849760. Plain
+  adb shell loop reproduced correct enumeration/sizes, but app/root-context
+  runtime script produced zero candidates. /data/local/tmp/ksu_stage.sh is
+  patched7781B hash5cf9e7a1...; source lines correct. Cause unresolved.
+  Candidate20627 is failed/invalid; do not promote. Need next debug
+  candidate with unconditional scan diagnostics. Evidence in
+  shark-issue254-20261229/device-test. No second attempt; no further
+  device commands after capturing logcat.

@@ -151,3 +151,36 @@ are reviewed; no fix/support/ETA promise for Nova's untested manager status.
 - The separately built local pre-publish APK had hash
   `1d59551d…d51c`; the delivered workflow artifact above is the
   distribution reference.
+
+## First on-device attempt (failed, no root)
+
+On 2026-12-29 JST the owner connected the CPH2573 (`8d8e12ea`) and authorized
+one local test. Device verified before the attempt: model CPH2573, build
+`CPH2573_17.0.2.300(EX01)`, kernel `g8d676…`, bootloader unlocked, shell
+Enforcing, no `kernelsu` module. Installed the verified official Nova
+v3.0.0 arm64 APK and candidate20627; selected Nova; started Shizuku-Next
+via USB ADB and granted "Allow once"; confirmed Shizuku authorized.
+One One-click root attempt was made after accepting the untested-manager
+dialog (no second attempt).
+
+Result: **FAIL**, `exploit exit=1` at 06:42:49, `KernelSU module not loaded`.
+The new guard did its job after the exploit: the log contains
+
+```text
+[ksu] fixed-name direct libksud missing; scanning selected package
+[ksu] manager-owned ksud missing; refusing stale /data/adb fallback
+```
+
+No `full_version ... @BakaSU` was loaded. However no `candidate=` or
+`candidate version=` line appeared, although on the same device (read-only)
+the Nova directory contains `lib/arm64/libadbroot.so` 9,704 B,
+`libejwxsjydpnf.so` 15,320 B, `libkptools.so` 248,616 B and
+`liblaapkjdiji.so` 6,849,760 B, and a plain `adb shell` reproduction of the
+loop enumerated all four and their sizes. `/data/local/tmp/ksu_stage.sh`
+is the patched 7,781 B script (hash `5cf9e7a1…`). The scanner path under the
+app/root context therefore needs more diagnostics; this is not a successful
+fix. After failure, SELinux remained Permissive. No retry was made; device
+must be fully powered off/on before another attempt.
+
+Local evidence: `shark-issue254-20261229\device-test\` (logcat full,
+screenshots before/after, runtime script). Stable2.6.11 remains unaffected.
