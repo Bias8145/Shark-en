@@ -8952,6 +8952,37 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   PR#2533/3 evidence;#258 enhancement no newrequest. No own-side code
   task; no Shark-en device action.
 
+### 07:14 JST Dec30 overnight catch-up: new #271 closed not planned
+
+- Catch-up scope00:00-07:14JST. New issue#271 created2026-12-29
+  16:55:58Z: "[Version request] OnePlus Ace 5 kernel
+  6.1.157-android14-11-o-gdc612721d560". Body supplied model OP5D2BL1,
+  build PKG110_17.0.1.200(CN01), Android17, security2026-12-01,
+  vendor14, exact kernel above, page4096, an OTA URL, and offered to
+  test experimental builds. No labels/comments before triage.
+- README policy: kernel-update/additional-verification work is limited
+  to OnePlus12/13/15/16 and Find X9 Ultra; Ace5 outside that set.
+  Ace5 existing verified profile uses g7cdd565ce1ed, not this new
+  gdc612721d560. Comment8201624581 explained out-of-scope (no test
+  build/support/ETA promised); addedwontfix; closed NOT_PLANNED at
+  2026-12-29T22:15:04Z. Final open issues2 (#258c2,#267c6), open-issue
+  comments8; PR#253c4/rev0/reviewcomments0/needs-info unchanged. New
+  external comments0 (only own #271 closure comment1); closes1#271.
+- Latest Shark-en_2.6.13; CI c05b70e android-build52547300813 success;
+  Device request dedupe52569009778 skipped; Lock closed issues
+  52625420980 queued at check. #265 remains closed not planned.
+  No own-side Shark-en code task.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  run52508313126 success; no new run overnight,no dispatch.
+- Awesome rotation CVE-2026-64366: upstream=forksha
+  8e31de08c716c565e64bd33e8e963a8070aaa073,commit2026-12-22T18:46:13Z
+  "61821: add gc3cd730ba182 profile and drain stale trace before
+  calibration"; identical,ahead0/behind0,openPR0/openissues0,no
+  releases. MPL-2.0,matches baseline,research/watch only/no adoption.
+- Remaining waits: #267 reporter3/3 evidence(preview20629 or
+  stable2.6.13), PR#2533/3 evidence;#258 enhancement no newrequest.
+
 ### 00:00 JST Dec30 patrol: no new activity
 
 - Scope23:30-00:00JST. Open issues2 (#258c2,#267c6), issue comments8
