@@ -8796,3 +8796,29 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   stable2.6.13;deadlineDec31 07:36JST),#265 reporterinfo(deadlineDec29
   22:12JST),PR#2533/3 evidence;#258enhancement no newrequest. No
   own-side code task,no device action.
+
+### 10:30 JST Dec29 own-side check: no new activity; DM risk assessment
+
+- Live state unchanged: open issues3 (#258c2,#265c1,#267c6), issue
+  comments9 total, PR#253c4/rev0/needs-info merge-state raw UNKNOWN
+  (no content change since09:30 CLEAN check); no new comments/updates/
+  closes. CI latest3c5c0fb android-build52421507773 success; prior
+  167a54c52417371227,13cd43152413160664 success. Latest2.6.13.
+  #265 needs-info deadline Dec29 22:12JST (~11.7h remaining).
+- Owner showed a private DM claiming Shark temporary-rooted a Xiaomi17
+  Ultra and that after restart its bank and Google Play "certificates"
+  do not work; asked whether temp root can leave adverse effects.
+  Assessment: cannot dismiss as baseless, cannot attribute to Shark
+  from a DM. Temp root means boot-scoped module/root goes away, not that
+  no persistent files or modifications were made. Shark scripts can
+  write /data/local/tmp runner/logs and /data/adb/ksud|ksu/bin; manager/
+  extras/History remain; guard/HAL changes restore on reboot. Banking
+  and Google Play failures may be Play Integrity/Play Protect attestation
+  from persistent unlocked bootloader, prior root artifacts, cached
+  detection, and Xiaomi17Ultra is not a documented verified configuration
+  (possible wrong-profile/untested risk). No verified causal claim.
+- Needed evidence if followed up: exact error/screens; exact kernel/
+  build/fingerprint; Shark versionCode,manager/backend; post-reboot su/
+  kernelsu/SELinux; bootloader lock state; whether Play Integrity passed
+  before root; run logs and before/after state. No issue created, no
+  support promised,no code/device action.
