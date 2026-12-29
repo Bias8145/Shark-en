@@ -8896,6 +8896,37 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Shark-en watch list/docs/profile map; no fork/import/device action.
   Only external waits unchanged;no new Shark-en code task.
 
+### 19:00 JST Dec29 patrol: new device request#270 closed not planned
+
+- Checked at19:11JST after new issue appeared. New open#270 at09:41:37Z:
+  "Device Request] vivo V2536A (iQOO Z11 Turbo / PD2536) -
+  6.12.58-android16-6-g690108013dcc". Body: deviceV2536A, kernel
+  6.12.58-android16-6-g690108013dcc-abogki576129896-4k, fingerprint
+  vivo/PD2536/PD2536:17/CP2A.260605.016_V000L1/261119205815:user/
+  release-keys. No README/profile map match for V2536/PD2536/kernel;
+  no prior duplicate. New-device policy applied: comment8182023389
+  ("New device support requests are closed (see README). Closing as
+  not planned; no support is promised."), addedwontfix,closed
+  NOT_PLANNED at10:11:38Z. No support promise.
+- Final open issues3 (#258c2,#265c1,#267c6), issuecomments9 total.
+  PR#253c4/reviews0/reviewcomments0/needs-info, CLEAN/MERGEABLE.
+  During period one new issue#270 and one close; new external comments1
+  (ours on#270); no other update. Latest Shark-en_2.6.13. CI f593348
+  android-build52491587371 success; Device request dedupe run
+  52493451804 skipped; Lock closed issues52498365676 in_progress.
+  #265 deadline Dec29 22:12JST; #267 deadlineDec31 07:36JST.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  52287909859 success; no dispatch.
+- Awesome rotation CVE-2026-80770: upstream=forksha
+  3723b01d73310740cb4fc3b071fbeb082f5b72be,commit2026-12-22T18:46:22Z
+  "61821: add gc3cd730ba182 target and bound raw trace reads";
+  identical,ahead0/behind0,openPR0/openissues0,no releases.
+  MPL-2.0,matches baseline,research/watch only/no adoption.
+- No further own-side code task; waits remain#267 reporter3/3 evidence,
+  #265 reporterinfo,PR#2533/3 evidence;#258 no newrequest. No device
+  action.
+
 ### 18:00 JST Dec29 patrol: no new activity
 
 - Scope17:00-18:00JST. Open issues3 (#258c2,#265c1,#267c6), issue
