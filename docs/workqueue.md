@@ -8952,6 +8952,25 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   PR#2533/3 evidence;#258 enhancement no newrequest. No own-side code
   task; no Shark-en device action.
 
+### 00:00 JST Dec30 patrol: no new activity
+
+- Scope23:30-00:00JST. Open issues2 (#258c2,#267c6), issue comments8
+  total, openPR#253c4/rev0/reviewcomments0/needs-info; no new comments/
+  updates/closes. PR CLEAN/MERGEABLE. Latest Shark-en_2.6.13; CI docs
+  c5b1e4f android-build52541805361 success, earlier04ae447/52536973839
+  and9a95d6a/52531163761 success. #265 remains closed not planned.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  run52508313126 success; no dispatch.
+- Awesome rotation CVE-2026-80770: upstream=forksha
+  3723b01d73310740cb4fc3b071fbeb082f5b72be,commit2026-12-22T18:46:22Z
+  "61821: add gc3cd730ba182 target and bound raw trace reads";
+  identical,ahead0/behind0,openPR0/openissues0/no releases.
+  MPL-2.0,matches baseline,research/watch only/no adoption.
+- Only waits: #267 reporter3/3 evidence(preview20629 orstable2.6.13),
+  PR#2533/3 evidence;#258 enhancement no newrequest. No own-side code
+  task; no Shark-en device action.
+
 ### 21:30 JST Dec29 own-side check: no new activity
 
 - open issues3 (#258c2,#265c1,#267c6), issue comments9 total,
