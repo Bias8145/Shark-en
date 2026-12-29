@@ -8878,6 +8878,30 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   stable2.6.13),#265 reporterinfo,PR#2533/3 evidence;#258
   enhancement no newrequest. No own-side code task; no device action.
 
+### 22:00 JST Dec29 patrol: no new activity; #265 deadline in12 minutes
+
+- Scope21:30-22:00JST. Open issues3 (#258c2,#265c1,#267c6), issue
+  comments9 total, openPR#253c4/rev0/reviewcomments0/needs-info; no
+  new comments/updates/closes. PR CLEAN/MERGEABLE. Latest
+  Shark-en_2.6.13; CI docs90e31ae android-build52520927223 success,
+  earlier56f2923/52516289309 and2896b5a/52511349100 success.
+  #265 last comment createdDec27 13:12:29Z → 48h deadline
+  Dec29 13:12:29Z=22:12:29JST; at22:00:08JST only~12.3min remained,
+  so NOT closed early. Need check for new comment at/after22:12:29;
+  if none, short English needs-info comment then close not planned.
+  #267 deadlineDec31 07:36JST.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  run52508313126 (Dec29 11:12:38Z) success; no dispatch.
+- Awesome rotation CVE-2026-80521: upstream=forksha
+  769eb8d16f2ca02220d78a65644235ff46f591ec,commit2026-12-16T05:04:46Z
+  "Merge pull request #1 from Aoki-Shinshi/adapt-6.18.21-clean-lkm";
+  identical,ahead0/behind0,openPR0/openissues0/no releases.
+  GPL-2.0-only,matches baseline,research/watch only/no adoption.
+- Only external waits: #267 reporter3/3 evidence(preview20629 or
+  stable2.6.13),#265 reporterinfo due22:12:29JST,PR#2533/3 evidence;
+  #258 enhancement no newrequest. No own-side code task; no device action.
+
 ### 21:30 JST Dec29 own-side check: no new activity
 
 - open issues3 (#258c2,#265c1,#267c6), issue comments9 total,
