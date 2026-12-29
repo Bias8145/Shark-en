@@ -8903,6 +8903,27 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
     infer offsets/profile from uname alone. No issue created, no new-device
     support, no code/device action.
 
+### 17:00 JST Dec29 patrol: no new activity
+
+- Scope16:30-17:00JST. Open issues3 (#258c2,#265c1,#267c6), issue
+  comments9 total, openPR#253c4/rev0/reviewcomments0/needs-info; no
+  new comments/updates/closes. PR CLEAN/MERGEABLE. Latest
+  Shark-en_2.6.13; CI docs42a6918 android-build52473807908 success,
+  earlier92eb306/52469025689 and8ef4dd5/52464860387 success.
+  #265 deadline Dec29 22:12JST (~5.2h remaining),not due;
+  #267 deadline Dec31 07:36JST.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  52287909859 success; no dispatch.
+- Awesome rotation CVE-2026-80521: upstream=forksha
+  769eb8d16f2ca02220d78a65644235ff46f591ec,commit2026-12-16T05:04:46Z
+  "Merge pull request #1 from Aoki-Shinshi/adapt-6.18.21-clean-lkm";
+  identical,ahead0/behind0,openPR0/openissues0/no releases.
+  GPL-2.0-only,matches baseline,research/watch only/no adoption.
+- Only external waits: #267 reporter3/3 evidence(preview20629 or
+  stable2.6.13),#265 reporterinfo,PR#2533/3 evidence;#258
+  enhancement no newrequest. No own-side code task; no device action.
+
 ### 16:00 JST Dec29 patrol: no new activity
 
 - Scope15:30-16:00JST. Open issues3 (#258c2,#265c1,#267c6), issue
