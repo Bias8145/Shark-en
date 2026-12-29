@@ -8878,6 +8878,31 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   stable2.6.13),#265 reporterinfo,PR#2533/3 evidence;#258
   enhancement no newrequest. No own-side code task; no device action.
 
+### 16:30 JST Dec29 own-side check: no new activity; kernel lookup
+
+- Live state unchanged: open issues3 (#258c2,#265c1,#267c6), issue
+  comments9, PR#253c4/rev0/needs-info/CLEAN-MERGEABLE; no new comments/
+  updates/closes. Latest Shark-en_2.6.13; CI docs92eb306 android-build
+  run52469025689 success, earlier8ef4dd552464860387 and
+  5585eba52460807537 success. #265 deadline Dec29 22:12:28JST
+  (~5.7h remaining),not due.
+- Owner asked about kernel `6.6.118-android15-8-g443a198f58bf-ab16467009-4k`.
+  No exact match in Shark-en docs/workqueue or profile map; no support/
+  verification claimed. Public GitHub search found:
+  - Shark-Moto (other repo) issues#180/#181: realme GT7T (RMX5085/
+    RE6090L1),Android17,security2026-12-01,fingerprint realme/RMX5085IN/
+    RE6090L1:17/CP2A...;diagnostic says libk66118 probe kernel mismatch.
+    RealRoot README also lists GT7T RMX5085 with this exact kernel.
+  - luigimak/oem-kernel-build-version tables list the same hash on
+    OPPO FindX8(CPH2651/PKB110),FindX8Pro(CPH2659/PKC110),FindX9s
+    (CPH2873),Reno16Pro(CPH2863),and realme GT7T(RMX5085),all
+    Android17/17.0.2.30x builds. Another repo has profile file
+    `profile_opfindx8_g443a198f58bf.json` and comment FindX8/X8Pro
+    g443a198f58bf; its source is third-party/unverified.
+  - Thus exact kernel is shared across multiple models/regions; cannot
+    infer offsets/profile from uname alone. No issue created, no new-device
+    support, no code/device action.
+
 ### 16:00 JST Dec29 patrol: no new activity
 
 - Scope15:30-16:00JST. Open issues3 (#258c2,#265c1,#267c6), issue
