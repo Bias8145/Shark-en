@@ -8878,6 +8878,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   stable2.6.13),#265 reporterinfo,PR#2533/3 evidence;#258
   enhancement no newrequest. No own-side code task; no device action.
 
+### 21:00 JST Dec29 patrol: no new activity; scheduled gbl sync success
+
+- Scope20:30-21:01JST. Open issues3 (#258c2,#265c1,#267c6), issue
+  comments9 total, openPR#253c4/rev0/reviewcomments0/needs-info; no
+  new comments/updates/closes. PR CLEAN/MERGEABLE. Latest
+  Shark-en_2.6.13; CI docs2896b5a android-build52511349100 success,
+  earlier15654bb/52506271367 and4c2a863/52501422251 success.
+  #265 deadline Dec29 22:12JST (~1.2h remaining),not due;
+  #267 deadline Dec31 07:36JST.
+- gbl_root_hawi SHA unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  run52508313126 completed success at2026-12-29T11:12:38Z (supersedes
+  previous reported52287909859); no dispatch.
+- Awesome rotation CVE-2026-90329: upstream=forksha
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6,commit2026-12-16T08:06:30Z
+  "Merge branch 'adapt': standardize README and docs format";
+  identical,ahead0/behind0,openPR0/openissues0/no releases.
+  MPL-2.0,matches baseline,research/watch only/no adoption.
+- Only external waits: #267 reporter3/3 evidence(preview20629 or
+  stable2.6.13),#265 reporterinfo,PR#2533/3 evidence;#258
+  enhancement no newrequest. No own-side code task; no device action.
+
 ### 20:30 JST Dec29 own-side check: no new activity
 
 - open issues3 (#258c2,#265c1,#267c6), issue comments9 total,
