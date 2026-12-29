@@ -8737,3 +8737,26 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   (needs-info deadline Dec29 22:12 JST), PR#253 needs3/3 evidence
   (not auto-closed), #258 enhancement has no new request. Waiting on
   those external inputs; no device action.
+
+### 09:00 JST Dec29 patrol: no new activity
+
+- Scope08:00-09:00JST. Open issues3 (#258c2,#265c1,#267c6), issue
+  comments9 total, openPR#253 comments4/reviews0/review comments0.
+  New comments0, new/closed issues0, PR unchanged (edited/comment
+  activity was before boundary). #253 mergeableCLEAN and all3 checks
+  SUCCESS (assemble-debug,rust-runners,apk-lib). No GitHub action.
+- Latest stable Shark-en_2.6.13. Current mainc34106e android-build
+  run52408788905 success; earlier0304e9f52404770369 success,
+  431645a android-build52404265562 and runner-build52404264818 success.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled
+  Sync52287909859 success.
+- Awesome rotation CVE-2026-80770: upstream=fork
+  3723b01d73310740cb4fc3b071fbeb082f5b72be,commit2026-12-22T18:46:22Z
+  "61821: add gc3cd730ba182 target and bound raw trace reads";
+  compareidentical,openPR0/openissues0,no releases. Matches baseline;
+  MPL-2.0, research/watch only no adoption. No new review needed.
+- Remaining external waits: #267 reporter3/3 evidence (preview20629 or
+  stable2.6.13; last comment22:36:29Z), #265 reporter info deadline
+  Dec29 22:12JST, PR#2533/3 evidence; #258 enhancement no new request.
+  No own-side code work available. No device action.
