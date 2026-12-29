@@ -8774,3 +8774,25 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   using preview20629 or stable2.6.13 (#265 deadline Dec29 22:12JST;
   #267 deadline Dec31 07:36JST); PR#2533/3 evidence (not auto-closed);
   #258 enhancement no new request. No actionable own-side work.
+
+### 10:00 JST Dec29 patrol: no new activity
+
+- Scope09:30-10:00JST. Open issues3 (#258c2,#265c1,#267c6), issue
+  comments9 total, openPR#253c4/rev0/reviewcomments0/needs-info; all
+  unchanged, no new comments/updates/closes. Latest Shark-en_2.6.13.
+  CI docs167a54c android-build52417371227 success; earlier13cd431
+  52413160664,c34106e52408788905 success. PR merge-state raw read
+  UNKNOWN during check (earlier at09:30 after recalculation
+  MERGEABLE/CLEAN;3 checks green); no content change. No action.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  52287909859 success; no dispatch.
+- Awesome rotation CVE-2026-64366: upstream=forksha
+  8e31de08c716c565e64bd33e8e963a8070aaa073,commit2026-12-22T18:46:13Z
+  "61821: add gc3cd730ba182 profile and drain stale trace before
+  calibration"; identical,ahead0/behind0,openPR0/openissues0,no
+  releases. MPL-2.0; matches baseline,no adoption,no new review.
+- Only external waits: #267 reporter3/3 evidence(preview20629 or
+  stable2.6.13;deadlineDec31 07:36JST),#265 reporterinfo(deadlineDec29
+  22:12JST),PR#2533/3 evidence;#258enhancement no newrequest. No
+  own-side code task,no device action.
