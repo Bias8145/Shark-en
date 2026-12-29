@@ -8902,6 +8902,22 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   stable2.6.13),#265 reporterinfo due22:12:29JST,PR#2533/3 evidence;
   #258 enhancement no newrequest. No own-side code task; no device action.
 
+### 22:30 JST Dec29 own-side: #265 closed not planned after48h silence
+
+- #265 last comment was our Dec27 13:12:28Z information request. At
+  13:30:04Z (22:30 JST) the 48h deadline13:12:29Z had passed by17.7min;
+  no new reporter comment. Posted short English explanation comment
+ 8187128001 (needed exact kernel/build, Shark-en version, manager/
+  backend, complete clean-boot log and post-reboot heat outcome were
+  not provided; confirmed issue not established; no fix/support promise;
+  persistent stock-state overheating should get service). Closed issue
+  reason NOT_PLANNED at13:30:16Z. Existing labels bug,needs-info remain.
+- Open issues now2 (#258c2,#267c6), open-issue comments8; PR#253
+  unchanged c4/rev0/needs-info. CI latest bde13df android-build
+  run52526216442 success; previous90e31ae/52520927223 success. Latest
+  Shark-en_2.6.13. #267 remains waiting reporter3/3 evidence
+  (preview20629 orstable2.6.13). No device action.
+
 ### 21:30 JST Dec29 own-side check: no new activity
 
 - open issues3 (#258c2,#265c1,#267c6), issue comments9 total,
