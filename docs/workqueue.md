@@ -8822,3 +8822,25 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   kernelsu/SELinux; bootloader lock state; whether Play Integrity passed
   before root; run logs and before/after state. No issue created, no
   support promised,no code/device action.
+
+### 11:00 JST Dec29 patrol: no new activity
+
+- Scope10:30-11:00JST. Open issues3 (#258c2,#265c1,#267c6), issue
+  comments9 total, openPR#253c4/rev0/reviewcomments0/needs-info; no
+  new comments/updates/closes. Latest Shark-en_2.6.13; CI docs2d1e559
+  android-build52425612773 success, earlier3c5c0fb52421507773,
+  167a54c52417371227 success. PR merge-state raw UNKNOWN at check but
+  no content change. No action.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  52287909859 success; no dispatch.
+- Awesome rotation CVE-2026-90329: upstream=forksha
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6,commit2026-12-16T08:06:30Z
+  "Merge branch 'adapt': standardize README and docs format";
+  identical,ahead0/behind0,openPR0/openissues0,no releases. MPL-2.0,
+  matches baseline,research/watch only/no adoption.
+- Only external waits: #267 reporter3/3 evidence(preview20629 or
+  stable2.6.13; deadlineDec31 07:36JST),#265 reporterinfo(deadline
+  Dec29 22:12JST),PR#2533/3 evidence;#258 enhancement no newrequest.
+  DM risk discussion recorded10:30,not a GitHub issue. No own-side code
+  task,no device action.
